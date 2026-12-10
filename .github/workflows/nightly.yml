@@ -36,9 +36,10 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          # CI emulators starve the launcher; hide its 'isn't responding' dialog so it can't cover the app.
+          # CI emulators starve the launcher, and its 'isn't responding' dialog covers the app.
+          # The tests open the app directly, so switch the launcher off (and hide error dialogs).
           script: |
-            adb shell settings put global hide_error_dialogs 1
+            npm run setup:android-emulator
             npx mobilewright test ./tests --project=android --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
