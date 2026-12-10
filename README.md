@@ -8,6 +8,20 @@ and AI-agent guidance included. It tests Brew Stop, a small coffee-ordering app 
 > Status: the code type-checks and passes its own rule checks. See "What has been
 > verified" at the bottom for what has and has not run on a real phone.
 
+## Course resources
+
+Taking the Udemy course? Everything you need is in this repository:
+
+- **The framework and its tests**: `src/`, `tests/`, `tools/`, `docs/` (this README explains them).
+- **The code for every lecture**: [`course/lessons/`](course/lessons/), one folder per lecture
+  (for example `06-02-your-first-test/test.spec.ts`).
+- **Exercises**: [EXERCISES.md](EXERCISES.md), one small task per lecture, each linked to its code.
+- **The Brew Stop app, ready to install**: [`apps/`](apps/) (`BrewStop.apk` for Android,
+  `BrewStop-sim.zip` for the iPhone simulator), so you never have to build it.
+
+Clone it once at the start: `git clone https://github.com/propfuturesbot/mobilewright-course.git`
+(or use **Code → Download ZIP** on GitHub).
+
 ## Quick start
 
 1. Set up your machine: [Mac](docs/SETUP-MAC.md) or [Windows](docs/SETUP-WINDOWS.md).
