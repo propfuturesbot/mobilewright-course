@@ -12,7 +12,7 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | ORD-004 | Cancelling the confirmation keeps the cart | P2 | Automated |
 | ORD-005 | The cart tab shows how many items are in it | P2 | Automated |
 | ORD-006 | A link fills the cart | P1 | Automated |
-| ORD-007 | Clearing the cart empties it after confirmation | P2 | Not automated |
+| ORD-007 | Clearing the cart empties it after confirmation | P2 | Automated |
 | ORD-008 | Keeping items when asked to clear leaves the cart unchanged | P3 | Not automated |
 | ORD-009 | The same drink in two sizes makes two lines | P2 | Automated |
 | ORD-010 | Adding the same drink and size twice raises the quantity | P2 | Not automated |
@@ -110,8 +110,8 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | Preconditions | Signed in. Two different items in the cart. |
 | Steps | 1. Tap "Clear cart". 2. Tap "Clear". |
 | Expected | The confirmation is titled "Clear cart?". Afterwards "Your cart is empty" is shown. |
-| Automated by | — |
-| Status | Not automated. `CartScreen.clearAnd('accept')` already exists. |
+| Automated by | `tests/cart/order.spec.ts` › clearing the cart empties it after confirmation |
+| Status | Automated |
 
 ### ORD-008 Keeping items when asked to clear leaves the cart unchanged
 
