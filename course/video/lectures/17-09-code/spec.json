@@ -1,0 +1,68 @@
+{
+ "lecture": "17-09",
+ "file": "src/flows (2 files)",
+ "code_from": "course/lessons/17-09-layer-5-flows/flows.ts.txt",
+ "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▾ src", "    ▸ config", "    ▸ utils", "    ▸ data", "    ▸ screens", "    ▾ flows", "        auth.flow.ts", "        order.flow.ts", "    ▸ fixtures", "  ▾ tests", "    ▾ cart", "        order.spec.ts"],
+ "phones": [
+  {"label": "iPHONE", "src": "17-09/ios-login.png"},
+  {"label": "ANDROID", "src": "17-09/android-login.png"}
+ ],
+ "steps": [
+  {"id": "open", "kind": "explain", "focus": [1, 12],
+   "say": "Both flow files, auth and order, in one tab. They're re-wrapped to fit, and I've left out the import lines, with a comment where they were. Everything else is exactly as it is in the repo. And the comment at the top is the rule for this whole floor: a flow gets the app into a state. It does not check the thing a test is about."},
+  {"id": "auth_ctor", "kind": "explain", "focus": [14, 19],
+   "marks": [{"line": 16, "text": "Navigator", "note": "from utils"}, {"line": 17, "text": "LoginScreen", "note": "from screens"}],
+   "say": "The auth flow is given three things: the navigator from utils, and the login and menu screens. It doesn't build them itself. Somebody hands them in, and in the next lecture you'll see that somebody is the fixtures."},
+  {"id": "form", "kind": "method", "focus": [21, 32],
+   "marks": [{"line": 24, "text": "users.standard", "note": "default user"}, {"line": 29, "text": "dismissSavePasswordIfShown()", "note": "the iPhone sheet"}, {"line": 30, "text": "this.menu.expectLoaded()", "note": "ready, not 'right'"}],
+   "method": {"signature": "signInThroughForm(user?: User): Promise<void>", "text": "Waits for the form, signs in, closes the iPhone's Save Password sheet if shown, waits for the menu."},
+   "say": "Sign in through the form. The comment says when to use it: in tests about signing in. It waits for the login screen, signs in, closes the iPhone's Save Password sheet if iOS shows it, and waits for the menu. Every one of those is a screen action. The flow is just the order."},
+  {"id": "step", "kind": "explain", "focus": [26, 26],
+   "marks": [{"line": 26, "text": "test.step(`Sign in as ${user.email}`", "note": "a named step"}],
+   "say": "And it's all wrapped in test dot step, with a title built from the user. So in the report, you don't see seven taps and waits. You see one line: sign in as demo at brewstop dot app."},
+  {"id": "deeplink", "kind": "method", "focus": [34, 44],
+   "marks": [{"line": 41, "text": "this.navigator.open(links.signedIn)", "note": "skip the form"}],
+   "method": {"signature": "startSignedIn(): Promise<void>", "text": "Opens the signed-in deep link and waits for the menu. For every test that is not about signing in."},
+   "say": "And start signed in. One deep link, through the navigator, so the iPhone's Open prompt is handled. Then wait for the menu. The comment gives you both reasons to prefer it: it's faster, and a broken login form then fails one test, not all of them."},
+  {"id": "order_ctor", "kind": "explain", "focus": [50, 57],
+   "say": "The order flow. Five things handed in: the navigator, the menu, item and cart screens, and the tab bar from last lecture."},
+  {"id": "addfrommenu", "kind": "method", "focus": [59, 80],
+   "marks": [{"line": 66, "text": "`Add ${size} ${drink.name} from the menu`", "note": "step title"}, {"line": 75, "text": "addedMessage.waitFor", "note": "the real bug fix"}],
+   "method": {"signature": "addFromMenu(drink: Drink, size?: Size): Promise<void>", "text": "Opens the drink, picks the size, adds it, waits for the confirmation, goes back. Ends on the menu."},
+   "say": "Add from menu, the way a customer does it. Open the drink, wait for the item screen, choose the size, add it. Then the comment you've heard me mention before: wait for the app to confirm the add before leaving. Pressing back too soon lost one add in two on Android. Then go back, and wait for the menu, so the next step starts from a known place."},
+  {"id": "startwithcart", "kind": "method", "focus": [82, 96],
+   "marks": [{"line": 91, "text": "links.cart(drinks.map((d) => d.id))", "note": "the cart link, with IDs"}],
+   "method": {"signature": "startWithCart(drinks: Drink[]): Promise<void>", "text": "Opens the cart with these drinks already in it (size Small), using a deep link."},
+   "say": "Start with cart is the deep-link version. Hand it a list of drinks, and it opens the cart with them already in it, using the cart link from lecture 17.4. A test about changing quantities doesn't need to tap through the menu three times first."},
+  {"id": "opencart", "kind": "explain", "focus": [98, 101],
+   "say": "And open cart: tap the cart tab, wait for the cart. Two lines, but every test that needs the cart says it the same way."},
+  {"id": "no_expect", "kind": "explain", "focus": [59, 101],
+   "say": "Now scan the whole floor for an expect. There isn't one. Expect loaded and wait for, yes, because the next step needs the screen. But whether the total is right, whether the order went through: that's always in the test. That's rule F1: flows do not assert. And T3, which bans sleeps and set timeout, covers this floor too."},
+  {"id": "bridge", "kind": "explain", "focus": [39, 44],
+   "say": "Let's watch a flow at work. The first cart test starts signed in, orders a large latte, and places the order. Watch how fast it skips the sign-in form."},
+  {"id": "run_pass", "kind": "run", "run": "pass",
+   "say": "The link opens, and on the iPhone the Open prompt is tapped for us. Straight to the menu, no form. The latte, Large, added. The cart, five dollars. Place order, confirm, and there's the order number. Two passed."},
+  {"id": "report", "kind": "explain", "focus": [40, 40],
+   "phones": [{"label": "REPORT", "src": "17-09/report-steps.png"}],
+   "say": "And in the report, the flow shows up by name: start signed in, deep link. Then the test's own steps underneath. When this fails one day, that title is the first thing you'll read."},
+  {"id": "remember", "kind": "remember", "heading": "Layer 5: flows",
+   "points": ["A flow is a task across screens: it sets up a state.", "Sign in through the form only in tests about it.", "Wrap every flow in test.step with a clear title.", "Flows never assert (F1). No sleeps (T3)."],
+   "say": "So, flows. A flow is a task across screens, and it sets up a state. Sign in through the form only in tests about signing in, and start signed in everywhere else. Wrap every flow in test dot step, with a clear title. And flows never assert, that's F1, and never sleep, that's T3."},
+  {"id": "outro", "kind": "outro", "next": "17.10  Layer 6: src/fixtures",
+   "say": "Every screen and flow we've read takes its parts in the constructor. So who builds them, and hands them to the tests? In the next lecture, the fixtures. Thanks for watching, and I'll see you in the next one."}
+ ],
+ "terminal": {
+  "pass": [{"text": "$ npx mobilewright test tests/cart/order.spec.ts --grep \"orders a drink\"", "tone": "plain"}, {"text": ""},
+           {"text": "Running 2 tests using 1 worker"}, {"text": ""},
+           {"text": "  ✓ [ios] › cart/order.spec.ts › Ordering › a customer orders a drink from the menu", "tone": "ok"},
+           {"text": "  ✓ [android] › cart/order.spec.ts › Ordering › a customer orders a drink from the menu", "tone": "ok"},
+           {"text": ""}, {"text": "  2 passed", "tone": "ok"}]
+ },
+ "videos": {
+  "pass": [{"label": "iPHONE", "video": "17-09/pass-ios-t.mp4"}, {"label": "ANDROID", "video": "17-09/pass-android-t.mp4"}]
+ },
+ "recordings": {
+  "pass": {"cmd": "npx mobilewright test tests/cart/order.spec.ts --grep \"orders a drink\"", "platforms": ["ios", "android"], "expect": "pass"},
+  "report": {"cmd": "MANUAL", "what": "After the pass run, `npx mobilewright show-report`, open the iOS result of 'a customer orders a drink from the menu', expand the steps so 'Start signed in (deep link)' is visible at the top. Screenshot to 17-09/report-steps.png.", "platforms": [], "expect": "pass"}
+ }
+}

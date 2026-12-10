@@ -1,0 +1,350 @@
+{
+ "lecture": "14-03",
+ "file": "help-form.spec.ts",
+ "code_from": "course/lessons/14-03-web-locators-and-assertions/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Alright, a new file in the tests folder: help form dot spec dot T S. Our two phones are on the sign-in screen again. This time we'll find five different things inside the Help page, each in a different way, and check each one."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-03/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-03/android-help.png"
+    }
+   ],
+   "say": "The top half is exactly what we wrote in the last lecture. The two imports, the deep link to the Help screen, the iPhone's Open prompt, the native heading check, and then get by WebView, first, page. I'm typing it again because every WebView test you write will start like this."
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "screen",
+     "note": "native: blue"
+    },
+    {
+     "line": 10,
+     "text": "page",
+     "note": "web: orange"
+    }
+   ],
+   "say": "And here's the line where we cross the wall. Everything up to line nine uses screen, that's native. From line ten on, everything uses page, that's web. Keep an eye on which one each line starts with."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "First, the one you've seen. Locator, with a CSS selector, hash help heading. We expect its text to be Help and feedback."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "locator('#help-heading')",
+     "note": "CSS: any selector"
+    }
+   ],
+   "say": "Locator takes any CSS selector, so it can find anything. That's its strength and its weakness. An id like help heading is stable. But a selector like, the third div inside the form, breaks the day someone adds a div. So use CSS ids, and be wary of anything longer."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "say": "Next, the same heading, found by its role. Get by role, heading, with the name Help and feedback. And we expect it to be visible."
+  },
+  {
+   "id": "l16_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByRole('heading'",
+     "note": "what a user sees"
+    }
+   ],
+   "say": "Why find the same heading twice? To show you the difference. The CSS id is something only developers see. A heading role with that name is what a person, or a screen reader, actually experiences. If a developer renames the id, this line still passes. So role first, when you can, exactly like on the native side."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 16,
+   "say": "Then the name field. We find it by its label, Your name, and we expect it to be empty, because nobody has typed anything yet."
+  },
+  {
+   "id": "l17_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "getByLabel('Your name')",
+     "note": "the <label> tag"
+    }
+   ],
+   "method": {
+    "signature": "page.getByLabel(label: string | RegExp, opts?: { exact?: boolean }): Locator",
+    "text": "Finds a form field by the text of its <label>. Inside a WebView this reads the HTML, not the native accessibility label."
+   },
+   "say": "Get by label is worth a closer look. In the HTML, there's a label tag that says Your name, and it points at the input. Get by label follows that link. On the native side, get by label read the accessibility label. In here, it reads the HTML label. Same name, same idea, different shop."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 17,
+   "say": "The message box has no label we want to rely on, but it does have a placeholder: Tell us more. So we find it by placeholder, and expect it to be visible."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 19,
+   "say": "Then the Send button, found by test ID, fb send. And we expect its text to be Send feedback."
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    20,
+    21
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "getByTestId('fb-send')",
+     "note": "reads data-testid"
+    }
+   ],
+   "say": "And this is the one that trips people up. Get by test ID inside the page doesn't read the app's native test IDs. It reads the HTML attribute data dash test ID. Our page sets data test ID equals fb send on the button. So if your web developers add data test IDs, you get the same stable hooks you're used to."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 21,
+   "say": "And last, we count. The page has two questions, each in a details tag. So we expect locator details to have a count of two."
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    12,
+    22
+   ],
+   "say": "So step back. Five locators: CSS, role, label, placeholder and test ID. And four assertions: to have text, to be visible, to be empty, and to have count. Every one of them waits and retries, just like the native ones. There's not a single sleep in here."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 23,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "run": "pass",
+   "say": "N P X mobilewright test. Both phones open the Help screen. Nothing moves on screen this time, because every check is reading the page, not touching it. And in the terminal, two passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    ".toHaveText('Send feedback');",
+    ".toHaveText('Send');"
+   ],
+   "focus": [
+    21,
+    21
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'Send'",
+     "note": "only part of the text"
+    }
+   ],
+   "say": "Now let's make it fail. I'll change the expected button text from Send feedback to just Send. Is that close enough? Let's find out."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red on both. To have text with a string wants the whole text, not just a part of it. And the message shows us what it expected, Send, and what it actually found, Send feedback. If you only care about part of the text, there's to contain text. But be deliberate about it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Web locators and assertions",
+   "points": [
+    "Inside the page: locator, getByRole, getByLabel, getByPlaceholder, getByTestId.",
+    "Web getByTestId reads data-testid, not the app's testID.",
+    "Web assertions wait and retry, like native ones."
+   ],
+   "say": "So, three things from this one. Inside the page you have locator for CSS, plus get by role, label, placeholder and test ID. Inside the page, test ID means the data test ID attribute, not the app's test ID. And web assertions wait and retry, just like native ones."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.4  click or tap, fill or pressSequentially",
+   "say": "So far we've only looked. In the next lecture, we start touching the page. And you'll find there are two ways to press a button in here, and two ways to type, and the difference matters. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test help-form.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › help-form.spec.ts › the help page has its heading and its form (6.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › help-form.spec.ts › the help page has its heading and its form (8.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (16.0s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test help-form.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › help-form.spec.ts › the help page has its heading and its form",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › help-form.spec.ts › the help page has its heading and its form",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"Send\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"Send feedback\"",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "14-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-03/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "14-03/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-03/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    ".toHaveText('Send feedback');",
+    ".toHaveText('Send');"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

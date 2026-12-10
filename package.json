@@ -1,0 +1,38 @@
+{
+  "name": "mobilewright-framework",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A company-grade Mobilewright test framework for iOS and Android, with the Brew Stop demo app and the course that teaches it",
+  "scripts": {
+    "doctor": "mobilewright doctor",
+    "devices": "mobilewright devices",
+    "test": "mobilewright test tests",
+    "test:ios": "mobilewright test tests --project=ios",
+    "test:android": "mobilewright test tests --project=android",
+    "test:smoke": "mobilewright test tests --grep @smoke",
+    "test:regression": "mobilewright test tests --grep @regression",
+    "test:lessons": "mobilewright test course/lessons",
+    "report": "mobilewright show-report",
+    "allure": "allure generate allure-results --clean -o allure-report && allure open allure-report",
+    "typecheck": "tsc --noEmit -p .",
+    "lint:framework": "node tools/check-framework.mjs",
+    "lint:lessons": "node course/tools/check-lessons.mjs",
+    "check": "npm run typecheck && npm run lint:framework && npm run lint:lessons",
+    "build:apps": "tools/build-apps.sh",
+    "setup:ios-simulator": "mobilewright test --config tools/simulator-setup/mobilewright.config.ts"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@mobilewright/test": "1.0.1",
+    "@playwright/test": "1.65.2",
+    "@saucelabs/mobilewright-driver": "0.1.1",
+    "@testingbot/mobilewright-driver": "0.8.0",
+    "@types/node": "26.6.11",
+    "allure-js-commons": "3.16.0",
+    "allure-playwright": "3.16.0",
+    "mobilewright": "1.0.1",
+    "typescript": "7.0.2"
+  }
+}

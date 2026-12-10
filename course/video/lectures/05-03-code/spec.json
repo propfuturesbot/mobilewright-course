@@ -1,0 +1,280 @@
+{
+ "lecture": "05-03",
+ "file": "functions.ts",
+ "code_from": "course/lessons/05-03-functions-and-arrow-functions/functions.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-03-functions-and-arrow-functions",
+  "        functions.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here we are in a new file, functions dot T S. We're going to build the price machine from the whiteboard, and then, at the end, a tiny version of Mobilewright's test function. So by the end of this, a test line won't look mysterious anymore."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "We write the word function, then its name, price of. In the brackets go the two things we put in: the base price and the extra. And inside the curly braces, one line: return base plus extra."
+  },
+  {
+   "id": "l4_method",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    2,
+    4
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "base: number",
+     "note": "what goes in"
+    },
+    {
+     "line": 3,
+     "text": "return",
+     "note": "what comes out"
+    }
+   ],
+   "method": {
+    "signature": "function priceOf(base: number, extra: number): number",
+    "text": "Takes a base price and an extra, and returns the total."
+   },
+   "say": "Two things to notice. After each parameter there's colon number. That just says: this has to be a number. We'll come back to that properly in lecture five point seven. And then return. Return is the bottom of the coffee machine. It's how the answer gets out. Without it, the function does the sum and then just throws the answer away."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Now we use it. Writing the name with brackets after it calls the function. A latte at four, plus one for Large. And an espresso at three, plus fifty cents for Medium."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "say": "Next, the same idea in the short form. Money takes an amount, and gives back the amount as a price string, with a dollar sign and two decimal places."
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "(amount: number)",
+     "note": "what goes in"
+    },
+    {
+     "line": 10,
+     "text": "=>",
+     "note": "the arrow"
+    }
+   ],
+   "say": "Read it like this. On the left, what goes in: an amount. Then the arrow. On the right, what comes out. There's no word function and no word return. When an arrow function is just one expression, whatever is on the right of the arrow is returned automatically. That's why people love the short form. And notice we store it in a const, like any other value. A function is a value too."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 10,
+   "say": "And we can put one call inside another. First price of works out five, then money turns it into five dollars."
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "say": "Now the fun part. A tiny test runner, written by us. It's a function called test, and it takes two things: a name, and a body. It prints the name, and then it runs the body."
+  },
+  {
+   "id": "l18_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "body: () => void",
+     "note": "a function, passed in"
+    },
+    {
+     "line": 17,
+     "text": "body()",
+     "note": "run it now"
+    }
+   ],
+   "method": {
+    "signature": "test(name: string, body: () => void): void",
+    "text": "Our pretend test runner: print the name, then call the function it was given."
+   },
+   "say": "Here's the clever bit. The body isn't a number or a piece of text. It's a function. We hand a function to another function, and that one decides when to run it. That's exactly what Mobilewright's real test does. You give it a name and a function, and the runner calls your function when the phone is ready."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "say": "And now we call our test, with a name, and an arrow function that checks the price of a Large latte."
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "() => {",
+     "note": "the test body"
+    }
+   ],
+   "say": "Look at the shape of line twenty. Test, a name in quotes, a comma, and an arrow function in curly braces. Now picture the very first test in this course. It's the same shape. The only differences are the word async, and the curly braces around screen, and those are the next two lectures."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 22,
+   "run": "pass",
+   "say": "Let's run it with npx tsx functions dot T S. Five, and three point five, from our two calls. Five dollars, from money. And then our little runner prints the test name, and runs the body, which prints five dollars again. Our functions work."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "  return base + extra;",
+    "  base + extra;"
+   ],
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "base + extra;",
+     "note": "no return"
+    }
+   ],
+   "say": "Now let's make the most common function mistake there is. I'll delete the word return. The sum is still there. Let's see what comes out."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Undefined. Twice. The function did the sum and then threw it away, so nothing came out of the machine. And then money tries to turn nothing into a price, and it crashes: cannot read properties of undefined. So remember: in a long-form function, if you want an answer back, you have to return it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Functions and arrow functions",
+   "points": [
+    "A function is a named recipe: values in, one value out.",
+    "Long form needs return; a one-line arrow returns by itself.",
+    "A function can be passed to another function.",
+    "test(name, () => { ... }) is exactly that."
+   ],
+   "say": "So let's remember this. A function is a named recipe: values go in, and one value comes out. In the long form, you need return. A one-line arrow function returns by itself. You can hand a function to another function, and that's exactly what you do every time you write test, a name, and an arrow."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.4  Objects and arrays",
+   "say": "So far, a drink has been loose values: a name here, a price there. In the next lecture, we'll keep them together in objects, put them in lists, and finally explain those curly braces around screen. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx tsx functions.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "5"
+   },
+   {
+    "text": "3.5"
+   },
+   {
+    "text": "$5.00"
+   },
+   {
+    "text": "running: a large latte costs $5.00"
+   },
+   {
+    "text": "$5.00"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx tsx functions.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "undefined"
+   },
+   {
+    "text": "undefined"
+   },
+   {
+    "text": "functions.ts:10"
+   },
+   {
+    "text": "const money = (amount: number) => `$${amount.toFixed(2)}`;"
+   },
+   {
+    "text": "                                             ^"
+   },
+   {
+    "text": "TypeError: Cannot read properties of undefined (reading 'toFixed')",
+    "tone": "bad"
+   },
+   {
+    "text": "    at money (functions.ts:10:46)"
+   },
+   {
+    "text": "    at <anonymous> (functions.ts:12:13)"
+   },
+   {
+    "text": "    at Object.<anonymous> (functions.ts:22:2)"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "edit": [
+    "  return base + extra;",
+    "  base + extra;"
+   ],
+   "expect": "fail"
+  }
+ }
+}

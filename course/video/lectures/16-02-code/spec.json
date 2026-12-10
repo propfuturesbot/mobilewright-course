@@ -1,0 +1,65 @@
+{
+ "lecture": "16-02",
+ "file": "flat.spec.ts",
+ "code_from": "course/lessons/16-02-architecture-1-flat-scripts/test.spec.ts",
+ "phones": [
+  {"label": "iPHONE", "src": "16-02/ios-login.png"},
+  {"label": "ANDROID", "src": "16-02/android-login.png"}
+ ],
+ "steps": [
+  {"id": "open", "kind": "explain", "showLines": 0,
+   "say": "So here's the test we'll write five times in this section. Sign in, add a large latte, and check that it's in the cart. Same steps every time, so the only thing that changes is the shape of the code. We start with the simplest shape, a flat script. New file: flat dot spec dot T S. And both phones are on the sign-in screen."},
+  {"id": "l4_type", "kind": "type", "showLines": 4, "typeFrom": 0,
+   "marks": [{"line": 4, "text": "platform", "note": "'ios' or 'android'"}],
+   "say": "The usual import of test and expect from at mobilewright slash test. Then the test's name, which says the whole story. And this time, next to screen, we also ask for platform. That's another built-in fixture, and it tells us whether this run is on iOS or Android. We'll need it in a minute."},
+  {"id": "l10_type", "kind": "type", "showLines": 10, "typeFrom": 4,
+   "say": "First block: sign in. Email, password with mask true, tap Sign in. You've seen these lines since lecture 1.1. And then we wait for the menu title to be visible, so we know we're actually signed in before we go on."},
+  {"id": "l20_type", "kind": "type", "showLines": 20, "typeFrom": 10,
+   "phones": [{"label": "iPHONE", "src": "16-02/ios-item.png"}, {"label": "ANDROID", "src": "16-02/android-item.png"}],
+   "say": "Second block: add a large latte. The latte is item number five on the menu, so we scroll it into view and tap it. We tap Large, then Add to cart, and we wait for the app to say it's been added. Then we leave the item screen."},
+  {"id": "l20_why", "kind": "explain", "showLines": 20, "focus": [17, 20],
+   "marks": [{"line": 17, "text": "'item-added'", "note": "wait before leaving"}, {"line": 19, "text": "platform === 'android'", "note": "a platform difference"}],
+   "say": "Two things here are easy to miss. First, we wait for the added message before going back. Leave too soon, and the add can get lost: that's a real bug we hit while building this course. Second, look at the if. Android has a hardware back button. The iPhone doesn't, so there we tap the on-screen back arrow. A platform difference, sitting right in the middle of our test."},
+  {"id": "l28_type", "kind": "type", "showLines": 28, "typeFrom": 20,
+   "phones": [{"label": "iPHONE", "src": "16-02/ios-cart.png"}, {"label": "ANDROID", "src": "16-02/android-cart.png"}],
+   "say": "Last block: check the cart. We tap the cart tab, then expect the line to say Large Latte, and the total to say five dollars. Four dollars for a latte, plus a dollar for large."},
+  {"id": "bridge", "kind": "explain", "showLines": 28,
+   "say": "And that's the whole test, top to bottom, in one file. Let's run it on both phones."},
+  {"id": "run_pass", "kind": "run", "showLines": 28, "run": "pass",
+   "say": "Sign in on both. The menu. Into the latte, Large, Add to cart. Back, and over to the cart. Large Latte, five dollars, on both phones. Two passed. So it works. Now let's look at what it would cost to keep it working."},
+  {"id": "cost_ids", "kind": "explain", "showLines": 28, "focus": [6, 26],
+   "marks": [{"line": 9, "text": "'login-submit'", "note": "typed here"}, {"line": 13, "text": "'menu-item-5'", "note": "and here"}, {"line": 23, "text": "'tab-cart'", "note": "and here"}],
+   "say": "Count the test IDs in this file. There are thirteen of them, and every one is typed right here in the test. Now picture the developers renaming just one of them, say login submit. This file breaks. And so does every other file that signs in the same way."},
+  {"id": "cost_data", "kind": "explain", "showLines": 28, "focus": [6, 27],
+   "marks": [{"line": 6, "text": "'demo@brewstop.app'", "note": "account literal"}, {"line": 18, "text": "Latte", "note": "product name"}, {"line": 27, "text": "'$5.00'", "note": "a price by hand"}],
+   "say": "And it's not only IDs. The email and the password are typed here. The product name is typed here. And five dollars is a number I worked out in my head. If the latte goes up by fifty cents, nothing tells you which tests to fix. You just get a red suite."},
+  {"id": "run_count", "kind": "run", "showLines": 28, "run": "count",
+   "say": "So let's count it for real, in this course's own files. Grep for files that type login submit, in the lesson folders. Thirty-two. Thirty-two files that all break on one rename."},
+  {"id": "run_framework", "kind": "run", "showLines": 28, "run": "framework",
+   "say": "Now the same search in the framework we're going to build, src and tests. One file. The login screen. That's the difference the rest of this section is about."},
+  {"id": "remember", "kind": "remember", "heading": "Architecture 1: flat scripts",
+   "points": ["The test holds everything: IDs, data, platform ifs, checks.", "Great for learning and for a handful of tests.", "Every copy copies the IDs and the data too.", "One rename in the app means many edits in the tests."],
+   "say": "So, the flat script. The test holds everything: the IDs, the data, the platform ifs, and the checks. That's great for learning, and for a handful of tests. But every copy copies the IDs and the data too, so one rename in the app turns into many edits in the tests."},
+  {"id": "outro", "kind": "outro", "next": "16.3  Architecture 2: the Screen Object Model",
+   "say": "In the next lecture we fix the biggest of those problems first. We'll move every test ID out of the test and into one class per screen. That's the Screen Object Model. Thanks for watching, and I'll see you in the next one."}
+ ],
+ "terminal": {
+  "pass": [{"text": "$ npx mobilewright test course/lessons/16-02-architecture-1-flat-scripts", "tone": "plain"}, {"text": ""},
+           {"text": "Running 2 tests using 1 worker"}, {"text": ""},
+           {"text": "  ✓ [ios] › test.spec.ts › signs in and adds a large latte to the cart (14.2s)", "tone": "ok"},
+           {"text": "  ✓ [android] › test.spec.ts › signs in and adds a large latte to the cart (9.8s)", "tone": "ok"},
+           {"text": ""}, {"text": "  2 passed (25.1s)", "tone": "ok"}],
+  "count": [{"text": "$ grep -rl \"'login-submit'\" course/lessons --include='*.spec.ts' | wc -l", "tone": "plain"},
+            {"text": "      32", "tone": "bad"}],
+  "framework": [{"text": "$ grep -rl \"'login-submit'\" src tests", "tone": "plain"},
+                {"text": "src/screens/login.screen.ts", "tone": "ok"}]
+ },
+ "videos": {
+  "pass": [{"label": "iPHONE", "video": "16-02/pass-ios-t.mp4"}, {"label": "ANDROID", "video": "16-02/pass-android-t.mp4"}]
+ },
+ "recordings": {
+  "pass": {"cmd": "npx mobilewright test {spec}", "platforms": ["ios", "android"], "expect": "pass"},
+  "count": {"cmd": "grep -rl \"'login-submit'\" course/lessons --include='*.spec.ts' | wc -l", "platforms": [], "expect": "pass"},
+  "framework": {"cmd": "grep -rl \"'login-submit'\" src tests", "platforms": [], "expect": "pass"}
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "title": "09-09",
+ "file": "soft.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('the settings screen shows the right defaults',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-title'))\n    .toHaveText('Settings');\n\n  await expect.soft(screen.getByTestId('settings-email'))\n    .toHaveText('Signed in as demo@brewstop.app');\n  await expect.soft(\n    screen.getByTestId('settings-save'),\n    'Save is off until the name changes',\n  ).toBeDisabled();\n  await expect.soft(\n    screen.getByTestId('settings-order-updates'),\n    'Order updates start on',\n  ).toBeChecked();\n  await expect.soft(\n    screen.getByTestId('settings-marketing'),\n    'Marketing emails start off',\n  ).not.toBeChecked();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-09/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-09/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "09-09-code/audio/open-f1bed19950ae.wav",
+   "duration": 7.57
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "09-09-code/audio/l4_type-ec53bc39c782.wav",
+   "duration": 7.891
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "audio": "09-09-code/audio/l9_type-1f54de61ba78.wav",
+   "duration": 11.927
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-09/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-09/android-settings.png"
+    }
+   ],
+   "audio": "09-09-code/audio/l12_type-762a13300b3e.wav",
+   "duration": 8.0
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "await expect(",
+     "note": "hard: stops the test"
+    }
+   ],
+   "audio": "09-09-code/audio/l12_why-4ef0d991d3c4.wav",
+   "duration": 18.808
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "audio": "09-09-code/audio/l15_type-fa343f7851e5.wav",
+   "duration": 9.799
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "expect.soft",
+     "note": "write it down, keep going"
+    }
+   ],
+   "method": {
+    "signature": "expect.soft(actual, message?)",
+    "text": "Same assertions as expect. On failure, marks the test failed and records the error, but keeps running."
+   },
+   "audio": "09-09-code/audio/l15_method-84a57225e7aa.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 16,
+   "audio": "09-09-code/audio/l19_type-4703cbabafb3.wav",
+   "duration": 11.331
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 19,
+   "audio": "09-09-code/audio/l27_type-a3954c734d81.wav",
+   "duration": 14.273
+  },
+  {
+   "id": "l27_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    16,
+    27
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "'Save is off until the name changes'",
+     "note": "the rule, in words"
+    }
+   ],
+   "audio": "09-09-code/audio/l27_why-fe4cf15e77e4.wav",
+   "duration": 24.102
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 28,
+   "audio": "09-09-code/audio/bridge-84c448322547.wav",
+   "duration": 1.486
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 28,
+   "audio": "09-09-code/audio/run_pass-7f5633642505.wav",
+   "duration": 3.576,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › soft.spec.ts:3:1 › the settings screen shows the right defaults (6.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › soft.spec.ts:3:1 › the settings screen shows the right defaults (8.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (12.8s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-09/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-09/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "someone",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "09-09-code/audio/break-287e9fd5bb0f.wav",
+   "duration": 7.848,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('the settings screen shows the right defaults',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-title'))\n    .toHaveText('Settings');\n\n  await expect.soft(screen.getByTestId('settings-email'))\n    .toHaveText('Signed in as someone@brewstop.app');\n  await expect.soft(\n    screen.getByTestId('settings-save'),\n    'Save is off until the name changes',\n  ).toBeDisabled();\n  await expect.soft(\n    screen.getByTestId('settings-order-updates'),\n    'Order updates start on',\n  ).toBeChecked();\n  await expect.soft(\n    screen.getByTestId('settings-marketing'),\n    'Marketing emails start off',\n  ).not.toBeChecked();\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "09-09-code/audio/run_fail-cac9e398db89.wav",
+   "duration": 26.517,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › soft.spec.ts:3:1 › the settings screen shows the right defaults (11.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › soft.spec.ts:3:1 › the settings screen shows the right defaults (13.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Signed in as someone@brewstop.app\", but got \"Signed in as demo@brewstop.app\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Signed in as someone@brewstop.app\", but got \"Signed in as demo@brewstop.app\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-09/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-09/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Soft assertions",
+   "points": [
+    "expect.soft writes the failure down and keeps going. Still red.",
+    "Keep a check hard when later steps depend on it.",
+    "Give soft checks a message, so failures read like rules."
+   ],
+   "audio": "09-09-code/audio/remember-77efe3198311.wav",
+   "duration": 16.811
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "10.1  Recording a test with Codegen",
+   "audio": "09-09-code/audio/outro-f851c4473f4b.wav",
+   "duration": 15.047
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

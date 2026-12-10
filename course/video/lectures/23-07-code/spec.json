@@ -1,0 +1,183 @@
+{
+ "lecture": "23-07",
+ "file": ".mcp.json",
+ "language": "json",
+ "code_from": "course/lessons/23-07-connecting-mobile-mcp-for-the-whole-team/mcp.json.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ demo-app",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  .mcp.json",
+  "  AGENTS.md",
+  "  CLAUDE.md",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "23-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "At the top of the repo, next to CLAUDE dot M D, I'll create dot M C P dot json. And on the right, our Android emulator, sitting on Brew Stop's sign-in screen. The file's tiny."
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "An object, with one key: M C P servers. Every server inside it gets a name. Ours is called mobile M C P."
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "say": "Then how to start it. The command is npx, and the arguments are dash y, and the package: at mobile next slash mobile M C P, at latest. So nobody installs anything by hand. npx fetches the server and runs it."
+  },
+  {
+   "id": "name",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "\"mobile-mcp\"",
+     "note": "becomes the tool prefix"
+    }
+   ],
+   "say": "The name matters more than it looks. It becomes part of every tool's name: M C P, mobile M C P, and then the tool. Remember the real session in lecture one point two? Every tool call started that way. Which also means you can allow all of this server's tools, and nothing else, with one pattern."
+  },
+  {
+   "id": "latest",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "@latest",
+     "note": "newest on every start"
+    }
+   ],
+   "say": "One honest trade-off. At latest means everyone gets the newest version whenever it starts. Easy. But two teammates could end up on different versions on the same day. If that ever bites you, put a version number here instead, and the whole team moves together."
+  },
+  {
+   "id": "approve",
+   "kind": "explain",
+   "showLines": 8,
+   "say": "When a teammate opens the project, Claude Code finds this file by itself, and asks them, once, whether to use a server that came from the repo. That's a good safety check. A file you pulled from git shouldn't start programs on your machine without asking."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 8,
+   "say": "So let's put it to work. Here's the prompt. Use the mobile M C P server to tell me which phones are connected. Then, on the Android emulator, list the elements on the screen Brew Stop is showing. And read only: don't tap or type anything."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 8,
+   "say": "And here's the real session. It asks for the available devices and finds the Android emulator. Then it reads the screen as a list of elements, with their test IDs: the welcome banner, the email field, the password, the Sign in button. No screenshot, and not a single tap. Exactly what I asked for, through the server the repo gave it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Mobile MCP for the whole team",
+   "points": [
+    "The repo's .mcp.json gives everyone the same server.",
+    "The server's name becomes the tools' prefix.",
+    "Claude Code asks once before using a repo's server.",
+    "Pin a version when the team must move together."
+   ],
+   "say": "So, four things to remember. The repo's dot M C P dot json gives everyone the same server. The server's name becomes the prefix of every tool. Claude Code asks once before it uses a server that came from a repo. And pin a version when the team needs to move together."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.8  Testing your instructions",
+   "say": "We've now got a handbook, skills, and a shared connection to the phone. But how do you know your instructions actually work? In the next lecture, we test them, just like we'd test anything else. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Use the mobile-mcp server to tell me which phones are"
+   },
+   {
+    "text": "  connected. Then, on the Android emulator, list the"
+   },
+   {
+    "text": "  elements on the screen Brew Stop is showing. Read only:"
+   },
+   {
+    "text": "  don't tap or type anything."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● mobile_list_available_devices  → Pixel 8 API 36",
+    "tone": "ok"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen"
+   },
+   {
+    "text": "  welcome-banner · login-email · login-password · login-submit"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "23-07/agent-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Use the mobile-mcp server to tell me which phones are connected. Then, on the Android emulator, list the elements on the screen Brew Stop is showing. Read only: don't tap or type anything.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__*"
+   ],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "lecture": "17-07",
+ "file": "login.screen.ts",
+ "code_from": "course/lessons/17-07-layer-4-writing-a-screen-object/login.screen.ts.txt",
+ "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▾ src", "    ▾ screens", "        base.screen.ts", "        login.screen.ts", "        menu.screen.ts", "        ...", "  ▾ tests", "    ▾ auth", "        login.spec.ts"],
+ "phones": [
+  {"label": "iPHONE", "src": "17-07/ios-login.png"},
+  {"label": "ANDROID", "src": "17-07/android-login.png"}
+ ],
+ "steps": [
+  {"id": "open", "kind": "explain", "focus": [1, 5],
+   "say": "This is src screens login dot screen dot T S, re-wrapped to fit, and otherwise exactly as it is in the repo. On the phones, the screen it describes: Brew Stop's sign-in form. It imports the user type from data, and BaseScreen from the same floor. Then it extends BaseScreen, and fills in the loaded marker: the login title."},
+  {"id": "getters", "kind": "explain", "focus": [7, 14],
+   "marks": [{"line": 7, "text": "get email()", "note": "where, not what"}, {"line": 11, "text": "'login-error'", "note": "the only copy"}],
+   "say": "Then the getters. Eight of them, one line each: email, password, remember me, submit, the error message, the spinner, and the first-launch welcome banner with its dismiss button. Each one just says where something is, with this dot id and a test ID. That's the only place in the whole repo where those test IDs are typed."},
+  {"id": "getters_why", "kind": "explain", "focus": [7, 14],
+   "say": "Why getters, and not methods that do something? Because a getter hands back a locator, and the test can do whatever it needs with it. Tap it, fill it, or check it. The welcome banner is a good example. One test checks it's visible, taps dismiss, and then checks it's hidden. The screen object didn't need a single method for any of that."},
+  {"id": "signin", "kind": "method", "focus": [16, 23],
+   "marks": [{"line": 18, "text": "signIn(user: User)", "note": "one user action"}, {"line": 21, "text": "{ mask: true }", "note": "hidden in the report"}],
+   "method": {"signature": "signIn(user: User): Promise<void>", "text": "Fills the email and password and taps Sign in. Does not wait for the result."},
+   "say": "Then the main action: sign in. It takes a user, not an email and a password, so tests pass users dot standard or users dot locked. It fills both fields, with the password masked, and taps submit. And read the comment above it: it does not wait for the result. The test decides what to expect."},
+  {"id": "signin_why", "kind": "explain", "focus": [16, 18],
+   "say": "And that's what makes one action serve four tests. A good sign-in expects the menu. A wrong password expects an error, on the same form. A locked account expects a different error. If sign in waited for the menu itself, three of those tests couldn't use it."},
+  {"id": "sheet", "kind": "explain", "focus": [25, 36],
+   "phones": [{"label": "iPHONE", "src": "17-07/ios-save-password.png"}, {"label": "ANDROID", "src": "17-07/android-menu.png"}],
+   "say": "Now the iPhone-shaped problem. After a successful sign-in, iOS may show its own Save Password sheet. While it's up, our app disappears from the accessibility tree, and every next step fails with no matching element. We met this in lecture 15.1. Simulators can switch it off once. Cloud iPhones can't, so this method exists."},
+  {"id": "sheet_code", "kind": "method", "focus": [37, 49],
+   "marks": [{"line": 40, "text": "this.os !== 'ios'", "note": "Android: nothing to do"}, {"line": 42, "text": "getByRole('button', { name: 'Not Now' })", "note": "iOS's button, no test ID"}],
+   "method": {"signature": "dismissSavePasswordIfShown(timeout = 3_000): Promise<void>", "text": "On iOS, taps 'Not Now' if the Save Password sheet appears within the timeout. Otherwise does nothing."},
+   "say": "On Android, it returns straight away. On the iPhone, it waits up to three seconds for a Not Now button, and taps it if it appears. And notice how it finds that button: by role and name, not by test ID. That's allowed here because it's iOS's sheet, not our app's. We can't give it a test ID. The comment says exactly that, so the next person doesn't copy it for our own buttons."},
+  {"id": "rules", "kind": "explain", "focus": [4, 23],
+   "say": "So, the rules on this file. No expect anywhere, that's S1. No get by text, that's S2. And over in the tests, T2 says a test never calls get by test ID itself. If a test needs a new element, it gets a new getter here, in the screen object."},
+  {"id": "bridge", "kind": "explain", "focus": [18, 18],
+   "say": "Now let's watch this screen object work. The sign-in tests in tests auth login dot spec dot T S all use it: four tests, on both phones."},
+  {"id": "run_pass", "kind": "run", "run": "pass",
+   "say": "First, a good sign-in, and there's the menu. Then a wrong password: the error, and we're still on the form. Then the locked account, a different error. And the button that stays off until both fields are filled. Eight passed: four tests, times two phones, all through one screen object."},
+  {"id": "remember", "kind": "remember", "heading": "Writing a screen object",
+   "points": ["Extend BaseScreen and set loadedMarker.", "Getters say where things are, one test ID each.", "Actions do one thing and don't wait for the result.", "No expect, no text locators (S1, S2)."],
+   "say": "So, to write a screen object. Extend BaseScreen and set the loaded marker. Write a getter for each element, one test ID each. Write actions that do one thing and don't wait for the result. And no expect and no text locators, which is what S1 and S2 check."},
+  {"id": "outro", "kind": "outro", "next": "17.8  Layer 4: the tab bar as a shared component",
+   "say": "In the next lecture, a part of the app that doesn't belong to any one screen. The tab bar sits at the bottom of all of them. Remember the tab cart line that had no home in 16.3? We give it one. Thanks for watching, and I'll see you in the next one."}
+ ],
+ "terminal": {
+  "pass": [{"text": "$ npx mobilewright test tests/auth/login.spec.ts", "tone": "plain"}, {"text": ""},
+           {"text": "Running 8 tests using 1 worker"}, {"text": ""},
+           {"text": "  ✓ [ios] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu", "tone": "ok"},
+           {"text": "  ✓ [ios] › auth/login.spec.ts › Sign in › a wrong password shows an error ...", "tone": "ok"},
+           {"text": "  ✓ [ios] › auth/login.spec.ts › Sign in › a locked account cannot sign in", "tone": "ok"},
+           {"text": "  ✓ [ios] › auth/login.spec.ts › Sign in › the button stays off until both ...", "tone": "ok"},
+           {"text": "  ✓ [android] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu", "tone": "ok"},
+           {"text": "  ✓ [android] › auth/login.spec.ts › Sign in › a wrong password shows an error ...", "tone": "ok"},
+           {"text": "  ✓ [android] › auth/login.spec.ts › Sign in › a locked account cannot sign in", "tone": "ok"},
+           {"text": "  ✓ [android] › auth/login.spec.ts › Sign in › the button stays off until both ...", "tone": "ok"},
+           {"text": ""}, {"text": "  8 passed", "tone": "ok"}]
+ },
+ "videos": {
+  "pass": [{"label": "iPHONE", "video": "17-07/pass-ios-t.mp4"}, {"label": "ANDROID", "video": "17-07/pass-android-t.mp4"}]
+ },
+ "recordings": {
+  "pass": {"cmd": "npx mobilewright test tests/auth/login.spec.ts", "platforms": ["ios", "android"], "expect": "pass"}
+ }
+}

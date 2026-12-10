@@ -1,0 +1,2232 @@
+[
+ {
+  "n": 1,
+  "title": "Welcome and the 10-minute demo",
+  "lectures": [
+   {
+    "id": "01-01",
+    "num": "1.1",
+    "title": "One test, two phones",
+    "type": "demo",
+    "min": 5,
+    "what": "A sign-in test runs on an iPhone and an Android phone side by side from one file."
+   },
+   {
+    "id": "01-02",
+    "num": "1.2",
+    "title": "An AI agent writes the next test",
+    "type": "demo",
+    "min": 6,
+    "what": "An agent explores Brew Stop, writes a cart test, and it passes on both phones."
+   },
+   {
+    "id": "01-03",
+    "num": "1.3",
+    "title": "What you will build",
+    "type": "concept",
+    "min": 4,
+    "what": "The course map: basics, runner, device features, framework, AI agents, CI, cloud."
+   },
+   {
+    "id": "01-04",
+    "num": "1.4",
+    "title": "How to take this course",
+    "type": "concept",
+    "min": 3,
+    "what": "The five beats, the exercises, the repo, the cheat sheets, and the Mac and Windows paths."
+   },
+   {
+    "id": "01-05",
+    "num": "1.5",
+    "title": "Mobilewright, Appium, Maestro, Detox: an honest comparison",
+    "type": "concept",
+    "min": 6,
+    "what": "Where each tool fits, and where Mobilewright is still young."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "Mobile testing from zero",
+  "lectures": [
+   {
+    "id": "02-01",
+    "num": "2.1",
+    "title": "Why automate mobile testing at all",
+    "type": "concept",
+    "min": 4,
+    "what": "What gets checked by hand today, what that costs, and what automation can and cannot replace."
+   },
+   {
+    "id": "02-02",
+    "num": "2.2",
+    "title": "Emulator, simulator, real device",
+    "type": "concept",
+    "min": 6,
+    "what": "What each one is, when to use which, and why iOS simulators need a Mac."
+   },
+   {
+    "id": "02-03",
+    "num": "2.3",
+    "title": "How a test talks to a phone",
+    "type": "concept",
+    "min": 6,
+    "what": "Test, runner, driver (mobilecli), device. What travels in each direction."
+   },
+   {
+    "id": "02-04",
+    "num": "2.4",
+    "title": "The accessibility tree",
+    "type": "demo",
+    "min": 7,
+    "what": "The app's screen as a tree of elements with roles, labels and IDs. The same screen on both platforms."
+   },
+   {
+    "id": "02-05",
+    "num": "2.5",
+    "title": "Native, React Native, Flutter, WebView: what Mobilewright supports",
+    "type": "concept",
+    "min": 5,
+    "what": "The supported app types, and the notes for each (Flutter needs a debug build for full support)."
+   },
+   {
+    "id": "02-06",
+    "num": "2.6",
+    "title": "What makes a mobile test flaky",
+    "type": "concept",
+    "min": 5,
+    "what": "Timing, animations, system dialogs, leftover app data. Each one is fixed later in the course."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "title": "Setup on Mac",
+  "lectures": [
+   {
+    "id": "03-01",
+    "num": "3.1",
+    "title": "What we are installing and why",
+    "type": "concept",
+    "min": 4,
+    "what": "Node, Xcode, Java, Android SDK: what each one is for."
+   },
+   {
+    "id": "03-02",
+    "num": "3.2",
+    "title": "Node and the course repo",
+    "type": "demo",
+    "min": 5,
+    "what": "Install Node 22.12 or newer, clone the repo, `npm install`."
+   },
+   {
+    "id": "03-03",
+    "num": "3.3",
+    "title": "Xcode and your first iPhone simulator",
+    "type": "demo",
+    "min": 7,
+    "what": "Install Xcode and its command line tools, create and boot a simulator."
+   },
+   {
+    "id": "03-04",
+    "num": "3.4",
+    "title": "Java, the Android SDK and your first emulator",
+    "type": "demo",
+    "min": 8,
+    "what": "Install a JDK, the SDK, set `ANDROID_HOME`, create and start an emulator."
+   },
+   {
+    "id": "03-05",
+    "num": "3.5",
+    "title": "`doctor` and `devices`",
+    "type": "demo",
+    "min": 5,
+    "what": "Read the doctor's report line by line and fix a failing check. List the booted devices."
+   },
+   {
+    "id": "03-06",
+    "num": "3.6",
+    "title": "Install Brew Stop on both phones",
+    "type": "demo",
+    "min": 4,
+    "what": "How `installApps` puts the app on each device, and how to do it by hand."
+   },
+   {
+    "id": "03-07",
+    "num": "3.7",
+    "title": "Your editor",
+    "type": "demo",
+    "min": 4,
+    "what": "VS Code, TypeScript hints, running a test from the terminal."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "title": "Setup on Windows, and the iOS-on-cloud path",
+  "lectures": [
+   {
+    "id": "04-01",
+    "num": "4.1",
+    "title": "What works on Windows and what does not",
+    "type": "concept",
+    "min": 3,
+    "what": "Android locally, iOS on cloud devices, and why."
+   },
+   {
+    "id": "04-02",
+    "num": "4.2",
+    "title": "Node, Java and Android Studio with winget",
+    "type": "demo",
+    "min": 7,
+    "what": "The three installs from PowerShell."
+   },
+   {
+    "id": "04-03",
+    "num": "4.3",
+    "title": "Environment variables and PATH",
+    "type": "demo",
+    "min": 6,
+    "what": "`ANDROID_HOME`, platform-tools and emulator on PATH, and why a new terminal is needed."
+   },
+   {
+    "id": "04-04",
+    "num": "4.4",
+    "title": "Emulator hardware acceleration",
+    "type": "demo",
+    "min": 5,
+    "what": "Turning on the Windows Hypervisor Platform, and what to do if the emulator is slow."
+   },
+   {
+    "id": "04-05",
+    "num": "4.5",
+    "title": "First Android test on Windows",
+    "type": "demo",
+    "min": 5,
+    "what": "`doctor`, `devices`, and the sign-in test passing."
+   },
+   {
+    "id": "04-06",
+    "num": "4.6",
+    "title": "Your iOS path: a cloud iPhone",
+    "type": "demo",
+    "min": 7,
+    "what": "The same test on a cloud iPhone by changing one line of config. Full detail is in section 30."
+   },
+   {
+    "id": "04-07",
+    "num": "4.7",
+    "title": "PowerShell and Mac commands side by side",
+    "type": "concept",
+    "min": 3,
+    "what": "`$env:KEY=\"value\"` and `export KEY=value`, and the callout card used in later lectures."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "title": "Just enough TypeScript (skippable)",
+  "lectures": [
+   {
+    "id": "05-01",
+    "num": "5.1",
+    "title": "Should you skip this section?",
+    "type": "concept",
+    "min": 2,
+    "what": "A ten-line test. If you can read it, skip ahead."
+   },
+   {
+    "id": "05-02",
+    "num": "5.2",
+    "title": "Values, variables and strings",
+    "type": "demo",
+    "min": 6,
+    "what": "`const`, `let`, text, numbers, template strings."
+   },
+   {
+    "id": "05-03",
+    "num": "5.3",
+    "title": "Functions and arrow functions",
+    "type": "demo",
+    "min": 6,
+    "what": "Writing and calling a function, and the short arrow form used in every test."
+   },
+   {
+    "id": "05-04",
+    "num": "5.4",
+    "title": "Objects and arrays",
+    "type": "demo",
+    "min": 6,
+    "what": "`{ latitude, longitude }`, lists, and pulling values out with `{ screen }`."
+   },
+   {
+    "id": "05-05",
+    "num": "5.5",
+    "title": "`async` and `await`",
+    "type": "demo",
+    "min": 7,
+    "what": "Why phone commands take time, and what goes wrong without `await`."
+   },
+   {
+    "id": "05-06",
+    "num": "5.6",
+    "title": "Imports, exports and files",
+    "type": "demo",
+    "min": 5,
+    "what": "Sharing code between files."
+   },
+   {
+    "id": "05-07",
+    "num": "5.7",
+    "title": "Types: the editor catching your mistakes",
+    "type": "demo",
+    "min": 6,
+    "what": "Type hints, a simple `type`, and reading a red squiggle."
+   },
+   {
+    "id": "05-08",
+    "num": "5.8",
+    "title": "Classes in ten minutes",
+    "type": "demo",
+    "min": 8,
+    "what": "A class with a constructor and methods. Needed for screen objects in Part 4."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "title": "Your first test",
+  "lectures": [
+   {
+    "id": "06-01",
+    "num": "6.1",
+    "title": "Anatomy of a test file",
+    "type": "concept",
+    "min": 4,
+    "what": "`import`, `test`, the name, the function, `expect`."
+   },
+   {
+    "id": "06-02",
+    "num": "6.2",
+    "title": "Your first test",
+    "type": "demo",
+    "min": 7,
+    "what": "Sign in to Brew Stop and check the menu. **Scripted: `lessons/06-02-your-first-test`.**"
+   },
+   {
+    "id": "06-03",
+    "num": "6.3",
+    "title": "The three fixtures: `screen`, `device`, `app`",
+    "type": "demo",
+    "min": 6,
+    "what": "What each one is for, and that the app restarts before every test."
+   },
+   {
+    "id": "06-04",
+    "num": "6.4",
+    "title": "Running tests",
+    "type": "demo",
+    "min": 6,
+    "what": "Run everything, one file, one test by name, one platform with `--project`."
+   },
+   {
+    "id": "06-05",
+    "num": "6.5",
+    "title": "Reading a failure",
+    "type": "demo",
+    "min": 6,
+    "what": "Break the test on purpose. Read expected and received, the line number, the screenshot."
+   },
+   {
+    "id": "06-06",
+    "num": "6.6",
+    "title": "The HTML report",
+    "type": "demo",
+    "min": 5,
+    "what": "`--reporter html`, `show-report`, filtering, screenshots on failure."
+   },
+   {
+    "id": "06-07",
+    "num": "6.7",
+    "title": "Grouping tests with `describe`",
+    "type": "demo",
+    "min": 4,
+    "what": "Organise related tests and share setup."
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "title": "Locators",
+  "lectures": [
+   {
+    "id": "07-01",
+    "num": "7.1",
+    "title": "What a locator is",
+    "type": "concept",
+    "min": 4,
+    "what": "A description of how to find an element, looked up fresh each time it is used."
+   },
+   {
+    "id": "07-02",
+    "num": "7.2",
+    "title": "`getByTestId`",
+    "type": "demo",
+    "min": 5,
+    "what": "Android resource-id and iOS accessibility identifier behind one call."
+   },
+   {
+    "id": "07-03",
+    "num": "7.3",
+    "title": "`getByRole` with a name",
+    "type": "demo",
+    "min": 6,
+    "what": "Buttons, text fields, switches, headers. How the name is matched."
+   },
+   {
+    "id": "07-04",
+    "num": "7.4",
+    "title": "`getByText`, `getByLabel`, `getByPlaceholder`",
+    "type": "demo",
+    "min": 6,
+    "what": "Exact and substring matching, and when each is the right choice."
+   },
+   {
+    "id": "07-05",
+    "num": "7.5",
+    "title": "What each locator reads on iOS and Android",
+    "type": "concept",
+    "min": 6,
+    "what": "The mapping table, and why `getByText` behaves differently on iOS."
+   },
+   {
+    "id": "07-06",
+    "num": "7.6",
+    "title": "Narrowing down: `filter`, `first`, `nth`, chaining",
+    "type": "demo",
+    "min": 7,
+    "what": "Picking one menu row out of forty."
+   },
+   {
+    "id": "07-07",
+    "num": "7.7",
+    "title": "The Inspector",
+    "type": "demo",
+    "min": 6,
+    "what": "`npx mobilewright inspect`: pick an element, read the recommended locator, spot duplicates."
+   },
+   {
+    "id": "07-08",
+    "num": "7.8",
+    "title": "The locator priority, and when an element has no good locator",
+    "type": "concept",
+    "min": 4,
+    "what": "Test ID, then role, then label, then text. Ask developers for an ID before writing a fragile locator."
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "title": "Actions and gestures",
+  "lectures": [
+   {
+    "id": "08-01",
+    "num": "8.1",
+    "title": "`tap`, `doubleTap`, `longPress`",
+    "type": "demo",
+    "min": 6,
+    "what": "Long-press a menu row to mark it as a favourite."
+   },
+   {
+    "id": "08-02",
+    "num": "8.2",
+    "title": "`fill`, `clear` and masked text",
+    "type": "demo",
+    "min": 5,
+    "what": "`fill` clears first. `mask: true` keeps secrets out of the report."
+   },
+   {
+    "id": "08-03",
+    "num": "8.3",
+    "title": "Switches: `check`, `uncheck`, `setChecked`",
+    "type": "demo",
+    "min": 5,
+    "what": "The Remember me and Marketing emails switches, and `toBeChecked`."
+   },
+   {
+    "id": "08-04",
+    "num": "8.4",
+    "title": "Scrolling to an element",
+    "type": "demo",
+    "min": 6,
+    "what": "`scrollIntoViewIfNeeded` to reach the last item in the 40-item menu."
+   },
+   {
+    "id": "08-05",
+    "num": "8.5",
+    "title": "Swiping",
+    "type": "demo",
+    "min": 5,
+    "what": "`locator.swipe` and `screen.swipe`, direction and distance."
+   },
+   {
+    "id": "08-06",
+    "num": "8.6",
+    "title": "The keyboard",
+    "type": "demo",
+    "min": 5,
+    "what": "`screen.keyboard.isVisible()` and `hide()`, and when the keyboard covers a button."
+   },
+   {
+    "id": "08-07",
+    "num": "8.7",
+    "title": "Hardware buttons and Back",
+    "type": "demo",
+    "min": 5,
+    "what": "`pressButton('HOME')`, and `goBack()` which is Android only. A helper that works on both."
+   },
+   {
+    "id": "08-08",
+    "num": "8.8",
+    "title": "Reading values: `getText`, `getValue`, `count`",
+    "type": "demo",
+    "min": 4,
+    "what": "When reading is right, and why asserting is usually better."
+   },
+   {
+    "id": "08-09",
+    "num": "8.9",
+    "title": "Multi-touch and coordinates: the last resort",
+    "type": "demo",
+    "min": 5,
+    "what": "`screen.gesture` and `screen.tap(x, y)`. They do not wait, so use them rarely."
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "title": "Assertions and auto-waiting",
+  "lectures": [
+   {
+    "id": "09-01",
+    "num": "9.1",
+    "title": "What an assertion is",
+    "type": "concept",
+    "min": 3,
+    "what": "Steps prove you pressed buttons. Assertions prove the app did the right thing."
+   },
+   {
+    "id": "09-02",
+    "num": "9.2",
+    "title": "Auto-waiting: why we never write sleep",
+    "type": "demo",
+    "min": 8,
+    "what": "The sign-in spinner and the menu loading text. **Scripted: `lessons/09-02-auto-waiting-no-sleeps`.**"
+   },
+   {
+    "id": "09-03",
+    "num": "9.3",
+    "title": "State assertions",
+    "type": "demo",
+    "min": 6,
+    "what": "`toBeVisible`, `toBeHidden`, `toBeEnabled`, `toBeDisabled`, `toBeChecked`."
+   },
+   {
+    "id": "09-04",
+    "num": "9.4",
+    "title": "Text and value assertions",
+    "type": "demo",
+    "min": 6,
+    "what": "`toHaveText`, `toContainText`, `toHaveValue`, regular expressions, `ignoreCase`."
+   },
+   {
+    "id": "09-05",
+    "num": "9.5",
+    "title": "`not`, and the two assertions that pass when nothing is there",
+    "type": "demo",
+    "min": 4,
+    "what": "`toBeHidden` and `not.toBeVisible` against a missing element."
+   },
+   {
+    "id": "09-06",
+    "num": "9.6",
+    "title": "Counting: `toHaveCount`",
+    "type": "demo",
+    "min": 4,
+    "what": "The number of rows after a search."
+   },
+   {
+    "id": "09-07",
+    "num": "9.7",
+    "title": "Plain value assertions do not wait",
+    "type": "demo",
+    "min": 5,
+    "what": "`toBe`, `toEqual` and friends, and the bug of reading too early."
+   },
+   {
+    "id": "09-08",
+    "num": "9.8",
+    "title": "`expect.poll` for anything else",
+    "type": "demo",
+    "min": 5,
+    "what": "Retrying your own function until it returns the right value."
+   },
+   {
+    "id": "09-09",
+    "num": "9.9",
+    "title": "Soft assertions",
+    "type": "demo",
+    "min": 4,
+    "what": "`expect.soft` to check several things and report all failures at once."
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "title": "Inspector, Codegen and screenshots",
+  "lectures": [
+   {
+    "id": "10-01",
+    "num": "10.1",
+    "title": "Recording a test with Codegen",
+    "type": "demo",
+    "min": 7,
+    "what": "`npx mobilewright codegen`: tap through the cart flow and watch the code appear."
+   },
+   {
+    "id": "10-02",
+    "num": "10.2",
+    "title": "Adding assertions and device actions in Codegen",
+    "type": "demo",
+    "min": 5,
+    "what": "Assert text, assert value, Set location, Open URL, the view tree."
+   },
+   {
+    "id": "10-03",
+    "num": "10.3",
+    "title": "Cleaning up recorded code",
+    "type": "demo",
+    "min": 6,
+    "what": "Replace `.nth()` and coordinates, add meaning to names, remove repeated steps."
+   },
+   {
+    "id": "10-04",
+    "num": "10.4",
+    "title": "Screenshots",
+    "type": "demo",
+    "min": 5,
+    "what": "`screen.screenshot`, `locator.screenshot`, and the `screenshot` option for failures."
+   },
+   {
+    "id": "10-05",
+    "num": "10.5",
+    "title": "Turning animations off",
+    "type": "demo",
+    "min": 3,
+    "what": "`animations: 'off'` for steadier screenshots and faster runs."
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "title": "Configuration and projects: one suite, two phones",
+  "lectures": [
+   {
+    "id": "11-01",
+    "num": "11.1",
+    "title": "The config file",
+    "type": "demo",
+    "min": 6,
+    "what": "`defineConfig`, `platform`, `bundleId`, `testDir`, `testMatch`."
+   },
+   {
+    "id": "11-02",
+    "num": "11.2",
+    "title": "Choosing a device",
+    "type": "demo",
+    "min": 6,
+    "what": "`deviceName`, `deviceType`, `osVersion`, `deviceId`."
+   },
+   {
+    "id": "11-03",
+    "num": "11.3",
+    "title": "Installing the app: `installApps`",
+    "type": "demo",
+    "min": 5,
+    "what": "An `.apk` for Android, a zipped `.app` for the iOS simulator, an `.ipa` for a real iPhone."
+   },
+   {
+    "id": "11-04",
+    "num": "11.4",
+    "title": "Projects: iOS and Android in one config",
+    "type": "demo",
+    "min": 7,
+    "what": "Two projects, shared settings at the top, `--project` to run one."
+   },
+   {
+    "id": "11-05",
+    "num": "11.5",
+    "title": "Overriding settings with `test.use`",
+    "type": "demo",
+    "min": 5,
+    "what": "Per file and per test, and which options must be set at file level."
+   },
+   {
+    "id": "11-06",
+    "num": "11.6",
+    "title": "When a test must differ by platform",
+    "type": "demo",
+    "min": 6,
+    "what": "The `platform` fixture, `test.skip` for one platform, and keeping the difference in a helper."
+   },
+   {
+    "id": "11-07",
+    "num": "11.7",
+    "title": "Both phones at the same time",
+    "type": "demo",
+    "min": 4,
+    "what": "`workers: 2` with two booted devices."
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "title": "Hooks, fixtures, timeouts, retries, parallelism and tags",
+  "lectures": [
+   {
+    "id": "12-01",
+    "num": "12.1",
+    "title": "`beforeEach` and `afterEach`",
+    "type": "demo",
+    "min": 5,
+    "what": "Shared setup, and clean-up that runs even when a test fails."
+   },
+   {
+    "id": "12-02",
+    "num": "12.2",
+    "title": "`beforeAll`, `afterAll` and why to use them rarely",
+    "type": "demo",
+    "min": 4,
+    "what": "Shared state between tests and the problems it causes."
+   },
+   {
+    "id": "12-03",
+    "num": "12.3",
+    "title": "Writing your own fixture",
+    "type": "demo",
+    "min": 8,
+    "what": "`test.extend` to give every test a signed-in app. The base of the framework in Part 4."
+   },
+   {
+    "id": "12-04",
+    "num": "12.4",
+    "title": "The five timeouts",
+    "type": "concept",
+    "min": 6,
+    "what": "Test, action, expect, app launch, install: what each limits and its default."
+   },
+   {
+    "id": "12-05",
+    "num": "12.5",
+    "title": "Retries and what \"flaky\" means in the report",
+    "type": "demo",
+    "min": 6,
+    "what": "`retries`, passed, flaky and failed, `--fail-on-flaky-tests`."
+   },
+   {
+    "id": "12-06",
+    "num": "12.6",
+    "title": "Parallelism: workers and `fullyParallel`",
+    "type": "demo",
+    "min": 6,
+    "what": "Workers equal devices. Serial and parallel modes inside a file."
+   },
+   {
+    "id": "12-07",
+    "num": "12.7",
+    "title": "Tags and `--grep`",
+    "type": "demo",
+    "min": 5,
+    "what": "`@smoke` and `@regression`, running one group, excluding another."
+   },
+   {
+    "id": "12-08",
+    "num": "12.8",
+    "title": "`skip`, `only`, `fixme` and `forbidOnly`",
+    "type": "demo",
+    "min": 4,
+    "what": "Temporary switches, and the CI flag that stops `only` being committed."
+   },
+   {
+    "id": "12-09",
+    "num": "12.9",
+    "title": "Steps: `test.step`",
+    "type": "demo",
+    "min": 4,
+    "what": "Named steps that make a long test readable in the report."
+   },
+   {
+    "id": "12-10",
+    "num": "12.10",
+    "title": "The command line, end to end",
+    "type": "demo",
+    "min": 5,
+    "what": "Every flag you will use, and the exit codes CI depends on."
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "title": "Deep links, dialogs, geolocation and app data",
+  "lectures": [
+   {
+    "id": "13-01",
+    "num": "13.1",
+    "title": "Deep links: jump straight to a screen",
+    "type": "demo",
+    "min": 6,
+    "what": "`device.openUrl('brewstop://item/5')`, and skipping sign-in in `beforeEach`."
+   },
+   {
+    "id": "13-02",
+    "num": "13.2",
+    "title": "Testing the links themselves",
+    "type": "demo",
+    "min": 5,
+    "what": "A link that fills the cart, and `getForegroundApp` to check which app opened."
+   },
+   {
+    "id": "13-03",
+    "num": "13.3",
+    "title": "Dialogs: confirm, cancel and read",
+    "type": "demo",
+    "min": 7,
+    "what": "`screen.on('dialog')`, `accept`, `dismiss`, `tap(name)`, `waitForEvent('dialog')` on the Place order dialog."
+   },
+   {
+    "id": "13-04",
+    "num": "13.4",
+    "title": "Geolocation: test \"near me\" without leaving your desk",
+    "type": "demo",
+    "min": 8,
+    "what": "`setGeolocation` and the permission prompt. **Scripted: `lessons/13-04-geolocation`.**"
+   },
+   {
+    "id": "13-05",
+    "num": "13.5",
+    "title": "App data and first-launch screens",
+    "type": "demo",
+    "min": 7,
+    "what": "`app.clearData()` brings back the welcome banner and the permission prompt, and where it does not work."
+   },
+   {
+    "id": "13-06",
+    "num": "13.6",
+    "title": "Rotation",
+    "type": "demo",
+    "min": 4,
+    "what": "`setOrientation('landscape')` and checking the layout still works."
+   },
+   {
+    "id": "13-07",
+    "num": "13.7",
+    "title": "Foldable devices",
+    "type": "demo",
+    "min": 3,
+    "what": "`device.setFoldState()` on a foldable emulator."
+   },
+   {
+    "id": "13-08",
+    "num": "13.8",
+    "title": "Platform differences, in one table",
+    "type": "concept",
+    "min": 5,
+    "what": "What is Android only, what is limited on real iPhones, and how to write around it."
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "title": "WebViews",
+  "lectures": [
+   {
+    "id": "14-01",
+    "num": "14.1",
+    "title": "What a WebView is, and why native locators are not enough",
+    "type": "concept",
+    "min": 4,
+    "what": "Web content inside an app, and what the app must allow for tools to see inside."
+   },
+   {
+    "id": "14-02",
+    "num": "14.2",
+    "title": "Getting a page: `getByWebView().page()`",
+    "type": "demo",
+    "min": 6,
+    "what": "Open Brew Stop's Help screen and get a Playwright-style page."
+   },
+   {
+    "id": "14-03",
+    "num": "14.3",
+    "title": "Web locators and assertions",
+    "type": "demo",
+    "min": 7,
+    "what": "`page.locator('#fb-name')`, `getByRole`, and web assertions such as `toHaveText`."
+   },
+   {
+    "id": "14-04",
+    "num": "14.4",
+    "title": "`click` or `tap`, `fill` or `pressSequentially`",
+    "type": "demo",
+    "min": 6,
+    "what": "A synthetic click against a real touch, and setting a value against typing on the device keyboard."
+   },
+   {
+    "id": "14-05",
+    "num": "14.5",
+    "title": "From web back to native",
+    "type": "demo",
+    "min": 5,
+    "what": "Send the feedback form and assert the native line `help-received`."
+   },
+   {
+    "id": "14-06",
+    "num": "14.6",
+    "title": "One spec for the web browser and the phone",
+    "type": "demo",
+    "min": 6,
+    "what": "The same test body run by Playwright in a browser and by Mobilewright in the app."
+   },
+   {
+    "id": "14-07",
+    "num": "14.7",
+    "title": "What WebViews cannot do",
+    "type": "concept",
+    "min": 3,
+    "what": "No network mocking, page screenshots, downloads or multiple tabs; cross-origin frames fail."
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "title": "Debugging and flaky tests",
+  "lectures": [
+   {
+    "id": "15-01",
+    "num": "15.1",
+    "title": "A method for debugging",
+    "type": "concept",
+    "min": 4,
+    "what": "Read the error, look at the screenshot, look at the view tree, reproduce, change one thing."
+   },
+   {
+    "id": "15-02",
+    "num": "15.2",
+    "title": "The view tree on failure",
+    "type": "demo",
+    "min": 5,
+    "what": "`viewTree: 'on-failure'` and reading the attached tree to see what was really on screen."
+   },
+   {
+    "id": "15-03",
+    "num": "15.3",
+    "title": "Debug logs",
+    "type": "demo",
+    "min": 4,
+    "what": "`DEBUG=mw:*` and narrowing to one driver."
+   },
+   {
+    "id": "15-04",
+    "num": "15.4",
+    "title": "The five most common errors",
+    "type": "demo",
+    "min": 8,
+    "what": "No device, wrong bundle ID, element not found, element not enabled, timeout. Each with its fix."
+   },
+   {
+    "id": "15-05",
+    "num": "15.5",
+    "title": "Finding flaky tests",
+    "type": "demo",
+    "min": 6,
+    "what": "`--repeat-each=20 --retries=0`, and reading the result."
+   },
+   {
+    "id": "15-06",
+    "num": "15.6",
+    "title": "Fixing flakiness at the cause",
+    "type": "demo",
+    "min": 7,
+    "what": "Leftover data, animations, shared accounts, order dependence."
+   },
+   {
+    "id": "15-07",
+    "num": "15.7",
+    "title": "`doctor` again, and the troubleshooting list",
+    "type": "demo",
+    "min": 4,
+    "what": "Environment problems that look like test problems."
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "title": "Test architectures compared",
+  "lectures": [
+   {
+    "id": "16-01",
+    "num": "16.1",
+    "title": "Why structure matters: the 300-test problem",
+    "type": "concept",
+    "min": 5,
+    "what": "One test ID changes and forty files break. What that costs a team."
+   },
+   {
+    "id": "16-02",
+    "num": "16.2",
+    "title": "Architecture 1: flat scripts",
+    "type": "demo",
+    "min": 5,
+    "what": "Everything in the test. Fine for ten tests, painful at a hundred."
+   },
+   {
+    "id": "16-03",
+    "num": "16.3",
+    "title": "Architecture 2: the Screen Object Model",
+    "type": "demo",
+    "min": 7,
+    "what": "One class per screen holds its locators and actions. The mobile version of Page Objects."
+   },
+   {
+    "id": "16-04",
+    "num": "16.4",
+    "title": "Architecture 3: flows on top of screens",
+    "type": "demo",
+    "min": 6,
+    "what": "Business actions such as \"sign in\" and \"order a drink\" that span several screens."
+   },
+   {
+    "id": "16-05",
+    "num": "16.5",
+    "title": "Architecture 4: Screenplay",
+    "type": "concept",
+    "min": 6,
+    "what": "Actors, tasks and questions. Powerful, and heavy for most teams."
+   },
+   {
+    "id": "16-06",
+    "num": "16.6",
+    "title": "Architecture 5: fixtures-based",
+    "type": "demo",
+    "min": 6,
+    "what": "Screens, flows and data handed to each test by the runner."
+   },
+   {
+    "id": "16-07",
+    "num": "16.7",
+    "title": "Side by side: the same test five ways",
+    "type": "concept",
+    "min": 6,
+    "what": "Lines of code, what changes when the app changes, how easy it is for a new joiner and for an AI agent."
+   },
+   {
+    "id": "16-08",
+    "num": "16.8",
+    "title": "What we pick and why",
+    "type": "concept",
+    "min": 5,
+    "what": "Screen objects, flows on top, delivered through fixtures. Seven layers and one rule: import only downwards."
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "title": "Building the framework layer by layer",
+  "lectures": [
+   {
+    "id": "17-01",
+    "num": "17.1",
+    "title": "The repo layout and the seven layers",
+    "type": "concept",
+    "min": 5,
+    "what": "The table above, and the one rule: a layer imports only from layers below it."
+   },
+   {
+    "id": "17-02",
+    "num": "17.2",
+    "title": "Layer 1: `src/config/env.ts`",
+    "type": "demo",
+    "min": 6,
+    "what": "The only file that reads environment variables. `.env` locally, secrets in CI, `.env.example` as the list of what can be set."
+   },
+   {
+    "id": "17-03",
+    "num": "17.3",
+    "title": "Layer 1: `src/config/targets.ts`",
+    "type": "demo",
+    "min": 7,
+    "what": "`resolveTarget()` turns `MW_TARGET` into a driver, projects, timeouts and workers. Tests never know where the phones are."
+   },
+   {
+    "id": "17-04",
+    "num": "17.4",
+    "title": "Layer 2: `src/utils`",
+    "type": "demo",
+    "min": 7,
+    "what": "`links` for deep links, `answerDialog` and `answerPermissionPrompts` for dialogs, `byPlatform` for iOS and Android differences."
+   },
+   {
+    "id": "17-05",
+    "num": "17.5",
+    "title": "Layer 3: `src/data`",
+    "type": "demo",
+    "min": 6,
+    "what": "`users.standard`, `users.locked`, `users.unknown`; `menu`, `priceOf`, `money`, `counts`; `places`. No magic numbers in tests."
+   },
+   {
+    "id": "17-06",
+    "num": "17.6",
+    "title": "Layer 4: `BaseScreen`",
+    "type": "demo",
+    "min": 6,
+    "what": "`id()` as the only way to find things, `loadedMarker`, and `expectLoaded()`."
+   },
+   {
+    "id": "17-07",
+    "num": "17.7",
+    "title": "Layer 4: writing a screen object",
+    "type": "demo",
+    "min": 8,
+    "what": "`LoginScreen`: locators as getters, one action per method, no assertions."
+   },
+   {
+    "id": "17-08",
+    "num": "17.8",
+    "title": "Layer 4: the tab bar as a shared component",
+    "type": "demo",
+    "min": 4,
+    "what": "`TabBar` is written once and used from every signed-in screen."
+   },
+   {
+    "id": "17-09",
+    "num": "17.9",
+    "title": "Layer 5: flows",
+    "type": "demo",
+    "min": 7,
+    "what": "`AuthFlow` (`signInThroughForm`, `startSignedIn`) and `OrderFlow` (`addFromMenu`, `startWithCart`, `openCart`), each wrapped in a named step."
+   },
+   {
+    "id": "17-10",
+    "num": "17.10",
+    "title": "Layer 6: `src/fixtures`",
+    "type": "demo",
+    "min": 8,
+    "what": "`test.extend` hands every test `os`, the seven screens, `tabs`, `auth` and `order`, and re-exports the data."
+   },
+   {
+    "id": "17-11",
+    "num": "17.11",
+    "title": "Secrets",
+    "type": "demo",
+    "min": 4,
+    "what": "Nothing secret in the repo. Passwords typed with `mask: true`."
+   },
+   {
+    "id": "17-12",
+    "num": "17.12",
+    "title": "What goes where: the decision table",
+    "type": "concept",
+    "min": 4,
+    "what": "A locator, a wait, a business rule, test data, a deep link: which layer owns each."
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "title": "Automating the Brew Stop suite",
+  "lectures": [
+   {
+    "id": "18-01",
+    "num": "18.1",
+    "title": "Planning the suite: what to automate first",
+    "type": "concept",
+    "min": 5,
+    "what": "Risk and frequency. What is smoke, what is regression, what stays manual."
+   },
+   {
+    "id": "18-02",
+    "num": "18.2",
+    "title": "Sign-in tests",
+    "type": "demo",
+    "min": 6,
+    "what": "`tests/auth`: success, wrong password, locked account, the disabled button, and the first-launch banner with `app.clearData()`."
+   },
+   {
+    "id": "18-03",
+    "num": "18.3",
+    "title": "Menu tests",
+    "type": "demo",
+    "min": 7,
+    "what": "`tests/menu`: the full list, search, no match, a category filter, scrolling to the last item, a favourite by long-press."
+   },
+   {
+    "id": "18-04",
+    "num": "18.4",
+    "title": "Ordering tests",
+    "type": "demo",
+    "min": 8,
+    "what": "`tests/cart`: order from the menu, quantities and totals, removing a line, cancelling the confirmation, the cart count on the tab."
+   },
+   {
+    "id": "18-05",
+    "num": "18.5",
+    "title": "Store finder tests",
+    "type": "demo",
+    "min": 6,
+    "what": "`tests/stores`: one test per entry in `places`, generated in a loop, with the permission prompt answered."
+   },
+   {
+    "id": "18-06",
+    "num": "18.6",
+    "title": "Settings and help tests",
+    "type": "demo",
+    "min": 6,
+    "what": "`tests/settings` and `tests/help`: renaming, switches, sign-out and cancel, and the WebView form with `webExpect`."
+   },
+   {
+    "id": "18-07",
+    "num": "18.7",
+    "title": "Deep link tests",
+    "type": "demo",
+    "min": 4,
+    "what": "`tests/navigation`: a link opens one drink, a link fills the cart, and the link opens our app and not another one."
+   },
+   {
+    "id": "18-08",
+    "num": "18.8",
+    "title": "Running the suite on both phones and reading the report",
+    "type": "demo",
+    "min": 5,
+    "what": "The full run, timings, and what to do with a failure."
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "title": "Guardrails",
+  "lectures": [
+   {
+    "id": "19-01",
+    "num": "19.1",
+    "title": "Rules that are not checked are not rules",
+    "type": "concept",
+    "min": 4,
+    "what": "Why a written guideline is not enough once a team grows."
+   },
+   {
+    "id": "19-02",
+    "num": "19.2",
+    "title": "Typecheck as the first guardrail",
+    "type": "demo",
+    "min": 5,
+    "what": "`npm run typecheck` catches a renamed method in every test at once."
+   },
+   {
+    "id": "19-03",
+    "num": "19.3",
+    "title": "The framework rule checker",
+    "type": "demo",
+    "min": 8,
+    "what": "`npm run lint:framework` runs `tools/check-framework.mjs`. Each rule has an id, a message, and a reason in `docs/BEST-PRACTICES.md`."
+   },
+   {
+    "id": "19-04",
+    "num": "19.4",
+    "title": "Reading the rules one by one",
+    "type": "demo",
+    "min": 7,
+    "what": "The thirteen rules in the table below, each broken on purpose once."
+   },
+   {
+    "id": "19-05",
+    "num": "19.5",
+    "title": "A reviewed exception",
+    "type": "demo",
+    "min": 3,
+    "what": "`// framework-allow <rule id>: reason` on the line, and why the reason is compulsory."
+   },
+   {
+    "id": "19-06",
+    "num": "19.6",
+    "title": "The review checklist and the `/review-test` skill",
+    "type": "concept",
+    "min": 5,
+    "what": "What a reviewer looks for that a script cannot: does the test check the scenario, is the assertion strong."
+   },
+   {
+    "id": "19-07",
+    "num": "19.7",
+    "title": "One command before every commit",
+    "type": "demo",
+    "min": 3,
+    "what": "`npm run check` runs the typecheck, the framework rules and the lesson-format check."
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "title": "AI basics in 30 minutes",
+  "lectures": [
+   {
+    "id": "20-01",
+    "num": "20.1",
+    "title": "A chatbot answers. An agent acts.",
+    "type": "concept",
+    "min": 5,
+    "what": "What changes when a model can run tools in a loop."
+   },
+   {
+    "id": "20-02",
+    "num": "20.2",
+    "title": "Tools and MCP",
+    "type": "concept",
+    "min": 6,
+    "what": "What a tool is, what an MCP server is, and why one server works in many AI clients."
+   },
+   {
+    "id": "20-03",
+    "num": "20.3",
+    "title": "Skills and instruction files",
+    "type": "concept",
+    "min": 5,
+    "what": "How an agent learns your team's way of working."
+   },
+   {
+    "id": "20-04",
+    "num": "20.4",
+    "title": "Tokens, cost and context",
+    "type": "concept",
+    "min": 6,
+    "what": "Why screenshots are expensive, why text is cheap, and what that means for testing."
+   },
+   {
+    "id": "20-05",
+    "num": "20.5",
+    "title": "Where agents help in testing, and where they do not",
+    "type": "concept",
+    "min": 6,
+    "what": "Exploring, drafting, triage: yes. Running every test on every commit: no."
+   },
+   {
+    "id": "20-06",
+    "num": "20.6",
+    "title": "Safety rules for agents on devices",
+    "type": "concept",
+    "min": 4,
+    "what": "Test accounts only, no secrets in prompts, review before merge."
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "title": "Mobile MCP: an agent drives the phone",
+  "lectures": [
+   {
+    "id": "21-01",
+    "num": "21.1",
+    "title": "Installing Mobile MCP in Claude Code",
+    "type": "demo",
+    "min": 5,
+    "what": "The install command and the config it writes."
+   },
+   {
+    "id": "21-02",
+    "num": "21.2",
+    "title": "The same server in Codex and Cursor",
+    "type": "demo",
+    "min": 5,
+    "what": "One server, several clients. Nothing is tied to one vendor."
+   },
+   {
+    "id": "21-03",
+    "num": "21.3",
+    "title": "The tools, by group",
+    "type": "concept",
+    "min": 6,
+    "what": "Devices, apps, screen, input, logs and crashes."
+   },
+   {
+    "id": "21-04",
+    "num": "21.4",
+    "title": "First exploration",
+    "type": "demo",
+    "min": 8,
+    "what": "\"Sign in to Brew Stop and tell me what is on the menu screen.\" Watch each tool call."
+   },
+   {
+    "id": "21-05",
+    "num": "21.5",
+    "title": "Elements, not screenshots",
+    "type": "demo",
+    "min": 5,
+    "what": "Why listing elements is cheaper and more accurate than looking at a picture."
+   },
+   {
+    "id": "21-06",
+    "num": "21.6",
+    "title": "Logs and crashes",
+    "type": "demo",
+    "min": 5,
+    "what": "Asking the agent to read device logs after something goes wrong."
+   },
+   {
+    "id": "21-07",
+    "num": "21.7",
+    "title": "The official Mobilewright MCP package",
+    "type": "demo",
+    "min": 4,
+    "what": "`@mobilewright/mcp`, how it relates to Mobile MCP, and running it against cloud devices."
+   },
+   {
+    "id": "21-08",
+    "num": "21.8",
+    "title": "Limits and honest failures",
+    "type": "concept",
+    "min": 4,
+    "what": "Where agents get lost, and how to notice."
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "title": "The Agent CLI and the write-tests skill",
+  "lectures": [
+   {
+    "id": "22-01",
+    "num": "22.1",
+    "title": "Installing the Agent CLI",
+    "type": "demo",
+    "min": 4,
+    "what": "`@mobilewright/cli`, and what it adds to your project."
+   },
+   {
+    "id": "22-02",
+    "num": "22.2",
+    "title": "`snapshot`, then act by reference",
+    "type": "demo",
+    "min": 7,
+    "what": "`snapshot`, `tap e7`, `fill e9`, and why references change after each screen."
+   },
+   {
+    "id": "22-03",
+    "num": "22.3",
+    "title": "The CLI prints the test code",
+    "type": "demo",
+    "min": 5,
+    "what": "Each action shows the Mobilewright line it ran."
+   },
+   {
+    "id": "22-04",
+    "num": "22.4",
+    "title": "Assertions from the command line",
+    "type": "demo",
+    "min": 4,
+    "what": "`expect visible`, `expect text`, exit codes."
+   },
+   {
+    "id": "22-05",
+    "num": "22.5",
+    "title": "CLI or MCP: which and when",
+    "type": "concept",
+    "min": 4,
+    "what": "Token cost, discovery, and what each is good at."
+   },
+   {
+    "id": "22-06",
+    "num": "22.6",
+    "title": "The write-tests skill",
+    "type": "demo",
+    "min": 7,
+    "what": "Install it, read what it tells the agent to do, and watch it follow the steps."
+   },
+   {
+    "id": "22-07",
+    "num": "22.7",
+    "title": "An agent writes a first suite",
+    "type": "demo",
+    "min": 8,
+    "what": "From an empty folder to three passing tests, three runs each."
+   },
+   {
+    "id": "22-08",
+    "num": "22.8",
+    "title": "What the skill refuses to do",
+    "type": "concept",
+    "min": 3,
+    "what": "No coordinates, no hardcoded secrets, no clearing app data, no commits."
+   }
+  ]
+ },
+ {
+  "n": 23,
+  "title": "Teaching Claude Code your framework",
+  "lectures": [
+   {
+    "id": "23-01",
+    "num": "23.1",
+    "title": "Why an agent ignores your conventions",
+    "type": "demo",
+    "min": 5,
+    "what": "The same request with and without instructions. The difference in the result."
+   },
+   {
+    "id": "23-02",
+    "num": "23.2",
+    "title": "`CLAUDE.md`: the project's handbook",
+    "type": "demo",
+    "min": 7,
+    "what": "Commands, the seven-layer table, the rules, how to work, the skills table, and facts that are easy to get wrong."
+   },
+   {
+    "id": "23-03",
+    "num": "23.3",
+    "title": "`AGENTS.md`: the same handbook for other agents",
+    "type": "demo",
+    "min": 4,
+    "what": "A short file that sends Codex and others to `CLAUDE.md`, so there is one source of truth."
+   },
+   {
+    "id": "23-04",
+    "num": "23.4",
+    "title": "Skills: repeatable procedures",
+    "type": "concept",
+    "min": 5,
+    "what": "When an instruction becomes a skill, and how an agent decides to use one."
+   },
+   {
+    "id": "23-05",
+    "num": "23.5",
+    "title": "Reading a skill: `add-screen`",
+    "type": "demo",
+    "min": 8,
+    "what": "`.claude/skills/add-screen/SKILL.md`: its description, its steps, and how it wires a new screen into the fixtures."
+   },
+   {
+    "id": "23-06",
+    "num": "23.6",
+    "title": "Reading a skill: `write-test`",
+    "type": "demo",
+    "min": 7,
+    "what": "The procedure from scenario to a test that passes three times and passes `npm run check`."
+   },
+   {
+    "id": "23-07",
+    "num": "23.7",
+    "title": "Connecting Mobile MCP for the whole team",
+    "type": "demo",
+    "min": 4,
+    "what": "The repo's `.mcp.json` gives everyone who opens the project the same `mobile-mcp` server."
+   },
+   {
+    "id": "23-08",
+    "num": "23.8",
+    "title": "Testing your instructions",
+    "type": "demo",
+    "min": 5,
+    "what": "Give the agent a task, read what it did, tighten the wording."
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "title": "Discovering scenarios with Claude Code",
+  "lectures": [
+   {
+    "id": "24-01",
+    "num": "24.1",
+    "title": "Scenarios before scripts",
+    "type": "concept",
+    "min": 4,
+    "what": "Why deciding what to test is worth more than typing the test."
+   },
+   {
+    "id": "24-02",
+    "num": "24.2",
+    "title": "The `explore-app` skill",
+    "type": "demo",
+    "min": 7,
+    "what": "It walks a feature on a running phone and writes scenarios, not test code. It also reports elements that need a test ID."
+   },
+   {
+    "id": "24-03",
+    "num": "24.3",
+    "title": "From exploration to scenarios",
+    "type": "demo",
+    "min": 7,
+    "what": "Happy paths, error paths, edges and platform differences for one feature."
+   },
+   {
+    "id": "24-04",
+    "num": "24.4",
+    "title": "The scenario catalog",
+    "type": "demo",
+    "min": 6,
+    "what": "`docs/scenarios/<feature>.md`: id, title, priority P1 to P3, type, preconditions, steps, expected result, and `automated-by`."
+   },
+   {
+    "id": "24-05",
+    "num": "24.5",
+    "title": "Reviewing the agent's scenarios",
+    "type": "demo",
+    "min": 6,
+    "what": "What agents miss, what they invent, and how to check each one against the app."
+   },
+   {
+    "id": "24-06",
+    "num": "24.6",
+    "title": "Finding gaps: scenarios with no test",
+    "type": "demo",
+    "min": 5,
+    "what": "List every P1 and P2 scenario whose `automated-by` says \"not automated\"."
+   },
+   {
+    "id": "24-07",
+    "num": "24.7",
+    "title": "Reading the app's source for scenarios",
+    "type": "demo",
+    "min": 5,
+    "what": "When you have the code, have the agent read it for rules the screen does not show."
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "title": "From scenario to automated test",
+  "lectures": [
+   {
+    "id": "25-01",
+    "num": "25.1",
+    "title": "The loop: scenario, draft, run, review",
+    "type": "concept",
+    "min": 4,
+    "what": "The whole process on one page."
+   },
+   {
+    "id": "25-02",
+    "num": "25.2",
+    "title": "Automating one scenario",
+    "type": "demo",
+    "min": 8,
+    "what": "The agent reads the scenario, reuses existing screens and flows, and writes the test."
+   },
+   {
+    "id": "25-03",
+    "num": "25.3",
+    "title": "When the framework is missing a piece",
+    "type": "demo",
+    "min": 6,
+    "what": "The agent adds a getter to a screen object, or uses `/add-screen`, and does not put a locator in the test (rule T2)."
+   },
+   {
+    "id": "25-04",
+    "num": "25.4",
+    "title": "Three green runs on both phones",
+    "type": "demo",
+    "min": 5,
+    "what": "The agent runs its own test and fixes what fails."
+   },
+   {
+    "id": "25-05",
+    "num": "25.5",
+    "title": "Reviewing agent-written tests",
+    "type": "demo",
+    "min": 8,
+    "what": "The `/review-test` skill plus your own reading: does it test the scenario, is the assertion strong, is anything duplicated."
+   },
+   {
+    "id": "25-06",
+    "num": "25.6",
+    "title": "When the test fails because the app is wrong",
+    "type": "demo",
+    "min": 5,
+    "what": "The agent reports a probable bug and does not weaken the assertion."
+   },
+   {
+    "id": "25-07",
+    "num": "25.7",
+    "title": "Automating a batch",
+    "type": "demo",
+    "min": 6,
+    "what": "Five scenarios in one session, and keeping each scenario's `automated-by` line up to date."
+   },
+   {
+    "id": "25-08",
+    "num": "25.8",
+    "title": "Keeping cost under control",
+    "type": "concept",
+    "min": 4,
+    "what": "Small tasks, text over screenshots, the CLI for repetitive work."
+   }
+  ]
+ },
+ {
+  "n": 26,
+  "title": "Understanding an unfamiliar framework with Claude Code",
+  "lectures": [
+   {
+    "id": "26-01",
+    "num": "26.1",
+    "title": "Your first week: what you need to know",
+    "type": "concept",
+    "min": 4,
+    "what": "How it is laid out, how to run it, what the rules are, where the gaps are."
+   },
+   {
+    "id": "26-02",
+    "num": "26.2",
+    "title": "The layer map",
+    "type": "demo",
+    "min": 7,
+    "what": "`/map-framework` writes `docs/maps/layers.md`: a diagram of the folders and which may import which."
+   },
+   {
+    "id": "26-03",
+    "num": "26.3",
+    "title": "One test, end to end",
+    "type": "demo",
+    "min": 7,
+    "what": "`docs/maps/one-test.md`: one test traced call by call, through fixture, flow and screen, to the tap on the phone."
+   },
+   {
+    "id": "26-04",
+    "num": "26.4",
+    "title": "The dependency map",
+    "type": "demo",
+    "min": 5,
+    "what": "`docs/maps/dependencies.md`: what the framework needs to run: packages and versions, devices, environment variables, CI."
+   },
+   {
+    "id": "26-05",
+    "num": "26.5",
+    "title": "The coverage map",
+    "type": "demo",
+    "min": 6,
+    "what": "`docs/maps/coverage.md`: feature, test file, number of tests, tags and platforms, then the gaps against `docs/scenarios`."
+   },
+   {
+    "id": "26-06",
+    "num": "26.6",
+    "title": "A glossary and the unwritten rules",
+    "type": "demo",
+    "min": 5,
+    "what": "`docs/maps/glossary.md`: every term a newcomer will meet, and conventions the agent infers from the code."
+   },
+   {
+    "id": "26-07",
+    "num": "26.7",
+    "title": "Checking the maps",
+    "type": "demo",
+    "min": 5,
+    "what": "Every claim in a map points to a file. Open three and confirm them."
+   },
+   {
+    "id": "26-08",
+    "num": "26.8",
+    "title": "Keeping the maps in the repo",
+    "type": "concept",
+    "min": 3,
+    "what": "`docs/maps` as a living onboarding pack, next to `docs/ARCHITECTURE.md` and `docs/BEST-PRACTICES.md`."
+   }
+  ]
+ },
+ {
+  "n": 27,
+  "title": "Your first test in someone else's framework",
+  "lectures": [
+   {
+    "id": "27-01",
+    "num": "27.1",
+    "title": "Read three tests before writing one",
+    "type": "demo",
+    "min": 5,
+    "what": "Have the agent summarise the conventions from existing tests."
+   },
+   {
+    "id": "27-02",
+    "num": "27.2",
+    "title": "Reuse first",
+    "type": "demo",
+    "min": 6,
+    "what": "Find the fixture, flow or helper that already does what you need."
+   },
+   {
+    "id": "27-03",
+    "num": "27.3",
+    "title": "Write the test in the house style",
+    "type": "demo",
+    "min": 7,
+    "what": "Naming, tags, structure and assertions that match the neighbours."
+   },
+   {
+    "id": "27-04",
+    "num": "27.4",
+    "title": "Run what CI runs, before you push",
+    "type": "demo",
+    "min": 4,
+    "what": "`npm run check`, then `npm run test:smoke`, then `/review-test` on your own diff."
+   },
+   {
+    "id": "27-05",
+    "num": "27.5",
+    "title": "A pull request reviewers approve",
+    "type": "demo",
+    "min": 5,
+    "what": "Small, one purpose, with the scenario and the evidence."
+   },
+   {
+    "id": "27-06",
+    "num": "27.6",
+    "title": "When you think the framework is wrong",
+    "type": "concept",
+    "min": 4,
+    "what": "Ask first, propose separately, and never refactor inside a test pull request."
+   }
+  ]
+ },
+ {
+  "n": 28,
+  "title": "CI guardrails for humans and agents",
+  "lectures": [
+   {
+    "id": "28-01",
+    "num": "28.1",
+    "title": "What CI should refuse",
+    "type": "concept",
+    "min": 4,
+    "what": "Type errors, rule breaks, `test.only`, flaky new tests, failing smoke tests."
+   },
+   {
+    "id": "28-02",
+    "num": "28.2",
+    "title": "The `rules` job",
+    "type": "demo",
+    "min": 6,
+    "what": "The first job in `pr.yml` runs `npm run check` on every pull request, before any phone starts."
+   },
+   {
+    "id": "28-03",
+    "num": "28.3",
+    "title": "The smoke jobs as a gate",
+    "type": "demo",
+    "min": 6,
+    "what": "`android-smoke` and `ios-smoke` run every `@smoke` test, with `forbidOnly` on and one retry so flaky shows up as flaky."
+   },
+   {
+    "id": "28-04",
+    "num": "28.4",
+    "title": "Required checks and branch protection",
+    "type": "demo",
+    "min": 4,
+    "what": "Making the checks compulsory in GitHub."
+   },
+   {
+    "id": "28-05",
+    "num": "28.5",
+    "title": "Rules for agent-written pull requests",
+    "type": "concept",
+    "min": 5,
+    "what": "Same gates as humans, plus a human approval."
+   },
+   {
+    "id": "28-06",
+    "num": "28.6",
+    "title": "When a guardrail is wrong",
+    "type": "concept",
+    "min": 3,
+    "what": "How to change a rule in the open, not work around it."
+   }
+  ]
+ },
+ {
+  "n": 29,
+  "title": "CI/CD with GitHub Actions",
+  "lectures": [
+   {
+    "id": "29-01",
+    "num": "29.1",
+    "title": "What to run, and when",
+    "type": "concept",
+    "min": 5,
+    "what": "Pull request, merge to main, nightly: which tests on which devices."
+   },
+   {
+    "id": "29-02",
+    "num": "29.2",
+    "title": "Your first workflow",
+    "type": "demo",
+    "min": 7,
+    "what": "Checkout, the shared setup action (Node, Java, `npm ci`), run, upload the report."
+   },
+   {
+    "id": "29-03",
+    "num": "29.3",
+    "title": "Where the app comes from",
+    "type": "demo",
+    "min": 6,
+    "what": "This repo commits the built apps in `apps/`. In a company, build once in its own job and pass the file to the test jobs."
+   },
+   {
+    "id": "29-04",
+    "num": "29.4",
+    "title": "Android smoke tests on a Linux runner",
+    "type": "demo",
+    "min": 8,
+    "what": "The `android-smoke` job in `pr.yml`: an emulator from `reactivecircus/android-emulator-runner`, then `@smoke`."
+   },
+   {
+    "id": "29-05",
+    "num": "29.5",
+    "title": "iOS smoke tests on a macOS runner",
+    "type": "demo",
+    "min": 7,
+    "what": "The `ios-smoke` job in `pr.yml`: boot a simulator on `macos-latest`, then `@smoke`."
+   },
+   {
+    "id": "29-06",
+    "num": "29.6",
+    "title": "Reports as artifacts",
+    "type": "demo",
+    "min": 4,
+    "what": "Download and open with `show-report`."
+   },
+   {
+    "id": "29-07",
+    "num": "29.7",
+    "title": "Nightly regression",
+    "type": "demo",
+    "min": 5,
+    "what": "`nightly.yml`: a schedule, the whole suite on both platforms, and who gets told when it fails."
+   },
+   {
+    "id": "29-08",
+    "num": "29.8",
+    "title": "Docker for Android",
+    "type": "demo",
+    "min": 6,
+    "what": "The official image, and why there is no iOS simulator in it. Not used by this repo's workflows."
+   },
+   {
+    "id": "29-09",
+    "num": "29.9",
+    "title": "Sharding",
+    "type": "demo",
+    "min": 6,
+    "what": "The `android-regression` job splits the suite over three machines with `--shard`, and when cloud workers are the better choice."
+   },
+   {
+    "id": "29-10",
+    "num": "29.10",
+    "title": "Merging reports",
+    "type": "demo",
+    "min": 5,
+    "what": "`MW_BLOB=1` switches the config to the blob reporter, and the `merge-reports` job joins the shards into one HTML report."
+   },
+   {
+    "id": "29-11",
+    "num": "29.11",
+    "title": "Secrets, forks and cost",
+    "type": "concept",
+    "min": 4,
+    "what": "Why fork pull requests get no secrets, timeouts, and what CI minutes cost."
+   }
+  ]
+ },
+ {
+  "n": 30,
+  "title": "Cloud providers",
+  "lectures": [
+   {
+    "id": "30-01",
+    "num": "30.1",
+    "title": "Why cloud devices",
+    "type": "concept",
+    "min": 4,
+    "what": "Real hardware, many models, no Mac needed, and many phones at once."
+   },
+   {
+    "id": "30-02",
+    "num": "30.2",
+    "title": "`MW_TARGET`: the only thing that changes",
+    "type": "demo",
+    "min": 6,
+    "what": "`resolveTarget()` in `src/config/targets.ts` picks the driver, projects, timeouts and workers. Credentials come from `.env`."
+   },
+   {
+    "id": "30-03",
+    "num": "30.3",
+    "title": "Real iPhones need a signed app",
+    "type": "concept",
+    "min": 4,
+    "what": "Why the course cannot ship an `.ipa`, what `IOS_IPA` is for, and what runs without it."
+   },
+   {
+    "id": "30-04",
+    "num": "30.4",
+    "title": "TestingBot",
+    "type": "demo",
+    "min": 8,
+    "what": "Emulators, simulators and real devices. The main walkthrough, and the one that runs the iOS half with no signed app."
+   },
+   {
+    "id": "30-05",
+    "num": "30.5",
+    "title": "Mobile Next Cloud",
+    "type": "demo",
+    "min": 5,
+    "what": "The driver that ships with Mobilewright, real devices, and automatic report upload."
+   },
+   {
+    "id": "30-06",
+    "num": "30.6",
+    "title": "Sauce Labs (watch only)",
+    "type": "demo",
+    "min": 5,
+    "what": "Needs an Enterprise plan for this, so most students cannot follow along."
+   },
+   {
+    "id": "30-07",
+    "num": "30.7",
+    "title": "BrowserStack and TestMu AI: not installable today",
+    "type": "demo",
+    "min": 6,
+    "what": "Reading a peer-dependency error, what it means, and how to check when the drivers catch up."
+   },
+   {
+    "id": "30-08",
+    "num": "30.8",
+    "title": "The cloud workflow",
+    "type": "demo",
+    "min": 6,
+    "what": "`cloud.yml`: one job per provider from a matrix, skipped when its secret is missing, running `@smoke` by default."
+   },
+   {
+    "id": "30-09",
+    "num": "30.9",
+    "title": "Timeouts, parallel runs and test data on cloud",
+    "type": "demo",
+    "min": 6,
+    "what": "30-second limits on cloud only, `MW_WORKERS`, and one account per test."
+   },
+   {
+    "id": "30-10",
+    "num": "30.10",
+    "title": "Testing an app that talks to your laptop: tunnels",
+    "type": "demo",
+    "min": 5,
+    "what": "When the phone must reach a server on your machine."
+   },
+   {
+    "id": "30-11",
+    "num": "30.11",
+    "title": "Choosing a provider",
+    "type": "concept",
+    "min": 5,
+    "what": "What to compare: devices, plan, features, price, driver support, and what your company already pays for."
+   }
+  ]
+ },
+ {
+  "n": 31,
+  "title": "Reporting and observability",
+  "lectures": [
+   {
+    "id": "31-01",
+    "num": "31.1",
+    "title": "The built-in reporters",
+    "type": "demo",
+    "min": 5,
+    "what": "The config writes `list`, `html` and `junit` (`test-results/junit.xml`) on every run, and `blob` for sharded jobs."
+   },
+   {
+    "id": "31-02",
+    "num": "31.2",
+    "title": "Allure: setup",
+    "type": "demo",
+    "min": 7,
+    "what": "`ALLURE=1` adds the `allure-playwright` reporter, and `npm run allure` builds and opens the report. Needs Java."
+   },
+   {
+    "id": "31-03",
+    "num": "31.3",
+    "title": "Allure: steps, features and severity",
+    "type": "demo",
+    "min": 6,
+    "what": "Making the report read like the product, not like the code."
+   },
+   {
+    "id": "31-04",
+    "num": "31.4",
+    "title": "Allure history in CI",
+    "type": "demo",
+    "min": 6,
+    "what": "Keeping trends between runs, and publishing the report."
+   },
+   {
+    "id": "31-05",
+    "num": "31.5",
+    "title": "Datadog",
+    "type": "demo",
+    "min": 7,
+    "what": "The `datadog` job in `pr.yml` uploads the JUnit files tagged by platform when `DD_API_KEY` is set. Slow and flaky tests over time."
+   },
+   {
+    "id": "31-06",
+    "num": "31.6",
+    "title": "Checkly",
+    "type": "demo",
+    "min": 5,
+    "what": "Sending sessions to Checkly with its reporter. Shown as an add-on: it is not wired into this repo."
+   },
+   {
+    "id": "31-07",
+    "num": "31.7",
+    "title": "What to measure",
+    "type": "concept",
+    "min": 5,
+    "what": "Pass rate, flaky rate, run time and time to fix, and the numbers that mislead."
+   }
+  ]
+ },
+ {
+  "n": 32,
+  "title": "AI failure triage in CI",
+  "lectures": [
+   {
+    "id": "32-01",
+    "num": "32.1",
+    "title": "What triage is, and what it is not",
+    "type": "concept",
+    "min": 4,
+    "what": "A first diagnosis for a human. It does not fix or merge anything."
+   },
+   {
+    "id": "32-02",
+    "num": "32.2",
+    "title": "The evidence an agent needs",
+    "type": "demo",
+    "min": 6,
+    "what": "The JUnit file, the error, the view tree, the screenshot, and the pull request's diff."
+   },
+   {
+    "id": "32-03",
+    "num": "32.3",
+    "title": "The `triage-failure` skill",
+    "type": "demo",
+    "min": 7,
+    "what": "Sort each failure: app bug, test bug, flaky test or environment problem. Say why, with evidence. Works locally too."
+   },
+   {
+    "id": "32-04",
+    "num": "32.4",
+    "title": "Running Claude Code in GitHub Actions",
+    "type": "demo",
+    "min": 8,
+    "what": "`ai-triage.yml` starts only when the Pull request workflow fails, downloads its reports, and posts one comment."
+   },
+   {
+    "id": "32-05",
+    "num": "32.5",
+    "title": "Reading a diagnosis",
+    "type": "demo",
+    "min": 5,
+    "what": "Three real failures, what the agent said, and where it was wrong."
+   },
+   {
+    "id": "32-06",
+    "num": "32.6",
+    "title": "Cost, limits and safety",
+    "type": "concept",
+    "min": 5,
+    "what": "A 15-minute limit, read and comment tools only, no code changes, the `ANTHROPIC_API_KEY` secret, and a human decides."
+   }
+  ]
+ },
+ {
+  "n": 33,
+  "title": "Capstone, interview questions and what is next",
+  "lectures": [
+   {
+    "id": "33-01",
+    "num": "33.1",
+    "title": "The brief",
+    "type": "concept",
+    "min": 4,
+    "what": "A new feature in Brew Stop arrives. Catalog it, automate it, ship it through CI."
+   },
+   {
+    "id": "33-02",
+    "num": "33.2",
+    "title": "Walkthrough part 1: scenarios and framework changes",
+    "type": "demo",
+    "min": 8,
+    "what": "From exploration to catalog to screen objects."
+   },
+   {
+    "id": "33-03",
+    "num": "33.3",
+    "title": "Walkthrough part 2: tests on both phones",
+    "type": "demo",
+    "min": 8,
+    "what": "Agent drafts, you review, three green runs."
+   },
+   {
+    "id": "33-04",
+    "num": "33.4",
+    "title": "Walkthrough part 3: CI, cloud and reports",
+    "type": "demo",
+    "min": 8,
+    "what": "Pull request checks, a nightly cloud run, an Allure report, one triaged failure."
+   },
+   {
+    "id": "33-05",
+    "num": "33.5",
+    "title": "Putting it on your CV and GitHub",
+    "type": "concept",
+    "min": 4,
+    "what": "What to show and how to describe it truthfully."
+   },
+   {
+    "id": "33-06",
+    "num": "33.6",
+    "title": "Interview questions: fundamentals",
+    "type": "concept",
+    "min": 7,
+    "what": "Locators, waiting, flakiness, platform differences."
+   },
+   {
+    "id": "33-07",
+    "num": "33.7",
+    "title": "Interview questions: framework and AI",
+    "type": "concept",
+    "min": 7,
+    "what": "Architecture choices, CI design, and how you work with agents."
+   },
+   {
+    "id": "33-08",
+    "num": "33.8",
+    "title": "What is on Mobilewright's roadmap",
+    "type": "concept",
+    "min": 4,
+    "what": "What is planned and not shipped. This course adds a lecture when each one arrives."
+   },
+   {
+    "id": "33-09",
+    "num": "33.9",
+    "title": "Keeping your skills current",
+    "type": "concept",
+    "min": 3,
+    "what": "The changelog, the course updates, and where to ask questions."
+   }
+  ]
+ }
+]

@@ -1,0 +1,317 @@
+{
+ "lecture": "09-07",
+ "file": "prices.spec.ts",
+ "code_from": "course/lessons/09-07-plain-values-do-not-wait/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: prices dot spec dot T S. One test. We'll open the Latte, read its Small and Large prices, and check the rule: Large is one dollar more."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Before the test, a tiny helper called to number. It takes a price like four dollars, removes the dollar sign, and turns what's left into a number we can do sums with."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 4,
+   "say": "Then the test itself: a large latte costs one dollar more than a small one. Just the screen fixture again."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 6,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-07/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-07/android-latte.png"
+    }
+   ],
+   "say": "It signs in through the form, as usual. Email, masked password, tap. And then it taps the Latte row, menu item five, to open the Latte's page. That's the page with the size buttons and the price we're about to read."
+  },
+  {
+   "id": "trap",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    10,
+    11
+   ],
+   "say": "Now, let me show you the bug before we write the fix. Imagine that right after tapping Sign in, we read the menu count with get text, and expect it to be forty items. It fails, and the report says it received Loading menu. Get text waits for the element to be visible, and then reads it once. The count line is visible straight away. It just says Loading menu for a moment. So we took our photo too early. And on a fast phone it sometimes passes, which is worse, because then it fails one day in ten."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "say": "So here's the fix. We store the price locator. Then we wait, with a screen assertion, until the item name says Latte. Only then do we read the price, into small. And last, we check that small looks like a price."
+  },
+  {
+   "id": "l16_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await expect",
+     "note": "watch the kettle first"
+    },
+    {
+     "line": 16,
+     "text": "expect(small)",
+     "note": "no await: checks once"
+    }
+   ],
+   "method": {
+    "signature": "expect(value).toMatch(pattern: RegExp | string): void",
+    "text": "A plain value check. Runs once, instantly. Never retries."
+   },
+   "say": "Watch the kettle first, then take the photo. The screen assertion waits until the Latte screen is fully drawn, so the price we read really belongs to the Latte. And look at the last line. There's no await. That's the sign of a plain value assertion. It checks once, instantly, and never waits. To match is the plain value cousin of to have text with a pattern. Here, a dollar sign, a number, a dot, and two digits."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 17,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-07/ios-large.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-07/android-large.png"
+    }
+   ],
+   "say": "Next, we tap Large. Then we wait until the price is no longer the small price. And then we read it again, into large."
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "not.toHaveText(small)",
+     "note": "wait until it changed"
+    }
+   ],
+   "say": "This is the same bug, in its sneaky form. The app redraws the price a moment after the tap. If we read straight away, we might get the old price on a slow phone, and the new one on a fast phone. Waiting for not the old text is how we say, wait until it's changed, without knowing the new price in advance."
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 21,
+   "say": "And now the arithmetic. We subtract the small price from the large one, and expect the result to be close to one. Then we check both prices together, against a list."
+  },
+  {
+   "id": "l23_method",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeCloseTo(1)",
+     "note": "money is a decimal"
+    },
+    {
+     "line": 23,
+     "text": "toEqual",
+     "note": "same values, not same thing"
+    }
+   ],
+   "method": {
+    "signature": "toBeCloseTo(expected: number, precision = 2): void",
+    "text": "Passes when the numbers match to 2 decimal places by default. Instant."
+   },
+   "say": "This is where plain values shine. No screen assertion can do sums. We use to be close to, not to be, because computers store decimals as binary fractions. Zero point one plus zero point two isn't exactly zero point three. To be would fail on that. To be close to doesn't. And for the list we use to equal. To be asks, is this the very same thing, and two lists never are. To equal asks, do they hold the same values."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 24,
+   "run": "pass",
+   "say": "The Latte opens at four dollars. Large is tapped, and it jumps to five. The test reads both, does the sum, and passes. Two passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "toBeCloseTo(1)",
+    "toBeCloseTo(0.5)"
+   ],
+   "focus": [
+    22,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeCloseTo(0.5)",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now let's break it. I'll change the expected difference from one to a half, and run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red, and this time it failed straight away. No five second wait, because a plain value assertion knows the answer the moment it looks. The message says it expected one to be close to zero point five. It didn't even need to look at the phone again."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Plain values don't wait",
+   "points": [
+    "Plain value assertions check once. They have no await.",
+    "Wait with a screen assertion, then read, then check.",
+    "After an action, wait for the change before you read again.",
+    "toEqual for lists, toBeCloseTo for money."
+   ],
+   "say": "So. Plain value assertions check once and never wait, and they have no await. Wait with a screen assertion first, then read, then check the value. After an action changes something, wait for the change before you read again. And use to equal for lists and objects, and to be close to for money and other decimals."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.8  expect.poll for anything else",
+   "say": "But what if you need a plain value check that does wait? That's exactly what expect dot poll is for, and it's next. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (7.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (10.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (14.4s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (7.5s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (10.3s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected 1 to be close to 0.5 (precision 2)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected 1 to be close to 0.5 (precision 2)",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-07/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "09-07/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-07/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "toBeCloseTo(1)",
+    "toBeCloseTo(0.5)"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

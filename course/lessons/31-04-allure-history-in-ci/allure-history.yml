@@ -1,0 +1,38 @@
+# Added after the test step of a job that runs with ALLURE: '1'.
+# Not in this repo's workflows yet: this is the addition.
+
+      # 1. Bring back the history the last run saved
+      - uses: actions/cache/restore@v4
+        if: ${{ !cancelled() }}
+        with:
+          path: allure-history
+          key: allure-history-${{ github.run_id }}
+          restore-keys: allure-history-
+
+      # 2. Put it where Allure looks, then build the report
+      - name: Build the Allure report, with history
+        if: ${{ !cancelled() }}
+        run: |
+          cp -r allure-history allure-results/history || true
+          npx --yes allure-commandline generate \
+            allure-results --clean -o allure-report
+
+      # 3. Save this run's history for the next run
+      - name: Keep the new history
+        if: ${{ !cancelled() }}
+        run: |
+          rm -rf allure-history
+          cp -r allure-report/history allure-history
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() }}
+        with:
+          path: allure-history
+          key: allure-history-${{ github.run_id }}
+
+      # 4. Publish: the report as a download for 30 days
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: allure-report
+          path: allure-report/
+          retention-days: 30

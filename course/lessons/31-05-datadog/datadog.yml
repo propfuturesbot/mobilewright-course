@@ -1,0 +1,27 @@
+  # 4. Optional: send results to Datadog.
+  #    Skipped when the secret is not set.
+  datadog:
+    needs: [android-smoke, ios-smoke]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      DD_API_KEY: ${{ secrets.DD_API_KEY }}
+    steps:
+      - uses: actions/download-artifact@v4
+        if: env.DD_API_KEY != ''
+        with:
+          pattern: report-*
+          path: reports
+      - name: Upload JUnit results to Datadog
+        if: env.DD_API_KEY != ''
+        run: |
+          npx --yes @datadog/datadog-ci junit upload \
+            --service brew-stop-mobile-tests \
+            --tags platform:android \
+            reports/report-android-smoke/test-results/junit.xml \
+            || true
+          npx --yes @datadog/datadog-ci junit upload \
+            --service brew-stop-mobile-tests \
+            --tags platform:ios \
+            reports/report-ios-smoke/test-results/junit.xml \
+            || true

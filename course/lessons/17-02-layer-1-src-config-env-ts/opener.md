@@ -1,0 +1,12 @@
+# 17.2 Layer 1: src/config/env.ts (opener)
+
+motioncraft_preset: isometric-diorama
+guaranteed_scenes: [board_narrative_scene, board_metaphor, board_labeled_diagram]
+
+1 (whiteboard story: three test files each with a line "process.env.TEST_USER_PASSWORD" highlighted, one with "process.env.TEST_PASWORD" (a typo) circled in red; a CI pipeline icon showing a failed run "password undefined"): "Here's a bug I've seen in more than one company. Tests read settings straight from the environment, wherever they need them. One file reads the test password. Another reads it with a typo. Locally it works, because of a fallback. In CI, the password comes through as undefined, and it takes an afternoon to find out why."
+
+2 (board metaphor: the ground floor of the building from 17.1; by the front door, one labelled panel of switches and dials: "where are the phones?", "which app?", "which test account?", "reports on?"; the upstairs rooms have no switches at all, just lights): "So the ground floor of our building gets one control panel, right by the front door. Every setting the framework has is a labelled switch on that panel. The rooms upstairs never reach into the wiring. They just read the panel."
+
+3 (whiteboard: a laptop and a CI server side by side, each holding a different card: "demo account" on the laptop, "company test account (secret)" on CI; between them, one test file with a green tick on both sides, unchanged): "And here's what that buys you. On your laptop, the tests use the demo account. On CI, they use a dedicated test account from the company's secrets. On a cloud run, a different app path. Same tests, and not one line of them changed. Only the values on the panel are different."
+
+4 (labeled diagram that builds: on the left two sources, ".env file (your laptop, git-ignored)" and "CI secrets (GitHub)"; both arrow into a box "src/config/env.ts"; out of it, one arrow to an object "env" with four labelled parts: target, apps, users, reporting; from env, arrows to "targets.ts", "data/users.ts", "mobilewright.config.ts"; a red crossed-out arrow from "tests" straight to the sources): "In this framework, that panel is one file: src config env dot T S. On your laptop, values come from a file called dot env, which git ignores. In CI, they come from secrets. Either way, env dot T S is the only file that reads them, and it hands everyone else one typed object called env. And the checker has a rule for it, rule C1. Let me show you this in code."

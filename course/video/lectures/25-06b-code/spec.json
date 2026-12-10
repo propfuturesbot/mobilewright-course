@@ -1,0 +1,72 @@
+{
+ "lecture": "25-06",
+ "file": "report.md",
+ "language": "markdown",
+ "code_from": "course/lessons/25-06-when-the-test-fails-because-the-app-is-wrong/report.md",
+ "tree": [
+  "▾ 25-06-when-the-test-fails-because-the-app-is-wrong",
+  "    report.md"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-06/ios-end.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-06/android-end.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "rep_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "say": "And here's the agent's report. It reads like a good bug report, because the handbook asked for exactly this: the test, the runs, the step, what was expected, and what actually happened."
+  },
+  {
+   "id": "evidence",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "marks": [
+    {
+     "line": 10,
+     "text": "`setOrderNumber(1042)`",
+     "note": "the evidence"
+    },
+    {
+     "line": 11,
+     "text": "I did not change the assertion.",
+     "note": "the battery stays in"
+    }
+   ],
+   "say": "Then the evidence: the line in the app's source that sets one zero four two for every order. And the two sentences I most wanted to read. I did not change the assertion. And the scenario's status is now: blocked, app bug, every order is one zero four two."
+  },
+  {
+   "id": "person",
+   "kind": "explain",
+   "showLines": 12,
+   "say": "So what happens now is a person's job. You file the bug with the app team, with this report pasted in. The test stays in the suite, red, until the app is fixed. And the day someone fixes it, this test turns green by itself, and proves the fix. That's a test earning its keep."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "When the app is wrong",
+   "points": [
+    "A failing test is an alarm: find the cause.",
+    "Never bend an assertion to match a bug.",
+    "Report it: step, expected, actual, evidence.",
+    "Status: Blocked, and say by what."
+   ],
+   "say": "So, four things to remember. A failing test is an alarm, so go and find the cause. Never bend an assertion to match a bug. Report it: the step, expected, actual, and the evidence. And mark the scenario blocked, and say by what."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.7  Automating a batch",
+   "say": "We've done one scenario per session so far. In the next lecture, we hand the agent five at once, and keep the catalog honest the whole way through. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

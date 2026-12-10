@@ -1,0 +1,251 @@
+{
+ "lecture": "08-04",
+ "file": "scrolling.spec.ts",
+ "code_from": "course/lessons/08-04-scrolling/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: scrolling dot spec dot T S. Our goal is simple. Get from the top of the menu to Scone at the very bottom, back to the top, and then down again to open it."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-menu.png"
+    }
+   ],
+   "say": "The usual start. Import, the test name, scrolls to the last item on the menu and back to the top. Then the deep link that signs in the demo user and lands on the menu, and the iPhone's Open check. By now you could type those three lines in your sleep."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "say": "Before we scroll anything, we expect the count line to say forty items. While the menu is loading, that line says Loading menu."
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "'40 items'",
+     "note": "the list has loaded"
+    }
+   ],
+   "say": "And here's why. Scrolling is one of the few actions that doesn't wait for the app. It starts swiping straight away. If the list is still loading, those swipes move nothing, and we waste our attempts. So we wait for the list first, with an assertion, because assertions do wait. Then we scroll."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-scone.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-scone.png"
+    }
+   ],
+   "say": "Now we describe Scone by its test ID, menu item two twelve. Then scroll into view if needed, with up to fifteen swipes. And then we expect Scone to be visible."
+  },
+  {
+   "id": "l14_method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    12,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "scrollIntoViewIfNeeded",
+     "note": "walk along the shelf"
+    },
+    {
+     "line": 13,
+     "text": "maxSwipes: 15",
+     "note": "default is 10"
+    }
+   ],
+   "method": {
+    "signature": "scrollIntoViewIfNeeded(opts?: { maxSwipes?: number; direction?: 'up' | 'down' }): Promise<void>",
+    "text": "Swipes until the element is on screen. 'up' (the default) scrolls the content down the list."
+   },
+   "say": "This is the walk along the shelf. It swipes once, looks again, swipes again, and the moment Scone is on screen, it stops. And the words if needed matter. If Scone were already visible, it wouldn't swipe at all, so this line is safe to put before any tap. The default is ten swipes. We raise it to fifteen because forty rows is a long walk on a small phone. And if it still can't find it, it fails with a clear message. A missing item never hangs your test."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-menu.png"
+    }
+   ],
+   "say": "Now let's go back to the top, for Espresso, the first item. Same method, but this time we pass direction down. And we expect Espresso to be visible."
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    17,
+    20
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "direction: 'down'",
+     "note": "look back up"
+    }
+   ],
+   "say": "Direction down means the finger swipes down, so the list moves back up. Why do we have to say it? Because when Mobilewright can't find the element at all, it has no idea which way to look. So it uses the direction you give it. We're at the bottom of the list, so we tell it to look upwards."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-item.png"
+    }
+   ],
+   "say": "And finally, the pattern you'll use most. Scroll to Scone, tap it, and expect the item page to say Scone."
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    23,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "scone",
+     "note": "same locator, found fresh"
+    }
+   ],
+   "say": "Scroll first, then act. And notice we reuse the same scone locator from before. A locator is a description, not a saved element. So it finds Scone again, in the list as it is right now, after all our scrolling."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 26,
+   "say": "Let's watch both menus scroll."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 26,
+   "run": "pass",
+   "say": "They scroll down in big steps, and stop exactly when Scone appears. Back up to Espresso. Then down again, and Scone opens. Now here's the nice part. The iPhone and the Android phone are different heights, so they need a different number of swipes. And we never said how many. That's why this works on both. Two passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Scrolling",
+   "points": [
+    "Long lists only build rows near the screen.",
+    "Use scrollIntoViewIfNeeded before acting far down a list.",
+    "Scrolling doesn't wait. Wait for the list with an assertion first.",
+    "direction: 'down' looks back up; maxSwipes for long lists."
+   ],
+   "say": "Four things. Long lists only build the rows near the screen, so a tap can't find a row that was never built. Use scroll into view if needed before acting on anything far down a list. Scrolling doesn't wait for the app, so wait for the list with an assertion first. And use direction down to look back up, and max swipes for long lists."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.5  Swiping",
+   "say": "Here, Mobilewright did the swiping for us. Next time, we swipe ourselves, and control exactly how far and how fast. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › scrolling.spec.ts:3:1 › scrolls to the last item on the menu and back to the top (13.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › scrolling.spec.ts:3:1 › scrolls to the last item on the menu and back to the top (39.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (42.1s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-04/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

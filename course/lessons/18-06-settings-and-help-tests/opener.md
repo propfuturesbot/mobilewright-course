@@ -1,0 +1,12 @@
+# 18.6 Settings and help tests
+
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, board_labeled_diagram]
+
+1 (whiteboard story: a customer changes her display name to "Asha" in settings, sees "Name saved", goes back to the menu, and the greeting still says "Hi Demo"; she frowns at the phone): "Settings bugs are sneaky. You change your name, the app says Name saved, and you go back to the menu, and it still says Hi Demo. Saved where, exactly? The settings screen looked perfect. The bug was on a completely different screen."
+
+2 (board metaphor: a house; a light switch on the wall in one room, and the light bulb in another room; a person flips the switch and walks to the other room to check the bulb; a second panel: a window in the house with a different, web-like world visible through it, and a person reaching through the window to post a letter): "So testing settings is like checking a light switch that's wired to a bulb in another room. Flipping the switch isn't enough. You walk to the other room and look at the bulb. And the Help screen is a window in the house: through it, there's a web page, a different world with different rules, and a feedback form you can post a letter through."
+
+3 (board comparison: a "Sign out?" dialog with two buttons; the left path, "Sign out", leads to the sign-in screen; the right path, "Cancel", leads back to settings, still signed in; both paths end with a green tick): "Then there are the dialogs. Sign out asks: are you sure? There are two answers, and both of them are promises. Sign out takes you back to the sign-in screen. Cancel leaves you exactly where you were. A suite that only tests the first answer is testing half a dialog."
+
+4 (labelled diagram that builds: two files side by side; settings.spec.ts with five boxes: "who is signed in (@smoke)", "rename shows on the menu", "switches on and off", "sign out: accept", "sign out: dismiss"; help-webview.spec.ts with two boxes: "page loads", "feedback reaches the app"; under help, two lanes labelled "inside the page: page.locator + webExpect" and "outside: native locators + expect"; a yellow "Android: fixme" sticky on the help file): "That's two files. Settings, with five tests: who's signed in, the rename, the switches, and signing out with both answers. And help, with two tests that reach inside a web page and back out again. Help is fixme on our Android emulator, and I'll show you why. Let's start with settings."

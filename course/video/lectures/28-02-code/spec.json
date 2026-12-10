@@ -1,0 +1,234 @@
+{
+ "lecture": "28-02",
+ "file": "pr.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/28-02-the-rules-job/pr.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions/setup",
+  "    ▾ workflows",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "This is the pull request workflow, pr dot yml, in dot github slash workflows. It's the file GitHub reads every time someone opens a pull request. I'll go through the top of it, up to the end of the first job: the rules job."
+  },
+  {
+   "id": "t_name",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "First, a comment that says what the whole file is for, and the workflow's name: Pull request. That's the name you'll see on every pull request page."
+  },
+  {
+   "id": "t_on",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "say": "Then when it runs. On every pull request. And on every push to main."
+  },
+  {
+   "id": "why_on",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "pull_request:",
+     "note": "before the merge"
+    },
+    {
+     "line": 8,
+     "text": "branches: [main]",
+     "note": "after the merge"
+    }
+   ],
+   "say": "Why both? The pull request run checks your change before it merges. The push to main run checks the result after it merges, because two pull requests that are fine on their own can still break each other once they're both in. So main gets checked too."
+  },
+  {
+   "id": "t_perm",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 8,
+   "say": "Then two small settings. Permissions: this workflow can only read the repo's contents. And concurrency: one run per branch at a time."
+  },
+  {
+   "id": "why_perm",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    10,
+    15
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "contents: read",
+     "note": "can't write to the repo"
+    },
+    {
+     "line": 15,
+     "text": "cancel-in-progress: true",
+     "note": "old runs stop"
+    }
+   ],
+   "say": "Both of these are guardrails too, just quieter ones. Read-only means nothing in this workflow can push code or change the repo, even by accident. And cancel in progress means if you push again while the last run is still going, the old run stops. You only pay for the run that matters."
+  },
+  {
+   "id": "t_rules",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 15,
+   "say": "And now the jobs, starting with rules. It runs on Ubuntu, with a ten-minute limit. Check out the code, run the shared setup action, and then one command: N P M run check."
+  },
+  {
+   "id": "why_rules",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    20,
+    26
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "rules:",
+     "note": "the first job"
+    },
+    {
+     "line": 26,
+     "text": "npm run check",
+     "note": "same as your laptop"
+    }
+   ],
+   "method": {
+    "signature": "npm run check",
+    "text": "typecheck && lint:framework && lint:lessons. The first one that fails stops the rest."
+   },
+   "say": "Look at what's not here: there's no needs line. The rules job doesn't wait for anything, and the smoke jobs further down the file wait for it. It's the bag scan. And the setup action it uses installs Node twenty-two, Java seventeen, and then N P M C I. Exactly the same check you run on your laptop."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "run": "check",
+   "showLines": 26,
+   "say": "Here's that command on my machine, the same thing the job will run. Twenty-nine files follow the framework rules, every lesson follows the format, and the typecheck printed nothing, so it passed. Green."
+  },
+  {
+   "id": "honest",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    26,
+    26
+   ],
+   "say": "One honest note. The third check, lint colon lessons, is there because this repo also holds the course. In your company's repo, the rules job would just be the typecheck and your framework rules. And if you've got a linter, it goes here too. Anything that needs no phone belongs in this job."
+  },
+  {
+   "id": "setup_break",
+   "kind": "explain",
+   "showLines": 26,
+   "say": "Now let's watch it refuse something. I'll take the test we wrote in section 27, delete its tag line, and drop it into tests slash cart, in a throwaway copy of the repo. A test with no tag. Easy to forget, and CI wouldn't even know whether to run it on pull requests or at night."
+  },
+  {
+   "id": "run_untagged",
+   "kind": "run",
+   "run": "untagged",
+   "showLines": 26,
+   "say": "Red. T8: every test needs a tag, at smoke or at regression. With the file and the line, so you know exactly where. And it took a few seconds. No phone booted, no simulator paid for. That's the point of the rules job."
+  },
+  {
+   "id": "github",
+   "kind": "explain",
+   "showLines": 26,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-02/github-rules-failed.png"
+    }
+   ],
+   "say": "And this is the same thing on GitHub. The rules job has a red cross. And the two smoke jobs never even started, because they need rules to pass first."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The rules job",
+   "points": [
+    "rules runs npm run check: no phone, about a minute.",
+    "It runs on pull requests and on pushes to main.",
+    "The smoke jobs need it to pass first.",
+    "Read-only permissions, and old runs are cancelled."
+   ],
+   "say": "So, the rules job. It runs N P M run check, needs no phone, and fails in about a minute. It runs on every pull request, and on every push to main. The smoke jobs wait for it, so a broken rule never costs a simulator. And the workflow can only read the repo, and cancels runs you no longer need."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "28.3  The smoke jobs as a gate",
+   "say": "Once rules is green, the phones start. In the next lecture, we read the two smoke jobs, and try to sneak a test dot only past them. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "check": [
+   {
+    "text": "$ npm run check --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "✓ 179 lesson(s) follow the format",
+    "tone": "ok"
+   }
+  ],
+  "untagged": [
+   {
+    "text": "$ npm run check --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ tests/cart/untagged.spec.ts:4  [T8] Every test needs a tag:",
+    "tone": "bad"
+   },
+   {
+    "text": "  @smoke or @regression.",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "1 rule violation(s) in 30 files",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "check": {
+   "cmd": "npm run check --silent",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "untagged": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh course/lessons/28-02-the-rules-job/untagged.spec.ts.txt tests/cart/untagged.spec.ts npm run check --silent",
+   "show": "npm run check --silent",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

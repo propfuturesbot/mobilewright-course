@@ -1,0 +1,334 @@
+{
+ "lecture": "01-01",
+ "file": "sign-in.spec.ts",
+ "code_from": "course/lessons/01-01-one-test-two-phones/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "01-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "01-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here we are in the editor. This is the course project, and I'm going to create one new file in the tests folder, called sign in dot spec dot T S. And on the right, you can see our two phones: an iPhone simulator and an Android emulator, both sitting on the sign-in screen of Brew Stop. Brew Stop is a small coffee-ordering app I built for this course, and we'll be testing it all the way through."
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test",
+     "note": "writes a test"
+    },
+    {
+     "line": 1,
+     "text": "expect",
+     "note": "checks a result"
+    }
+   ],
+   "say": "First line. We bring in two things from Mobilewright's test runner. Test, which is how we write a test. And expect, which is how we check that the app did the right thing."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 1,
+   "say": "Next, we start a test, and we give it a name in plain English: signs in and sees the menu. That name is what you'll read in the report, so it should say what the user does, and what they should see."
+  },
+  {
+   "id": "l3_screen",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "screen"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) screen: Screen",
+    "text": "Your handle on the phone. The runner connects the phone and opens the app before your first line runs."
+   },
+   "say": "And inside the brackets, we ask for something called screen. Think of screen as your hands on the phone. By the time this line runs, the phone is already connected and the app is already open. We didn't write a single line for that."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "say": "Now the steps. We find the email field and fill in the demo address. Then we do the same for the password."
+  },
+  {
+   "id": "l6_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    4,
+    6
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "01-01/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "01-01/android-filled.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId('login-email')",
+     "note": "same ID on iOS and Android"
+    },
+    {
+     "line": 6,
+     "text": "mask: true",
+     "note": "hidden in the report"
+    }
+   ],
+   "say": "Here's the important part, and I'll slow down for it. Get by test ID. Every field in the app has a test ID, and that ID is the same on iPhone and on Android. That's the whole trick that lets one line work on both phones. And on the password, notice mask true. That hides the password in the test report, so it never leaks to anyone reading it."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 6,
+   "say": "Then we tap the Sign in button."
+  },
+  {
+   "id": "l7_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": ".tap()",
+     "note": "waits until the button is ready"
+    }
+   ],
+   "say": "And look at what's missing. There's no wait two seconds anywhere. Before it taps, Mobilewright waits by itself until the button is on the screen, switched on, and not moving. You'll hear me say this a lot in this course: we never write sleeps."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "say": "Last line. And this one is the check."
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "01-01/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "01-01/android-menu.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Hi Demo, what would you like?'"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp)",
+    "text": "Keeps checking until the text matches, then reports exactly what it saw if it never does."
+   },
+   "say": "We expect the menu title to say: Hi Demo, what would you like? Without this line, the test would only prove that we pressed some buttons. This line proves the app actually signed us in, and as the right person."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 10,
+   "say": "And that's the whole test. Now comes the fun part. Let's run it on both phones, at the same time."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 10,
+   "run": "pass",
+   "say": "I type npx mobilewright test. Watch the left phone, that's iOS, and the right one, that's Android. The email goes in, then the password, the tap, and there's the menu, on both. Down in the terminal, two passed. One for iOS, and one for Android. Same file, both phones."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "Hi Demo",
+    "Hi Tejasvi"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "Tejasvi",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now, a test that can never fail is worth nothing. So let's break it on purpose. I'll change the expected name from Demo to Tejasvi, and run it again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red, on both phones. And look at the message. It tells us exactly what it expected, and exactly what it found on the screen instead. That's a test doing its job. So here's a habit worth building from day one: always watch a new test fail once, so you know it can."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One test, two phones",
+   "points": [
+    "One test file runs on both iPhone and Android.",
+    "Find elements by test ID: the same ID works on both.",
+    "Mobilewright waits for you. We never write sleeps.",
+    "Watch every new test fail once, so you know it can."
+   ],
+   "say": "So, from this first lecture, keep four things in mind. One: a single test file runs on both iPhone and Android. Two: we find elements by their test ID, and that's why the same line works on both. Three: Mobilewright waits for you, so there are no sleeps. And four: watch every new test fail once, so you know it can."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "1.2  An AI agent writes the next test",
+   "say": "In the next lecture, we go one step further. Instead of me writing the test, an AI agent will explore the app and write the next one for us. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts › signs in and sees the menu (4.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (13.5s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu (8.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu (11.7s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"Hi Tejasvi, what would you like?\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"Hi Demo, what would you like?\"",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "01-01/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "01-01/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "01-01/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "01-01/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "Hi Demo",
+    "Hi Tejasvi"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

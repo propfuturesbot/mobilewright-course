@@ -1,0 +1,133 @@
+{
+ "lecture": "21-06",
+ "file": "log-notes.md",
+ "language": "markdown",
+ "code_from": "course/lessons/21-06-logs-and-crashes/log-notes.md",
+ "phones": [
+  {"label": "ANDROID", "src": "21-06/android-login.png"}
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Same setup as before. The Android emulator on the right, Brew Stop on its sign-in screen, and an empty editor, because the agent writes the report. Our ticket says: sign-in doesn't work. Let's hand that to the agent, almost as vaguely as we got it."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Here's the prompt. A user says sign-in doesn't work. Reproduce it with the demo email and a wrong password. When you tap Sign in, read the device logs for Brew Stop's process from that moment on, then check the crash reports. Write down what you found, and your verdict. Notice I tell it when to start listening. I'm not leaving that to luck."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "And off it goes. It finds the phone, reads the sign-in screen, and types the email and a wrong password. Then the important bit: it taps Sign in and starts reading the device log straight after, in the same batch, filtered to Brew Stop's process. Then it reads the screen again, and lists the crash reports on the device. And last, it writes its notes."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "say": "Let's read the report. First, the steps it took, in order. That's what you'd want from any bug report, and from a person too: what exactly did you do."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "say": "Then what the screen said. Wrong email or password, the element with the test ID login error, and we're still on the form. So the app noticed the problem and told the user."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 11,
+   "say": "Then the two flight recorders. The device log from the tap onwards: nothing alarming, no errors, no exceptions. And the crash reports: none for Brew Stop."
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [13, 14],
+   "marks": [
+    {"line": 13, "text": "process com.mwcourse.brewstop", "note": "only our app"},
+    {"line": 14, "text": "after the tap", "note": "logs start at the call"}
+   ],
+   "say": "Two details here are worth a pause. It filtered the log to our app's process. A phone's log is a fire hose: thousands of lines from the system and every other app. Filtering is what makes it readable, and cheap. And it says after the tap, which is honest. This log can't tell us anything about what happened before the agent started listening."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 17,
+   "say": "And the verdict. Working as designed: a wrong password shows an error. No crash, and no bug."
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [19, 21],
+   "say": "Now, is that the end of the ticket? Not quite, and this is where you come in. The agent has ruled out a crash, and shown that a wrong password gives a clear error. That's useful, and it's work I didn't have to do. But only you can go back to the user and ask: which password did you type? The agent narrows the search. A person closes the ticket."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Logs and crashes",
+   "points": [
+    "The device log only captures from the call on.",
+    "Start listening as you make it happen.",
+    "Filter to your app's process.",
+    "Check crash reports before you call it a bug."
+   ],
+   "say": "So, to remember. Mobile MCP's log tool only captures from the moment you call it, so the agent starts listening as it makes the problem happen. Filter the log to your app's process, or you'll drown. And check the crash reports before anyone calls it a bug."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.7  The official Mobilewright MCP package",
+   "say": "Everything so far has used Mobile MCP, from Mobile Next. But Mobilewright also publishes an MCP package of its own. In the next lecture, we find out exactly how the two are related, and where cloud devices come in. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {"text": "$ claude", "tone": "plain"},
+   {"text": "> A user says sign-in doesn't work. Reproduce it with"},
+   {"text": "  the demo email and a wrong password. Read Brew Stop's"},
+   {"text": "  device logs from the moment you tap Sign in, then"},
+   {"text": "  check crash reports. Write what you found and your"},
+   {"text": "  verdict to log-notes.md."}
+  ],
+  "agent": [
+   {"text": "● mobile_list_available_devices  → Pixel 8 API 36", "tone": "ok"},
+   {"text": "● mobile_list_elements_on_screen"},
+   {"text": "● tap login-email · type · tap login-password · type"},
+   {"text": "● tap login-submit · mobile_get_device_logs"},
+   {"text": "● mobile_list_elements_on_screen"},
+   {"text": "● mobile_list_crashes"},
+   {"text": "● Write log-notes.md", "tone": "ok"}
+  ]
+ },
+ "videos": {
+  "agent": [
+   {"label": "ANDROID", "video": "21-06/agent-android-t.mp4"}
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Nothing to record. The lane writes terminal['agent-prompt'] from the agent prompt only if that key is missing: see notes.md."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Use Mobile MCP on the Android emulator. Brew Stop (com.mwcourse.brewstop) is open on its sign-in screen. A user says sign-in doesn't work. Reproduce it: type demo@brewstop.app and the wrong password wrong-password-123. Mobile MCP's device log tool only captures logs from the moment it is called, so in ONE mobile_batch_commands call, tap Sign in and then call mobile_get_device_logs filtered to process=com.mwcourse.brewstop with a limit of 50. Then read the screen with mobile_list_elements_on_screen and list the crash reports with mobile_list_crashes. Write what you did, what the screen said, what the logs and crash reports showed, and your verdict to course/lessons/21-06-logs-and-crashes/log-notes.md as short Markdown, every line 68 characters or fewer. Do not change any other file.",
+   "platforms": ["android"],
+   "allowedTools": ["mcp__mobile-mcp__*", "Read", "Write"],
+   "expect": "pass",
+   "writes": "course/lessons/21-06-logs-and-crashes/log-notes.md"
+  }
+ }
+}

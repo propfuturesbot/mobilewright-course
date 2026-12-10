@@ -1,0 +1,298 @@
+{
+ "lecture": "03-03",
+ "file": "setup.sh",
+ "code_from": "course/lessons/03-03-xcode-and-your-first-iphone-simulator/setup.sh",
+ "language": "bash",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "03-03/ios-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Xcode's installed from the App Store now. I've opened it once, accepted the licence, and let it install its extra parts. It asks for your Mac password for that. On the right is where we're heading: an iPhone simulator, sitting on its home screen. And here's the script with every command we need to get there."
+  },
+  {
+   "id": "select_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "The comment at the top is the App Store step, as a reminder. Then step one: X code select, dash S, and the path to Xcode."
+  },
+  {
+   "id": "select_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "xcode-select -s",
+     "note": "which Xcode to use"
+    }
+   ],
+   "say": "Why do we need this? A Mac can have Apple's small command line tools without the full Xcode, and lots of Macs point the terminal at those. This line says: use the full Xcode. It needs sudo, so it asks for your password. And if you ever see the error 'tool xcodebuild requires Xcode', this line is the fix."
+  },
+  {
+   "id": "runtime_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 5,
+   "say": "Step two downloads an iOS runtime. That's the copy of iOS that simulators run. You can also get it in Xcode's settings, under Components. It's a few gigabytes, so give it a while."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "say": "Step three, the checks. X code build, dash version. And then sim C-T-L, list devices available, filtered down to the lines that say iPhone."
+  },
+  {
+   "id": "run_version",
+   "kind": "run",
+   "showLines": 12,
+   "run": "version",
+   "say": "Xcode twenty-seven point two. Good, so the terminal is using the full Xcode."
+  },
+  {
+   "id": "run_iphones",
+   "kind": "run",
+   "showLines": 12,
+   "run": "iphones",
+   "say": "And here's every iPhone we could boot. Yours will show different models, depending on your Xcode version, and that's fine. Pick any one of them."
+  },
+  {
+   "id": "boot_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "say": "Step four. Sim C-T-L boot, and the name of one iPhone from that list. Then open dash A Simulator shows its window. And the last line lists what's booted right now."
+  },
+  {
+   "id": "boot_name",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "\"iPhone 18 Pro\"",
+     "note": "a name from your list"
+    }
+   ],
+   "say": "One small thing. Use a name from your own list. Some guides say iPhone sixteen, but this Xcode doesn't have one. So I'm using iPhone eighteen Pro, because that's what my list showed."
+  },
+  {
+   "id": "run_boot",
+   "kind": "run",
+   "showLines": 17,
+   "run": "boot",
+   "say": "And here it comes. The very first boot takes a little while, just like a new phone. Then we're on the home screen."
+  },
+  {
+   "id": "run_booted",
+   "kind": "run",
+   "showLines": 17,
+   "run": "booted",
+   "say": "And sim C-T-L confirms it. One iPhone, booted. Leave it running. Remember, Mobilewright connects to a phone that's already on. It won't boot one for you."
+  },
+  {
+   "id": "autofill_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 17,
+   "say": "Step five is a one-time job for each new simulator. And it's here because of something we really hit while building this course."
+  },
+  {
+   "id": "autofill_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "setup:ios-simulator",
+     "note": "turns AutoFill off"
+    }
+   ],
+   "say": "After any sign-in, iOS offers to save the password. While that sheet is up, the app disappears from the accessibility tree, so the next step in a test fails. This command drives the iPhone's own Settings app and switches AutoFill Passwords off. It uses the course project from the last lecture, and you run it once per simulator."
+  },
+  {
+   "id": "run_autofill",
+   "kind": "run",
+   "showLines": 20,
+   "run": "autofill",
+   "say": "Watch the iPhone. Settings opens, then General, then AutoFill and Passwords, and the switch goes off. One passed. That's Mobilewright driving a phone on your Mac, and it wasn't even our app."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Xcode and the iPhone simulator",
+   "points": [
+    "xcode-select -s points the terminal at the full Xcode.",
+    "Boot it yourself: simctl boot, then open -a Simulator.",
+    "Run npm run setup:ios-simulator once per new simulator."
+   ],
+   "say": "So, from this lecture. X code select dash S points your terminal at the full Xcode. You boot the iPhone yourself, with sim C-T-L boot and open dash A Simulator. And on every new simulator, run npm run setup colon iOS simulator once."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.4  Java, the Android SDK and your first emulator",
+   "say": "One phone down, one to go. In the next lecture, we set up Java and the Android SDK, and start an Android emulator. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "version": [
+   {
+    "text": "$ xcodebuild -version",
+    "tone": "plain"
+   },
+   {
+    "text": "Xcode 27.2",
+    "tone": "ok"
+   },
+   {
+    "text": "Build version 27B52"
+   }
+  ],
+  "iphones": [
+   {
+    "text": "$ xcrun simctl list devices available | grep iPhone",
+    "tone": "plain"
+   },
+   {
+    "text": "    iPhone Duo (516F3EEF-F37A-498A-A26F-7D020821D1EF) (Shutdown)"
+   },
+   {
+    "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Booted)"
+   },
+   {
+    "text": "    iPhone 17e (7EB4DAAD-0E68-479A-ACA7-52D90B87697C) (Shutdown)"
+   },
+   {
+    "text": "    iPhone 17 (50441992-E9B7-427B-B797-E13FDC3AB2C4) (Shutdown)"
+   },
+   {
+    "text": "    iPhone 18 Pro Max (A51EC494-6316-44A7-A2F0-87AEB8377150) (Shutdown)"
+   },
+   {
+    "text": "    iPhone Air (366161D3-6332-4577-AD17-42D8A9D9A6EB) (Shutdown)"
+   }
+  ],
+  "boot": [
+   {
+    "text": "$ xcrun simctl boot \"iPhone 18 Pro\"",
+    "tone": "plain"
+   },
+   {
+    "text": "$ open -a Simulator",
+    "tone": "plain"
+   }
+  ],
+  "booted": [
+   {
+    "text": "$ xcrun simctl list devices booted",
+    "tone": "plain"
+   },
+   {
+    "text": "== Devices =="
+   },
+   {
+    "text": "-- iOS 27.2 --"
+   },
+   {
+    "text": "-- iOS 27.2 --"
+   },
+   {
+    "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Booted)",
+    "tone": "ok"
+   }
+  ],
+  "autofill": [
+   {
+    "text": "$ npm run setup:ios-simulator",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ autofill-off.setup.ts › turn off AutoFill Passwords on the iPhone simulator",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "boot": [
+   {
+    "label": "iPHONE",
+    "video": "03-03/boot-ios-t.mp4"
+   }
+  ],
+  "autofill": [
+   {
+    "label": "iPHONE",
+    "video": "03-03/autofill-ios-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "version": {
+   "cmd": "xcodebuild -version",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "iphones": {
+   "cmd": "xcrun simctl list devices available | grep iPhone",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "boot": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass",
+   "what": "Shut the iPhone 18 Pro simulator down first (`xcrun simctl shutdown \"iPhone 18 Pro\"`, and quit the Simulator app). Then run `xcrun simctl boot \"iPhone 18 Pro\"` and `open -a Simulator` and record the iPhone screen from the first frame of the window to the settled home screen (trim long black stretches). Save the settled home screen as 03-03/ios-home.png. Terminal: neither command is expected to print anything on success; replace terminal.boot with whatever really printed."
+  },
+  "booted": {
+   "cmd": "xcrun simctl list devices booted",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "autofill": {
+   "cmd": "npm run setup:ios-simulator",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass"
+  }
+ }
+}

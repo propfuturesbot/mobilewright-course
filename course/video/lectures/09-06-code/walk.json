@@ -1,0 +1,322 @@
+{
+ "title": "09-06",
+ "file": "counting.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('counts the rows a search leaves on the menu',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  const rows = screen.getByTestId('menu-list').getByRole('button');\n  const search = screen.getByTestId('menu-search');\n\n  await search.fill('mocha');\n  await expect(rows).toHaveCount(2);\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('2 items');\n\n  await search.fill('espresso');\n  await expect(rows).toHaveCount(1);\n\n  await search.fill('pizza');\n  await expect(screen.getByTestId('menu-empty')).toBeVisible();\n  await expect(rows).toHaveCount(0);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "09-06-code/audio/open-d52aeda4e148.wav",
+   "duration": 7.988
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "09-06-code/audio/l9_type-4e99ffe13f55.wav",
+   "duration": 19.018
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-menu.png"
+    }
+   ],
+   "audio": "09-06-code/audio/l11_type-d465fc5cda60.wav",
+   "duration": 11.61
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "getByTestId('menu-list')",
+     "note": "start from the list"
+    },
+    {
+     "line": 10,
+     "text": "getByRole('button')",
+     "note": "every row inside it"
+    }
+   ],
+   "audio": "09-06-code/audio/l11_why-3f306a1d2b96.wav",
+   "duration": 28.653
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-mocha.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-mocha.png"
+    }
+   ],
+   "audio": "09-06-code/audio/l16_type-96794d438602.wav",
+   "duration": 10.31
+  },
+  {
+   "id": "l16_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "toHaveCount(2)",
+     "note": "counts until it's 2"
+    },
+    {
+     "line": 16,
+     "text": "'2 items'",
+     "note": "and the label agrees"
+    }
+   ],
+   "method": {
+    "signature": "toHaveCount(expected: number): Promise<void>",
+    "text": "Counts the elements that match, and keeps counting until the number is right, up to 5 s."
+   },
+   "audio": "09-06-code/audio/l16_method-41c885653cba.wav",
+   "duration": 25.821
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 17,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-espresso.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-espresso.png"
+    }
+   ],
+   "audio": "09-06-code/audio/l19_type-51368b6e08d3.wav",
+   "duration": 5.108
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    18,
+    19
+   ],
+   "audio": "09-06-code/audio/l19_why-89df8b02c3bd.wav",
+   "duration": 15.511
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 20,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-empty.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-empty.png"
+    }
+   ],
+   "audio": "09-06-code/audio/l23_type-1ca0c1e7b2cd.wav",
+   "duration": 8.127
+  },
+  {
+   "id": "l23_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeVisible()",
+     "note": "the partner"
+    },
+    {
+     "line": 23,
+     "text": "toHaveCount(0)",
+     "note": "only now means 'none'"
+    }
+   ],
+   "audio": "09-06-code/audio/l23_why-623bf9559b01.wav",
+   "duration": 17.647
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "audio": "09-06-code/audio/bridge-84c448322547.wav",
+   "duration": 1.533
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "09-06-code/audio/run_pass-7343b6d68b40.wav",
+   "duration": 7.059,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (8.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (15.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (19.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "toHaveCount(3)",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "09-06-code/audio/break-51e68cb73acb.wav",
+   "duration": 3.483,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('counts the rows a search leaves on the menu',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  const rows = screen.getByTestId('menu-list').getByRole('button');\n  const search = screen.getByTestId('menu-search');\n\n  await search.fill('mocha');\n  await expect(rows).toHaveCount(3);\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('2 items');\n\n  await search.fill('espresso');\n  await expect(rows).toHaveCount(1);\n\n  await search.fill('pizza');\n  await expect(screen.getByTestId('menu-empty')).toBeVisible();\n  await expect(rows).toHaveCount(0);\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "09-06-code/audio/run_fail-98211bbbe0cd.wav",
+   "duration": 7.848,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (10.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (14.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element count to be 3, but got 2",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element count to be 3, but got 2",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-06/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-06/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Counting",
+   "points": [
+    "toHaveCount counts the matches and waits for the right number.",
+    "Start from the list, then chain to the rows.",
+    "It counts what's drawn. For a long list, check the label.",
+    "A count of zero needs a partner on the screen."
+   ],
+   "audio": "09-06-code/audio/remember-d378024421d1.wav",
+   "duration": 15.65
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.7  Plain value assertions do not wait",
+   "audio": "09-06-code/audio/outro-4ce33d337fc2.wav",
+   "duration": 9.52
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

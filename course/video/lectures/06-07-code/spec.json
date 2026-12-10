@@ -1,0 +1,216 @@
+{
+ "lecture": "06-07",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/06-07-grouping-with-describe/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-07-grouping-with-describe",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's a fresh file. We'll take our two sign-in tests, put them in one folder, and write the email step just once."
+  },
+  {
+   "id": "d_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "After the import, we open a group. Test dot describe, with a name, Sign in, and a function. Every test we write inside that function belongs to the group."
+  },
+  {
+   "id": "d_method",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'Sign in'",
+     "note": "prefix in the report"
+    },
+    {
+     "line": 3,
+     "text": "() =>",
+     "note": "not async"
+    }
+   ],
+   "method": {
+    "signature": "test.describe(title: string, callback: () => void)",
+    "text": "Groups tests under one name. Only collects tests; never touches the phone."
+   },
+   "say": "So why bother? The group name goes in front of every test name, in the terminal and in the report. So someone reading a failure sees Sign in, then the test, and knows which feature it belongs to without opening the file. And dash g Sign in now runs the whole group at once. Notice too, this function isn't async, and asks for no fixtures. A describe block only collects tests. It never touches the phone."
+  },
+  {
+   "id": "b_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "say": "Now the cover sheet. Test dot before each, and it asks for screen, just like a test does. Inside, our one shared step: fill in the email."
+  },
+  {
+   "id": "b_method",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    4,
+    7
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "before every test"
+    }
+   ],
+   "method": {
+    "signature": "test.beforeEach(fn: ({ screen, device, app }) => Promise<void>)",
+    "text": "Runs before each test in the group, with the same fixtures a test can ask for."
+   },
+   "say": "Here's the important part. Before each runs once per test, not once for the whole group. And that's exactly what we want, because every test gets a freshly launched app. If we filled the email only once, the second test would start on an empty form. And now the email step lives in one place. If its test ID changes, we fix one line."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 7,
+   "say": "With the cover sheet in place, the first test starts straight at the password. The email's already there, because before each ran first. Right password, tap Sign in, check the greeting."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 15,
+   "say": "And the second test does the same with a wrong password, and checks the error. Then we close the group."
+  },
+  {
+   "id": "diff",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    9,
+    24
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "'coffee123'",
+     "note": "what differs"
+    },
+    {
+     "line": 20,
+     "text": "'not-my-password'",
+     "note": "what differs"
+    },
+    {
+     "line": 14,
+     "text": "toHaveText",
+     "note": "own check"
+    },
+    {
+     "line": 23,
+     "text": "toHaveText",
+     "note": "own check"
+    }
+   ],
+   "say": "Look at what each test shows now: only what makes it different. Which password, and what we expect to see. That makes the difference between them jump out. And each test still has its own expect. Sharing steps is fine, but every test makes its own check. One more tip: keep before each short. If a reader has to scroll up to understand what a test does, too much has moved into it."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 25,
+   "run": "pass",
+   "say": "Let's run it on both phones. Watch each phone: the email goes in, then the password. And that happens twice, once per test, because before each runs before each one. In the terminal, every test name now starts with Sign in. Four green results: two tests, two phones."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "describe and beforeEach",
+   "points": [
+    "test.describe groups tests under one name.",
+    "test.beforeEach runs before every test in the group.",
+    "Each test still gets a fresh app and makes its own check."
+   ],
+   "say": "So, three things. Test dot describe groups related tests under one name, and that name shows up in the report. Test dot before each runs before every test in the group, so shared first steps go there. And each test still starts with a freshly launched app, and still makes its own check. That wraps up section six. You can write a test, run it any way you like, read its failure and its report, and keep your file tidy."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.1  What a locator is",
+   "say": "We've been writing get by test ID all section long, without asking what it really gives us. In the next section, that's the question. What is a locator, and when does it actually look at the phone? Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:9:3 › Sign in › signs in with the right password (5.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:9:3 › Sign in › signs in with the right password (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:3 › Sign in › shows an error for a wrong password (4.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:17:3 › Sign in › shows an error for a wrong password (7.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (22.2s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "06-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-07/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

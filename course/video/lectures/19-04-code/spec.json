@@ -1,0 +1,371 @@
+{
+ "lecture": "19-04",
+ "file": "practice.spec.ts",
+ "code_from": "course/lessons/19-04-reading-the-rules-one-by-one/practice.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "        practice.spec.ts",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Time to break the rules, all fourteen of them, on purpose. I'm adding a practice test in tests slash auth: practice dot spec dot T S. First I'll write it the right way. Then I'll paste in versions that look perfectly reasonable, the kind of thing a tired person or a confident AI agent writes, and we'll see what the checker makes of each one."
+  },
+  {
+   "id": "clean_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 0,
+   "say": "The right way. Import from src slash fixtures. A name that says what happens. A regression tag. Ask for the login screen, sign in as the locked user, and expect the error message."
+  },
+  {
+   "id": "run_clean",
+   "kind": "run",
+   "showLines": 13,
+   "run": "clean",
+   "say": "The checker agrees: thirty files, all fine. One more than before, because of our practice file."
+  },
+  {
+   "id": "draft1",
+   "kind": "edit",
+   "edit": [
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+    "import { test, expect, users } from '../../src/fixtures';\nimport { LoginScreen } from '../../src/screens/login.screen';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, os }) => {\n    const login = new LoginScreen(screen, os);\n    await login.signIn(users.locked);\n\n    await expect(screen.getByTestId('login-error')).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+   ],
+   "focus": [
+    2,
+    11
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "login.screen'",
+     "note": "a screen, imported directly"
+    },
+    {
+     "line": 8,
+     "text": "new LoginScreen",
+     "note": "built by hand"
+    },
+    {
+     "line": 11,
+     "text": "screen.getByTestId",
+     "note": "located in the test"
+    }
+   ],
+   "say": "Now the first broken version. It still imports from fixtures, but it also imports the login screen class directly. It builds its own login screen with new. And it finds the error message itself, with screen dot get by test ID. Honestly, it looks fine. Let's see."
+  },
+  {
+   "id": "run_draft1",
+   "kind": "run",
+   "showLines": 15,
+   "run": "draft",
+   "say": "Three hits. T1, line two: tests import only from src slash fixtures. The same rule catches the classic mistake too, importing test from at mobilewright slash test. T2, line eleven: tests don't locate elements; add a locator to a screen object. And T7, line eight: tests don't build screens or flows; ask for the fixture. All three are really saying one thing. A test describes behaviour, and gets everything else from the layers below it."
+  },
+  {
+   "id": "draft2",
+   "kind": "edit",
+   "edit": [
+    "import { test, expect, users } from '../../src/fixtures';\nimport { LoginScreen } from '../../src/screens/login.screen';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, os }) => {\n    const login = new LoginScreen(screen, os);\n    await login.signIn(users.locked);\n\n    await expect(screen.getByTestId('login-error')).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+    "import { test, expect } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, loginScreen }) => {\n    await loginScreen.email.fill('locked@brewstop.app');\n    await loginScreen.password.fill('coffee123', { mask: true });\n    await screen.tap(200, 640);\n    await new Promise((r) => setTimeout(r, 2000));\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+   ],
+   "focus": [
+    7,
+    10
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "'locked@brewstop.app'",
+     "note": "an account, typed in"
+    },
+    {
+     "line": 8,
+     "text": "'coffee123'",
+     "note": "a password, typed in"
+    },
+    {
+     "line": 9,
+     "text": "screen.tap(200, 640)",
+     "note": "a spot on the glass"
+    },
+    {
+     "line": 10,
+     "text": "setTimeout",
+     "note": "just in case"
+    }
+   ],
+   "say": "Second version: someone in a hurry. They type the locked account's email straight into the test, and a password too. They tap the Sign in button by its position on the screen. And they add a two-second sleep, just in case."
+  },
+  {
+   "id": "run_draft2",
+   "kind": "run",
+   "showLines": 16,
+   "run": "shortcuts",
+   "say": "T3, line ten: no fixed waits, use an assertion that waits. T4, line nine: no coordinates, locate the element. T6, line seven: no account literals, use users dot role. But look at line eight. A password, typed right into the test, and the checker said nothing. No rule looks for passwords. Remember that one. It's why we still need a reviewer."
+  },
+  {
+   "id": "draft3",
+   "kind": "edit",
+   "edit": [
+    "import { test, expect } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, loginScreen }) => {\n    await loginScreen.email.fill('locked@brewstop.app');\n    await loginScreen.password.fill('coffee123', { mask: true });\n    await screen.tap(200, 640);\n    await new Promise((r) => setTimeout(r, 2000));\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest.only(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ device, loginScreen }) => {\n    if (process.env.CI) test.slow();\n    await device.openUrl('brewstop://login');\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+   ],
+   "focus": [
+    3,
+    8
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "test.only(",
+     "note": "left over from debugging"
+    },
+    {
+     "line": 7,
+     "text": "process.env.CI",
+     "note": "reads the environment"
+    },
+    {
+     "line": 8,
+     "text": "device.openUrl('brewstop://login')",
+     "note": "a link, by hand"
+    }
+   ],
+   "say": "Third version: debugging leftovers. Test dot only, so only this test runs while you work on it. A peek at process dot env, to slow down on CI. And the sign-in screen opened with device dot open URL, and a brewstop link written out by hand."
+  },
+  {
+   "id": "run_draft3",
+   "kind": "run",
+   "showLines": 15,
+   "run": "leftovers",
+   "say": "Four hits. T5: remove dot only before committing. Leave it in, and the whole suite quietly runs one test. Our config refuses dot only on CI as well, but this catches it before you even push. C1: only src slash config reads environment variables. And C3 and C2, both on line eight: open deep links with navigator dot open, because it answers the iPhone's open in app prompt. And deep links live in deeplinks dot T S."
+  },
+  {
+   "id": "restore",
+   "kind": "edit",
+   "edit": [
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest.only(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ device, loginScreen }) => {\n    if (process.env.CI) test.slow();\n    await device.openUrl('brewstop://login');\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+   ],
+   "focus": [
+    1,
+    13
+   ],
+   "say": "Back to the right version. One rule left in this file, and it's about what's missing."
+  },
+  {
+   "id": "notag",
+   "kind": "edit",
+   "edit": [
+    "  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n",
+    "  'a locked account sees why it cannot sign in',\n"
+   ],
+   "focus": [
+    3,
+    5
+   ],
+   "say": "I delete the tag. Just that one line."
+  },
+  {
+   "id": "run_notag",
+   "kind": "run",
+   "showLines": 12,
+   "run": "untagged",
+   "say": "T8, line three: every test needs a tag, at smoke or at regression. Our pull request workflow picks tests by the smoke tag. A test with no tag never runs there, and nobody decided that on purpose. T8 makes somebody decide."
+  },
+  {
+   "id": "bridge",
+   "kind": "edit",
+   "edit": [
+    "  'a locked account sees why it cannot sign in',\n",
+    "  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n"
+   ],
+   "focus": [
+    3,
+    5
+   ],
+   "say": "Tag back in. That's eleven rules, all from one test file. The last three aren't about tests at all. They're about the layers underneath."
+  }
+ ],
+ "terminal": {
+  "clean": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 30 files follow the framework rules",
+    "tone": "ok"
+   }
+  ],
+  "draft": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:2  [T1] Tests import only from src/fixtures.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:11  [T2] Tests do not locate elements. Add a locator",
+    "tone": "bad"
+   },
+   {
+    "text": "  to a screen object.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:8  [T7] Tests do not build screens or flows. Ask for",
+    "tone": "bad"
+   },
+   {
+    "text": "  the fixture.",
+    "tone": "bad"
+   },
+   {
+    "text": "3 rule violation(s) in 30 files"
+   }
+  ],
+  "shortcuts": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:10  [T3] No fixed waits. Use an assertion that",
+    "tone": "bad"
+   },
+   {
+    "text": "  waits, or expect.poll.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:9  [T4] No coordinates. Locate the element.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:7  [T6] No account literals in tests. Use",
+    "tone": "bad"
+   },
+   {
+    "text": "  users.<role> from the fixtures.",
+    "tone": "bad"
+   },
+   {
+    "text": "3 rule violation(s) in 30 files"
+   }
+  ],
+  "leftovers": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:3  [T5] Remove .only before committing.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:7  [C1] Only src/config reads environment variables.",
+    "tone": "bad"
+   },
+   {
+    "text": "  Import `env`.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:8  [C3] Open deep links with navigator.open(...). It",
+    "tone": "bad"
+   },
+   {
+    "text": "  answers the iPhone's \"Open in app?\" prompt.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:8  [C2] Deep links live in src/utils/deeplinks.ts.",
+    "tone": "bad"
+   },
+   {
+    "text": "4 rule violation(s) in 30 files"
+   }
+  ],
+  "untagged": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ tests/auth/practice.spec.ts:3  [T8] Every test needs a tag: @smoke or",
+    "tone": "bad"
+   },
+   {
+    "text": "  @regression.",
+    "tone": "bad"
+   },
+   {
+    "text": "1 rule violation(s) in 30 files"
+   }
+  ]
+ },
+ "recordings": {
+  "clean": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/practice.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "draft": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/practice.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "edit": [
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+    "import { test, expect, users } from '../../src/fixtures';\nimport { LoginScreen } from '../../src/screens/login.screen';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, os }) => {\n    const login = new LoginScreen(screen, os);\n    await login.signIn(users.locked);\n\n    await expect(screen.getByTestId('login-error')).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  },
+  "shortcuts": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/practice.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "edit": [
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+    "import { test, expect } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, loginScreen }) => {\n    await loginScreen.email.fill('locked@brewstop.app');\n    await loginScreen.password.fill('coffee123', { mask: true });\n    await screen.tap(200, 640);\n    await new Promise((r) => setTimeout(r, 2000));\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  },
+  "leftovers": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/practice.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "edit": [
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+    "import { test, expect, users } from '../../src/fixtures';\n\ntest.only(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ device, loginScreen }) => {\n    if (process.env.CI) test.slow();\n    await device.openUrl('brewstop://login');\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  },
+  "untagged": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/practice.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "edit": [
+    "  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n",
+    "  'a locked account sees why it cannot sign in',\n"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

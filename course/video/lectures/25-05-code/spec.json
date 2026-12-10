@@ -1,0 +1,136 @@
+{
+ "lecture": "25-05",
+ "file": "review.md",
+ "language": "markdown",
+ "code_from": "course/lessons/25-05-reviewing-agent-written-tests/review.md",
+ "tree": [
+  "▾ 25-05-reviewing-agent-written-tests",
+  "    review.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Before any of this goes near a pull request, it gets reviewed, and the agent goes first. Slash review test: review the changes git diff shows, in the spec, the cart screen, and the catalog. And write the review to a file, so we can read it together."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "Text only, no phone. It runs npm run check first, exactly as the skill says. Then it reads the diff, and the files around it, like the existing tests in the same spec. And it doesn't edit anything. The skill says don't, unless you're asked."
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "Here's its review. Machine checks: passed, so it doesn't spend any words on them. Must fix: nothing. Then a section called consider."
+  },
+  {
+   "id": "c1_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 9,
+   "marks": [
+    {
+     "line": 12,
+     "text": "\"a customer orders a drink from the menu\"",
+     "note": "already does this"
+    }
+   ],
+   "say": "Point one is a good catch: duplication. The existing smoke test, a customer orders a drink from the menu, already places an order and checks the order number. So the new O R D zero fourteen test only adds one check: the heading. And if ordering breaks, both tests fail together."
+  },
+  {
+   "id": "c2_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "marks": [
+    {
+     "line": 18,
+     "text": "\"Clear cart?\"",
+     "note": "the scenario says title"
+    }
+   ],
+   "say": "Point two is the thought we held back in lecture twenty-five point two. The scenario says the dialog is titled Clear cart. The test checks the message instead. That's right on Android, where the title comes back empty. But now the scenario and the test disagree. And look at the fix it suggests: change the scenario. Not the test."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /review-test Review the changes that git diff shows:"
+   },
+   {
+    "text": "  tests/cart/order.spec.ts, src/screens/cart.screen.ts and"
+   },
+   {
+    "text": "  docs/scenarios/ordering.md. Write your review to"
+   },
+   {
+    "text": "  course/lessons/25-05-reviewing-agent-written-"
+   },
+   {
+    "text": "  tests/review.md."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Skill review-test"
+   },
+   {
+    "text": "● Bash npm run check"
+   },
+   {
+    "text": "● Bash git diff"
+   },
+   {
+    "text": "● Read tests/cart/order.spec.ts"
+   },
+   {
+    "text": "● Read docs/VERIFIED.md"
+   },
+   {
+    "text": "● Write review.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "/review-test Review the changes that git diff shows: tests/cart/order.spec.ts, src/screens/cart.screen.ts and docs/scenarios/ordering.md. Write your review to course/lessons/25-05-reviewing-agent-written-tests/review.md.",
+   "platforms": [],
+   "expect": "pass",
+   "cwd": "../mw-scratch/25",
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(git diff*)"
+   ],
+   "writes": "course/lessons/25-05-reviewing-agent-written-tests/review.md",
+   "collect": {
+    "course/lessons/25-05-reviewing-agent-written-tests/review.md": "course/lessons/25-05-reviewing-agent-written-tests/review.md"
+   }
+  }
+ }
+}

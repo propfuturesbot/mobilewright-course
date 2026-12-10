@@ -1,0 +1,134 @@
+{
+ "lecture": "22-03",
+ "file": "from-cli.spec.ts",
+ "code_from": "course/lessons/22-03-the-cli-prints-the-test-code/from-cli.spec.ts",
+ "phones": [
+  {"label": "iPHONE", "src": "22-03/ios-login.png"},
+  {"label": "ANDROID", "src": "22-03/android-login.png"}
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "We're back on the sign-in screen, and this time I've got both phones up, because by the end of this lecture we'll have a test that runs on both. First, let's run the same three CLI commands as last time, and this time, actually read everything they print."
+  },
+  {
+   "id": "act",
+   "kind": "run",
+   "run": "act",
+   "showLines": 0,
+   "say": "Fill the email, fill the password, tap Sign in. And look under each command. After the fill, there's a line of Mobilewright code: await screen, get by test ID, login email, fill, and the email. After the tap, the same thing for the Sign in button. That's the stenographer. It took my throwaway reference, e7, and wrote it down as the test ID, which is the thing that lasts."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "So let's build the test. The import we've used all course, test and expect from at mobilewright slash test. A comment, so future us knows where these lines came from. And a test with a name that says what the user does."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "say": "Now I paste in the lines the CLI printed: the email, the password, and the tap on Sign in. I've only broken the long ones over two lines, so they fit."
+  },
+  {
+   "id": "l9_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [5, 9],
+   "marks": [
+    {"line": 5, "text": "getByTestId('login-email')", "note": "not e7"},
+    {"line": 9, "text": "getByTestId('login-submit')", "note": "not e9"}
+   ],
+   "say": "And here's the point of this lecture. On the command line, I said e7 and e9. In the code, those became get by test ID, login email, and get by test ID, login submit. The references stayed behind in the session. What came out is the stable locator, the same one we'd have written by hand."
+  },
+  {
+   "id": "l8_review",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [7, 8],
+   "marks": [
+    {"line": 8, "text": "{ mask: true }", "note": "added in review"}
+   ],
+   "method": {
+    "signature": "fill(text: string, options?: { mask?: boolean })",
+    "text": "Types the text into the field. With mask: true, the value is hidden in step titles and the report."
+   },
+   "say": "Now my review. The CLI printed exactly what I typed, password and all. So I add mask true to the password line. That keeps it out of the step titles and the report. A transcript records what happened. Deciding what's safe to keep is still our job."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "say": "And the part no transcript can give you: the check. On the command line I only looked at the menu with my own eyes. A test has to say what it expects. So, expect the menu title to have the text: Hi Demo, what would you like?"
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 13,
+   "say": "Let's run it with npx mobilewright test, on both phones. The email, the password, the tap, the menu. Two passed. And notice, I only explored on Android. The iPhone passes too, because the test ID is the same on both."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The CLI prints the test code",
+   "points": [
+    "Every action prints its Mobilewright line.",
+    "Refs go in, stable test IDs come out.",
+    "Review it: mask secrets, add the assertion.",
+    "Explore on one phone, run on both."
+   ],
+   "say": "So, to remember. Every CLI action prints the Mobilewright line that does the same thing. You act with references, and stable test IDs come out. You still review it: mask the secrets, and add the check yourself. And what you explored on one phone runs on both."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.4  Assertions from the command line",
+   "say": "Speaking of checks: the CLI can check things too, straight from the command line, and tell an agent whether it passed with nothing more than an exit code. That's the next lecture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "act": [
+   {"text": "$ mobilewright-cli fill e7 \"demo@brewstop.app\"", "tone": "plain"},
+   {"text": "  await screen.getByTestId('login-email').fill('demo@brewstop.app');", "tone": "ok"},
+   {"text": "$ mobilewright-cli fill e8 \"coffee123\"", "tone": "plain"},
+   {"text": "  await screen.getByTestId('login-password').fill('coffee123');", "tone": "ok"},
+   {"text": "$ mobilewright-cli tap e9", "tone": "plain"},
+   {"text": "  await screen.getByTestId('login-submit').tap();", "tone": "ok"}
+  ],
+  "pass": [
+   {"text": "$ npx mobilewright test", "tone": "plain"},
+   {"text": ""},
+   {"text": "  ✓ [android] › from-cli.spec.ts:4:1 › signs in with the demo account", "tone": "ok"},
+   {"text": "  ✓ [ios] › from-cli.spec.ts:4:1 › signs in with the demo account", "tone": "ok"},
+   {"text": "  2 passed", "tone": "ok"}
+  ]
+ },
+ "videos": {
+  "act": [
+   {"label": "ANDROID", "video": "22-03/act-android-t.mp4"}
+  ],
+  "pass": [
+   {"label": "iPHONE", "video": "22-03/pass-ios-t.mp4"},
+   {"label": "ANDROID", "video": "22-03/pass-android-t.mp4"}
+  ]
+ },
+ "recordings": {
+  "act": {
+   "cmd": "mobilewright-cli --device emulator-5554 launch com.mwcourse.brewstop && mobilewright-cli snapshot > /dev/null && mobilewright-cli fill e7 \"demo@brewstop.app\" && mobilewright-cli fill e8 \"coffee123\" && mobilewright-cli tap e9",
+   "show": "mobilewright-cli fill ... && mobilewright-cli tap e9",
+   "platforms": ["android"],
+   "expect": "pass"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": ["ios", "android"],
+   "expect": "pass"
+  }
+ }
+}

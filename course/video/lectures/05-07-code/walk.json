@@ -1,0 +1,197 @@
+{
+ "title": "05-07",
+ "file": "types.ts",
+ "code": "// A type is a promise about what a value looks like\ntype Size = 'Small' | 'Medium' | 'Large';\ntype Drink = { id: number; name: string; price: number };\n\nconst extra = { Small: 0, Medium: 0.5, Large: 1 };\n\nfunction priceOf(drink: Drink, size: Size): number {\n  return drink.price + extra[size];\n}\n\nconst latte: Drink = { id: 5, name: 'Latte', price: 4 };\n\nconsole.log(priceOf(latte, 'Large'));",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "05-07-code/audio/open-c16b367f4d44.wav",
+   "duration": 10.82
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "05-07-code/audio/l2_type-ee0129014cbb.wav",
+   "duration": 9.195
+  },
+  {
+   "id": "l2_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "'Small' | 'Medium' | 'Large'",
+     "note": "only these three"
+    }
+   ],
+   "audio": "05-07-code/audio/l2_why-9d48bb7249c7.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 2,
+   "audio": "05-07-code/audio/l3_type-c0221929160e.wav",
+   "duration": 5.759
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 4,
+   "audio": "05-07-code/audio/l5_type-2adda0d88e38.wav",
+   "duration": 8.498
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "audio": "05-07-code/audio/l9_type-d9effe7a74a0.wav",
+   "duration": 12.074
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "drink: Drink",
+     "note": "must look like a Drink"
+    },
+    {
+     "line": 7,
+     "text": "size: Size",
+     "note": "one of three words"
+    },
+    {
+     "line": 7,
+     "text": "): number",
+     "note": "returns a number"
+    }
+   ],
+   "method": {
+    "signature": "priceOf(drink: Drink, size: Size): number",
+    "text": "size: \"Small\" | \"Medium\" | \"Large\". The editor shows this when you hover, and lists the three sizes as you type."
+   },
+   "audio": "05-07-code/audio/l9_method-09cd1e22c4d1.wav",
+   "duration": 19.04
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "05-07-code/audio/l13_type-841afead2646.wav",
+   "duration": 5.982
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "05-07-code/audio/run_pass-219a1a93f2fa.wav",
+   "duration": 14.629,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsc --noEmit types.ts && npx tsx types.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "'Huge'",
+     "note": "red squiggle here"
+    }
+   ],
+   "audio": "05-07-code/audio/break-f248512c2da2.wav",
+   "duration": 14.954,
+   "code": "// A type is a promise about what a value looks like\ntype Size = 'Small' | 'Medium' | 'Large';\ntype Drink = { id: number; name: string; price: number };\n\nconst extra = { Small: 0, Medium: 0.5, Large: 1 };\n\nfunction priceOf(drink: Drink, size: Size): number {\n  return drink.price + extra[size];\n}\n\nconst latte: Drink = { id: 5, name: 'Latte', price: 4 };\n\nconsole.log(priceOf(latte, 'Huge'));"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "05-07-code/audio/run_fail-4553109041a1.wav",
+   "duration": 25.31,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsc --noEmit types.ts; npx tsx types.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "types.ts(13,28): error TS2345: Argument of type '\"Huge\"' is not assignable to",
+      "tone": "bad"
+     },
+     {
+      "text": "  parameter of type 'Size'.",
+      "tone": "bad"
+     },
+     {
+      "text": "NaN"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Types",
+   "points": [
+    "A type describes what a value may look like.",
+    "'Small' | 'Medium' | 'Large' allows only those values.",
+    "A red squiggle is a bug found before you ran anything.",
+    "Read the error slowly: you gave me X, this spot needs Y."
+   ],
+   "audio": "05-07-code/audio/remember-d4e3b20f58a5.wav",
+   "duration": 19.226
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.8  Classes in ten minutes",
+   "audio": "05-07-code/audio/outro-ebc72158ce18.wav",
+   "duration": 12.26
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-07-types",
+  "        types.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

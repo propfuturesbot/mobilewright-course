@@ -1,0 +1,309 @@
+{
+ "lecture": "12-03",
+ "file": "signed-in.spec.ts",
+ "code_from": "course/lessons/12-03-writing-your-own-fixture/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here we go. A new file called signed in dot spec dot T S. Both phones on the sign-in screen. In this one file, we'll make a fixture, and then use it in a few tests."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test as base",
+     "note": "the original test"
+    }
+   ],
+   "say": "The import looks a little different this time. We import test, but we rename it to base, because we're about to build our own test on top of it. And we import the Screen type from at mobilewright slash core, so TypeScript knows what our fixture hands over."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "say": "Next, a type that lists our fixtures. Just one for now: signed in, and it's a Screen. The comment above it is what your editor shows when someone hovers over it, so it's worth writing."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 8,
+   "say": "Now the important line. Const test equals base dot extend. We're making a new test function, which knows every fixture the old one knew, plus ours. And our fixture, signed in, asks for two fixtures of its own: device and screen."
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "base.extend<MyFixtures>",
+     "note": "a new test, with more"
+    },
+    {
+     "line": 10,
+     "text": "{ device, screen }",
+     "note": "fixtures can use fixtures"
+    }
+   ],
+   "method": {
+    "signature": "test.extend<T>(fixtures: { [name]: (deps, use, testInfo) => Promise<void> })",
+    "text": "Returns a new test function that also offers your fixtures. A fixture can ask for other fixtures."
+   },
+   "say": "Two things to see here. Extend doesn't change the original test. It gives you a new one, and from now on this file uses the new one. And a fixture can ask for other fixtures, exactly the way a test does. That's how they stack up: ours is built on device and screen, which are built on Mobilewright's own."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-03/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-03/android-menu.png"
+    }
+   ],
+   "say": "This is the setup. The same deep link that signs in Demo, the same tap on the iPhone's Open button, and one more line: we wait until the menu title is visible."
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    16,
+    16
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "toBeVisible()",
+     "note": "ready before the test"
+    }
+   ],
+   "say": "Why wait for the menu in here? Because a fixture should hand over something that's ready. If the deep link ever breaks, every test that uses signed in fails right here, in setup, with one clear message. Not inside each test, with a different error in every one."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 17,
+   "say": "And then: await use, screen. That hands the screen to the test."
+  },
+  {
+   "id": "l20_method",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    18,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "await use(screen)",
+     "note": "the test runs here"
+    },
+    {
+     "line": 19,
+     "text": "Teardown",
+     "note": "after the test"
+    }
+   ],
+   "method": {
+    "signature": "use(value: T): Promise<void>",
+    "text": "Gives the value to the test and waits until the test has finished. Code after it is teardown."
+   },
+   "say": "Let me slow down on use, because it's the clever bit. Use doesn't just return the screen. It waits. The whole test runs inside that one await. When the test is done, passed or failed, use returns, and any line below it runs. So setup and teardown live together, in one place. That's after each from the last lecture, packed into the fixture. We don't need any teardown here, because the app restarts before the next test anyway."
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-03/ios-search.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-03/android-search.png"
+    }
+   ],
+   "say": "Now let's use it. A test called search narrows the menu. Instead of screen, it asks for signed in. Then we search for latte, and expect six items."
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    23,
+    24
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "{ signedIn }",
+     "note": "ask by name"
+    }
+   ],
+   "say": "And notice what's missing. No deep link, no Open button, no wait for the menu. The test is only about search, so it only says search. If you read this test out loud, it's exactly the sentence in its name."
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 34,
+   "typeFrom": 28,
+   "say": "A second test, the tea filter shows only tea. Same fixture, tap the Tea filter, and expect twelve items."
+  },
+  {
+   "id": "l37_type",
+   "kind": "type",
+   "showLines": 38,
+   "typeFrom": 34,
+   "say": "And one last test, to prove a point. This one doesn't ask for signed in. It asks for plain screen, and expects the sign-in form."
+  },
+  {
+   "id": "l37_why",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    35,
+    37
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "{ screen }",
+     "note": "no signedIn, no setup"
+    }
+   ],
+   "say": "Fixtures are lazy. The setup only runs for tests that ask for the fixture. So this test pays nothing for it, and starts on the sign-in screen. That's the difference from before each, which runs for every test in the file, whether it needs it or not."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 38,
+   "say": "Three tests, one fixture. Let's run them on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 38,
+   "run": "pass",
+   "say": "N P X mobilewright test. The first test: the link fires, the iPhone taps Open, the menu loads, and only then does the search begin. Six items. Second test, same setup, then Tea, twelve items. And the third test just sits on the sign-in screen, because it never asked to be signed in. Six passed, three on each phone."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Your own fixture",
+   "points": [
+    "test.extend makes a new test with your fixtures added.",
+    "Before use() is setup. After use() is teardown, pass or fail.",
+    "Fixtures are lazy: only tests that ask for one pay for it."
+   ],
+   "say": "So, three things. Test dot extend makes a new test with your fixtures added. Everything before use is setup, and everything after use is teardown, which runs pass or fail. And fixtures are lazy: only the tests that ask for one pay for it. Hold on to this one. The framework in Part 4 is made of exactly these."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.4  The five timeouts",
+   "say": "Our fixture waits for the menu, and our tests wait for text. But how long does anything wait before giving up? Next up, the five timeouts, and what each one limits. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-03-writing-your-own-fixture",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › search narrows the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › search narrows the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › the tea filter shows only tea",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the tea filter shows only tea",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › a test that does not ask for it starts signed out",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a test that does not ask for it starts signed out",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "12-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-03/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "lecture": "22-01",
+ "file": "install.sh",
+ "language": "bash",
+ "code_from": "course/lessons/22-01-installing-the-agent-cli/install.sh",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's a tiny shell file I'll keep as my install notes. Three steps: install the CLI, check it works and sees the phones, and then one optional extra for your project. Let's go one at a time."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Step one. npm install, dash g, at mobilewright slash CLI. Dash g means global: it's installed once for your whole machine, not inside one project. That makes sense, because it's a tool the agent uses, like git, not a library your tests import."
+  },
+  {
+   "id": "install",
+   "kind": "run",
+   "run": "install",
+   "showLines": 2,
+   "say": "And it's in. The package is at mobilewright slash CLI, but notice the command it gives you is called mobilewright dash CLI. That's different from the mobilewright command we've used all course to run tests. One runs your test suite. The other is for agents, and for you, to drive a phone one command at a time."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "say": "Step two: is it there? Dash dash help lists every command it knows. And devices lists the phones it can see, exactly like npx mobilewright devices did back at the start of the course."
+  },
+  {
+   "id": "help",
+   "kind": "run",
+   "run": "help",
+   "showLines": 6,
+   "say": "Here's the help. Have a quick look at the command names, because you'll meet the important ones in the next three lectures. Snapshot, to read the screen. Tap and fill, to act on it. And expect, to check something. Short names, on purpose: an agent types these over and over."
+  },
+  {
+   "id": "devices",
+   "kind": "run",
+   "run": "devices",
+   "showLines": 6,
+   "say": "And devices: there's our Android emulator, and our iPhone simulator, both online. Because two phones are running, we'll tell the CLI which one to use the first time we drive one. It remembers that choice for the commands after it."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "say": "Step three is optional. mobilewright dash CLI install adds the CLI's own skill to your project, so Claude Code knows these commands exist and how to use them, without you explaining every time. For agents that look for skills in a dot agents folder, there's a flag for that: dash dash skills agents."
+  },
+  {
+   "id": "skill",
+   "kind": "run",
+   "run": "skill",
+   "showLines": 9,
+   "say": "I ran it in a scratch copy of the project, so we can see exactly what it adds. One new skill folder, with a SKILL dot M D file inside, just like the six skills our repo already has. And nothing lands in your package dot JSON, because the CLI itself lives on your machine, not in the project."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Installing the Agent CLI",
+   "points": [
+    "npm install -g @mobilewright/cli@latest",
+    "The command is mobilewright-cli.",
+    "mobilewright-cli devices: check it sees the phones.",
+    "mobilewright-cli install adds its skill."
+   ],
+   "say": "So, to remember. Install it once, globally, with npm install dash g, at mobilewright slash CLI. The command it gives you is mobilewright dash CLI. Run devices to check it sees your phones. And mobilewright dash CLI install adds its skill to your project."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.2  snapshot, then act by reference",
+   "say": "In the next lecture, we drive Brew Stop with it, one command at a time. We take a snapshot, act by reference, and find out why those references change after every screen. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "install": [
+   {"text": "$ npm install -g @mobilewright/cli@latest", "tone": "plain"},
+   {"text": ""},
+   {"text": "added 1 package in 3s", "tone": "ok"}
+  ],
+  "help": [
+   {"text": "$ mobilewright-cli --help", "tone": "plain"},
+   {"text": "Usage: mobilewright-cli [options] [command]"},
+   {"text": "Commands:"},
+   {"text": "  devices · launch · snapshot · tap · fill"},
+   {"text": "  expect · screenshot · app-install · install"}
+  ],
+  "devices": [
+   {"text": "$ mobilewright-cli devices", "tone": "plain"},
+   {"text": "  emulator-5554   android  emulator   online", "tone": "ok"},
+   {"text": "  iPhone 18 Pro   ios      simulator  online", "tone": "ok"}
+  ],
+  "skill": [
+   {"text": "$ mobilewright-cli install", "tone": "plain"},
+   {"text": "Installed the mobilewright-cli skill for Claude Code", "tone": "ok"},
+   {"text": "$ git status --short"},
+   {"text": "?? .claude/skills/mobilewright-cli/"}
+  ]
+ },
+ "recordings": {
+  "install": {
+   "cmd": "MANUAL",
+   "what": "npm install -g @mobilewright/cli@latest on the recording Mac (needed by every lecture in section 22). Capture the real terminal text. Terminal only."
+  },
+  "help": {
+   "cmd": "mobilewright-cli --help",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "devices": {
+   "cmd": "mobilewright-cli devices",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "skill": {
+   "cmd": "MANUAL",
+   "what": "In a scratch copy of the repo (never the real one: it would write into .claude/), run mobilewright-cli install, then git status --short to show what it added. Terminal only."
+  }
+ }
+}

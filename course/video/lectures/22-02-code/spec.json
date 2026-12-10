@@ -1,0 +1,172 @@
+{
+ "lecture": "22-02",
+ "file": "signin.sh",
+ "language": "bash",
+ "code_from": "course/lessons/22-02-snapshot-then-act-by-reference/signin.sh",
+ "phones": [
+  {"label": "ANDROID", "src": "22-02/android-login.png"}
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the plan. On the right, the Android emulator. On the left, a shell file where I'll write down each command before I run it, so you can follow along afterwards. Today there's no agent. I'm going to type exactly what an agent would type, so you know what it's doing when it does it."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "First, which phone, and which app. Dash dash device with the emulator's ID, from the devices list in the last lecture, and launch, with Brew Stop's package name. Because two phones are running, I have to say which one. The CLI remembers it, so I won't repeat it."
+  },
+  {
+   "id": "launch",
+   "kind": "run",
+   "run": "launch",
+   "showLines": 2,
+   "say": "And there's Brew Stop, on the sign-in screen."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "say": "Now the most important command in this tool: snapshot. It reads the screen and prints it as text. No picture, just a list."
+  },
+  {
+   "id": "snap1",
+   "kind": "run",
+   "run": "snap1",
+   "showLines": 5,
+   "say": "Look at the output. One line per element. What kind of element it is, a text field or a button. Its label, like Email or Sign in. And at the end, in square brackets, a reference: ref equals e-something. Those references are our deli tickets."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 5,
+   "say": "Now we act, by reference. Fill e7 with the demo email. Fill e8 with the password. And tap e9, the Sign in button. Each number is copied from the snapshot we just took, not from memory, and not from yesterday."
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [8, 10],
+   "marks": [
+    {"line": 8, "text": "e7", "note": "from this snapshot"},
+    {"line": 9, "text": "\"coffee123\"", "note": "demo account only"},
+    {"line": 10, "text": "e9", "note": "the Sign in button"}
+   ],
+   "say": "Two things to notice. Compared to the Mobile MCP calls we saw in the last section, this is tiny. A verb and a ticket number, that's all. And second, that password. It's fine here, because it's Brew Stop's demo account, and it's printed right on the sign-in screen. For a real test account, you'd put it in an environment variable and type dollar sign and the variable's name instead, so the secret never sits in a file or a prompt."
+  },
+  {
+   "id": "act",
+   "kind": "run",
+   "run": "act",
+   "showLines": 10,
+   "say": "Let's run those three. The email goes in, the password goes in, the tap, and we're on the menu."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "And here's the rule this whole lecture is about. The screen changed, so we take a new snapshot."
+  },
+  {
+   "id": "snap2",
+   "kind": "run",
+   "run": "snap2",
+   "showLines": 13,
+   "say": "Look at the references now. The menu has its own list: the greeting, the search box, the filters, the items. And the numbers have been handed out again. Whatever e9 is now, it isn't the Sign in button any more."
+  },
+  {
+   "id": "stale",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [10, 10],
+   "marks": [
+    {"line": 10, "text": "tap e9", "note": "means something else now"}
+   ],
+   "say": "And that's why this matters. If I, or an agent, ran tap e9 again now, out of habit, it wouldn't tap Sign in. It would tap whatever got ticket e9 on this screen, or fail. So the rhythm is always: snapshot, act, snapshot. And it's also why a reference never, ever goes into a test. A test uses the test ID, which is the same on every screen, every day, on both phones."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "snapshot, then act by reference",
+   "points": [
+    "snapshot prints the screen as text, with refs.",
+    "fill e7, tap e9: act by the ref you just read.",
+    "New screen, new snapshot, new refs.",
+    "Refs never go into a test. Test IDs do."
+   ],
+   "say": "So, to remember. Snapshot prints the screen as text, with a reference for each element. Fill and tap act by the reference you just read. Every new screen needs a new snapshot, because the references change. And references never go into a test. Test IDs do."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.3  The CLI prints the test code",
+   "say": "But I skipped something. Every time we filled or tapped, the CLI printed a little extra line we didn't look at. In the next lecture, we read it, because it's the Mobilewright test code for what we just did. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "launch": [
+   {"text": "$ mobilewright-cli --device emulator-5554 launch com.mwcourse.brewstop", "tone": "plain"},
+   {"text": "Launched com.mwcourse.brewstop", "tone": "ok"}
+  ],
+  "snap1": [
+   {"text": "$ mobilewright-cli snapshot", "tone": "plain"},
+   {"text": "- text \"Sign in to Brew Stop\" [ref=e5]"},
+   {"text": "- textfield \"Email\" [ref=e7]"},
+   {"text": "- textfield \"Password\" [ref=e8]"},
+   {"text": "- button \"Sign in\" [ref=e9]"}
+  ],
+  "act": [
+   {"text": "$ mobilewright-cli fill e7 \"demo@brewstop.app\"", "tone": "plain"},
+   {"text": "$ mobilewright-cli fill e8 \"coffee123\"", "tone": "plain"},
+   {"text": "$ mobilewright-cli tap e9", "tone": "plain"}
+  ],
+  "snap2": [
+   {"text": "$ mobilewright-cli snapshot", "tone": "plain"},
+   {"text": "- text \"Hi Demo, what would you like?\" [ref=e4]"},
+   {"text": "- textfield \"Search the menu\" [ref=e5]"},
+   {"text": "- button \"Show All\" [ref=e6]"},
+   {"text": "- button \"Espresso, $3.00\" [ref=e16]"}
+  ]
+ },
+ "videos": {
+  "launch": [
+   {"label": "ANDROID", "video": "22-02/launch-android-t.mp4"}
+  ],
+  "act": [
+   {"label": "ANDROID", "video": "22-02/act-android-t.mp4"}
+  ]
+ },
+ "recordings": {
+  "launch": {
+   "cmd": "mobilewright-cli --device emulator-5554 launch com.mwcourse.brewstop",
+   "platforms": ["android"],
+   "expect": "pass"
+  },
+  "snap1": {
+   "cmd": "mobilewright-cli snapshot",
+   "platforms": [],
+   "app": "keep",
+   "expect": "pass"
+  },
+  "act": {
+   "cmd": "mobilewright-cli fill e7 \"demo@brewstop.app\" && mobilewright-cli fill e8 \"coffee123\" && mobilewright-cli tap e9",
+   "show": "mobilewright-cli fill e7 ... && tap e9",
+   "platforms": ["android"],
+   "app": "keep",
+   "expect": "pass"
+  },
+  "snap2": {
+   "cmd": "mobilewright-cli snapshot",
+   "platforms": [],
+   "app": "keep",
+   "expect": "pass"
+  }
+ }
+}

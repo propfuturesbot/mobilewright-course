@@ -1,0 +1,16 @@
+// src/screens/settings.screen.ts (the top of the file)
+import { answerDialog, type DialogSeen } from '../utils/dialogs';
+import { BaseScreen } from './base.screen';
+
+export class SettingsScreen extends BaseScreen {
+  protected readonly loadedMarker = 'settings-title';
+
+  get signedInAs() { return this.id('settings-email'); }
+  get displayName() { return this.id('settings-name'); }
+  get saveName() { return this.id('settings-save'); }
+  get savedMessage() { return this.id('settings-saved'); }
+  get orderUpdates() { return this.id('settings-order-updates'); }
+  get marketingEmails() { return this.id('settings-marketing'); }
+  get help() { return this.id('settings-help'); }
+  get signOut() { return this.id('settings-signout'); }
+  get version() { return this.id('settings-version'); }

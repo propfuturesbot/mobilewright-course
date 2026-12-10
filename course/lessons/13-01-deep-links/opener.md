@@ -1,0 +1,12 @@
+# 13.1 Deep links: jump straight to a screen (opener)
+
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, diagram_moves, board_comparison]
+
+1 (title-style whiteboard: an iPhone and an Android phone with a link icon, a location pin, a dialog box and a rotating arrow around them, and "Section 13" above): "Welcome to section 13. So far we've tested what's on the screen. Now we test the things only a phone has: links that open the app, system dialogs, location, the app's saved data, and rotation. And the first one is the one you'll use in almost every test you write from now on: deep links."
+
+2 (whiteboard story: a test for the cart drawn as a long path: "sign in" -> "menu" -> "scroll" -> "Latte" -> "Large" -> "Add" -> "back" -> "cart", and only the last box is labelled "what we're testing"; the "sign in" box breaks with a red crack and every box after it goes grey): "Here's the problem. Say you want to test the cart. To get there by hand, you sign in, find a drink, choose a size, add it, and go to the cart. Seven steps before the one you care about. And if the sign-in form breaks, your cart test fails too, and so does every other test that walked through the front door. One bug, fifty red tests, and the report points everywhere except the bug."
+
+3 (board metaphor: a big hotel lobby with a long queue at reception, stairs and corridors; a taxi pulls up at a side door with a room number on it, "Room 512", and drops the passenger right at the door): "A deep link is a taxi to the exact door. Without it, you walk in through the lobby every time: reception, the lift, the corridor. With it, you get dropped right outside the room you came for. Brew Stop has links for every screen. Brew stop colon slash slash item slash five opens the Latte. Login question mark as equals demo signs in the demo user and lands on the menu."
+
+4 (board comparison, two phones side by side: Android goes straight from the link to the app; the iPhone first shows a system box "Open in 'Brew Stop'?" with Cancel and Open, and only after a finger taps Open does the app come to the front): "There's one honest catch, and it's on the iPhone. When a link comes from outside the app, iOS asks first: open in Brew Stop? Until someone taps Open, the app stays in the background, and in this repo, every test after that failed too. Android doesn't ask. So we'll wrap the link in a tiny helper that taps Open when the iPhone asks. Let me show you this in code."

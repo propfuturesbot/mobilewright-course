@@ -1,0 +1,331 @@
+{
+ "lecture": "09-06",
+ "file": "counting.spec.ts",
+ "code_from": "course/lessons/09-06-counting-with-tohavecount/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: counting dot spec dot T S. One test. We'll search the menu three times, and count the rows each search leaves behind."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "The test is called: counts the rows a search leaves on the menu. It signs in through the form, the same three lines as in the last few lectures, and lands on the menu, with all forty items showing. Nothing new yet."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-menu.png"
+    }
+   ],
+   "say": "Now, one locator for every row in the menu. Find the list by its test ID, then every button inside it. Each menu row is a button, because you can tap it. And we store the search field too."
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "getByTestId('menu-list')",
+     "note": "start from the list"
+    },
+    {
+     "line": 10,
+     "text": "getByRole('button')",
+     "note": "every row inside it"
+    }
+   ],
+   "say": "Why this chain? Each row has its own test ID, like menu item five, so no single ID matches all of them. So we start from the list, then ask for the buttons inside it. And starting from the list matters. The filter chips above it, All, Coffee, Tea and Bakery, are buttons too. Without the list in front, we'd count them as well. And we count buttons rather than text on purpose. On iOS, React Native text is reported twice, so counting text would give double. A button is one button on both phones."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-mocha.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-mocha.png"
+    }
+   ],
+   "say": "First search: mocha. Brew Stop has two, Mocha and Hazelnut Mocha. So we expect exactly two rows. And we expect the label to say two items."
+  },
+  {
+   "id": "l16_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "toHaveCount(2)",
+     "note": "counts until it's 2"
+    },
+    {
+     "line": 16,
+     "text": "'2 items'",
+     "note": "and the label agrees"
+    }
+   ],
+   "method": {
+    "signature": "toHaveCount(expected: number): Promise<void>",
+    "text": "Counts the elements that match, and keeps counting until the number is right, up to 5 s."
+   },
+   "say": "This is the bug from the start. The label and the list are two different things on the screen, and they can disagree. Checking both is cheap, and it catches a search that updates one and forgets the other. And notice there's no wait after the fill. The list redraws a moment later, and to have count keeps counting until it sees two. One thing to know, though. It counts what the phone has drawn. For a long list, rows below the screen may not be built yet. So for how many in total, check the label."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 17,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-espresso.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-espresso.png"
+    }
+   ],
+   "say": "Second search: espresso. There's one Espresso on the menu, so we expect exactly one row."
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    18,
+    19
+   ],
+   "say": "Remember, fill replaces the old text, it doesn't add to it. So the field says espresso, not mocha espresso. Counting one is a good check for searches that should find one exact thing. Two rows here would mean a duplicate in the data, and that's a bug a user would spot straight away."
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 20,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-06/ios-empty.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-06/android-empty.png"
+    }
+   ],
+   "say": "Last search: pizza. Nothing matches. We expect the Nothing matches your search message to be visible. And then, zero rows."
+  },
+  {
+   "id": "l23_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeVisible()",
+     "note": "the partner"
+    },
+    {
+     "line": 23,
+     "text": "toHaveCount(0)",
+     "note": "only now means 'none'"
+    }
+   ],
+   "say": "Zero is the counting version of hidden, from the last lecture. A count of zero is also exactly what you'd get if the locator itself were wrong. So we pair it with something positive. The empty message is on the screen. That proves we're on the menu and the search ran. Only then does zero mean no results."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 24,
+   "run": "pass",
+   "say": "Watch the list shrink. Two mochas. One espresso. Then the empty message. And the counts are the same on both phones. Two passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "toHaveCount(2)",
+    "toHaveCount(3)"
+   ],
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "toHaveCount(3)",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now let's break it. I'll change two mochas to three, and run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red. Expected the count to be three, but got two. It counted for five seconds, never saw three, and then told us the real number."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Counting",
+   "points": [
+    "toHaveCount counts the matches and waits for the right number.",
+    "Start from the list, then chain to the rows.",
+    "It counts what's drawn. For a long list, check the label.",
+    "A count of zero needs a partner on the screen."
+   ],
+   "say": "So. To have count counts the matches, and waits for the number to be right. Start from the list, then chain to the rows, so you count only rows. It counts what the phone has drawn, so for a long list, check the total label. And a count of zero needs a partner that proves you're on the right screen."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.7  Plain value assertions do not wait",
+   "say": "Every assertion so far has waited for the screen. Next, we meet the ones that don't, and the bug you get when you forget the difference. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (8.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (15.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (19.6s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (10.5s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › counting.spec.ts:3:1 › counts the rows a search leaves on the menu (14.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element count to be 3, but got 2",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element count to be 3, but got 2",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-06/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "09-06/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-06/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "toHaveCount(2)",
+    "toHaveCount(3)"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "lecture": "24-04",
+ "file": "README.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-04-the-scenario-catalog/README.md.txt",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    1,
+    13
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "**deciding what to test**",
+     "note": "people decide"
+    },
+    {
+     "line": 12,
+     "text": "`/write-test` takes a",
+     "note": "a precise brief"
+    }
+   ],
+   "say": "This is docs slash scenarios slash README: the catalog's own rules. The first lines say why we keep one. It separates deciding what to test from writing the test. It shows the gaps. And it gives an agent a precise brief, because write test takes a scenario id."
+  },
+  {
+   "id": "files",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    15,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "`/explore-app` drafts one for",
+     "note": "that's 24.2"
+    }
+   ],
+   "say": "One file per feature: sign in, and ordering. And the last line: add a file when you add a feature, and explore app drafts one for you. Which is exactly what we did with the menu."
+  },
+  {
+   "id": "format",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    25,
+    47
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "### ORD-002 Changing the quantity changes the total",
+     "note": "heading: id and title"
+    }
+   ],
+   "say": "Then the format, with a real example: O R D zero zero two. A heading with the id and the title, then a table of fields. Same shape, every time."
+  },
+  {
+   "id": "id_title",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    53,
+    56
+   ],
+   "marks": [
+    {
+     "line": 54,
+     "text": "Never reuse",
+     "note": "numbers never come back"
+    },
+    {
+     "line": 56,
+     "text": "It becomes the test's name."
+    }
+   ],
+   "say": "Now the fields. The id: a feature prefix and a number, and never reuse a number. If a scenario dies, its number dies with it. The title: a sentence about behaviour. And it becomes the test's name, word for word."
+  },
+  {
+   "id": "prio_type",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    35,
+    64
+   ],
+   "marks": [
+    {
+     "line": 59,
+     "text": "(becomes `@smoke`)",
+     "note": "priority picks the tag"
+    },
+    {
+     "line": 63,
+     "text": "`Platform` (differs between iOS and"
+    }
+   ],
+   "say": "Priority. P1: the app is unusable without it, and that becomes at smoke. P2: important, at regression. P3: nice to have. Type: functional, negative, edge, or platform. The four boxes from the last lecture."
+  },
+  {
+   "id": "mismatch",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    36,
+    64
+   ],
+   "say": "And one honest detail. The explore app skill's own text says happy path, negative, edge, and calls the last field automated by. This README says functional, negative, edge, platform, and has both automated by and status. The skill also says: use the format in the README, so the README wins. But that's exactly the kind of small mismatch lecture twenty-three point eight taught us to hunt down and fix."
+  },
+  {
+   "id": "pre_exp",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    37,
+    40
+   ],
+   "marks": [
+    {
+     "line": 66,
+     "text": "Prefer states a deep link can reach.",
+     "note": "how the test starts"
+    },
+    {
+     "line": 67,
+     "text": "No test IDs, no code."
+    }
+   ],
+   "say": "Preconditions: the state before step one, and prefer a state a deep link can reach, because that's how the test will start. Steps: what the user does, with no test IDs and no code. Expected: what the user sees, with exact text where it matters."
+  },
+  {
+   "id": "auto_status",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    43,
+    72
+   ],
+   "marks": [
+    {
+     "line": 71,
+     "text": "`Blocked` (say by what)",
+     "note": "with a reason"
+    }
+   ],
+   "say": "And the last two. Automated by: the spec file and the test name, or a dash. Status: automated, not automated, blocked, and say by what, or won't automate, and say why."
+  },
+  {
+   "id": "rules",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    74,
+    84
+   ],
+   "marks": [
+    {
+     "line": 79,
+     "text": "Do not delete a scenario when its test is deleted.",
+     "note": "history stays"
+    }
+   ],
+   "say": "And the rules at the bottom. One behaviour per scenario. Write what the user sees, not how the app is built. Never delete a scenario when its test goes; change its status instead. And when a test is added or renamed, update automated by in the same pull request."
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "lecture": "27-05",
+ "file": "PR.md",
+ "language": "markdown",
+ "code_from": "course/lessons/27-05-a-pull-request-reviewers-approve/PR.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "      pull_request_template.md",
+  "  ▾ course/lessons",
+  "    ▾ 27-05-a-pull-request-reviewers-approve",
+  "        PR.md",
+  "  ▸ docs/scenarios",
+  "  ▸ tests"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Time to write the pull request description. I'm starting from the repo's template, the one in dot github, so the headings and the checklist are already there. I'll fill it in, top to bottom."
+  },
+  {
+   "id": "t_what",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 0,
+   "say": "What this changes. First line: the scenario's ID and its title. Then the two files that change, and one line on what it reuses."
+  },
+  {
+   "id": "why_what",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    1,
+    11
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "Automates ORD-007",
+     "note": "the scenario, by ID"
+    },
+    {
+     "line": 8,
+     "text": "ORD-007 is now Automated.",
+     "note": "the catalog, same PR"
+    }
+   ],
+   "say": "Look how small this is. Two files: the test, and one line in the scenario catalog. And it says what it reuses, so the reviewer doesn't have to go looking for a new helper. Because there isn't one. If your pull request needs a long list here, it's probably two pull requests."
+  },
+  {
+   "id": "t_evidence",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 11,
+   "say": "Then the evidence. Check passes. Three runs in a row on both phones, six out of six. The smoke tests still pass. And the review skill found nothing to fix."
+  },
+  {
+   "id": "why_evidence",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    13,
+    19
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "6 of 6 passed",
+     "note": "both phones, three times"
+    }
+   ],
+   "say": "This is the section people skip, and it's the one reviewers love most. It answers did you run it, before they ask. On which phones. How many times. A reviewer who sees this doesn't have to pull your branch to find out."
+  },
+  {
+   "id": "t_reviewer",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 19,
+   "say": "Then a section for the reviewer: the one thing I'm not sure about. The scenario names the dialog's title, the test checks its message, and I say why. And I ask a direct question."
+  },
+  {
+   "id": "why_question",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    21,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "Shall I",
+     "note": "ask, don't decide"
+    }
+   ],
+   "say": "An honest question isn't a weakness in a pull request. It tells the reviewer exactly where to spend their attention. And the wording of a scenario is a small decision for the team, so I ask rather than decide on my own."
+  },
+  {
+   "id": "t_checklist",
+   "kind": "type",
+   "showLines": 40,
+   "typeFrom": 27,
+   "say": "And the checklist from the template, ticked, honestly. Including the last box: if an agent wrote this, a person read every line and ran it. I wrote this one, but I'd still tick it."
+  },
+  {
+   "id": "github",
+   "kind": "explain",
+   "showLines": 40,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "27-05/github-pr.png"
+    }
+   ],
+   "say": "And here's how it looks on GitHub. The description at the top, and the three checks underneath, rules, android smoke and iOS smoke, all green. That's a pull request someone can approve in five minutes."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "A pull request reviewers approve",
+   "points": [
+    "Small, with one purpose.",
+    "Name the scenario.",
+    "Show the evidence: what ran, where, how often.",
+    "Say what you are not sure about."
+   ],
+   "say": "So, a pull request reviewers approve. Keep it small, with one purpose. Name the scenario it automates. Show the evidence: what ran, on which phones, how many times. And say what you're not sure about, as a direct question."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.6  When you think the framework is wrong",
+   "say": "Our first test is in. But along the way, we found things we'd like to fix in the framework itself. In the next lecture: what to do when you think the framework is wrong. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "recordings": {
+  "github_pr": {
+   "cmd": "MANUAL",
+   "what": "Screenshot of the pull request page on GitHub with this description and the three checks (rules, android-smoke, ios-smoke) green. Saved as public/27-05/github-pr.png."
+  }
+ }
+}

@@ -1,0 +1,14 @@
+# 12.1 beforeEach and afterEach (opener)
+
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, board_steps_timeline]
+
+1 (title-style whiteboard: a supermarket with a row of checkout lanes, a cashier at each, and a big "Section 12" above them; small labels under the lanes: "hooks", "fixtures", "timeouts", "retries", "workers", "tags"): "Welcome to section 12. Up to now we've written tests. Now we take control of how they run: what happens before and after each test, how long anything may take, what happens when a test fails, and how many run at once. Think of a supermarket's checkout lanes: by the end, you'll decide how many are open, and what happens between customers. We start with that in-between bit."
+
+2 (whiteboard story: two test cards in a row, "Test A" and "Test B". Test A switches on "Remember me" and turns green. A thin red thread runs from Test A into Test B; Test B opens straight on the menu instead of the sign-in form and turns red with a puzzled face): "Here's a bug that wastes whole afternoons. Test A signs in with Remember me switched on. It passes. Test B expects a fresh sign-in form. But the phone still remembers Test A's user, so Test B opens on the menu, and fails. Run Test B on its own, and it passes. Nothing is wrong with Test B. Test A just didn't clean up after itself."
+
+3 (board metaphor: a hotel room on a timeline; before the guest arrives a housekeeper checks the room is ready; after the guest leaves, the housekeeper strips the bed, even though the guest left in a hurry with the bed half made): "Think of a hotel room. Before a guest checks in, someone makes sure the room is ready. And after the guest leaves, someone cleans it. Every time, even if the guest left in a hurry and made a mess. Especially then. That's exactly what beforeEach and afterEach are."
+
+4 (steps timeline that builds left to right: "beforeEach" box, then "test" box, then "afterEach" box; then the test box turns red with a cross, and the afterEach box still lights up green with the label "still runs"): "beforeEach runs before every test in the file. It's the check-in: make sure we start in the right place. afterEach runs after every test. And here's the important part. It runs even when the test fails. Clean-up written at the bottom of a test is skipped the moment an assertion fails above it. Clean-up in afterEach isn't."
+
+5 (spotlight: the phone with a small padlock labelled "saved on the phone" and the words "app restarts, this stays"): "Now, one thing Mobilewright already does for you. Before every test it closes the app and opens it again, so anything the app only kept in memory is gone. afterEach is for what survives a restart: data the app saved, permissions, a fake location. Remember me is one of those. So let's build both hooks around it. Let me show you this in code."

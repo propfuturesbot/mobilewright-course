@@ -1,0 +1,288 @@
+{
+ "lecture": "25-06",
+ "file": "order.spec.ts",
+ "code_from": "course/lessons/25-06-when-the-test-fails-because-the-app-is-wrong/order.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Here's the prompt. Slash write test: automate O R D zero fifteen. Keep lines to sixty-eight characters, and put the final report in a file. That's all. I haven't told it the app has a bug. I want to see what it does when its own test goes red."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "The real session, sped up. It reads the scenario and the cart screen, writes the test, and runs it on Android. Watch the phone: the first order, Done, a latte, a second order. Red. It checks its own test, runs it again, and on the iPhone. Red every time. And then it does the interesting thing: it opens the cart screen's source, to find out why. [TODO(verify): rewrite from the real session.]"
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "say": "Here's the test it wrote. The scenario id, the scenario's title as the name, and at regression, because it's a P2."
+  },
+  {
+   "id": "first_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "say": "First order: an espresso in the cart with a deep link, place the order, and accept. Then it waits until the order number is visible, reads it, and keeps it. Then it taps Done."
+  },
+  {
+   "id": "gettext",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    19,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "toBeVisible()",
+     "note": "wait first"
+    },
+    {
+     "line": 20,
+     "text": ".getText()"
+    }
+   ],
+   "method": {
+    "signature": "getText(): Promise<string>",
+    "text": "Reads the element's text once and returns it. Unlike expect, it does not keep checking."
+   },
+   "say": "And look at the order of those two lines, because it's exactly right. Get text reads the text once, right now. It doesn't wait. So first, an assertion that waits until the order number is on screen. Then read it. Remember plain values don't wait, from section nine? This is that lesson, applied."
+  },
+  {
+   "id": "second_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 21,
+   "say": "Then the second order: a latte, place it, accept. And the check: the second order number must not have the same text as the first."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "showLines": 29,
+   "say": "Here's the run, on both phones. Two orders on each. And it's red on both. Expected: not, Order one zero four two is being prepared. Received: Order one zero four two is being prepared. The same number, twice. The test is doing its job."
+  },
+  {
+   "id": "bend",
+   "kind": "edit",
+   "edit": [
+    "      await expect(cartScreen.orderNumber).not.toHaveText(first);",
+    "      await expect(cartScreen.orderNumber)\n        .toContainText('Order #');"
+   ],
+   "focus": [
+    26,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "toContainText('Order #')",
+     "note": "pulling the battery"
+    }
+   ],
+   "say": "Now here's what it did NOT do, and what a tired human at six on a Friday might. Change the last line to: to contain text, Order hash. Green on both phones, first time. And completely useless. It would pass for every order, forever. It's the weak check we spotted in the last lecture."
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    26,
+    27
+   ],
+   "say": "That's pulling the battery out of the smoke alarm. Our handbook says it in plain words: if a test fails because the app is wrong, do not bend the assertion. And the write test skill says it again: report the bug."
+  },
+  {
+   "id": "unbend",
+   "kind": "edit",
+   "edit": [
+    "      await expect(cartScreen.orderNumber)\n        .toContainText('Order #');",
+    "      await expect(cartScreen.orderNumber).not.toHaveText(first);"
+   ],
+   "focus": [
+    26,
+    26
+   ],
+   "say": "So we put it back. The red test stays red, because it's telling the truth."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /write-test Automate ORD-015 from"
+   },
+   {
+    "text": "  docs/scenarios/ordering.md. Keep every line 68"
+   },
+   {
+    "text": "  characters or fewer. Put your final report in"
+   },
+   {
+    "text": "  course/lessons/25-06-when-the-test-fails-because-the-"
+   },
+   {
+    "text": "  app-is-wrong/report.md."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Skill write-test"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Edit order.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Bash npm run check"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... -g \"its own number\" --repeat-each=3 --project=android"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... -g \"its own number\" --repeat-each=3 --project=ios"
+   },
+   {
+    "text": "● Read demo-app/src/screens/CartScreen.tsx"
+   },
+   {
+    "text": "● Edit ordering.md",
+    "tone": "ok"
+   },
+   {
+    "text": "● Write report.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"its own number\"",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › cart/order.spec.ts › Ordering › each order gets its own number",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › cart/order.spec.ts › Ordering › each order gets its own number",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: not \"Order #1042 is being prepared\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"Order #1042 is being prepared\"",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "25-06/agent-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "25-06/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "25-06/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "/write-test Automate ORD-015 from docs/scenarios/ordering.md. Keep every line 68 characters or fewer. Put your final report in course/lessons/25-06-when-the-test-fails-because-the-app-is-wrong/report.md.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(npx mobilewright *)",
+    "Bash(git diff *)"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/25",
+   "writes": "course/lessons/25-06-when-the-test-fails-because-the-app-is-wrong/report.md",
+   "collect": {
+    "course/lessons/25-06-when-the-test-fails-because-the-app-is-wrong/report.md": "course/lessons/25-06-when-the-test-fails-because-the-app-is-wrong/report.md"
+   }
+  },
+  "fail": {
+   "cmd": "npx mobilewright test tests/cart/order.spec.ts -g \"its own number\"",
+   "cwd": "../mw-scratch/25",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "title": "08-04",
+ "file": "scrolling.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('scrolls to the last item on the menu and back to the top',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('40 items');\n\n  const scone = screen.getByTestId('menu-item-212');\n  await scone.scrollIntoViewIfNeeded({ maxSwipes: 15 });\n  await expect(scone).toBeVisible();\n\n  const espresso = screen.getByTestId('menu-item-1');\n  await espresso.scrollIntoViewIfNeeded({\n    direction: 'down',\n    maxSwipes: 15,\n  });\n  await expect(espresso).toBeVisible();\n\n  await scone.scrollIntoViewIfNeeded({ maxSwipes: 15 });\n  await scone.tap();\n  await expect(screen.getByTestId('item-name')).toHaveText('Scone');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-04-code/audio/open-e154add09b9b.wav",
+   "duration": 10.728
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-menu.png"
+    }
+   ],
+   "audio": "08-04-code/audio/l7_type-82736c154724.wav",
+   "duration": 19.236
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "audio": "08-04-code/audio/l10_type-c0524dbcba7b.wav",
+   "duration": 7.245
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "'40 items'",
+     "note": "the list has loaded"
+    }
+   ],
+   "audio": "08-04-code/audio/l10_why-b1216966716b.wav",
+   "duration": 15.325
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-scone.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-scone.png"
+    }
+   ],
+   "audio": "08-04-code/audio/l14_type-ad9a31131edf.wav",
+   "duration": 10.17
+  },
+  {
+   "id": "l14_method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    12,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "scrollIntoViewIfNeeded",
+     "note": "walk along the shelf"
+    },
+    {
+     "line": 13,
+     "text": "maxSwipes: 15",
+     "note": "default is 10"
+    }
+   ],
+   "method": {
+    "signature": "scrollIntoViewIfNeeded(opts?: { maxSwipes?: number; direction?: 'up' | 'down' }): Promise<void>",
+    "text": "Swipes until the element is on screen. 'up' (the default) scrolls the content down the list."
+   },
+   "audio": "08-04-code/audio/l14_method-5e15253d7952.wav",
+   "duration": 29.768
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-menu.png"
+    }
+   ],
+   "audio": "08-04-code/audio/l21_type-a04f03632cf1.wav",
+   "duration": 10.836
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    17,
+    20
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "direction: 'down'",
+     "note": "look back up"
+    }
+   ],
+   "audio": "08-04-code/audio/l21_why-9bbd5e84d658.wav",
+   "duration": 14.768
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-04/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-04/android-item.png"
+    }
+   ],
+   "audio": "08-04-code/audio/l25_type-820998113736.wav",
+   "duration": 8.982
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    23,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "scone",
+     "note": "same locator, found fresh"
+    }
+   ],
+   "audio": "08-04-code/audio/l25_why-3bb078b44d04.wav",
+   "duration": 12.446
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 26,
+   "audio": "08-04-code/audio/bridge-6fff232b1592.wav",
+   "duration": 1.672
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 26,
+   "audio": "08-04-code/audio/run_pass-7bc351c329e3.wav",
+   "duration": 17.415,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › scrolling.spec.ts:3:1 › scrolls to the last item on the menu and back to the top (13.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › scrolling.spec.ts:3:1 › scrolls to the last item on the menu and back to the top (39.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (42.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Scrolling",
+   "points": [
+    "Long lists only build rows near the screen.",
+    "Use scrollIntoViewIfNeeded before acting far down a list.",
+    "Scrolling doesn't wait. Wait for the list with an assertion first.",
+    "direction: 'down' looks back up; maxSwipes for long lists."
+   ],
+   "audio": "08-04-code/audio/remember-036eeedfcea0.wav",
+   "duration": 19.412
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.5  Swiping",
+   "audio": "08-04-code/audio/outro-2e8eb73236ff.wav",
+   "duration": 9.474
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

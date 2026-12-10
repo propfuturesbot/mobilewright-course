@@ -1,0 +1,293 @@
+{
+ "lecture": "05-08",
+ "file": "cart.ts",
+ "code_from": "course/lessons/05-08-classes/cart.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-08-classes",
+  "        cart.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Last file of the section: cart dot T S. We're going to write a blueprint for a Brew Stop cart, build two carts from it, and fill one of them up. And at the end, I'll show you how this connects to the screen objects we'll build in part four."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "First, a comment, and a small type from last lecture: an item in the cart has a name and a price."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "say": "Now the class itself. The word class, and its name, Cart, with a capital C. Inside, the data each cart remembers: who the customer is, and a list of items, which starts out empty."
+  },
+  {
+   "id": "l6_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    4,
+    6
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "class Cart",
+     "note": "the blueprint"
+    },
+    {
+     "line": 6,
+     "text": "Item[] = []",
+     "note": "starts empty"
+    }
+   ],
+   "say": "Class names start with a capital letter. That's just a habit everyone follows, and it helps you spot a class at a glance. And notice the square brackets after Item. That means a list of items. Every cart we build gets its very own empty list."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "say": "Next, the constructor. It takes the customer's name, and saves it into this dot customer."
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    8,
+    10
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "constructor",
+     "note": "runs once, at new"
+    },
+    {
+     "line": 9,
+     "text": "this.customer",
+     "note": "this cart's own data"
+    }
+   ],
+   "method": {
+    "signature": "constructor(customer: string)",
+    "text": "Runs once, when you write new Cart(...). Sets up the new object."
+   },
+   "say": "Two new words here. Constructor is the setup function. It runs exactly once, at the moment a cart is built. And this means: the object we're inside right now. So this dot customer is this particular cart's customer, not anybody else's. When we build two carts, each one has its own this."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "say": "Now our first method: add. It takes an item and pushes it onto the end of this cart's list."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 15,
+   "say": "And a second method: total. It starts a running sum at zero, goes through every item in the list adding up the prices, and returns the sum as money."
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    16,
+    20
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "for (const item of this.items)",
+     "note": "each item in turn"
+    },
+    {
+     "line": 19,
+     "text": "return",
+     "note": "the answer comes out"
+    }
+   ],
+   "say": "That for line reads almost like English: for each item of this cart's items, add its price to the sum. And notice, a method is just a function that lives inside the class. No word function in front. Everything you learned in lecture five point three still applies, including return."
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 21,
+   "say": "Now let's build a cart. New Cart, for Demo. We add a Large latte at five dollars, and a butter croissant at two. And we print who it's for, how many items, and the total."
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    23,
+    26
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "new Cart('Demo')",
+     "note": "build one cart"
+    },
+    {
+     "line": 24,
+     "text": "cart.add",
+     "note": "call a method"
+    }
+   ],
+   "say": "New builds an object from the blueprint, and runs the constructor with Demo. Then we call methods with a dot, just like reading a value from an object. Cart dot add, cart dot total. That dot is the same one you use on screen in every test: screen dot get by test ID."
+  },
+  {
+   "id": "l29_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 26,
+   "say": "And one more cart, for a different customer, that we leave empty."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 29,
+   "run": "pass",
+   "say": "Let's run it with npx tsx cart dot T S. Demo, two items, seven dollars. And then Tejasvi, zero items, zero dollars. Same blueprint, two separate carts. Adding to one didn't touch the other."
+  },
+  {
+   "id": "bridge",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    4,
+    21
+   ],
+   "method": {
+    "signature": "class LoginScreen extends BaseScreen",
+    "text": "get email() { return this.id('login-email'); }  async signIn(user) { ... }"
+   },
+   "say": "Before we break anything, why did we need this at all? Here's a peek at part four. The course framework has a class for every screen. The sign-in screen is a class with the email field, the password field and the button, each found by test ID in one place, and a method called sign in. Forty tests just call that method. And when a test ID changes, you fix it once, in the class. Same blueprint idea as our cart."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "new Cart('Demo')",
+    "Cart('Demo')"
+   ],
+   "focus": [
+    23,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "Cart('Demo')",
+     "note": "new is missing"
+    }
+   ],
+   "say": "Now, back to our cart, and the classic class mistake. I'll take out the word new, so we're calling Cart like an ordinary function."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And it stops right there: class constructor Cart cannot be invoked without new. Which is a very honest error message. A class isn't a function you call. It's a blueprint you build from, and new is how you build."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Classes",
+   "points": [
+    "A class is a blueprint; new builds an object from it.",
+    "The constructor runs once, when the object is built.",
+    "this means the object you're inside right now.",
+    "Methods are actions, called with a dot: cart.add(...)."
+   ],
+   "say": "So let's remember four things. A class is a blueprint, and new builds an object from it. The constructor runs once, at the moment the object is built. This means the object you're inside right now. And methods are the object's actions, which you call with a dot."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.1  Anatomy of a test file",
+   "say": "And that's it, that's every piece of TypeScript this course uses. Values, functions, objects, await, imports, types and classes. In the next section, we put them together in a real test file and run it on both phones, starting with the anatomy of a test file. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx tsx cart.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "Demo 2 $7.00"
+   },
+   {
+    "text": "Tejasvi 0 $0.00"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx tsx cart.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "cart.ts:23"
+   },
+   {
+    "text": "const cart = Cart('Demo');"
+   },
+   {
+    "text": "             ^"
+   },
+   {
+    "text": "TypeError: Class constructor Cart cannot be invoked without 'new'",
+    "tone": "bad"
+   },
+   {
+    "text": "    at <anonymous> (cart.ts:23:14)"
+   },
+   {
+    "text": "    at Object.<anonymous> (cart.ts:29:62)"
+   },
+   {
+    "text": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+   },
+   {
+    "text": "    at Object.transformer"
+   },
+   {
+    "text": "  (~/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-B1c7OH6V.cjs:22:2188)"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "edit": [
+    "new Cart('Demo')",
+    "Cart('Demo')"
+   ],
+   "expect": "fail"
+  }
+ }
+}

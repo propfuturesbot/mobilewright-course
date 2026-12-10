@@ -1,0 +1,204 @@
+{
+ "lecture": "27-01",
+ "file": "CONVENTIONS.md",
+ "language": "markdown",
+ "code_from": "course/lessons/27-01-read-three-tests-before-writing-one/CONVENTIONS.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 27-01-read-three-tests-before-writing-one",
+  "        CONVENTIONS.md",
+  "  ▾ tests",
+  "    ▸ cart",
+  "    ▸ menu",
+  "    ▸ settings",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "prompt",
+   "showLines": 0,
+   "say": "Here's the prompt. I name the three tests myself: the ordering tests, because our ticket is about the cart, and settings and menu, as two neighbours. Summarise the house style they share, with a file and line for every item. And the last instruction matters: don't write a test. Not yet."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "This one's quick. Three reads and one write. It doesn't need the whole repo for this. Three files are enough to see a pattern, and few enough that I can check every line of what it says."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "It starts by saying which three files it read. So if it's wrong about something, I know exactly where to look."
+  },
+  {
+   "id": "t_1_4",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 4,
+   "say": "The first four are the shape of a test file. One import line, from source slash fixtures. One describe per file, named after the feature. Test names that read like a sentence about the app. And a tag on every test."
+  },
+  {
+   "id": "why_names",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "'taking the last one out removes the line'",
+     "note": "a sentence, not an ID"
+    }
+   ],
+   "say": "Number three is the one I'd have got wrong on my own. Names here aren't test clear cart, or verify empty. They're sentences, in lower case, about what the app does. Taking the last one out removes the line. When a test fails, its name is the first thing anyone reads, so it should tell them what broke."
+  },
+  {
+   "id": "t_5_7",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 14,
+   "say": "Then how a test runs. It starts in the right state with a deep link, not by tapping through sign-in. Arrange, act, assert, with a blank line between. And data comes by name, but the words on the screen are written out."
+  },
+  {
+   "id": "why_deeplink",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "order.startWithCart",
+     "note": "no taps to get there"
+    }
+   ],
+   "say": "Number five is the big time-saver. None of these tests sign in through the form, unless the test is about signing in. They jump straight to where they need to be with a deep link. Start with cart puts the drinks in the cart before the test even begins."
+  },
+  {
+   "id": "t_8_9",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 22,
+   "say": "And the last two. The dialog habit we met in the glossary: check the message, not the title. And a short list of things none of the three ever does."
+  },
+  {
+   "id": "check_one",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    18,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "(order.spec.ts:34-38)",
+     "note": "open it and look"
+    }
+   ],
+   "say": "Now, I don't just trust the list. I open one claim and look. Order spec, lines thirty-four to thirty-eight: start with cart, a blank line, decrease, a blank line, expect. Arrange, act, assert, exactly as it says. One check, and the list has earned a bit of trust."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Read three tests before writing one",
+   "points": [
+    "Read three nearby tests before you write one.",
+    "The neighbours show the real house style.",
+    "Ask the agent for a list with file and line.",
+    "Check one claim yourself."
+   ],
+   "say": "So, before writing a test: read three nearby tests first. The neighbours show you the real house style, better than any guide. Let the agent list what they share, with a file and line for each. And check at least one claim yourself."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.2  Reuse first",
+   "say": "We know how a test should look here. In the next lecture, we find out what it can reuse: which flows, screen methods and data already do the work for us. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Read three existing tests: tests/cart/order.spec.ts,"
+   },
+   {
+    "text": "  tests/settings/settings.spec.ts and"
+   },
+   {
+    "text": "  tests/menu/menu.spec.ts. Summarise the house style"
+   },
+   {
+    "text": "  they share as a numbered list: imports, describe"
+   },
+   {
+    "text": "  blocks, test names, tags, how a test starts, layout,"
+   },
+   {
+    "text": "  test data, dialogs, and what none of them ever does."
+   },
+   {
+    "text": "  Give a file and line for each item. Write it to"
+   },
+   {
+    "text": "  course/lessons/27-01-read-three-tests-before-writing-"
+   },
+   {
+    "text": "  one/CONVENTIONS.md. Keep lines under 68 characters. Do"
+   },
+   {
+    "text": "  not write a test, and do not change any other file."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read tests/cart/order.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read tests/settings/settings.spec.ts"
+   },
+   {
+    "text": "● Read tests/menu/menu.spec.ts"
+   },
+   {
+    "text": "● Write CONVENTIONS.md",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "prompt": {
+   "cmd": "MANUAL",
+   "what": "The prompt given to claude -p (terminal text only), exactly as in recordings.agent.prompt."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Read three existing tests: tests/cart/order.spec.ts, tests/settings/settings.spec.ts and tests/menu/menu.spec.ts. Summarise the house style they share as a numbered list: imports, describe blocks, test names, tags, how a test starts, layout, test data, dialogs, and what none of them ever does. Give a file and line for each item. Write it to course/lessons/27-01-read-three-tests-before-writing-one/CONVENTIONS.md. Keep lines under 68 characters. Do not write a test, and do not change any other file.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/27-01-read-three-tests-before-writing-one/CONVENTIONS.md"
+  }
+ }
+}

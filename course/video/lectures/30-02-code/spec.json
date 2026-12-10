@@ -1,0 +1,250 @@
+{
+ "lecture": "30-02",
+ "file": "targets.ts",
+ "code_from": "course/lessons/30-02-mw-target-the-only-thing-that-changes/targets.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's the editor, and this time we're not writing a test. We're reading three short pieces of the framework: a few lines of env dot T S, the function in targets dot T S that picks the phones, and the four lines of the config that use it. I've put them together in one tab so you can see the whole path, top to bottom."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "say": "First, env dot T S. It reads M W underscore target from the environment, and if it isn't set, it uses local. Then it checks the name against the list of targets we know, and stops with a clear message if it's not on it."
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    2,
+    7
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "process.env.MW_TARGET ?? 'local'",
+     "note": "local unless you say"
+    },
+    {
+     "line": 6,
+     "text": "TARGETS.join(', ')",
+     "note": "the allowed names"
+    }
+   ],
+   "say": "Here's why that check matters. A typo like test bot instead of testing bot shouldn't quietly run on your laptop and pretend everything's fine. It should stop, and tell you the six names that are allowed."
+  },
+  {
+   "id": "t_cloud",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 8,
+   "say": "Now targets dot T S, and the function called resolve target. The first thing it does is set up the settings every cloud shares: thirty seconds for actions, thirty seconds for checks, and the number of workers from M W underscore workers, two by default."
+  },
+  {
+   "id": "t_local",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 16,
+   "say": "Then a switch on the target. The local case returns the two projects we've used all course, an iPhone simulator and an Android emulator, with five-second timeouts, and two workers, one per phone."
+  },
+  {
+   "id": "why_local",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    12,
+    28
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "actionTimeout: 30_000",
+     "note": "30 s on a cloud"
+    },
+    {
+     "line": 25,
+     "text": "actionTimeout: 5_000",
+     "note": "5 s on your desk"
+    }
+   ],
+   "say": "Put these side by side and you can see the whole difference between your desk and a cloud. Five seconds locally, thirty on a cloud. The tests never mention a timeout. The target decides, in one place."
+  },
+  {
+   "id": "t_tb",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 28,
+   "say": "And every provider gets its own case. Here's the start of TestingBot's: before anything else, it asks for its two keys. We'll read the rest of it in the TestingBot lecture."
+  },
+  {
+   "id": "t_need",
+   "kind": "type",
+   "showLines": 47,
+   "typeFrom": 36,
+   "say": "And that asking is done by a tiny helper called need."
+  },
+  {
+   "id": "m_need",
+   "kind": "method",
+   "showLines": 47,
+   "focus": [
+    38,
+    47
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "function need(name: string)"
+    }
+   ],
+   "method": {
+    "signature": "need(name: string): string",
+    "text": "Returns the environment variable, or stops the run with the name of the one that's missing."
+   },
+   "say": "Need takes the name of an environment variable. If it's there, you get its value. If it isn't, the run stops before a single phone is booked, and the message names the exact variable, and points you at dot env dot example. So a missing key costs you two seconds, not a confusing failure ten minutes later."
+  },
+  {
+   "id": "t_config",
+   "kind": "type",
+   "showLines": 57,
+   "typeFrom": 47,
+   "say": "And finally the config. It calls resolve target once, and then just uses what came back: the driver, the timeouts, the workers and the projects."
+  },
+  {
+   "id": "why_config",
+   "kind": "explain",
+   "showLines": 57,
+   "focus": [
+    50,
+    56
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "target.driver",
+     "note": "none means local"
+    },
+    {
+     "line": 56,
+     "text": "projects: target.projects",
+     "note": "which phones run"
+    }
+   ],
+   "say": "Look at the driver line. For local, resolve target returns no driver at all, so Mobilewright uses its own local one. For a cloud, it's that provider's driver. And projects decides which phones run. That's all four outputs, and the config doesn't know or care which provider made them."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 57,
+   "say": "So let's prove that the check at the top really works, without any cloud account at all. I'll give it a name that doesn't exist."
+  },
+  {
+   "id": "run_bad",
+   "kind": "run",
+   "run": "bad",
+   "showLines": 57,
+   "say": "M W underscore target equals nope, then npx mobilewright test, with dash dash list, so nothing actually runs on a phone. And it stops straight away, before any test is even listed. Not valid, and here are the names you can use."
+  },
+  {
+   "id": "run_nokeys",
+   "kind": "run",
+   "run": "nokeys",
+   "showLines": 57,
+   "say": "Now a real name, testing bot, but I haven't set any keys. Same thing: it stops at once, and tells me exactly which variable is missing, testing bot underscore key. That's need doing its job."
+  },
+  {
+   "id": "keys",
+   "kind": "explain",
+   "showLines": 57,
+   "say": "So where do the keys go? On your machine, into a file called dot env, in the project root. Env dot T S loads it by itself, with Node's built-in load env file, and git ignores it, so it never ends up in a commit. Copy dot env dot example, fill in only the provider you use, and that's it. In CI, the same names come from GitHub secrets instead, and we'll wire that up in lecture 30.8."
+  },
+  {
+   "id": "ios_note",
+   "kind": "explain",
+   "showLines": 57,
+   "say": "One more thing you'll see in the next few lectures. Real-device clouds build their projects with a helper that only adds the iPhone if you've given it a signed app. That's on purpose, and it's what the next lecture is about."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "MW_TARGET: the only thing that changes",
+   "points": [
+    "MW_TARGET picks where the phones are. local is the default.",
+    "resolveTarget() returns the driver, projects, timeouts and workers.",
+    "Keys come from .env locally and from secrets in CI.",
+    "A wrong name or a missing key stops the run at once."
+   ],
+   "say": "So, from this lecture. M W underscore target picks where the phones are, and local is the default. Resolve target turns it into a driver, projects, timeouts and workers, and that's the only place that knows. Keys come from dot env on your machine and from secrets in CI. And a wrong name or a missing key stops the run straight away, with a message that says what to fix."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.3  Real iPhones need a signed app",
+   "say": "Before we sign up for a cloud, there's one thing about iPhones you need to know, and it's why our config sometimes leaves them out. That's the next lecture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "bad": [
+   {
+    "text": "$ MW_TARGET=nope npx mobilewright test tests --list",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Error: MW_TARGET=\"nope\" is not valid. Use one of: local,",
+    "tone": "bad"
+   },
+   {
+    "text": "  testingbot, saucelabs, mobilenext, browserstack, testmu",
+    "tone": "bad"
+   }
+  ],
+  "nokeys": [
+   {
+    "text": "$ MW_TARGET=testingbot npx mobilewright test tests --list",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY",
+    "tone": "bad"
+   },
+   {
+    "text": "  environment variable. See .env.example.",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "bad": {
+   "cmd": "MW_TARGET=nope npx mobilewright test tests --list",
+   "platforms": [],
+   "expect": "fail"
+  },
+  "nokeys": {
+   "cmd": "env -u TESTINGBOT_KEY -u TESTINGBOT_SECRET MW_TARGET=testingbot npx mobilewright test tests --list",
+   "show": "MW_TARGET=testingbot npx mobilewright test tests --list",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

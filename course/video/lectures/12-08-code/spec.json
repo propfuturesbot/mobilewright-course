@@ -1,0 +1,339 @@
+{
+ "lecture": "12-08",
+ "file": "switches.spec.ts",
+ "code_from": "course/lessons/12-08-skip-only-fixme-forbidonly/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-08/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, switches dot spec dot T S. Both phones on the sign-in screen. Three tests: one ordinary, one that only makes sense on Android, and one that isn't ready yet."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "say": "The ordinary one first. It checks the sign-in title. We'll come back to it at the end of the lecture."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "say": "The second test is about Android's Back button closing a drink. It asks for the platform fixture, and its first line is test dot skip: skip this test when the platform is iOS, because iPhones have no Back button."
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "platform === 'ios'",
+     "note": "the condition"
+    },
+    {
+     "line": 10,
+     "text": "'iPhones have no Back button'",
+     "note": "the reason, in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.skip(condition: boolean, description?: string)",
+    "text": "Inside a test: stop here and mark the test skipped when condition is true. The reason appears in the report."
+   },
+   "say": "Always give skip a reason. In three months, someone will open the report, see a skipped test, and wonder if it's broken. The reason answers that before they even ask. And skip for one platform when the feature really doesn't exist there. Not when the test is just hard to write on that platform."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 11,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-08/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-08/android-item.png"
+    }
+   ],
+   "say": "The rest of the test is section 8 material. Open the Latte with a deep link, check the name, press Back with go back, and expect the menu. On Android, there's no Open prompt to answer, which is why there's no extra block here."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 17,
+   "say": "And the third test uses test dot fixme. The menu remembers the last search. That's something we want, but the app doesn't do it yet."
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    18,
+    21
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "test.fixme",
+     "note": "known broken"
+    }
+   ],
+   "say": "So why write a test that doesn't run? Because fixme keeps it visible. It shows up in every report as skipped, with its name, so the missing feature or the known bug can't quietly disappear. This repo uses fixme exactly like that, for the geolocation tests on the Android emulator, with the reason written next to it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 21,
+   "say": "Let's run the file as it is."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 21,
+   "run": "pass",
+   "say": "N P X mobilewright test. The title test passes on both phones. The Back test runs on Android, the drink opens, Back, menu. On the iPhone it's skipped, with our reason. And the fixme test is skipped on both. Three passed, three skipped."
+  },
+  {
+   "id": "only",
+   "kind": "edit",
+   "edit": [
+    "test('shows the sign-in title'",
+    "test.only('shows the sign-in title'"
+   ],
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "test.only",
+     "note": "run ONLY this"
+    }
+   ],
+   "say": "Now the dangerous one. Say I'm debugging the title test, and I only want to run that. I add dot only."
+  },
+  {
+   "id": "run_only",
+   "kind": "run",
+   "showLines": 21,
+   "run": "only",
+   "say": "Run it again. Only the title test runs, on each phone. Everything else in the file is just gone, not even skipped. Handy at your desk. And now imagine committing it."
+  },
+  {
+   "id": "run_forbid",
+   "kind": "run",
+   "showLines": 21,
+   "run": "forbid",
+   "say": "This is what CI does about it. Same file, with dash dash forbid only. The run refuses to start. It says an item focused with dot only is not allowed, and names the test. Exit code one, CI goes red. This repo sets forbid only in the config whenever it runs in CI, so a stray only can never reach the main branch."
+  },
+  {
+   "id": "unonly",
+   "kind": "edit",
+   "edit": [
+    "test.only('shows the sign-in title'",
+    "test('shows the sign-in title'"
+   ],
+   "focus": [
+    3,
+    3
+   ],
+   "say": "So, I take the only back out, before I commit. Every time."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "skip, only, fixme",
+   "points": [
+    "skip(condition, reason): when a platform can't do it. Always a reason.",
+    "fixme: known broken. It stays visible in the report.",
+    "only: your laptop only. forbidOnly fails CI if one slips in."
+   ],
+   "say": "Three things. Skip takes a condition and a reason, and it's for when a platform really can't do something. Fixme is for known broken tests, and it keeps them visible in the report. And only is for your laptop. Forbid only makes CI fail if one slips into a commit."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.9  Steps: test.step",
+   "say": "Our tests so far have been short. Next up, test dot step, which makes a long test read like a story in the report. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-08-skip-only-fixme-forbidonly",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": "  - [ios] › the Back button closes a drink",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✓ [android] › the Back button closes a drink",
+    "tone": "ok"
+   },
+   {
+    "text": "  - [ios] › the menu remembers the last search",
+    "tone": "plain"
+   },
+   {
+    "text": "  - [android] › the menu remembers the last search",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  3 skipped"
+   },
+   {
+    "text": "  3 passed",
+    "tone": "ok"
+   }
+  ],
+  "only": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-08-skip-only-fixme-forbidonly",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ],
+  "forbid": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-08-skip-only-fixme-forbidonly --forbid-only",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Error: item focused with '.only' is not allowed due to the '--forbid-only' CLI flag: \"shows the sign-in title\"",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "$ echo $?",
+    "tone": "plain"
+   },
+   {
+    "text": "1",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "12-08/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-08/pass-android-t.mp4"
+   }
+  ],
+  "only": [
+   {
+    "label": "iPHONE",
+    "video": "12-08/only-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-08/only-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "only": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "test('shows the sign-in title'",
+    "test.only('shows the sign-in title'"
+   ],
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "forbid": {
+   "cmd": "npx mobilewright test {spec} --forbid-only; echo $?",
+   "edit": [
+    "test('shows the sign-in title'",
+    "test.only('shows the sign-in title'"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

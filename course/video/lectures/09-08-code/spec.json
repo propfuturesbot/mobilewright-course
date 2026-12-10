@@ -1,0 +1,346 @@
+{
+ "lecture": "09-08",
+ "file": "poll.spec.ts",
+ "code_from": "course/lessons/09-08-expect-poll/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-08/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: poll dot spec dot T S. One test, on the menu. We'll check two things no ready-made assertion can: that a search makes the menu shorter, and that the label and the list agree."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The test is called: a search narrows the menu and the label agrees with the list. Just the screen fixture."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "say": "Then the same sign-in as the rest of this section. Email, masked password, tap Sign in. That takes us to the menu, which loads for a moment."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "say": "Now the question, written as a function. We store the count line. Then a small function called items shown. It reads the count line's text, say forty items, and turns it into the number forty."
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "async () =>",
+     "note": "a question, not an answer"
+    },
+    {
+     "line": 12,
+     "text": "parseInt",
+     "note": "'40 items' becomes 40"
+    }
+   ],
+   "say": "And it has to be a function, not a value. A value is a photo, taken once. A function is the question itself, so it can be asked again and get a fresh answer each time. Parse int reads the number at the start of the text, and stops at the space. While the menu is loading, the text is Loading menu. There's no number at the start, so parse int gives back N a N, which means not a number."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-08/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-08/android-menu.png"
+    }
+   ],
+   "say": "We hand our function to expect dot poll, and say the answer should be greater than zero. Once that passes, we ask one more time, and keep the answer in everything."
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await expect.poll(itemsShown)",
+     "note": "asks until it's true"
+    }
+   ],
+   "method": {
+    "signature": "expect.poll(fn, messageOrOptions?): assertions",
+    "text": "Calls fn, checks the answer, and if it fails waits 0.1, 0.25, 0.5, then 1 s between tries. 5 s in total by default."
+   },
+   "say": "On the first few tries, the answer is N a N, and N a N isn't greater than zero. So expect dot poll waits, and asks again. A tenth of a second, then a quarter, then half a second, then a second between tries. When the menu loads, the answer becomes forty, and the check passes. Then reading is safe, because we waited first. And see the await in front of expect dot poll? Without it, the test would move on before the asking had even started."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-08/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-08/android-latte.png"
+    }
+   ],
+   "say": "Now the check no assertion has. We search for latte. Then we poll until the number of items is less than everything we had before. And the text in the middle is a message for the report."
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "'the search should narrow the menu'",
+     "note": "the step title in the report"
+    },
+    {
+     "line": 20,
+     "text": "toBeLessThan(everything)",
+     "note": "fewer than before"
+    }
+   ],
+   "say": "This is the check from the start. It doesn't care how many lattes there are, only that the list got shorter. So it survives the next menu change. And the message is worth writing. It becomes the step's title in the report, and if this fails, whoever reads it knows what was meant, instead of a bare expected less than."
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 21,
+   "say": "Next, we describe every row in the list, the same chain as in the counting lecture. And we search for mocha."
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 24,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-08/ios-mocha.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-08/android-mocha.png"
+    }
+   ],
+   "say": "And now our question returns two answers in one object. The number on the label, and the number of rows on the screen. We poll until it equals label two, rows two. And we give it ten seconds instead of five."
+  },
+  {
+   "id": "l32_method",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    24,
+    32
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "rows.count()",
+     "note": "doesn't wait on its own"
+    },
+    {
+     "line": 30,
+     "text": "timeout: 10_000",
+     "note": "for this one check"
+    }
+   ],
+   "method": {
+    "signature": "expect.poll(fn, { timeout?, intervals?, message? })",
+    "text": "The second argument is a message, or options: timeout in ms, intervals between tries, and message."
+   },
+   "say": "Why poll them together? Because the label and the list update separately. For a moment, one can be new and the other old. Polling both at once means we only pass when they agree, at the same moment. And rows dot count, on its own, doesn't wait. But inside expect dot poll it's asked again and again, so now it does. The longer timeout is here to show you the option. Use it on a step you know is slow, and only on that one."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 33,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 33,
+   "run": "pass",
+   "say": "The menu loads. The list shrinks to the lattes, then to the two mochas. Two passed. And in the report, the latte step shows our message as its title."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "{ label: 2, rows: 2 }",
+    "{ label: 2, rows: 3 }"
+   ],
+   "focus": [
+    32,
+    32
+   ],
+   "marks": [
+    {
+     "line": 32,
+     "text": "rows: 3",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now let's break it. I'll change the rows we expect from two to three, and run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red, after ten seconds this time, because of our timeout. And the report shows the last answer it got. Label two, rows two. So you can see exactly which half of the question was wrong."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "expect.poll",
+   "points": [
+    "expect.poll makes a plain value check wait. Give it a function.",
+    "Put await in front of it.",
+    "Use it when no screen assertion fits.",
+    "Add a message so the report says what you meant."
+   ],
+   "say": "So. Expect dot poll makes a plain value check wait. Give it a function, never a value. Put await in front of it. Use it when no screen assertion fits, like fewer than, or two values together. And add a message, so the report says what you meant."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.9  Soft assertions",
+   "say": "Next is the last lecture of this section: soft assertions, for when you want to see every failure in one run, not just the first. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (7.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (13.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (17.4s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (17.6s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (23.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Timeout 10000ms exceeded while waiting on the predicate",
+    "tone": "bad"
+   },
+   {
+    "text": "  Timeout 10000ms exceeded while waiting on the predicate",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-08/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-08/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "09-08/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-08/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "{ label: 2, rows: 2 }",
+    "{ label: 2, rows: 3 }"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

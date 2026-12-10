@@ -1,0 +1,239 @@
+{
+ "lecture": "12-07",
+ "file": "tags.spec.ts",
+ "code_from": "course/lessons/12-07-tags-and-grep/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file called tags dot spec dot T S, with three sign-in tests you've seen before. The tests are not the point today. The stickers on them are."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 0,
+   "say": "The first test: a customer signs in and sees the menu. And notice the line between the name and the function. An object, with tag, at smoke."
+  },
+  {
+   "id": "l12_method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    3,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "{ tag: '@smoke' }",
+     "note": "the sticker"
+    }
+   ],
+   "method": {
+    "signature": "test(title, details: { tag?: string | string[] }, body)",
+    "text": "Tags start with @. They show in the report and can be picked with --grep."
+   },
+   "say": "That's all a tag is. An optional second argument to test, with a tag that starts with an at sign. Why is this one smoke? Because if a customer can't sign in, nothing else matters. A smoke test is the cheapest proof that the app is basically alive."
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 13,
+   "say": "The second test, a wrong password shows an error, gets at regression. It matters, but it can wait for the nightly run."
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 25,
+   "say": "And the third, a locked account cannot sign in. This one has two tags, in square brackets: at regression, and at auth."
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "['@regression', '@auth']",
+     "note": "one test, many tags"
+    }
+   ],
+   "say": "A test can wear as many stickers as you like. One for when it runs, smoke or regression, and one for what area it covers, like auth. Then you can run all the auth tests after someone touches the login code."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 36,
+   "say": "Now let's pull tests out by their stickers."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 36,
+   "run": "smoke",
+   "say": "N P X mobilewright test, dash dash grep, at smoke. Only the sign-in test runs, once on each phone. Two results. This is exactly what this repo's npm run test colon smoke does on every pull request."
+  },
+  {
+   "id": "run_invert",
+   "kind": "run",
+   "showLines": 36,
+   "run": "invert",
+   "say": "And the opposite. Dash dash grep invert, at smoke. Everything except the smoke test: the wrong password and the locked account, on both phones. Four results."
+  },
+  {
+   "id": "grep_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    26,
+    27
+   ],
+   "say": "One thing to know. Grep is a search, and it searches the test's name as well as its tags. So if you ever name a test with the word smoke in it, grep at smoke can pick it up too. The at sign keeps that from happening by accident, which is why tags always start with one. And you can combine it with the project flag: grep at auth, project android, runs just the auth tests, on just Android."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Tags and --grep",
+   "points": [
+    "A tag is { tag: '@name' } after the test's title.",
+    "--grep @smoke runs a group. --grep-invert @smoke runs the rest.",
+    "Tag when a test runs (@smoke) and what it covers (@auth)."
+   ],
+   "say": "So. A tag is an object with tag, right after the test's title, and it starts with an at sign. Dash dash grep runs one group, and dash dash grep invert runs everything else. And it's useful to tag both when a test should run, like smoke, and what it covers, like auth."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.8  skip, only, fixme and forbidOnly",
+   "say": "Tags choose tests from the command line. Next up, the switches you write inside the file: skip, only, fixme, and the one flag that keeps a stray only out of your main branch. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "smoke": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-07-tags-and-grep --grep @smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a customer signs in and sees the menu @smoke",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a customer signs in and sees the menu @smoke",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ],
+  "invert": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-07-tags-and-grep --grep-invert @smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 4 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a wrong password shows an error @regression",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a wrong password shows an error @regression",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › a locked account cannot sign in @regression @auth",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a locked account cannot sign in @regression @auth",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "smoke": [
+   {
+    "label": "iPHONE",
+    "video": "12-07/smoke-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-07/smoke-android-t.mp4"
+   }
+  ],
+  "invert": [
+   {
+    "label": "iPHONE",
+    "video": "12-07/invert-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-07/invert-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "smoke": {
+   "cmd": "npx mobilewright test {spec} --grep @smoke",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "invert": {
+   "cmd": "npx mobilewright test {spec} --grep-invert @smoke",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

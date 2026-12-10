@@ -1,0 +1,22 @@
+# 29.1 What to run, and when
+
+motioncraft_preset: dashboard-loop
+guaranteed_scenes: [board_narrative_scene, board_metaphor, diagram_moves, board_comparison]
+
+1 (intro: the title card, then a whiteboard of a developer pushing a branch at 5:55 pm and leaving; next morning, the app is broken on main): "Welcome to section 29. Up to now, every test in this course ran because somebody typed a command. Me, you, or an agent. Here's the problem with that. People forget. Someone pushes a change at five to six, goes home, and the next morning sign-in is broken for everyone, and nobody ran anything."
+
+2 (whiteboard story: three moments on a timeline, 'opens a pull request', 'merges to main', 'the middle of the night', each with a question mark over a robot): "So in this section, a machine runs the tests for us, every time, without anyone remembering. That machine is GitHub Actions. But before we write a single line of it, there's a more important question. What do we run, and when? Because 'run everything, always' sounds safe, and it isn't."
+
+3 (whiteboard metaphor: a factory line; a small inspector with a magnifying glass at every station, and a big inspection bay at the end with the label 'before anything ships'): "Think of a factory line. At every station there's a quick check, a few seconds, so a bad part never travels far. And at the end, before anything leaves the building, there's a full inspection that takes much longer. You need both. Quick checks alone miss things. A full inspection at every station, and the line never moves."
+
+4 (diagram that builds: three lanes. Lane 1 'every pull request': rules, then '@smoke on Android' and '@smoke on iPhone' side by side, a stopwatch. Lane 2 'merge to main': the same jobs again. Lane 3 'every night, 02:00 UTC': 'all tests, Android split over 3 machines', 'all tests, iPhone', 'one merged report'): "Here's how that maps onto this repo. On every pull request: first the rules job, with no phone at all. Then the smoke tests, on an Android emulator and an iPhone simulator, side by side. When it merges to main, the same checks run once more, on the code that's really there now. And every night, at two in the morning, U T C, the whole suite, on both platforms, with the Android half split over three machines, and one report at the end."
+
+5 (board comparison: left 'pull request' with a stopwatch and the word 'fast', the tag '@smoke', 'about ten tests'; right 'nightly' with a moon and the word 'complete', the tags '@smoke + @regression', 'every test'): "So why not run everything on every pull request? Time, and money. A pull request is someone waiting. If the checks take an hour, people stop waiting, they merge anyway, or they open five pull requests at once. Smoke tests answer one question fast: is the app broken for everyone? The nightly run answers the slow question: is anything broken, anywhere?"
+
+6 (info cards: 'Linux runner: Android emulator, cheapest', 'macOS runner: iPhone simulator, about ten times the price', 'no runner phone at all: cloud devices'): "And where it runs matters too. An Android emulator runs on a Linux machine, the cheapest kind GitHub has. An iPhone simulator only runs on macOS. That's Apple's rule. And a macOS minute costs about ten times a Linux minute. So the iPhone half is exactly where you want to be careful about how many tests you send."
+
+7 (whiteboard: five workflow files on a shelf, pr.yml, nightly.yml, cloud.yml, ai-triage.yml, course-canary.yml; the first two highlighted): "This repo already has five workflow files. In this section we read the two that matter most: pr dot Y M L, for pull requests, and nightly dot Y M L, for the night. Cloud dot Y M L gets its own lecture in section 30, and AI triage in section 32. One honest note before we start. This repo hasn't run on GitHub yet when I'm writing this, so I'll show you real runs once it has, and I'll tell you what's been proven and what hasn't."
+
+8 (sticky notes, a Remember board with three notes): "So, to remember from this one. Smoke tests on every pull request, everything every night. Android runs on cheap Linux machines, the iPhone needs a Mac. And a check is only useful if people are willing to wait for it."
+
+9 (whiteboard: an arrow from the factory line into a code editor with an empty file called pr.yml): "In the next lecture, we write the first piece: what a workflow file looks like, and the small shared setup step that every job in this repo starts with."

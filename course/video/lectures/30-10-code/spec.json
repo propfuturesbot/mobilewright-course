@@ -1,0 +1,140 @@
+{
+ "lecture": "30-10",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/30-10-testing-an-app-that-talks-to-your-laptop-tunnels/tunnels.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      targets.ts",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "This one's different from the rest of the section. We're looking at code that's not in this repo's config, because Brew Stop doesn't need it. It's the setting you'd add for your own app, taken from the TestingBot and Sauce Labs driver docs."
+  },
+  {
+   "id": "t_note",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "So the first two lines say exactly that, so nobody copies this into our config by mistake."
+  },
+  {
+   "id": "t_tb",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 2,
+   "say": "TestingBot first. Its driver takes one more option: tunnel true."
+  },
+  {
+   "id": "why_tb",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    5,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "tunnel: true",
+     "note": "opened before the first phone"
+    },
+    {
+     "line": 5,
+     "text": "testingbot-tunnel-launcher",
+     "note": "plus Java"
+    }
+   ],
+   "say": "With tunnel true, the driver opens a TestingBot tunnel before the first phone is booked, and closes it after the run. Every request from the cloud phone can then reach your machine. It needs two things on the machine running the tests: Java, and an extra package, testing bot tunnel launcher. It's an optional part of TestingBot's driver, so it isn't installed in this repo."
+  },
+  {
+   "id": "t_tbid",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 9,
+   "say": "Or, if your team already runs a tunnel, for example on a CI machine, you give its name instead, with tunnel identifier."
+  },
+  {
+   "id": "t_sauce",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 15,
+   "say": "And Sauce Labs. The same idea, called Sauce Connect: sauce connect true starts the tunnel for the run."
+  },
+  {
+   "id": "why_sauce",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    18,
+    23
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "sauceConnect: true",
+     "note": "starts Sauce Connect"
+    },
+    {
+     "line": 22,
+     "text": "tunnelDomains",
+     "note": "only these hosts"
+    }
+   ],
+   "say": "And there's an option to send only some hosts through the tunnel, with tunnel domains. That's handy when the app talks to your internal server and to the public internet. Only the internal traffic takes the tube. One more thing from Sauce's docs: your organization has to allow Sauce Connect on their public devices."
+  },
+  {
+   "id": "t_localhost",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 24,
+   "say": "And last, the trap almost everyone falls into the first time."
+  },
+  {
+   "id": "why_localhost",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    26,
+    28
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "localtest.me",
+     "note": "not localhost"
+    }
+   ],
+   "say": "On the phone, localhost means the phone itself, not your laptop. And Sauce's devices won't send localhost or one two seven dot zero dot zero dot one through the tunnel at all. So point your test build at another name for your server. Sauce's docs suggest local test dot me, with proxy localhost set to allow. Check your provider's tunnel docs for the exact name to use."
+  },
+  {
+   "id": "brew_stop",
+   "kind": "explain",
+   "showLines": 28,
+   "say": "So why don't we need any of this? Because every screen in Brew Stop, even the help page, is built into the app. Nothing is fetched from a server. When your app does talk to one, this is the page to come back to."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Tunnels",
+   "points": [
+    "A cloud phone can't reach your laptop or your company network.",
+    "A tunnel carries its requests to your side.",
+    "TestingBot: tunnel: true. Sauce Labs: sauceConnect: true.",
+    "Don't use localhost in the app's server address."
+   ],
+   "say": "So, tunnels. A cloud phone can't reach your laptop, or your company's network. A tunnel carries its requests through to your side. On TestingBot it's tunnel true, and on Sauce Labs it's sauce connect true. And don't use localhost as the server address in the app, because on the phone, localhost is the phone."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.11  Choosing a provider",
+   "say": "We've now seen every provider. In the last lecture of this section, we put it all together, and work out how to choose one. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "c1_type",
+  "kind": "type",
+  "text": "Let's write it. A new file in the tests folder. First line: we import test and expect from at mobilewright slash test.",
+  "spoken": "Let's write it. A new file in the tests folder. First line: we import test and expect from at mobilewright slash test."
+ },
+ {
+  "id": "c1_why",
+  "kind": "explain",
+  "text": "This package is the test runner. It connects to the phone, opens the app before every test, and writes the report. Import from plain mobilewright instead, and you would do all of that by hand.",
+  "spoken": "This package is the test runner. It connects to the phone, opens the app before every test, and writes the report. Import from plain mobilewright instead, and you would do all of that by hand."
+ },
+ {
+  "id": "c2_type",
+  "kind": "type",
+  "text": "Now the test itself. We call test, give it a name in plain words, signs in and sees the menu, and a function that asks for screen.",
+  "spoken": "Now the test itself. We call test, give it a name in plain words, signs in and sees the menu, and a function that asks for screen."
+ },
+ {
+  "id": "c2_method",
+  "kind": "method",
+  "text": "Screen is a fixture. The runner prepares it before your first line runs, so the phone is connected and Brew Stop is already open. We just asked for it by name.",
+  "spoken": "Screen is a fixture. The runner prepares it before your first line runs, so the phone is connected and Brew Stop is already open. We just asked for it by name."
+ },
+ {
+  "id": "c3_type",
+  "kind": "type",
+  "text": "Step one and two. We find the email field by its test I D and fill it. Then the password field, with mask true.",
+  "spoken": "Step one and two. We find the email field by its test I D and fill it. Then the password field, with mask true."
+ },
+ {
+  "id": "c3_method",
+  "kind": "method",
+  "text": "Fill clears the field, then types. Mask true hides the text in the report, so a password never ends up somewhere the whole team can read it.",
+  "spoken": "Fill clears the field, then types. Mask true hides the text in the report, so a password never ends up somewhere the whole team can read it."
+ },
+ {
+  "id": "c3_why",
+  "kind": "explain",
+  "text": "And notice await at the start of each line. Each step finishes before the next one starts.",
+  "spoken": "And notice await at the start of each line. Each step finishes before the next one starts."
+ },
+ {
+  "id": "c4_type",
+  "kind": "type",
+  "text": "Step three. Find the Sign in button and tap it.",
+  "spoken": "Step three. Find the Sign in button and tap it."
+ },
+ {
+  "id": "c4_method",
+  "kind": "method",
+  "text": "Tap waits by itself until the button is visible, switched on and still. That is why there is no sleep anywhere in this file.",
+  "spoken": "Tap waits by itself until the button is visible, switched on and still. That is why there is no sleep anywhere in this file."
+ },
+ {
+  "id": "c5_type",
+  "kind": "type",
+  "text": "And the taste at the end. We expect the menu title to have the text: Hi Demo, what would you like?",
+  "spoken": "And the taste at the end. We expect the menu title to have the text: Hi Demo, what would you like?"
+ },
+ {
+  "id": "c5_method",
+  "kind": "method",
+  "text": "To have text keeps checking for up to five seconds. Sign in takes about a second, and we never had to know that.",
+  "spoken": "To have text keeps checking for up to five seconds. Sign in takes about a second, and we never had to know that."
+ },
+ {
+  "id": "run1",
+  "kind": "run",
+  "text": "Now run it. N P X mobilewright test. On the left, the iPhone. On the right, the Android phone. Same file, same four lines. Two results, both green. One test, checked on two phones.",
+  "spoken": "Now run it. N P X mobilewright test. On the left, the iPhone. On the right, the Android phone. Same file, same four lines. Two results, both green. One test, checked on two phones."
+ },
+ {
+  "id": "run2",
+  "kind": "run",
+  "text": "Now let's break it on purpose. I change the expected name to Tejasvi, and run again. Red. Expected Hi Tejasvi, received Hi Demo. That's a test doing its job. Always watch a new test fail once, so you know it can.",
+  "spoken": "Now let's break it on purpose. I change the expected name to Tejasvi, and run again. Red. Expected Hi Tejasvi, received Hi Demo. That's a test doing its job. Always watch a new test fail once, so you know it can."
+ }
+]

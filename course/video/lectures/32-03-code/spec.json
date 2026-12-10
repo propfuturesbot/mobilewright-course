@@ -1,0 +1,272 @@
+{
+ "lecture": "32-03",
+ "file": "SKILL.md",
+ "language": "markdown",
+ "code_from": "course/lessons/32-03-the-triage-failure-skill/SKILL.md.txt",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "This is the skill, triage failure. The real file lives in dot claude slash skills, and its lines are too wide for this screen. So this is the same text, re-wrapped, with its table turned into a list. Nothing else is changed.",
+   "showLines": 0
+  },
+  {
+   "id": "t_front",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "say": "The top is the front matter. A name, and a description. And the description matters more than it looks: it's how Claude Code decides when to use the skill. Here it says: use it when a test run failed, locally or in CI."
+  },
+  {
+   "id": "t_rule",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 8,
+   "say": "Then the first rule, before any step. You read and explain. You do not change code unless the user asks afterwards."
+  },
+  {
+   "id": "why_rule",
+   "kind": "explain",
+   "say": "That's the triage nurse from lecture 32.1, in one sentence. In CI we'll back it up with the tools we allow. But the skill says it first.",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "You do not change code",
+     "note": "triage, not surgery"
+    }
+   ]
+  },
+  {
+   "id": "t_collect",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 13,
+   "say": "Step one: collect the evidence. And you'll recognise every item from the last lecture. The JUnit file. The screenshot and the view tree. The test's source, and the screen objects it calls. And in CI, the pull request's diff."
+  },
+  {
+   "id": "why_text",
+   "kind": "explain",
+   "say": "One instruction here is about cost. Read the view tree as text first, and open the screenshot only if the tree doesn't explain it. A picture costs an agent far more than text. It's the same rule as in our CLAUDE dot M D: read the screen as text, screenshots only when the layout matters.",
+   "showLines": 26,
+   "focus": [
+    20,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "Read the view tree as text first",
+     "note": "cheaper than a picture"
+    }
+   ]
+  },
+  {
+   "id": "t_classify",
+   "kind": "type",
+   "showLines": 43,
+   "typeFrom": 26,
+   "say": "Step two: classify. Four boxes: app bug, test bug, flaky, and environment. And each box comes with the signs to look for."
+  },
+  {
+   "id": "why_signs",
+   "kind": "explain",
+   "say": "Look at the first sign of a test bug. A test ID in the code that isn't in the view tree. That's exactly the failure we made in the last lecture. And the sentence at the end matters on a bad day. If several tests fail the same way at the same step, that's one problem, so say it once. Otherwise one broken sign-in gives you thirty diagnoses.",
+   "showLines": 43,
+   "focus": [
+    33,
+    43
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "a test ID in the code is not in the view tree",
+     "note": "our failure"
+    },
+    {
+     "line": 43,
+     "text": "one problem",
+     "note": "say it once"
+    }
+   ]
+  },
+  {
+   "id": "t_write",
+   "kind": "type",
+   "showLines": 58,
+   "typeFrom": 43,
+   "say": "Step three: write it up. For each problem, the same four lines. What failed. Expected and actual, quoting the report. The class, with a confidence of high, medium or low, and the evidence that decided it. And the next step: who should act, and the smallest fix."
+  },
+  {
+   "id": "t_end",
+   "kind": "type",
+   "showLines": 64,
+   "typeFrom": 58,
+   "say": "And the closing rules. Start with one summary line. Keep it short enough for a pull request comment. Say what you couldn't determine. And never suggest a longer timeout or a retry as the fix, unless the evidence points to the environment."
+  },
+  {
+   "id": "why_never",
+   "kind": "explain",
+   "say": "I love that last rule. Raise the timeout and add a retry is the easiest advice in the world, and it's almost always wrong. It makes the red go away, and leaves the cause where it was. So the skill rules it out unless the evidence says otherwise.",
+   "showLines": 64,
+   "focus": [
+    63,
+    64
+   ],
+   "marks": [
+    {
+     "line": 63,
+     "text": "Never suggest raising a timeout",
+     "note": "the lazy fix"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "say": "That's the checklist. Now let's give it a real failure, on my machine. No GitHub involved at all.",
+   "showLines": 64,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "32-03/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Same break as last time: item size short, on Android. Red. The reports are on disk. And now, instead of reading them myself, I hand them to the agent.",
+   "showLines": 64
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "say": "Here's my prompt. Follow the triage failure skill. The run that just failed is in test results and in the HTML report. There's no pull request, so there's no diff. Write the diagnosis to a file in this lesson's folder. Don't change anything else, and don't run anything. And the tools I allow are Read, Grep and Glob, to look around, and Write, to save its answer.",
+   "showLines": 64
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "say": "And here's what it did, as it happened. It reads the skill first. Then the JUnit file, and the error context with the test's source. It looks in the report folder for the view tree, and searches it for the size buttons. Then it writes its diagnosis. And at the bottom: how many turns it took, how long, and what the session cost. Keep that number in mind. We'll come back to it in lecture 32.6.",
+   "showLines": 64
+  },
+  {
+   "id": "bridge2",
+   "kind": "explain",
+   "say": "It's written a file. Let's open it, and read it the way we'd read a colleague's.",
+   "showLines": 64
+  }
+ ],
+ "terminal": {
+  "fail": [
+   {
+    "text": "$ npx mobilewright test cart.spec.ts --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › cart.spec.ts › adds a small Espresso to the cart (8.2s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Error: getByTestId('item-size-short'): no matching element",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow the skill in .claude/skills/triage-failure/"
+   },
+   {
+    "text": "  SKILL.md. A run just failed on the Android emulator."
+   },
+   {
+    "text": "  Reports: test-results/ and mobilewright-report/."
+   },
+   {
+    "text": "  No pull request, no diff. Write diagnosis.md here."
+   },
+   {
+    "text": "  Change nothing else. Run nothing."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read SKILL.md",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read test-results/junit.xml"
+   },
+   {
+    "text": "● Glob test-results/**/error-context.md"
+   },
+   {
+    "text": "● Read error-context.md"
+   },
+   {
+    "text": "● Grep item-size mobilewright-report/data"
+   },
+   {
+    "text": "● Write diagnosis.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  8 turns · 41 s · $0.21",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "fail": {
+   "cmd": "sed 's/item-size-small/item-size-short/' course/lessons/01-02-an-ai-agent-writes-the-next-test/cart.spec.ts > course/lessons/32-03-the-triage-failure-skill/cart.spec.ts && npx mobilewright test course/lessons/32-03-the-triage-failure-skill/cart.spec.ts --project=android",
+   "platforms": [
+    "android"
+   ],
+   "expect": "fail",
+   "show": "npx mobilewright test cart.spec.ts --project=android"
+  },
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Nothing to record. record.py writes terminal['agent-prompt'] from the agent prompt only if that key is missing: see notes.md.",
+   "platforms": []
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Follow the skill in .claude/skills/triage-failure/SKILL.md. A Mobilewright test run on this machine just failed on the Android emulator. Its reports are on disk: test-results/ (junit.xml, and one folder per failed test with error-context.md) and mobilewright-report/ (the HTML report; the screenshot and the view-tree-on-failure attachment are in its data folder). The failed test file is course/lessons/32-03-the-triage-failure-skill/cart.spec.ts. There is no pull request and no diff. Write your diagnosis to course/lessons/32-03-the-triage-failure-skill/diagnosis.md in the shape the skill describes, every line 68 characters or fewer. Do not change any other file, and do not run any tests or commands.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/32-03-the-triage-failure-skill/diagnosis.md"
+  },
+  "cleanup": {
+   "cmd": "rm -f course/lessons/32-03-the-triage-failure-skill/cart.spec.ts",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

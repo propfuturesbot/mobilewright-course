@@ -1,0 +1,31 @@
+jobs:
+  android-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      MW_BLOB: '1' # write a "blob" report that can be merged later
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      # (the KVM step from 29.4)
+      - name: Run shard ${{ matrix.shard }} of 3
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_8
+          disable-animations: true
+          script: >-
+            npx mobilewright test tests --project=android
+            --shard=${{ matrix.shard }}/3
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-android-${{ matrix.shard }}
+          path: blob-report/
+          retention-days: 3

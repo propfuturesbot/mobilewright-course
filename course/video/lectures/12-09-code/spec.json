@@ -1,0 +1,329 @@
+{
+ "lecture": "12-09",
+ "file": "cart-steps.spec.ts",
+ "code_from": "course/lessons/12-09-steps-test-step/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-09/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-09/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, cart steps dot spec dot T S. Both phones on the sign-in screen. One test, about the cart, written as four named steps."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "The test: a second espresso updates the total. It's tagged smoke, from two lectures ago, and it asks for device and screen."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 5,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-09/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-09/android-cart.png"
+    }
+   ],
+   "say": "The first step. Await test dot step, with a name, open a cart with two items, and a function holding what that step does. Inside, the deep link that puts an espresso and a croissant in the cart, and our usual tap on the iPhone's Open button."
+  },
+  {
+   "id": "l12_method",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    6,
+    13
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "test.step('open a cart with two items'",
+     "note": "a heading in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.step<T>(title: string, body: () => Promise<T>): Promise<T>",
+    "text": "Runs body as one named step. The report nests every action inside it, and shows which step failed."
+   },
+   "say": "Test dot step does two things. It runs the function you give it, right there, nothing clever. And it puts a heading in the report, with every action inside it folded underneath. Write the name like a sentence a product person would understand. Open a cart with two items. Not, step one."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 14,
+   "say": "Second step, check the starting total. An espresso is three dollars and a croissant is two, so we expect five dollars."
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-09/ios-two.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-09/android-two.png"
+    }
+   ],
+   "say": "Third step, add a second espresso. We tap the plus button on the small espresso line, and check its quantity is now two."
+  },
+  {
+   "id": "l23_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    21,
+    23
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "cart-plus-1-small",
+     "note": "item 1, size small"
+    }
+   ],
+   "say": "Notice the test ID. Cart plus one small. A cart line is one drink in one size, so the app puts both into the ID: item one, which is espresso, in small. That's why the same drink in two sizes can have two separate lines."
+  },
+  {
+   "id": "l29_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 25,
+   "say": "And the last step, check the new total: two espressos and a croissant make eight dollars."
+  },
+  {
+   "id": "l29_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    6,
+    29
+   ],
+   "say": "Now read just the step names, top to bottom. Open a cart with two items. Check the starting total. Add a second espresso. Check the new total. That's the test, in four sentences, and that's exactly what the report will show."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 30,
+   "run": "pass",
+   "say": "N P X mobilewright test. The cart opens with two items, five dollars. The plus button, quantity two, eight dollars. Two passed, one on each phone."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "'$8.00'",
+    "'$9.00'"
+   ],
+   "focus": [
+    28,
+    28
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "$9.00",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now let's see what steps do for a failure. I'll change the final total to nine dollars, which is wrong, and run it again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red on both phones. Expected nine dollars, received eight. Now, the terminal tells us what, but let's see where."
+  },
+  {
+   "id": "run_report",
+   "kind": "run",
+   "run": "report",
+   "say": "I open the report with N P X mobilewright show report, and click the failed test. Look at it. Three steps with green ticks, and one red: check the new total. I didn't have to read a single locator to know the cart opened fine, the plus button worked, and only the total was off."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "'$9.00'",
+    "'$8.00'"
+   ],
+   "focus": [
+    28,
+    28
+   ],
+   "say": "Back to eight dollars."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "test.step",
+   "points": [
+    "test.step(name, fn) runs fn and adds a heading to the report.",
+    "Name steps like sentences a non-tester understands.",
+    "A failure shows which step broke, before any locator."
+   ],
+   "say": "So. Test dot step runs a function and adds a heading to the report. Name each step like a sentence anyone on the team understands. And when a test fails, the report shows which step broke, before you read any code."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.10  The command line, end to end",
+   "say": "We've collected a lot of flags across this section. Next up, the last lecture of the section: every flag you'll actually use, in one place, and the exit codes CI depends on. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-09-steps-test-step",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a second espresso updates the total @smoke",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a second espresso updates the total @smoke",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-09-steps-test-step",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › a second espresso updates the total @smoke",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › a second espresso updates the total @smoke",
+    "tone": "bad"
+   },
+   {
+    "text": "    check the new total",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"$9.00\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"$8.00\"",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ],
+  "report": [
+   {
+    "text": "$ npx mobilewright show-report",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit."
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "12-09/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-09/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "12-09/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-09/fail-android-t.mp4"
+   }
+  ],
+  "report": [
+   {
+    "label": "REPORT",
+    "src": "12-09/report-steps.png"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "'$8.00'",
+    "'$9.00'"
+   ],
+   "expect": "fail",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "what": "After the fail run: npx mobilewright show-report, open the failed test (either platform), expand its steps so all four are visible with 'check the new total' red. Screenshot to 12-09/report-steps.png."
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "lecture": "24-07",
+ "file": "CartScreen.tsx",
+ "code_from": "course/lessons/24-07-reading-the-apps-source-for-scenarios/CartScreen.tsx.txt",
+ "tree": [
+  "▾ demo-app",
+  "  ▾ src",
+  "    ▾ screens",
+  "        CartScreen.tsx",
+  "        MenuScreen.tsx",
+  "    data.ts",
+  "  App.tsx"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Here's the prompt. Read the ordering code in the app: App dot T S X, and the cart screen. List the rules about the cart and ordering that a customer can't see on the screen. Compare them with our ordering catalog, and write each missing one as a new scenario, from O R D zero fourteen up, with a line saying where in the source it came from. Flag anything that looks like a bug. And don't touch docs slash scenarios."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "No phone this time. Just reading. It opens the two source files and the catalog, compares them, and writes its findings. And reading is cheap: a few files of plain text, no screens, no screenshots."
+  },
+  {
+   "id": "code",
+   "kind": "explain",
+   "showLines": 45,
+   "say": "Before we read what it wrote, let me show you the code it read, so you can judge it for yourself. This is part of Brew Stop's cart screen, in React Native. You don't need to know React to follow it."
+  },
+  {
+   "id": "order",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    13,
+    23
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "'Place order?'",
+     "note": "the dialog's title"
+    },
+    {
+     "line": 19,
+     "text": "setOrderNumber(1042);",
+     "note": "every order?"
+    }
+   ],
+   "say": "Here's the confirmation when you place an order: Place order, question mark, with your total. And look at what happens when you tap Place order. Set order number: one zero four two. A fixed number. So every order, for every customer, is order one zero four two. You'd never notice that from a single order on the screen. You'd need two orders in a row, and a reason to compare them."
+  },
+  {
+   "id": "clear",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    25,
+    29
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "'Clear cart?'",
+     "note": "already ORD-007"
+    }
+   ],
+   "say": "Here's the clear cart confirmation: titled Clear cart, with Keep items and Clear. That one's already in our catalog, as O R D zero zero seven and zero zero eight."
+  },
+  {
+   "id": "screen",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    31,
+    45
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "testID=\"order-title\">Order placed",
+     "note": "nothing checks this"
+    }
+   ],
+   "say": "And here's the screen after an order: a heading that says Order placed, the order number, and a Done button, each with a test ID. Our catalog checks that an order number appears. Nothing checks that heading."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Read the ordering code in demo-app/App.tsx and demo-"
+   },
+   {
+    "text": "  app/src/screens/CartScreen.tsx. List the rules about the"
+   },
+   {
+    "text": "  cart and ordering that a customer cannot see on the"
+   },
+   {
+    "text": "  screen, and compare them with"
+   },
+   {
+    "text": "  docs/scenarios/ordering.md. Write each missing one as a"
+   },
+   {
+    "text": "  new scenario, ORD-014 and up, in the catalog's format"
+   },
+   {
+    "text": "  …"
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read demo-app/src/screens/CartScreen.tsx"
+   },
+   {
+    "text": "● Read demo-app/App.tsx"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Write ordering-from-source.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Read the ordering code in demo-app/App.tsx and demo-app/src/screens/CartScreen.tsx. List the rules about the cart and ordering that a customer cannot see on the screen, and compare them with docs/scenarios/ordering.md. Write each missing one as a new scenario, ORD-014 and up, in the catalog's format plus a Source line, to course/lessons/24-07-reading-the-apps-source-for-scenarios/ordering-from-source.md. Flag anything that looks like a bug. Don't change docs/scenarios/.",
+   "platforms": [],
+   "expect": "pass",
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Grep",
+    "Glob"
+   ],
+   "writes": "course/lessons/24-07-reading-the-apps-source-for-scenarios/ordering-from-source.md"
+  }
+ }
+}

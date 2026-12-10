@@ -1,0 +1,356 @@
+{
+ "title": "06-05",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "06-05-code/audio/open-af725d6c3901.wav",
+   "duration": 8.498
+  },
+  {
+   "id": "t_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "audio": "06-05-code/audio/t_type-8b178a0792a1.wav",
+   "duration": 18.745
+  },
+  {
+   "id": "t_check",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "audio": "06-05-code/audio/t_check-83a1847c7409.wav",
+   "duration": 6.091
+  },
+  {
+   "id": "why_pass_first",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Wrong email or password'",
+     "note": "what the app says"
+    }
+   ],
+   "audio": "06-05-code/audio/why_pass_first-b541b0539dab.wav",
+   "duration": 12.771
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "06-05-code/audio/run_pass-927dd0025865.wav",
+   "duration": 10.403,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › shows an error for a wrong password (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › shows an error for a wrong password (7.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (11.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-05/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-05/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Wrong password'",
+     "note": "written from memory"
+    }
+   ],
+   "audio": "06-05-code/audio/break-fd97f982a0cb.wav",
+   "duration": 19.923,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong password');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "06-05-code/audio/run_fail-fa1c225e332b.wav",
+   "duration": 5.619,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › test.spec.ts:3:1 › shows an error for a wrong password (8.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › test.spec.ts:3:1 › shows an error for a wrong password (11.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Wrong password\", but got \"Wrong email or password\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Wrong password\", but got \"Wrong email or password\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-05/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-05/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "read_label",
+   "kind": "explain",
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'shows an error for a wrong password'",
+     "note": "the parcel label"
+    }
+   ],
+   "audio": "06-05-code/audio/read_label-0e2014ec9b7f.wav",
+   "duration": 10.82
+  },
+  {
+   "id": "read_values",
+   "kind": "method",
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "toHaveText",
+     "note": "retried, then gave up"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp)",
+    "text": "Retries until the text matches or the timeout ends, then reports the last text it saw."
+   },
+   "audio": "06-05-code/audio/read_values-f10b56d082a9.wav",
+   "duration": 27.91
+  },
+  {
+   "id": "read_line",
+   "kind": "explain",
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": ".toHaveText('Wrong password')",
+     "note": "where it got stuck"
+    }
+   ],
+   "audio": "06-05-code/audio/read_line-3669175f51df.wav",
+   "duration": 17.229
+  },
+  {
+   "id": "read_shot",
+   "kind": "explain",
+   "focus": [
+    8,
+    9
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "06-05/ios-failure-shot.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "06-05/android-failure-shot.png"
+    }
+   ],
+   "audio": "06-05-code/audio/read_shot-1ca7cf93f17f.wav",
+   "duration": 28.839
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "audio": "06-05-code/audio/fix-35e235adc54c.wav",
+   "duration": 8.824,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});"
+  },
+  {
+   "id": "break2",
+   "kind": "edit",
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "'login-eror'",
+     "note": "typo: one r"
+    }
+   ],
+   "audio": "06-05-code/audio/break2-cbb1dcec5d91.wav",
+   "duration": 7.105,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-eror'))\n    .toHaveText('Wrong email or password');\n});"
+  },
+  {
+   "id": "run_missing",
+   "kind": "run",
+   "audio": "06-05-code/audio/run_missing-401aa3b72a80.wav",
+   "duration": 21.409,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › test.spec.ts:3:1 › shows an error for a wrong password (7.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › test.spec.ts:3:1 › shows an error for a wrong password (12.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Wrong email or password\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Wrong email or password\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-05/missing-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-05/missing-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "fix2",
+   "kind": "edit",
+   "focus": [
+    8,
+    8
+   ],
+   "audio": "06-05-code/audio/fix2-cea743215bec.wav",
+   "duration": 8.824,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a failure",
+   "points": [
+    "Read in order: test and phone, expected and received, the line, the screenshot.",
+    "\"Received\" text: the element is there, its text is wrong.",
+    "\"No matching element\": it was never found.",
+    "Watch every new test fail once."
+   ],
+   "audio": "06-05-code/audio/remember-7adafb021383.wav",
+   "duration": 17.508
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.6  The HTML report",
+   "audio": "06-05-code/audio/outro-ae6a031e5d88.wav",
+   "duration": 11.378
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-05-reading-a-failure",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,21 @@
+// The reporters part of mobilewright.config.ts
+const reporters: [string, Record<string, unknown>?][] =
+  env.reporting.blob
+    ? [['blob']] // sharded CI jobs: merged in a later job
+    : [
+        ['list'],
+        ['html', { open: 'never' }],
+        // JUnit XML is what CI dashboards and Datadog read.
+        ['junit', { outputFile: 'test-results/junit.xml' }],
+      ];
+if (env.reporting.allure) {
+  reporters.push(['allure-playwright', {
+    resultsDir: 'allure-results',
+    environmentInfo: { target: env.target, build: env.buildName },
+  }]);
+}
+
+export default defineConfig({
+  // ... everything else ...
+  reporter: reporters as never,
+});

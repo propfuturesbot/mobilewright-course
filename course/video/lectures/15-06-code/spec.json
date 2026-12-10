@@ -1,0 +1,276 @@
+{
+ "lecture": "15-06",
+ "file": "sign-in.spec.ts",
+ "code_from": "course/lessons/15-05-finding-flaky-tests/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "15-06/ios-save-password.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-06/android-menu.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "We're picking up exactly where we left off. On the left, the iPhone, caught in the act: the Save Password sheet, sitting on top of our menu. That's the still from one of the red runs in the last lecture. On the right, Android, which passed all twenty. And in the editor, the same sign-in test as before."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "say": "Here it is again: fill the email, fill the password, tap Sign in, and expect the menu title. Nothing in these ten lines is wrong, and that's worth saying. The test isn't badly written. Something outside it is getting in the way."
+  },
+  {
+   "id": "diagnose",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    7,
+    9
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-06/ios-save-password.png"
+    },
+    {
+     "label": "VIEW TREE",
+     "src": "15-06/view-tree-ios-sheet.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "tap()",
+     "note": "the sheet appears after this"
+    },
+    {
+     "line": 8,
+     "text": "getByTestId('menu-title')",
+     "note": "not in the tree"
+    }
+   ],
+   "say": "So let's run our method from lecture 15.1. The error said no matching element for the menu title. The screenshot shows the sheet. And the view tree from that failure, here on the right, shows only the sheet's buttons. Our app isn't in it at all. So the cause is clear: after Sign in, iOS sometimes covers the app with its own sheet. Not a slow app, not a bad locator. Something in the way."
+  },
+  {
+   "id": "no_sleep",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    7,
+    7
+   ],
+   "say": "And this is the moment people reach for a sleep, or a longer timeout. Think about it for a second. Would waiting longer make the sheet go away? No. It waits for a person to tap it. A sleep would just make the test slower, and still red. Fix the cause, not the symptom."
+  },
+  {
+   "id": "setup_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "say": "So, fix number one goes after the cause itself. On a simulator, we can switch AutoFill off. And the course repo has a command for that: N P M run setup colon i O S simulator. Fun fact: it's a Mobilewright test too. It opens the Settings app and flips the switch."
+  },
+  {
+   "id": "run_setup",
+   "kind": "run",
+   "showLines": 10,
+   "run": "setup",
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-06/ios-settings.png"
+    }
+   ],
+   "say": "Watch the iPhone. Settings, General, AutoFill and Passwords, and the switch goes off. One passed. That's an environment fix, and it's the real one. The sheet can't appear any more on this simulator."
+  },
+  {
+   "id": "run_proved",
+   "kind": "run",
+   "showLines": 10,
+   "run": "proved",
+   "say": "But we don't believe a fix until we've proved it. So the same command as last time: repeat each twenty, retries zero. And this time, forty out of forty. Twenty on each phone. That's what fixed looks like."
+  },
+  {
+   "id": "cloud_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "say": "Now, here's the catch. Later in this course we run on cloud iPhones, and you can't open their Settings app. So the sheet can come back there. For those, we add a second, smaller fix in the test itself: if the sheet shows up, answer it."
+  },
+  {
+   "id": "guard",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByTestId('login-submit').tap();\n",
+    "  await screen.getByTestId('login-submit').tap();\n\n  // iPhone only: iOS may offer to save the password.\n  const notNow = screen.getByRole('button', { name: 'Not Now' })\n    .first();\n  if (await notNow.isVisible({ timeout: 3_000 })) {\n    await notNow.tap();\n  }\n\n"
+   ],
+   "focus": [
+    9,
+    14
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "{ name: 'Not Now' }",
+     "note": "iOS's button, no test ID"
+    },
+    {
+     "line": 12,
+     "text": "isVisible({ timeout: 3_000 })",
+     "note": "yes or no, never fails"
+    }
+   ],
+   "say": "Right after the Sign in tap, we look for a button with the role button and the name Not Now. It's iOS's sheet, not our app, so there's no test ID to use. We find it by role and name. Then is visible, with a three second timeout. If the sheet comes, we tap Not Now. If it doesn't, we just carry on."
+  },
+  {
+   "id": "guard_why",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    9,
+    14
+   ],
+   "say": "And notice how this is different from a sleep. It never just waits and hopes. It answers a specific question: is the sheet there? On Android the answer is always no, and it costs up to three seconds. That's the price of the guard, and it's why the framework puts it in one place, the login screen object, and only on the iPhone. You'll see that version in section 17."
+  },
+  {
+   "id": "run_guarded",
+   "kind": "run",
+   "showLines": 18,
+   "run": "guarded",
+   "say": "To prove the guard, I turned AutoFill back on, the worst case, and ran it twenty times again. Watch the iPhone. Sign in, the sheet slides up, and straight away, Not Now. Then the menu. Forty out of forty, with the sheet showing up. Now this test can run on any iPhone."
+  },
+  {
+   "id": "pattern",
+   "kind": "explain",
+   "showLines": 18,
+   "say": "So what did we learn, beyond this one sheet? Flaky tests almost always have a real cause. Something on the screen the test didn't expect, data left over from an earlier test, or a step that ran before the app was ready. Find it with evidence, fix it where it lives, and prove it with twenty runs."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Fixing flakiness at the cause",
+   "points": [
+    "Find the cause with evidence: error, screenshot, view tree.",
+    "Fix it where it lives: environment, data, app, or test.",
+    "Answer a specific question, never sleep and hope.",
+    "Prove the fix: --repeat-each=20 --retries=0 again."
+   ],
+   "say": "So, four things to keep. Find the cause with evidence: the error, the screenshot, and the view tree. Fix it where it lives, whether that's the environment, the data, the app, or the test. In the test, answer a specific question, never sleep and hope. And prove the fix, with twenty more runs and no retries."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.7  doctor again, and the troubleshooting list",
+   "say": "Half the problems in this section turned out not to be in the tests at all, but in the setup around them. In the next lecture, we'll go back to doctor, and build a troubleshooting list for exactly those. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "setup": [
+   {
+    "text": "$ npm run setup:ios-simulator",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › autofill-off.setup.ts › turn off AutoFill Passwords on the iPhone simulator (9.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (12.0s)",
+    "tone": "ok"
+   }
+  ],
+  "proved": [
+   {
+    "text": "$ npx mobilewright test course/lessons/15-05-finding-flaky-tests --repeat-each=20 --retries=0",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 40 tests using 2 workers"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  40 passed (4.6m)",
+    "tone": "ok"
+   }
+  ],
+  "guarded": [
+   {
+    "text": "$ npx mobilewright test course/lessons/15-06-fixing-flakiness-at-the-cause --repeat-each=20 --retries=0",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 40 tests using 2 workers"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  40 passed (5.3m)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "setup": [
+   {
+    "label": "iPHONE",
+    "video": "15-06/setup-ios-t.mp4"
+   }
+  ],
+  "guarded": [
+   {
+    "label": "iPHONE",
+    "video": "15-06/guarded-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "15-06/guarded-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "setup": {
+   "cmd": "npm run setup:ios-simulator",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass"
+  },
+  "proved": {
+   "cmd": "npx mobilewright test course/lessons/15-05-finding-flaky-tests --repeat-each=20 --retries=0",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "guarded": {
+   "cmd": "MW_AUTOFILL=on npm run setup:ios-simulator && npx mobilewright test course/lessons/15-06-fixing-flakiness-at-the-cause --repeat-each=20 --retries=0; npm run setup:ios-simulator",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

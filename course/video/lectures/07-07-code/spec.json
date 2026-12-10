@@ -1,0 +1,244 @@
+{
+ "lecture": "07-07",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/07-07-the-inspector/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 07-07-the-inspector",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "07-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "07-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's an empty file, and both phones with Brew Stop open. This time, every locator in the test will come from the Inspector. So let's start it first."
+  },
+  {
+   "id": "inspect",
+   "kind": "run",
+   "showLines": 0,
+   "run": "inspect",
+   "phones": [
+    {
+     "label": "INSPECTOR",
+     "src": "07-07/inspector-start.png"
+    }
+   ],
+   "say": "In the terminal, N P X mobilewright inspect. It prints an address on your own computer, and opens it in the browser. And here's why that matters: the Inspector talks to the same phones your tests use. So what you see here is exactly what your tests will see. If the browser doesn't open by itself, copy the address from the terminal. And if that port's busy, add dash dash port with another number."
+  },
+  {
+   "id": "pick",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "INSPECTOR",
+     "src": "07-07/inspector-bakery.png"
+    }
+   ],
+   "say": "At the top, Select a device. I'll pick the iPhone. You get a picture of its screen, and next to it, a list of every element on it. Now I sign in on the phone, so we're on the menu, and press Refresh. Then I want the Bakery filter. Careful here: if you click it on the picture, you get the word inside the button, not the button itself. So I click its row in the list instead, the one with the test ID, and its details open. One thing to know: the picture is a snapshot, not a live video. When the app changes, press Refresh, or turn on Auto-refresh, before you trust what you see."
+  },
+  {
+   "id": "strategies",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "INSPECTOR",
+     "src": "07-07/inspector-strategies.png"
+    }
+   ],
+   "say": "And under Locator Strategies, you see every way to find this element, best first. At the top, the test ID, menu filter bakery. Then a role with a name, then a label. And notice the name: Show Bakery, not Bakery. The Inspector just saved us a failed test run. The order is the same priority this course teaches: test ID, then role, then label, then text. And underneath, Properties: the raw values the phone reported. When a locator surprises you, the properties tell you why."
+  },
+  {
+   "id": "signin_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "So let's write the test. Signing in, you know by now. Test IDs for the email, the password, and the Sign in button.",
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-07/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-07/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "bakery_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "say": "Then we paste the locator we just copied, and tap it. And we check the count says twelve items, because Brew Stop has twelve bakery items."
+  },
+  {
+   "id": "bakery_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    13
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "getByTestId('menu-filter-bakery')",
+     "note": "copied, not typed"
+    },
+    {
+     "line": 13,
+     "text": "'12 items'",
+     "note": "proves it was Bakery"
+    }
+   ],
+   "say": "Here's why copying beats typing. A typo in a locator is one of the most common reasons a new test fails, and copying removes it completely. Each strategy has its own copy button, and you paste it straight after screen dot. And the assertion then proves the tap really chose Bakery, and not some other button that happened to match."
+  },
+  {
+   "id": "row_pick",
+   "kind": "explain",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "INSPECTOR",
+     "src": "07-07/inspector-row.png"
+    }
+   ],
+   "say": "Back in the Inspector. Refresh, because the screen changed, and click the Cinnamon Roll row. It recommends menu item two oh five. Then I tap the row on the phone, refresh again, and click the name and the price on the drink screen. They're item name and item price. Notice the rhythm: move the phone, refresh, pick, copy. Don't guess the next screen's locators from the current one. Each screen has its own elements."
+  },
+  {
+   "id": "row_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 13,
+   "say": "So in the test, we tap menu item two oh five, and check both the name, Cinnamon Roll, and the price, three dollars.",
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-07/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-07/android-item.png"
+    }
+   ]
+  },
+  {
+   "id": "dup",
+   "kind": "explain",
+   "showLines": 20,
+   "phones": [
+    {
+     "label": "INSPECTOR",
+     "src": "07-07/inspector-dup.png"
+    }
+   ],
+   "say": "Before we run it, one more thing the Inspector is great at: spotting duplicates. I switch the device to the Android phone, refresh, and click the small grey word Bakery under one of the rows. It has no test ID, so the Inspector suggests a role, text, with the name Bakery, and puts dot nth and a number on the end. And next to it, a small dup marker. That means more than one element on the screen matches this locator. Every bakery row prints that word, and so does the filter button. So that dot nth is the seat number from the last lecture, and it breaks when the order changes. When you see dup, don't copy it. Click the row around it instead, which has its own test ID. And on the iPhone, you won't even find that word, because the row hides the words inside it. That's the iPhone difference from two lectures ago, right there on screen."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 20,
+   "run": "pass",
+   "say": "Now I close the Inspector with Control C, and run the test on both phones. Both tap Bakery, open Cinnamon Roll, and check the price. Every locator in this test came from the Inspector, so not one of them was a guess."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The Inspector",
+   "points": [
+    "npx mobilewright inspect shows what your tests see.",
+    "Refresh after the app changes: it's a snapshot.",
+    "The first strategy is the recommended one.",
+    "\"dup\" means several matches: pick a parent with an ID."
+   ],
+   "say": "So, four things. N P X mobilewright inspect shows what your tests see, on the real phone. Refresh after the app changes, because the picture's a snapshot. The first strategy is the recommended one: test ID, then role, then label, then text. And a dup marker means the locator matches several elements, so pick a parent with an ID instead."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.8  The locator priority",
+   "say": "You've now met every kind of locator, and a tool that ranks them for you. In the next lecture, we pull it all together into one rule for choosing, and what to do when an element has no good locator at all. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "inspect": [
+   {
+    "text": "$ npx mobilewright inspect",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Mobilewright Inspector running at http://127.0.0.1:4621"
+   }
+  ],
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › opens a cinnamon roll with locators from the Inspector (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › opens a cinnamon roll with locators from the Inspector (9.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (13.1s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "07-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "07-07/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "inspect": {
+   "cmd": "MANUAL",
+   "what": "Run `npx mobilewright inspect` (capture its terminal output for the `inspect` block) and capture the browser: 07-07/inspector-start.png (Select a device picker), inspector-bakery.png (iPhone selected, phone signed in on the menu after Refresh, Bakery filter clicked and highlighted), inspector-strategies.png (Locator Strategies list for Bakery: getByTestId('menu-filter-bakery') first, role 'Show Bakery', label; plus Properties), inspector-row.png (Bakery filter on, Refresh, Cinnamon Roll row selected: menu-item-205), inspector-dup.png (Android selected, Refresh, the grey 'Bakery' caption under a row selected: text role + .nth suggestion with the `dup` marker tooltip 'Multiple elements share this locator' visible). Also phone stills 07-07/ios-item.png and android-item.png (Cinnamon Roll item screen, $3.00). Close the Inspector with Ctrl+C before the `pass` run.",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

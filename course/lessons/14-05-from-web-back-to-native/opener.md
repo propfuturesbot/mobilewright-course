@@ -1,0 +1,10 @@
+# 14.5 From web back to native
+
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, chain_reveal]
+
+1 (whiteboard story: a phone with the Help page; a user presses "Send feedback"; a green "Thanks!" appears inside the web page; but behind the scenes, an envelope labelled "feedback" falls into a gap between the web page and the app and never arrives; a support person at a desk with an empty inbox): "We can read the Help page and type into it. Now let's send the form. And here's the kind of bug that slips through. The web page says, thanks, we got your feedback. Everyone's happy. But the message never actually reached the app. The page said thank you to nobody. A test that only checks the web page would pass, every single time."
+
+2 (board metaphor: the shop inside the shopping centre; a customer hands a parcel to the shop assistant, who says "thanks!"; then the parcel goes through a small hatch into the centre's main corridor, where a centre guard signs for it on a clipboard): "Back to our shop in the shopping centre. When you leave a parcel at the shop's counter, the assistant saying thanks is nice. But what you really want to know is that it went through the hatch, out to the centre's desk, and somebody signed for it. Two receipts: one inside the shop, one outside."
+
+3 (chain reveal, left to right, orange boxes then blue: "fill #fb-name" -> "tap #fb-send" -> "page: #thanks says Thanks, Asha!" -> "postMessage to the app" -> "native: help-received says Feedback received from Asha"; a dashed wall between the orange and blue halves): "So that's the test. Inside the page, we fill the form and tap Send. The page shows its thank you, and that's receipt one, in orange, checked with a web assertion. Then the page posts a message out to the app. The app shows its own native line: feedback received from Asha. That's receipt two, in blue, checked with a native assertion. One test, crossing the wall and coming back. Let me show you this in code."

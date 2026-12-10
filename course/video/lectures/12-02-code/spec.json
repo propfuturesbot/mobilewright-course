@@ -1,0 +1,313 @@
+{
+ "lecture": "12-02",
+ "file": "rename.spec.ts",
+ "code_from": "course/lessons/12-02-beforeall-and-afterall/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Okay, a new file: rename dot spec dot T S. Both phones are on the sign-in screen. We'll write a before all and an after all first, then one test that uses what they prepare."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The usual import. Then a variable at the top of the file, called customer. It starts empty, and before all is going to fill it in."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 4,
+   "say": "Test dot before all. Inside, we give the customer a name: Asha, followed by the worker's number. The comment says what real projects do here, which is create a test account once, through the backend."
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "{}",
+     "note": "no phone fixtures"
+    },
+    {
+     "line": 8,
+     "text": "workerInfo.workerIndex",
+     "note": "which worker"
+    }
+   ],
+   "method": {
+    "signature": "test.beforeAll(fn: (fixtures, workerInfo) => Promise<void>)",
+    "text": "Runs once per worker, before the first test that worker runs in this file."
+   },
+   "say": "Two things to notice here. The empty curly braces mean we ask for no fixtures at all. No screen, no device. That's on purpose: before all is for work that doesn't touch the app, because the app is restarted before every test anyway. And worker index tells us which worker we're on. I've put it in the name so that, when we run, you can see with your own eyes that before all ran more than once."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "say": "And test dot after all, the mirror image. It runs once per worker, after that worker's last test. In a real project, this is where you'd delete the account before all made. Here we just empty the variable."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 15,
+   "say": "Now the test: a new name shows on the menu. It opens Settings with a deep link, and taps Open on the iPhone's prompt, same as last time."
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 20,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-02/ios-saved.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-02/android-saved.png"
+    }
+   ],
+   "say": "We fill the display name with our customer, tap Save, and check the app says Name saved."
+  },
+  {
+   "id": "l29_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 25,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-02/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-02/android-menu.png"
+    }
+   ],
+   "say": "Then we tap the Menu tab, and expect the greeting to use the new name."
+  },
+  {
+   "id": "l29_why",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    16,
+    29
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "tab-menu",
+     "note": "same test, same app"
+    }
+   ],
+   "say": "And notice this is one test, not two. Renaming and checking the menu happen in the same test, in the same run of the app. That might look long, but it's honest. This test needs nothing from anyone else."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 29,
+   "say": "Let's run it, and watch the names."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 29,
+   "run": "pass",
+   "say": "N P X mobilewright test. Look at the two phones. One greets Asha zero, the other greets a different number. Two workers, so before all ran twice, once in each. Keep that in mind: before all is once per worker, not once per run."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "\n  await screen.getByTestId('tab-menu').tap();",
+    "\n});\n\ntest('then the menu greets them', async ({ screen }) => {\n  await screen.getByTestId('tab-menu').tap();"
+   ],
+   "focus": [
+    26,
+    31
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "then the menu greets them",
+     "note": "depends on test 1"
+    }
+   ],
+   "say": "Now let's make the mistake from the start of the lecture on purpose. I'll cut the test in two, right before the Menu tab. The first test renames. The second test just taps Menu and expects the new name. It looks tidier. Let's run it."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "The first test passes. The second fails on both phones, and look why. It can't even find the Menu tab. The app was restarted before the second test, nobody's signed in, and we're sitting on the sign-in form. The second test was relying on a state that no longer exists."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "\n});\n\ntest('then the menu greets them', async ({ screen }) => {\n  await screen.getByTestId('tab-menu').tap();",
+    "\n  await screen.getByTestId('tab-menu').tap();"
+   ],
+   "focus": [
+    16,
+    29
+   ],
+   "say": "So we put it back the way it was: one test that does the whole job. So from this we learn: if one test needs another to have run first, it's really one test, or it needs its own setup in a before each."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "beforeAll and afterAll",
+   "points": [
+    "They run once per worker, not once per run.",
+    "Use them only for work that doesn't touch the app.",
+    "Never let one test depend on another."
+   ],
+   "say": "Three things to keep. Before all and after all run once per worker, not once per run. Use them only for work that doesn't touch the app, like creating a test account. And never let one test depend on another having run first."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.3  Writing your own fixture",
+   "say": "You've probably noticed we keep pasting the same three lines to open a deep link. Next up, we fix that properly, by writing our own fixture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-02-beforeall-and-afterall",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a new name shows on the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a new name shows on the menu",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-02-beforeall-and-afterall",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a new name shows on the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a new name shows on the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › then the menu greets them",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › then the menu greets them",
+    "tone": "bad"
+   },
+   {
+    "text": "    waiting for getByTestId('tab-menu')",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "12-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-02/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "12-02/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-02/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec} --workers=2",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec} --workers=2",
+   "edit": [
+    "\n  await screen.getByTestId('tab-menu').tap();",
+    "\n});\n\ntest('then the menu greets them', async ({ screen }) => {\n  await screen.getByTestId('tab-menu').tap();"
+   ],
+   "expect": "fail",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "lecture": "06-06",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/06-06-html-report/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-06-html-report",
+  "        test.spec.ts",
+  "  ▸ mobilewright-report",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's our file for this lecture. Two tests you already know, so I'll type them quickly, and then we'll break one."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "say": "First, signs in and sees the menu: fill, fill, tap, and check the greeting."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 10,
+   "say": "And second, the wrong-password test, which checks the error message."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "what would you like?",
+    "what can I get you?"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "what can I get you?",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now I'll break the first one. The expected greeting becomes: Hi Demo, what can I get you? Which isn't what the app says. Why break it? Because a report full of green teaches you nothing. The day you really need a report is the day something's red, so we practise on a red one. And we keep the passing test next to it, so you can see how the report shows both."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "So I run the folder with dash dash reporter html. A reporter decides how results are shown, and the html one writes a small website into a folder called mobilewright report. On the phones, the first test signs in and lands on the menu, and the second shows the error. Two passed, two failed."
+  },
+  {
+   "id": "why_reporter",
+   "kind": "explain",
+   "say": "Quick note on that option. Our project's config already turns on the HTML report for every run, next to the terminal output. But in a project you've just joined, dash dash reporter html is the one option that always works. Either way, each run replaces the last report, so open it before you run again."
+  },
+  {
+   "id": "show_report",
+   "kind": "run",
+   "run": "show",
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-totals.png"
+    }
+   ],
+   "say": "And to open it, N P X mobilewright show report. That starts a small web server on your own computer and opens the report in the browser. At the top, the totals. Below that, every test, once for each phone. We use show report rather than double-clicking the file, because the report loads screenshots next to it, and some browsers block that from disk. When you're done, Control C stops the server."
+  },
+  {
+   "id": "filter",
+   "kind": "explain",
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-filter-android.png"
+    }
+   ],
+   "say": "Now, with two tests this is easy. With three hundred tests on two phones, there are six hundred rows, and you want the red ones. So I click Failed at the top, and only red tests stay. Then I type p colon android in the search box, and only Android results stay. And you can type a few words of a test name too. Filtering by phone answers a really common question fast: does it fail on both phones, or just one? If it's just one, the problem's often platform-specific, and that changes where you look."
+  },
+  {
+   "id": "steps",
+   "kind": "explain",
+   "focus": [
+    4,
+    9
+   ],
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-steps.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "mask: true",
+     "note": "shown masked"
+    }
+   ],
+   "say": "Let's open the red Android test. At the top, the same error as the terminal: expected what can I get you, received what would you like. Below that, every step the test took, in order: fill, fill, tap, and the expect that failed, with how long each took. Click a step, and the report shows the line of the file it came from. And look at the password step. It doesn't show the password. That's mask true doing its job, because this report gets shared with the whole team."
+  },
+  {
+   "id": "shot",
+   "kind": "explain",
+   "focus": [
+    7,
+    7
+   ],
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-screenshot.png"
+    }
+   ],
+   "say": "And scroll down. Under attachments there's a screenshot, taken right after the test failed. It shows the menu with the real greeting. Since the tap on Sign in worked, we're on the menu, not the sign-in screen. So that one picture tells us sign-in works and only the greeting text differs. The test needs fixing, not the app. There's also the screen's element tree, which lists every element and its test ID."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "what can I get you?",
+    "what would you like?"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "say": "So let's put the greeting back, and close the loop.",
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "06-06/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "06-06/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "say": "Run again, refresh the report, and it's all green. Four passed. Passing tests have no screenshots, because our config only takes them on failure, so the report stays small."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The HTML report",
+   "points": [
+    "--reporter html writes it; show-report opens it.",
+    "Filter by status, by phone with p:android, or by name.",
+    "A failed test shows the error, every step and a screenshot.",
+    "Masked text stays hidden, so it's safe to share."
+   ],
+   "say": "So, four things to keep. Dash dash reporter html writes the report, and N P X mobilewright show report opens it. Filter by status, by phone with p colon android, or by words in the test name. Every failed test shows the error, every step, and a screenshot from the moment it failed. And masked text stays hidden, so the report is safe to share."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.7  Grouping tests with describe",
+   "say": "Look at our file again. Every test starts with the same email line. In the next lecture, we group related tests together and write that shared step once. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/06-06-html-report --reporter html",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  Expected element to have text \"Hi Demo, what can I get you?\", but got \"Hi Demo, what would you like?\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Hi Demo, what can I get you?\", but got \"Hi Demo, what would you like?\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 passed (32.2s)",
+    "tone": "ok"
+   }
+  ],
+  "show": [
+   {
+    "text": "$ npx mobilewright show-report",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit."
+   }
+  ],
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/06-06-html-report --reporter html",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  4 passed (24.9s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "06-06/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-06/fail-android-t.mp4"
+   }
+  ],
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "06-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-06/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "fail": {
+   "cmd": "npx mobilewright test course/lessons/06-06-html-report --reporter html",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail",
+   "edit": [
+    "what would you like?",
+    "what can I get you?"
+   ]
+  },
+  "show": {
+   "cmd": "MANUAL",
+   "what": "Right after the `fail` run (before `pass`), run `npx mobilewright show-report` and capture the browser: 06-06/report-totals.png (report home: 2 passed, 2 failed), report-filter-android.png (Failed tab on + `p:android` in the search box), report-steps.png (the failed Android 'signs in and sees the menu': error at top and the step list, password step showing no password), report-screenshot.png (same test scrolled to attachments: failure screenshot of the menu, and the element tree). Also capture the terminal output of show-report for the `show` terminal block. Stop the server with Ctrl+C.",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test course/lessons/06-06-html-report --reporter html",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

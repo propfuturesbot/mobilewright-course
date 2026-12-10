@@ -1,0 +1,313 @@
+{
+ "title": "09-04",
+ "file": "text.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('checks the menu text and the value in the search field',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  const count = screen.getByTestId('menu-count');\n  await expect(count).toHaveText(/^\\d+ items$/);\n  await expect(screen.getByTestId('menu-title'))\n    .toContainText('Demo');\n\n  const search = screen.getByTestId('menu-search');\n  await search.fill('latte');\n  await expect(search).toHaveValue('latte');\n  await expect(count).toHaveText('6 items');\n\n  await search.fill('pizza');\n  await expect(screen.getByTestId('menu-empty'))\n    .toContainText('nothing matches', { ignoreCase: true });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "09-04-code/audio/open-a30fc10e7a94.wav",
+   "duration": 10.077
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "09-04-code/audio/l9_type-dc602e9df469.wav",
+   "duration": 19.618
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-04/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-04/android-menu.png"
+    }
+   ],
+   "audio": "09-04-code/audio/l11_type-427de980604f.wav",
+   "duration": 12.028
+  },
+  {
+   "id": "l11_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "/^\\d+ items$/",
+     "note": "any number of items"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp, opts?: { ignoreCase?: boolean; timeout?: number })",
+    "text": "A string must match the whole text. A pattern must match the text."
+   },
+   "audio": "09-04-code/audio/l11_method-3d5a46f25eca.wav",
+   "duration": 25.635
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 11,
+   "audio": "09-04-code/audio/l13_type-370b198eb132.wav",
+   "duration": 5.759
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "toContainText('Demo')",
+     "note": "only the part we need"
+    }
+   ],
+   "audio": "09-04-code/audio/l13_why-5ce0a7b67e43.wav",
+   "duration": 19.226
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-04/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-04/android-latte.png"
+    }
+   ],
+   "audio": "09-04-code/audio/l18_type-8e9438a37301.wav",
+   "duration": 10.182
+  },
+  {
+   "id": "l18_method",
+   "kind": "method",
+   "showLines": 19,
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "toHaveValue('latte')",
+     "note": "what's inside the field"
+    },
+    {
+     "line": 18,
+     "text": "'6 items'",
+     "note": "exact on purpose"
+    }
+   ],
+   "method": {
+    "signature": "toHaveValue(expected: string | RegExp): Promise<void>",
+    "text": "Checks what is inside a text field. Retries until it matches."
+   },
+   "audio": "09-04-code/audio/l18_method-5af108d7307f.wav",
+   "duration": 22.152
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-04/ios-empty.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-04/android-empty.png"
+    }
+   ],
+   "audio": "09-04-code/audio/l22_type-6524bb529701.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    21,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "ignoreCase: true",
+     "note": "words, not capitals"
+    }
+   ],
+   "audio": "09-04-code/audio/l22_why-ac62792b08f7.wav",
+   "duration": 16.672
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 23,
+   "audio": "09-04-code/audio/bridge-2a05a80fc43f.wav",
+   "duration": 2.183
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "audio": "09-04-code/audio/run_pass-b53a78470873.wav",
+   "duration": 8.406,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › text.spec.ts:3:1 › checks the menu text and the value in the search field (7.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › text.spec.ts:3:1 › checks the menu text and the value in the search field (13.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (18.0s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "'5 items'",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "09-04-code/audio/break-f7f584c3f220.wav",
+   "duration": 3.622,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('checks the menu text and the value in the search field',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  const count = screen.getByTestId('menu-count');\n  await expect(count).toHaveText(/^\\d+ items$/);\n  await expect(screen.getByTestId('menu-title'))\n    .toContainText('Demo');\n\n  const search = screen.getByTestId('menu-search');\n  await search.fill('latte');\n  await expect(search).toHaveValue('latte');\n  await expect(count).toHaveText('5 items');\n\n  await search.fill('pizza');\n  await expect(screen.getByTestId('menu-empty'))\n    .toContainText('nothing matches', { ignoreCase: true });\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "09-04-code/audio/run_fail-721e26065c39.wav",
+   "duration": 10.588,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › text.spec.ts:3:1 › checks the menu text and the value in the search field (11.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › text.spec.ts:3:1 › checks the menu text and the value in the search field (16.0s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"5 items\", but got \"6 items\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"5 items\", but got \"6 items\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-04/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-04/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Text and value",
+   "points": [
+    "toHaveText checks the whole text. toContainText checks part.",
+    "Pass a /pattern/ when the exact value isn't the point.",
+    "toHaveValue checks what's typed in a field.",
+    "ignoreCase: true when capitals are a design choice."
+   ],
+   "audio": "09-04-code/audio/remember-fc50ba338439.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.5  not, and the two assertions that pass when nothing is there",
+   "audio": "09-04-code/audio/outro-06464c597a28.wav",
+   "duration": 9.892
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

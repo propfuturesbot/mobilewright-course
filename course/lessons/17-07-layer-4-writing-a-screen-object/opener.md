@@ -1,0 +1,12 @@
+# 17.7 Layer 4: writing a screen object (opener)
+
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, board_labeled_diagram, chain_reveal]
+
+1 (whiteboard story: four tests about signing in: "success", "wrong password", "locked account", "button stays off"; all four point at the same sign-in form on a phone; a developer's note "renamed login-error to login-message" arrives, and only one small box, "LoginScreen", lights up to be edited): "Our sign-in tests check four different things: a good sign-in, a wrong password, a locked account, and a button that stays off until the form is filled. Four tests, one form. So when the developers rename the error message's test ID, how many places should we have to change? One."
+
+2 (board metaphor: the hotel room from last time, now furnished; on the back of the door, a small card: "Wardrobe: left. Safe: in the wardrobe. Lights: by the bed." and underneath "To check out: leave the key at the desk"): "Think of the card on the back of a hotel room door. Where things are: the wardrobe's on the left, the safe is inside it. And how to do the one or two things that matter: to check out, leave the key at the desk. It doesn't tell you whether you enjoyed your stay. That's your call."
+
+3 (chain reveal: "a test needs a new element" -> "add one getter to the screen object" -> "the test uses the getter"; a crossed-out side branch "screen.getByTestId(...) in the test" with "T2" stamped on it): "And when a test needs an element the screen object doesn't have yet? You don't reach for get by test ID in the test. You add one getter to the screen object, and the test uses it. The checker even has a rule for it, T2. That's how a screen object grows: one getter at a time."
+
+4 (labeled diagram that builds: a box "LoginScreen extends BaseScreen" with three bands: "loadedMarker = 'login-title'", "getters: email, password, submit, error, ... (where things are)", "actions: signIn(user), dismissSavePasswordIfShown() (what you can do)"; a test box beside it holding "expect(loginScreen.error).toHaveText(...)" with a label "the test decides"): "A screen object is that card. Getters for where things are. A few actions for what you can do. And no opinion about whether it worked: the test decides. Today we read the real login screen, the one every sign-in test in this repo uses, and then run those tests on both phones. Let me show you this in code."

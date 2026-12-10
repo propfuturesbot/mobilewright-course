@@ -1,0 +1,53 @@
+{
+ "lecture": "17-08",
+ "file": "tab-bar.ts",
+ "code_from": "course/lessons/17-08-layer-4-the-tab-bar-as-a-shared-component/tab-bar.ts.txt",
+ "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▾ src", "    ▾ screens", "        base.screen.ts", "        cart.screen.ts", "        login.screen.ts", "        menu.screen.ts", "        tab-bar.ts", "        ...", "  ▾ tests", "    ▾ cart", "        order.spec.ts"],
+ "phones": [
+  {"label": "iPHONE", "src": "17-08/ios-menu.png"},
+  {"label": "ANDROID", "src": "17-08/android-menu.png"}
+ ],
+ "steps": [
+  {"id": "open", "kind": "explain", "focus": [1, 8],
+   "say": "Here's src screens tab bar dot T S, the shortest file in this section, re-wrapped to fit. On the phones, the menu, and at the bottom, the bar it describes: menu, cart, stores and settings. The tab type lists exactly those four, so TypeScript won't let anyone ask for a tab that doesn't exist."},
+  {"id": "component", "kind": "explain", "focus": [5, 8],
+   "marks": [{"line": 7, "text": "extends BaseScreen", "note": "same frame"}, {"line": 8, "text": "'tab-menu'", "note": "ready when visible"}],
+   "say": "Read the comment: the bar at the bottom of every signed-in screen. A component, shared by all screens. It still extends BaseScreen, so it gets id and expect loaded like everybody else. And its loaded marker is the menu tab: when that's visible, the bar is there."},
+  {"id": "tab", "kind": "method", "focus": [10, 10],
+   "marks": [{"line": 10, "text": "`tab-${name}`", "note": "one getter, four tabs"}],
+   "method": {"signature": "tab(name: Tab): Locator", "text": "The tab button itself: tab-menu, tab-cart, tab-stores or tab-settings."},
+   "say": "Tab is a getter that takes a name. Tab cart, tab stores and the rest are built here, from one pattern, in one place. So that line with no home in 16.3 now has one. And because it returns a locator, a test can check it too. The cart test expects tabs dot tab cart to say: Cart, two in brackets."},
+  {"id": "open_tab", "kind": "method", "focus": [12, 18],
+   "marks": [{"line": 15, "text": "keyboard.isVisible()", "note": "Android: covers the bar"}, {"line": 17, "text": "this.tab(name).tap()", "note": "then tap"}],
+   "method": {"signature": "open(name: Tab): Promise<void>", "text": "Hides the keyboard if it is showing, then taps the tab."},
+   "say": "And the one action: open a tab. But look at the two lines before the tap. On Android, an open keyboard covers the tab bar, and the tap lands on the keyboard instead. We lost taps to this while building the course. So open checks for a keyboard, hides it if it's there, then taps."},
+  {"id": "why_here", "kind": "explain", "focus": [13, 16],
+   "say": "And here's the payoff of a shared component. That fix is written once. Every flow and every test that switches tabs gets it, without knowing the problem ever existed. If the tab bar lived in four screen objects, we'd have fixed it in four places. Or, more likely, in three."},
+  {"id": "used_by", "kind": "explain", "focus": [12, 12],
+   "say": "Where is it used? The order flow's open cart calls tabs dot open cart. A settings test renames the user, then opens the menu tab to check the new name. And the fixtures hand it to any test that asks for tabs. We'll see that in 17.10."},
+  {"id": "rules", "kind": "explain", "focus": [10, 10],
+   "say": "And the rules here are the same as for any screen. S1, no expect. S2, no text: the tab says Cart, two in brackets, but we find it by its test ID and only check the text in the test. And T4: no coordinates. We never tap the bottom of the screen at some x and y, even though the bar is always in the same place."},
+  {"id": "bridge", "kind": "explain", "focus": [17, 17],
+   "say": "Let's see it on both phones. I'll run one test from the cart tests: the cart tab shows how many items are in it. It adds two drinks from the menu, and checks the tab."},
+  {"id": "run_pass", "kind": "run", "run": "pass",
+   "say": "Signed in by deep link. An espresso, added, back. A medium masala chai, added, back. And the tab at the bottom now says Cart, two. Two passed, on both phones."},
+  {"id": "remember", "kind": "remember", "heading": "The tab bar: a shared component",
+   "points": ["Parts on every screen get one class of their own.", "TabBar still extends BaseScreen.", "Fixes live inside the component, once.", "Find by test ID; check the text in the test."],
+   "say": "So, shared components. A part that's on every screen gets one class of its own. It still extends BaseScreen. Fixes, like hiding the keyboard, live inside it once. And we find it by test ID, and check its text in the test."},
+  {"id": "outro", "kind": "outro", "next": "17.9  Layer 5: flows",
+   "say": "That's the screens floor done. In the next lecture we go up to flows: sign in, start signed in, add from the menu, start with a cart. Tasks that cross several screens. Thanks for watching, and I'll see you in the next one."}
+ ],
+ "terminal": {
+  "pass": [{"text": "$ npx mobilewright test tests/cart/order.spec.ts --grep \"cart tab\"", "tone": "plain"}, {"text": ""},
+           {"text": "Running 2 tests using 1 worker"}, {"text": ""},
+           {"text": "  ✓ [ios] › cart/order.spec.ts › Ordering › the cart tab shows how many items are in it", "tone": "ok"},
+           {"text": "  ✓ [android] › cart/order.spec.ts › Ordering › the cart tab shows how many items are in it", "tone": "ok"},
+           {"text": ""}, {"text": "  2 passed", "tone": "ok"}]
+ },
+ "videos": {
+  "pass": [{"label": "iPHONE", "video": "17-08/pass-ios-t.mp4"}, {"label": "ANDROID", "video": "17-08/pass-android-t.mp4"}]
+ },
+ "recordings": {
+  "pass": {"cmd": "npx mobilewright test tests/cart/order.spec.ts --grep \"cart tab\"", "platforms": ["ios", "android"], "expect": "pass"}
+ }
+}

@@ -1,0 +1,34 @@
+node_modules/
+test-results/
+mobilewright-report/
+blob-report/
+allure-results/
+allure-report/
+.mobilewright-cli/
+.env
+.DS_Store
+# Demo app build output (the built apps in apps/ ARE committed)
+demo-app/android/
+demo-app/ios/
+demo-app/.expo/
+demo-app/dist/
+# Recording and render output
+recordings/
+renders/
+# Course video production: media and run state stay local (renders go to S3)
+course/video/public/
+course/video/out/
+course/video/coursesmith/
+course/video/node_modules/
+course/video/lectures/*/take.json
+course/video/lectures/*/take_job.txt
+course/production/state/
+course/production/*.log
+course/production/upload-plan.json
+course/production/upload-queue.json
+course/production/udemy/
+playwright-report/
+apps/*.zip.tmp
+course/video/lectures/*/assets/
+course/video/lectures/*/footage/
+course/video/lectures/[0-9][0-9]-[0-9][0-9]/

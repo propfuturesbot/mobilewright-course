@@ -1,0 +1,147 @@
+{
+ "lecture": "04-06",
+ "file": ".env",
+ "code_from": "course/lessons/04-06-your-ios-path-a-cloud-iphone/env.txt",
+ "language": "bash",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "04-06/ios-cloud-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's a new file, called dot env. It sits right at the top of the project, next to the config, not in a lesson folder. Git ignores this file on purpose, because in a minute it'll hold a secret. And on the right, that's where we're heading: Brew Stop on an iPhone in TestingBot's cloud."
+  },
+  {
+   "id": "target_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "Two comments first. Then the setting that decides where the phones are: M W target. Right now it says local. That's what every lecture so far has used, even though we never wrote it, because local is the default."
+  },
+  {
+   "id": "target_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "MW_TARGET",
+     "note": "where the phones are"
+    }
+   ],
+   "say": "The course project reads this file when it starts. Then a file called targets dot T S turns that one word into a list of phones. Local means the simulator and emulator on your machine. Testingbot means TestingBot's cloud. And no test ever knows which one it got."
+  },
+  {
+   "id": "keys_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "say": "Then your TestingBot key and secret. You find them in your account after you sign up. I'm showing placeholders. Never put the real values in a screenshot, a chat message, or a commit."
+  },
+  {
+   "id": "switch",
+   "kind": "edit",
+   "edit": [
+    "MW_TARGET=local",
+    "MW_TARGET=testingbot"
+   ],
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "testingbot",
+     "note": "the only change"
+    }
+   ],
+   "say": "And now, the one line. Local becomes testingbot. That's the whole change. The tests, the config and the screens are all untouched."
+  },
+  {
+   "id": "why_tb",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    3,
+    3
+   ],
+   "say": "Why TestingBot? Because it has iPhone simulators. A real iPhone only installs apps signed with an Apple developer account, and our course app ships a simulator build. On TestingBot, that build runs as it is. Other providers, like Mobile Next, give you real iPhones. They're great, but you'd have to build and sign your own app first, and that's section thirty."
+  },
+  {
+   "id": "run_cloud",
+   "kind": "run",
+   "showLines": 7,
+   "run": "cloud",
+   "say": "Now the run: dash dash project equals iOS, and the smoke tests. The command runs on your machine, but the phone is in the cloud. It's slower, because every tap crosses the internet, and the project gives cloud phones longer timeouts for exactly that reason. And there's Brew Stop, signing in, on an iPhone you don't own."
+  },
+  {
+   "id": "why_smoke",
+   "kind": "explain",
+   "showLines": 7,
+   "say": "One detail. I ran the framework's smoke tests, not the lesson file from lecture one point one. Remember the Save Password sheet from lecture three point three? On a cloud iPhone we can't switch AutoFill off, so the framework's sign-in step taps Not Now for us."
+  },
+  {
+   "id": "ps_alt",
+   "kind": "explain",
+   "showLines": 7,
+   "say": "And if you'd rather not use a file, PowerShell can set it for one window: dollar env colon M W target equals testingbot, in quotes. The key and secret need setting the same way. We'll line up those commands properly in the next lecture."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "A cloud iPhone",
+   "points": [
+    "MW_TARGET picks where the phones are; local is the default.",
+    "TestingBot has iPhone simulators: no signed app needed.",
+    "Keys go in .env, which Git ignores. Never commit them.",
+    "Check the provider's pricing before you start."
+   ],
+   "say": "So, four things. M W target picks where the phones are, and local is the default. TestingBot has iPhone simulators, so our app runs with no signing. Your keys live in the dot env file, which Git ignores, so never commit them. And check the provider's pricing before you start."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.7  PowerShell and Mac commands side by side",
+   "say": "Windows now has both halves: Android on your machine, iOS in the cloud. In the last lecture of this section, we put PowerShell and Mac commands side by side, so the rest of the course reads the same for you. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "cloud": [
+   {
+    "text": "PS> npx mobilewright test --project=ios --grep \"@smoke\"",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record with a TestingBot account; on Windows if possible)"
+   }
+  ]
+ },
+ "videos": {
+  "cloud": [
+   {
+    "label": "iPHONE",
+    "video": "04-06/cloud-ios-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "cloud": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass",
+   "what": "Needs a TestingBot account (none yet). Put MW_TARGET=testingbot, TESTINGBOT_KEY and TESTINGBOT_SECRET in the repo-root .env (never on screen, never committed), then `npx mobilewright test --project=ios --grep \"@smoke\"`, preferably on the Windows 11 machine. Record the cloud iPhone (TestingBot session video or live view) for the sign-in part; capture 04-06/ios-cloud-login.png (cloud iPhone on Brew Stop sign-in). Capture the real terminal (8 lines max). Then set MW_TARGET back to local. If the run does not pass, stop and tell the writer: the narration promises a pass."
+  }
+ }
+}

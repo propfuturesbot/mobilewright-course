@@ -1,0 +1,290 @@
+{
+ "lecture": "08-03",
+ "file": "switches.spec.ts",
+ "code_from": "course/lessons/08-03-switches/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: switches dot spec dot T S. We'll write two tests today. One on the Settings screen, which has two switches, and one on the sign-in form, which has the Remember me switch."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-settings.png"
+    }
+   ],
+   "say": "First test: turns the settings switches on and off. This time the deep link is brewstop colon slash slash settings. It signs in the demo user and goes straight to the Settings tab. And we answer the iPhone's Open prompt, same as before."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 7,
+   "say": "Now two locators. Order updates, which starts on. And marketing, which starts off. And before we touch anything, we check both. Order updates should be checked. Marketing, with not in front, should not be checked."
+  },
+  {
+   "id": "l12_method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "not.toBeChecked()",
+     "note": "expects the opposite"
+    }
+   ],
+   "method": {
+    "signature": "toBeChecked(): Promise<void>",
+    "text": "Passes when a switch, checkbox or radio button is on. Retries until it is, or time runs out."
+   },
+   "say": "Checking the starting state first is like looking at the light before you touch the switch. If the defaults ever change, this test tells you so in plain words, right here, instead of failing three lines later. And a switch counts as checked when it's on. That's the same word Playwright uses for a checkbox on the web."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-switched.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-switched.png"
+    }
+   ],
+   "say": "Now we change them. Check makes sure marketing is on. Uncheck makes sure order updates is off. And then we assert both new states."
+  },
+  {
+   "id": "l17_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "check()",
+     "note": "looks first, then taps"
+    },
+    {
+     "line": 15,
+     "text": "uncheck()",
+     "note": "makes sure it's off"
+    }
+   ],
+   "method": {
+    "signature": "check(opts?: { timeout?: number }): Promise<void>",
+    "text": "Ensures a switch, checkbox or radio is on. Taps only if it is off."
+   },
+   "say": "Here's what check actually does. It looks before it taps. If the switch is already on, it leaves it alone. If it's off, it taps it. A plain tap can't do that, because a tap doesn't know what you wanted. It only knows how to flip."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "say": "And now the line that shows why this matters. We call check on marketing again, while it's already on. And we expect it to still be on."
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    19,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "marketing.check()",
+     "note": "already on: nothing happens"
+    }
+   ],
+   "say": "If we'd written tap here, the switch would now be off. With check, calling it twice is harmless. And that's what makes helper functions safe. A turn on marketing step can sit at the start of any test, without knowing what state the app is in."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-login.png"
+    }
+   ],
+   "say": "Now the second test. Sets Remember me to the state the test wants. This one opens the sign-in form, with brewstop colon slash slash login, and the same Open check."
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 28,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-remember.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-remember.png"
+    }
+   ],
+   "say": "The Remember me switch has the test ID login remember. We keep the state we want in a variable, want remember, and pass it to set checked. Then we expect it to be checked."
+  },
+  {
+   "id": "l32_method",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    30,
+    31
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "setChecked(wantRemember)",
+     "note": "state comes from data"
+    }
+   ],
+   "method": {
+    "signature": "setChecked(checked: boolean, opts?: { timeout?: number }): Promise<void>",
+    "text": "true is the same as check(), false is the same as uncheck()."
+   },
+   "say": "Why a variable? Because sometimes the state you want isn't fixed in the code. It comes from a list of test cases, or a user profile in your test data. Set checked takes true or false, so you don't need an if true then check, else uncheck. It's check and uncheck in one method."
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 33,
+   "say": "Last, we switch Remember me back off, and check that it's off. And then the test ends. We never tap Sign in."
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    34,
+    35
+   ],
+   "say": "That's on purpose. If we signed in with Remember me on, the app would save the user on the phone. And the next test, maybe one that expects the sign-in form, would open the app and find itself already signed in. A test shouldn't leave things behind that change another test. We proved the switch works. That was the job."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 36,
+   "say": "Two tests, two phones. Let's run them."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 36,
+   "run": "pass",
+   "say": "On the iPhone you see the round iOS switch slide across. On Android, the Material switch. They look different, but to Mobilewright both are just a switch that's checked or not. So the same lines work on both. Four passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Switches",
+   "points": [
+    "Don't tap a switch. Say the state: check, uncheck, setChecked.",
+    "check on a switch that's already on does nothing.",
+    "Assert with toBeChecked and not.toBeChecked."
+   ],
+   "say": "So. Don't tap a switch. Say the state you want, with check, uncheck or set checked. Check on a switch that's already on does nothing, and that makes it safe to repeat. And assert switches with to be checked, and not to be checked."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.4  Scrolling to an element",
+   "say": "Next, we go looking for something that isn't on the screen yet: the very last item on a forty-item menu. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › switches.spec.ts:3:1 › turns the settings switches on and off (4.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › switches.spec.ts:3:1 › turns the settings switches on and off (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › switches.spec.ts:23:1 › sets Remember me to the state the test wants (4.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › switches.spec.ts:23:1 › sets Remember me to the state the test wants (4.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (17.2s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-03/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

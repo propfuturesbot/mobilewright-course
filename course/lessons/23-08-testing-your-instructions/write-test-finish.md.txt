@@ -1,0 +1,17 @@
+---
+name: write-test
+description: Write or extend an automated test inside this
+  Mobilewright framework, following its layers and rules. Use when
+  asked to automate a scenario, add a test, or cover a feature.
+---
+
+# Write a test in this framework
+
+<!-- steps 1 to 5: lecture 23.6 -->
+
+## 6. Finish
+
+- Update `automated-by` in the scenario file.
+- Report: files changed, which phones it passed on and how many
+  times, anything not verified.
+- Do not commit.

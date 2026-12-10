@@ -1,0 +1,405 @@
+{
+ "lecture": "06-04",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/06-04-running-tests/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-04-running-tests",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the file we'll practise on. It's got three tests, and you already know two of them. Let me type them in, and then we'll spend most of this lecture down in the terminal."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "The first test is tiny. It just checks the app opens on the sign-in screen, by reading the title: Sign in to Brew Stop."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 6,
+   "say": "The second one is our first test from lecture six point two, signs in and sees the menu. Same lines as before."
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 15,
+   "say": "And the third one is the test we just changed. It fills a wrong password, taps Sign in, and expects the message: Wrong email or password."
+  },
+  {
+   "id": "names",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    17,
+    20
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'shows the sign-in screen'",
+     "note": "unique name"
+    },
+    {
+     "line": 17,
+     "text": "'shows an error for a wrong password'",
+     "note": "unique name"
+    },
+    {
+     "line": 20,
+     "text": "mask: true",
+     "note": "a habit"
+    }
+   ],
+   "say": "Two things before we run anything. Look at the names. Each one's different, and each says what it checks in plain words. That's about to matter, because one way to pick a test is by its name. And notice we mask the wrong password too. It's not a real secret, but masking every password field is a habit, and habits are what stop a real password leaking into a report one day."
+  },
+  {
+   "id": "run_all",
+   "kind": "run",
+   "showLines": 24,
+   "run": "all",
+   "say": "Okay, the play button. N P X mobilewright test. It finds every test the project knows about and runs each one on every phone in the config. Here I've added this lesson's folder, so it's just our three tests, on the iPhone and the Android phone. Six results. And why N P X? It runs the copy of Mobilewright installed in this project, so you, your team and the build server all run exactly the same version."
+  },
+  {
+   "id": "run_file",
+   "kind": "run",
+   "showLines": 24,
+   "run": "file",
+   "say": "So that was a folder. Add the file name to the path, and only that file runs. When you're working on one screen, you only care about that screen's tests, and one file takes seconds instead of minutes. Tip: copy the path from your editor rather than typing it."
+  },
+  {
+   "id": "line_focus",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "test(",
+     "note": "line 17"
+    }
+   ],
+   "say": "Now let's go smaller, down to one test. The wrong-password test starts on line seventeen. You can see the number in the gutter, and at the bottom of most editors."
+  },
+  {
+   "id": "run_line",
+   "kind": "run",
+   "showLines": 24,
+   "run": "line",
+   "say": "Put a colon and the line number after the file name. Colon seventeen. And now only that test runs, on both phones. It's the fastest way to run the test your cursor is on. The catch? Line numbers move when you add lines above the test. So this is for quick checks while you work, not for a script you keep."
+  },
+  {
+   "id": "run_grep",
+   "kind": "run",
+   "showLines": 24,
+   "run": "grep",
+   "say": "Names don't move, though. Dash g, short for grep, which means search. Dash g, wrong password, in quotes. Only tests whose name contains those words run. The quotes matter, because there's a space in the name. Now, I kept the folder path here on purpose. Without it, dash g searches every file in the project, and right now that would also find wrong-password tests in five other files. That's why specific test names pay off."
+  },
+  {
+   "id": "run_android",
+   "kind": "run",
+   "showLines": 24,
+   "run": "android",
+   "say": "And the last button picks the phone. Dash dash project equals android. Our config has two projects, one called iOS and one called Android. Here I've combined buttons: this folder, only the wrong-password test, only on Android. Watch the iPhone. It just sits there. This is what you want when a test fails on one phone and you're fixing it. No point waiting for the phone that already works."
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "showLines": 24,
+   "run": "list",
+   "say": "One more, and it's the one I use most before a long run. Dash dash list. It prints every test it would run, with its project, but it doesn't run anything. No phone moves, so it's instant. If you'd made a typo in your dash g filter, the list comes back empty, and you know before you wait for anything."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Running tests",
+   "points": [
+    "npx mobilewright test runs everything; add a path for a folder or file.",
+    "file.spec.ts:17 runs one test. -g \"words\" runs by name.",
+    "--project=ios or --project=android picks the phone.",
+    "--list shows what would run, without a phone."
+   ],
+   "say": "So, the buttons on the remote. N P X mobilewright test runs everything, and a path narrows it to a folder or a file. Colon and a line number runs one test, and dash g runs tests by name. Dash dash project picks the phone. And dash dash list shows what would run, without touching a phone."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.5  Reading a failure",
+   "say": "Every run today was green. But the runs that teach you the most are the red ones. In the next lecture, we break a test on purpose and learn to read a failure, top to bottom. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "all": [
+   {
+    "text": "$ npx mobilewright test course/lessons/06-04-running-tests",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:8:1 › signs in and sees the menu (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › shows the sign-in screen (280ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › shows the sign-in screen (380ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:8:1 › signs in and sees the menu (5.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (30.2s)",
+    "tone": "ok"
+   }
+  ],
+  "file": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:8:1 › signs in and sees the menu (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › shows the sign-in screen (301ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › shows the sign-in screen (734ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:8:1 › signs in and sees the menu (5.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (28.8s)",
+    "tone": "ok"
+   }
+  ],
+  "line": [
+   {
+    "text": "$ npx mobilewright test:17",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (12.2s)",
+    "tone": "ok"
+   }
+  ],
+  "grep": [
+   {
+    "text": "$ npx mobilewright test course/lessons/06-04-running-tests -g \"wrong password\"",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (12.6s)",
+    "tone": "ok"
+   }
+  ],
+  "android": [
+   {
+    "text": "$ npx mobilewright test course/lessons/06-04-running-tests --project=android -g \"wrong password\"",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  1 passed (6.9s)",
+    "tone": "ok"
+   }
+  ],
+  "list": [
+   {
+    "text": "$ npx mobilewright test course/lessons/06-04-running-tests --list",
+    "tone": "plain"
+   },
+   {
+    "text": "Listing tests:"
+   },
+   {
+    "text": "  [ios] › test.spec.ts:3:1 › shows the sign-in screen"
+   },
+   {
+    "text": "  [ios] › test.spec.ts:8:1 › signs in and sees the menu"
+   },
+   {
+    "text": "  [ios] › test.spec.ts:17:1 › shows an error for a wrong password",
+    "tone": "bad"
+   },
+   {
+    "text": "  [android] › test.spec.ts:3:1 › shows the sign-in screen"
+   },
+   {
+    "text": "  [android] › test.spec.ts:8:1 › signs in and sees the menu"
+   },
+   {
+    "text": "  [android] › test.spec.ts:17:1 › shows an error for a wrong password",
+    "tone": "bad"
+   },
+   {
+    "text": "Total: 6 tests in 1 file"
+   }
+  ]
+ },
+ "videos": {
+  "all": [
+   {
+    "label": "iPHONE",
+    "video": "06-04/all-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-04/all-android-t.mp4"
+   }
+  ],
+  "line": [
+   {
+    "label": "iPHONE",
+    "video": "06-04/line-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-04/line-android-t.mp4"
+   }
+  ],
+  "grep": [
+   {
+    "label": "iPHONE",
+    "video": "06-04/grep-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-04/grep-android-t.mp4"
+   }
+  ],
+  "android": [
+   {
+    "label": "ANDROID",
+    "video": "06-04/android-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "all": {
+   "cmd": "npx mobilewright test course/lessons/06-04-running-tests",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "file": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "line": {
+   "cmd": "npx mobilewright test {spec}:17",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "grep": {
+   "cmd": "npx mobilewright test course/lessons/06-04-running-tests -g \"wrong password\"",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "android": {
+   "cmd": "npx mobilewright test course/lessons/06-04-running-tests --project=android -g \"wrong password\"",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "list": {
+   "cmd": "npx mobilewright test course/lessons/06-04-running-tests --list",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

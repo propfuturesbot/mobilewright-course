@@ -1,0 +1,240 @@
+{
+ "lecture": "03-05",
+ "file": "check.sh",
+ "code_from": "course/lessons/03-05-doctor-and-devices/check.sh",
+ "language": "bash",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Both phones are running from the last two lectures. This time I'm keeping the terminal wide, because the doctor's report is long, and I want you to read it. Here's the little script: four steps, and two of them are on purpose broken."
+  },
+  {
+   "id": "doctor_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "First, the doctor itself. N P X mobilewright doctor. It doesn't change anything on your Mac. It only looks."
+  },
+  {
+   "id": "run_doctor",
+   "kind": "run",
+   "showLines": 2,
+   "run": "doctor",
+   "say": "Here's the report, and I've kept the lines that matter. It comes in three blocks. System: Node, and mobilecli, the small program that talks to the phones, and it can already see two online devices. iOS: Xcode, and twelve simulators, one booted. Android: ANDROID HOME and the rest. And at the bottom: seventeen OK. Ready for mobile development."
+  },
+  {
+   "id": "break_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "say": "Now let's break something on purpose, so you see a failure before you meet one for real. Unset ANDROID HOME removes that variable, but only in this one terminal. Then we run the doctor again."
+  },
+  {
+   "id": "run_broken",
+   "kind": "run",
+   "showLines": 6,
+   "run": "broken",
+   "say": "There's our red cross. ANDROID HOME is not set. And notice that A-D-B still passes, because it's still on the PATH. The doctor checks each piece on its own. The summary now says fourteen OK, one error."
+  },
+  {
+   "id": "hint",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "unset ANDROID_HOME",
+     "note": "broken on purpose"
+    }
+   ],
+   "say": "Now read the suggested fix carefully, because here's the thing. It says: install Android Studio, and point ANDROID HOME at a folder in your Library. That's right if you use Android Studio. We installed the command line tools, so our SDK is somewhere else. So let the doctor find the problem, and let your own setup choose the fix."
+  },
+  {
+   "id": "fix_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "say": "And our fix is simple: a new terminal. It reads the zshrc file again, and ANDROID HOME is back. We check it with echo, and then ask the doctor one more time."
+  },
+  {
+   "id": "run_fixed",
+   "kind": "run",
+   "showLines": 10,
+   "run": "fixed",
+   "say": "The path is back, the tick is green, and we're at seventeen OK again. And that's the whole loop: run the doctor, fix the first red line, run it again."
+  },
+  {
+   "id": "devices_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "Last step: N P X mobilewright devices. The doctor checks your tools. Devices answers a simpler question: which phones can Mobilewright use right now?"
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 13,
+   "run": "devices",
+   "say": "Two phones, one per line. The Android emulator, Pixel eight API thirty-six, and the iPhone eighteen Pro simulator. Both online. If a phone is missing here, it isn't booted, or it's still starting. Mobilewright can only use what's on this list."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "doctor and devices",
+   "points": [
+    "npx mobilewright doctor checks everything. Run it first.",
+    "A red cross names the broken piece. Fix it, run it again.",
+    "npx mobilewright devices lists the phones that are on."
+   ],
+   "say": "So let's remember this. N P X mobilewright doctor checks your whole setup, and it's the first thing to run when something's wrong. A red cross names the broken piece: fix that one, and run it again. And N P X mobilewright devices lists the phones that are switched on and ready."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.6  Install Brew Stop on both phones",
+   "say": "Before you move on, try this: close the emulator, run doctor and devices, and see what changes. Then in the next lecture, we put Brew Stop on both phones. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "doctor": [
+   {
+    "text": "$ npx mobilewright doctor",
+    "tone": "plain"
+   },
+   {
+    "text": "    ✓  Node.js  v22.23.5",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  mobilecli devices  2 online devices",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  Xcode  27.2 (27B52)",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  iOS Simulators  12 available, 1 booted",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  ANDROID_HOME  /opt/homebrew/share/android-commandlinetools",
+    "tone": "ok"
+   },
+   {
+    "text": "  Summary  17 ok",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ Ready for mobile development!",
+    "tone": "ok"
+   }
+  ],
+  "broken": [
+   {
+    "text": "$ unset ANDROID_HOME",
+    "tone": "plain"
+   },
+   {
+    "text": "$ npx mobilewright doctor",
+    "tone": "plain"
+   },
+   {
+    "text": "    ✗  ANDROID_HOME",
+    "tone": "bad"
+   },
+   {
+    "text": "       ANDROID_HOME is not set. Install Android Studio and configure it.",
+    "tone": "bad"
+   },
+   {
+    "text": "       → export ANDROID_HOME=$HOME/Library/Android/sdk"
+   },
+   {
+    "text": "    ✓  ADB (Android Debug Bridge)  1.0.41",
+    "tone": "ok"
+   },
+   {
+    "text": "  Summary  14 ok · 1 error",
+    "tone": "bad"
+   },
+   {
+    "text": "  Fix the errors above, then re-run: npx mobilewright doctor"
+   }
+  ],
+  "fixed": [
+   {
+    "text": "$ echo $ANDROID_HOME",
+    "tone": "plain"
+   },
+   {
+    "text": "/opt/homebrew/share/android-commandlinetools"
+   },
+   {
+    "text": "$ npx mobilewright doctor",
+    "tone": "plain"
+   },
+   {
+    "text": "    ✓  ANDROID_HOME  /opt/homebrew/share/android-commandlinetools",
+    "tone": "ok"
+   },
+   {
+    "text": "  Summary  17 ok",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ Ready for mobile development!",
+    "tone": "ok"
+   }
+  ],
+  "devices": [
+   {
+    "text": "$ npx mobilewright devices",
+    "tone": "plain"
+   },
+   {
+    "text": "ID                                      Name                     Platform  Type        State"
+   },
+   {
+    "text": "-------------------------------------------------------------------------------------------------"
+   },
+   {
+    "text": "Pixel_8_API_36                          Pixel 8 API 36           android   emulator    online",
+    "tone": "ok"
+   },
+   {
+    "text": "E3341496-F818-4B8F-AF0C-8EB88D462842    iPhone 18 Pro            ios       simulator   online",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "doctor": {
+   "cmd": "npx mobilewright doctor",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "broken": {
+   "cmd": "unset ANDROID_HOME; npx mobilewright doctor",
+   "platforms": [],
+   "expect": "fail"
+  },
+  "fixed": {
+   "cmd": "echo $ANDROID_HOME; npx mobilewright doctor",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "devices": {
+   "cmd": "npx mobilewright devices",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

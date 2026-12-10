@@ -1,0 +1,314 @@
+{
+ "lecture": "13-02",
+ "file": "links.spec.ts",
+ "code_from": "course/lessons/13-02-testing-the-links-themselves/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, links dot spec dot T S. Both phones on the sign-in screen. This time, the link isn't the way in. The link is the thing we're testing."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "say": "The imports, and the same open link helper we wrote in the last lecture. It opens the link, and taps Open if the iPhone asks."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-02/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-02/android-cart.png"
+    }
+   ],
+   "say": "The first test: a link fills the cart. We open cart, question mark, add equals one comma two oh one. That's the link from the email. Then three checks: a small espresso line, a small butter croissant line, and a total of five dollars."
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    14,
+    21
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "add=1,201",
+     "note": "item ids from the link"
+    },
+    {
+     "line": 21,
+     "text": "'$5.00'",
+     "note": "3.00 + 2.00"
+    }
+   ],
+   "say": "Why three checks, and not just the total? Because a total can be right by accident. Two croissants and a dollar extra would also make five dollars. Checking each line proves the link read both IDs, one and two oh one, and put the right drinks in. The total proves the cart did the sums."
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 23,
+   "say": "Second test: the link opens our app, not another one. We open the menu link. Then we ask the device which app is in front, with get foreground app. Its bundle ID should be our app's bundle ID. And then, just to be sure, the menu title is visible."
+  },
+  {
+   "id": "l28_method",
+   "kind": "method",
+   "showLines": 32,
+   "focus": [
+    28,
+    29
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "device.getForegroundApp()",
+     "note": "which app is in front"
+    },
+    {
+     "line": 29,
+     "text": "app.bundleId",
+     "note": "our app's ID"
+    }
+   ],
+   "method": {
+    "signature": "device.getForegroundApp(): Promise<AppInfo>",
+    "text": "The app currently in front of the user, with its bundleId. Answers once; it does not wait."
+   },
+   "say": "Two things to notice. Get foreground app is a question for the phone, not the screen, so it lives on device. And it answers once, right now. It doesn't retry, like a plain value from section 9. That's why we follow it with a real expect on the menu title, which does wait. And why does this test matter? On the iPhone, if nobody taps Open, a different app is in front, and this is the check that says so in plain words."
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 39,
+   "typeFrom": 32,
+   "say": "And the third: a link to a missing drink lands on the menu. Item nine nine nine doesn't exist. We expect the menu, and no item page."
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 39,
+   "focus": [
+    33,
+    38
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "item/999",
+     "note": "a link that can't work"
+    }
+   ],
+   "say": "This is the key card with a room that doesn't exist. Old emails stay in inboxes for years, so customers will tap links to drinks you've since removed. The app should land them somewhere sensible, and this test pins down where. If someone changes that behaviour by accident, we'll hear about it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 39,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 39,
+   "run": "pass",
+   "say": "N P X mobilewright test. The cart link: two lines, five dollars. The menu link: our app in front, menu showing. And the missing drink: straight to the menu, no crash, no empty page. Six passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "cart?add=1,201",
+    "cart?add=1,1"
+   ],
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "add=1,1",
+     "note": "two espressos instead"
+    }
+   ],
+   "say": "Now imagine marketing's email had a typo, and the link says one comma one. Let's see which check catches it."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red on both phones, and look where. It didn't fail on the espresso line, that's still there. It failed on the croissant line, because there isn't one. That's why we check the lines, not just the total. The message tells you exactly which drink is missing."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Testing the links",
+   "points": [
+    "Test what a link puts on screen, not only that it opens.",
+    "getForegroundApp tells you which app is in front.",
+    "Test a broken link too: it should land somewhere sensible."
+   ],
+   "say": "So. Test what a link puts on the screen, not just that something opened. Get foreground app tells you which app is really in front. And test a broken link too, because real customers will tap one, and it should land them somewhere sensible."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.3  Dialogs: confirm, cancel and read",
+   "say": "We have a cart with two items in it. Next up, we place the order, and meet the box that asks, are you sure? Dialogs: confirm, cancel, and read. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-02-testing-the-links-themselves",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a link fills the cart",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a link fills the cart",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › the link opens our app, not another one",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the link opens our app, not another one",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › a link to a missing drink lands on the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a link to a missing drink lands on the menu",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-02-testing-the-links-themselves",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › a link fills the cart",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › a link fills the cart",
+    "tone": "bad"
+   },
+   {
+    "text": "    Locator: getByTestId('cart-line-name-201-small')",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"Small Butter Croissant\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: element not found",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "13-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-02/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "13-02/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-02/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "cart?add=1,201",
+    "cart?add=1,1"
+   ],
+   "expect": "fail",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

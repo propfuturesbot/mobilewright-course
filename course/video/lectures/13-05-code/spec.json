@@ -1,0 +1,258 @@
+{
+ "lecture": "13-05",
+ "file": "first-launch.spec.ts",
+ "code_from": "course/lessons/13-05-app-data-and-first-launch/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, first launch dot spec dot T S. Both phones on the sign-in screen, and notice: no welcome banner on either. They've both been used plenty. By the end, we'll bring it back on purpose."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "say": "The imports, and our open link helper. We'll need it for the second test."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "say": "Next, a test dot skip for the whole file, with a function that looks at two fixtures, platform and device type. Skip when it's iOS and a real device, with the reason: real iPhones cannot clear app data."
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "deviceType === 'real'",
+     "note": "simulators are fine"
+    }
+   ],
+   "say": "This is the skip from section 12, at file level. It's not because the test is hard to write on an iPhone. On a real iPhone, clear data throws an error. Apple simply doesn't allow it. Simulators are fine, so we only skip the one combination that can't work. Your local runs never skip it. A cloud run with real iPhones will, and the report will say why."
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 18,
+   "say": "Then an after each. Clear the data, launch the app, and tap Got it on the welcome banner. That leaves the phone like a returning user, not a brand-new one."
+  },
+  {
+   "id": "l23_why",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    19,
+    25
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "app.clearData()",
+     "note": "permission back to not asked"
+    },
+    {
+     "line": 24,
+     "text": "welcome-dismiss",
+     "note": "banner seen again"
+    }
+   ],
+   "say": "Why clean up after a test whose whole job is clearing data? Because our second test is going to say no to location. A no sticks. Leave it, and next time the geolocation test from last lecture can't get a location at all. So we clear it once more, and dismiss the banner, so every other test in the suite finds the phone the way it expects."
+  },
+  {
+   "id": "l39_type",
+   "kind": "type",
+   "showLines": 42,
+   "typeFrom": 26,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-05/ios-welcome.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-05/android-welcome.png"
+    }
+   ],
+   "say": "The first test: the welcome banner shows once, then never again. We clear the data and launch the app. The banner's visible. We tap Got it, and it's gone. Then we close the app and launch it again, which is the customer coming back tomorrow, and the banner stays hidden."
+  },
+  {
+   "id": "l39_method",
+   "kind": "method",
+   "showLines": 42,
+   "focus": [
+    29,
+    30
+   ],
+   "marks": [
+    {
+     "line": 29,
+     "text": "app.clearData()",
+     "note": "wipe, then stop"
+    },
+    {
+     "line": 30,
+     "text": "launchApp(app.bundleId)",
+     "note": "a true first launch"
+    }
+   ],
+   "method": {
+    "signature": "app.clearData(): Promise<void>",
+    "text": "Clears the app's data and stops it. Android and iOS simulators also reset its permissions. Throws on real iPhones."
+   },
+   "say": "Two things about clear data. It belongs to app, the fixture for our app, because it's about one app's data. And it stops the app. That's why the very next line launches it again. Notice the test checks both halves of the promise. The banner shows on first launch, and it doesn't come back after a restart. A banner that shows every single time is a bug too."
+  },
+  {
+   "id": "l55_type",
+   "kind": "type",
+   "showLines": 57,
+   "typeFrom": 42,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-05/ios-permission.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-05/android-permission.png"
+    }
+   ],
+   "say": "The second test: a fresh start asks for location again. Clear, launch, and open the Stores screen. Then the careful waiter from 13.3. Start waiting for a dialog, tap find my nearest store, and get the dialog. We check it's a permission prompt, and this time we say no, with dismiss."
+  },
+  {
+   "id": "l55_why",
+   "kind": "explain",
+   "showLines": 57,
+   "focus": [
+    49,
+    56
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "'permission'",
+     "note": "the system's prompt"
+    },
+    {
+     "line": 53,
+     "text": "prompt.dismiss()",
+     "note": "Don't allow"
+    }
+   ],
+   "say": "And then we expect the app to say: location permission denied. Two things I like about this test. It runs on Android too, because saying no never needs a location, so the emulator problem from last lecture doesn't matter here. And it tests the path real people take more often than you'd think. Plenty of customers tap no. The app had better handle it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 57,
+   "say": "Let's run it, and watch for the banner and the prompt, both back on phones that had forgotten them."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 57,
+   "run": "pass",
+   "say": "N P X mobilewright test. The app restarts as if it were just installed, and there's the welcome banner, on both phones. Got it, restart, gone for good. Then the Stores screen, the location prompt is back, and we say no. Location permission denied. And between the tests, the after each puts everything back. Four passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "App data",
+   "points": [
+    "app.clearData() wipes saved data and permissions, then stops the app.",
+    "Launch again with device.launchApp for a true first launch.",
+    "It throws on a real iPhone: skip there, with a reason.",
+    "Clean up after it, so other tests find a returning user."
+   ],
+   "say": "Four things to keep. App dot clear data wipes the app's saved data, and on Android and simulators its permissions, and stops it. Launch it again with device dot launch app for a true first launch. It throws on a real iPhone, so skip there, with a reason. And clean up afterwards, so the rest of the suite finds the phone the way it expects."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.6  Rotation",
+   "say": "Next up, something every phone does a hundred times a day: turning sideways. We'll rotate the phone from a test, and check the app still works. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-05-app-data-and-first-launch",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 4 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › the welcome banner shows once, then never again",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the welcome banner shows once, then never again",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › a fresh start asks for location again",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a fresh start asks for location again",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "13-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-05/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

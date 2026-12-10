@@ -1,0 +1,141 @@
+{
+ "lecture": "23-03",
+ "file": "AGENTS.md",
+ "language": "markdown",
+ "code_from": "course/lessons/23-03-agents-md-the-same-handbook-for-other-agents/AGENTS.md.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ demo-app",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  .mcp.json",
+  "  AGENTS.md",
+  "  CLAUDE.md",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So let's create AGENTS dot M D, right next to CLAUDE dot M D at the top of the repo. It's going to be short. And that's the whole point."
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "A heading, and who it's for: coding agents that read AGENTS dot M D. Codex, and others."
+  },
+  {
+   "id": "point_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Then the most important sentence in the file. Everything in CLAUDE dot M D applies to you. Read it first, then docs slash architecture."
+  },
+  {
+   "id": "point_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "Everything in `CLAUDE.md` applies to you.",
+     "note": "one source of truth"
+    }
+   ],
+   "say": "That's the signpost. Notice we don't repeat a single rule here. Not the layers, not the tags, nothing. If a rule changes next month, we change it in one place, and every agent on the team reads the new version."
+  },
+  {
+   "id": "skills_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 7,
+   "say": "Next, the skills. We can't assume another agent knows how Claude Code loads skills, and we don't need to. The task guides are plain Markdown. So we say: when a task matches one, exploring the app, writing a test, adding a screen, and so on, open that file and follow it."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 12,
+   "say": "And one rule we repeat on purpose, because it's the one that matters at the end of every single task. Before you report anything as done, run npm run check, and fix what it reports."
+  },
+  {
+   "id": "check_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "run `npm run check`",
+     "note": "the one repeated rule"
+    }
+   ],
+   "say": "Why repeat just that one? Because it's the safety net. Even if an agent skims the handbook, the checker catches the rule breaks, and it's the same command for everyone, whichever agent they use."
+  },
+  {
+   "id": "run_count",
+   "kind": "run",
+   "run": "count",
+   "showLines": 15,
+   "say": "So how much does this cost us to maintain? Let's count lines: w c dash l, on both files. Eighty-four lines in CLAUDE dot M D. Eleven in AGENTS dot M D, and not one of them is a copy."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "AGENTS.md: one handbook, every agent",
+   "points": [
+    "Claude Code reads CLAUDE.md. Codex and others read AGENTS.md.",
+    "AGENTS.md points to CLAUDE.md. It never copies it.",
+    "Skills are plain Markdown: any agent can follow them."
+   ],
+   "say": "So, three things to remember. Claude Code reads CLAUDE dot M D, and Codex and others read AGENTS dot M D. AGENTS dot M D points to the handbook, it never copies it. And skills are plain Markdown, so any agent can follow them."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.4  Skills: repeatable procedures",
+   "say": "We keep saying skills. In the next lecture, we look at what a skill really is, and when an instruction deserves to become one. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "count": [
+   {
+    "text": "$ wc -l CLAUDE.md AGENTS.md",
+    "tone": "plain"
+   },
+   {
+    "text": "      84 CLAUDE.md"
+   },
+   {
+    "text": "      11 AGENTS.md"
+   },
+   {
+    "text": "      95 total"
+   }
+  ]
+ },
+ "recordings": {
+  "count": {
+   "cmd": "wc -l CLAUDE.md AGENTS.md",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

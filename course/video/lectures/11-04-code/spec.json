@@ -1,0 +1,242 @@
+{
+ "lecture": "11-04",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/11-04-projects-ios-and-android-in-one-config/mobilewright.config.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Last lecture ended with a problem: to switch phones, three lines had to change together. So I've cleared the config, and we'll write it again, this time with room for both phones at once. To keep it on one screen, I'm leaving out timeout and the OS version. They work exactly as before, wherever you put them."
+  },
+  {
+   "id": "shared_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "The import and define config, like before. Then two settings that are the same on both phones: which files are tests, and the bundle ID. Brew Stop has the same bundle ID on iOS and on Android, so it only needs saying once."
+  },
+  {
+   "id": "shared_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "bundleId",
+     "note": "same on both phones"
+    }
+   ],
+   "say": "And that's the first rule of a good config. Anything that's the same everywhere goes at the top, once. If the bundle ID ever changes, there's one line to change, not two. And notice I dropped test dir: its default is the config's own folder, which is what we had anyway."
+  },
+  {
+   "id": "projects_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 5,
+   "say": "Now, projects. It's a list. And the first project gets a name, i O S, and its own use block, with everything that's only true for the iPhone: platform i O S, a name like iPhone, and the zipped simulator app."
+  },
+  {
+   "id": "name_method",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "name: 'ios'",
+     "note": "used by --project"
+    },
+    {
+     "line": 9,
+     "text": "'apps/BrewStop-sim.zip'",
+     "note": "iPhone only"
+    }
+   ],
+   "method": {
+    "signature": "name: string",
+    "text": "Project name — visible in reports and used with --project filter."
+   },
+   "say": "A project is one kitchen, to use our recipe picture. The name is how you'll refer to it: it shows up in square brackets in every result line, and it's what you type after dash dash project. And use holds that kitchen's settings. Everything we put at the top of the file in the last three lectures, platform, device name, install apps, now lives here, per phone."
+  },
+  {
+   "id": "android_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "say": "Then the second project, android. Platform android, and the A P K. No device name: there's only one emulator, and any Android emulator will do."
+  },
+  {
+   "id": "close_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 12,
+   "say": "And we close the list, and the config."
+  },
+  {
+   "id": "shape",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    13
+   ],
+   "say": "So look at the shape of it. Shared settings at the top. Then a list of projects, each with only what makes that phone different. Two projects, so every test runs twice: once in the i O S kitchen, once in the android kitchen. And the tests don't change at all."
+  },
+  {
+   "id": "run_both",
+   "kind": "run",
+   "showLines": 14,
+   "run": "pass",
+   "say": "Let's run both phones. npx mobilewright test, eleven oh four, and I add dash dash workers equals two. One worker per phone. Don't skip that flag when both phones run: lecture seven shows exactly what goes wrong without it. And now both phones get used. Two results, one with i O S in square brackets, one with android."
+  },
+  {
+   "id": "run_one",
+   "kind": "run",
+   "showLines": 14,
+   "run": "android",
+   "say": "And to run just one phone, you name the project. npx mobilewright test, dash dash project equals android. Only the emulator moves, one result. This is the same flag from section six, and now you know where the name comes from. The course's package dot json even has shortcuts for it: npm run test colon i O S, and test colon android."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Projects",
+   "points": [
+    "Shared settings go at the top, once.",
+    "Each project: a name, and a use block for one phone.",
+    "npx mobilewright test runs every test once per project.",
+    "--project=android runs just one."
+   ],
+   "say": "To remember. Shared settings go at the top, once. Each project has a name, and a use block with what's different for that phone. npx mobilewright test runs every test once per project. And dash dash project with a name runs just that one."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.5  Overriding settings with test.use",
+   "say": "The config sets things for the whole suite. But sometimes one test file, or one test, needs a different setting. Next lecture, test dot use, and the settings it can and can't change. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 11-04 --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › the app opens on the sign-in screen (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › the app opens on the sign-in screen (2.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (7.9s)",
+    "tone": "ok"
+   }
+  ],
+  "android": [
+   {
+    "text": "$ npx mobilewright test 11-04 --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › the app opens on the sign-in screen (2.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (4.4s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "11-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "11-04/pass-android-t.mp4"
+   }
+  ],
+  "android": [
+   {
+    "label": "iPHONE",
+    "src": "11-04/ios-login.png"
+   },
+   {
+    "label": "ANDROID",
+    "video": "11-04/android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "cp {spec} lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-04 --workers=2; rm lesson.config.ts",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "android": {
+   "cmd": "cp {spec} lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-04 --project=android; rm lesson.config.ts",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

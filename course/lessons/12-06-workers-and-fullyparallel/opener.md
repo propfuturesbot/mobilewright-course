@@ -1,0 +1,12 @@
+# 12.6 Parallelism: workers and fullyParallel (opener)
+
+motioncraft_preset: dashboard-loop
+guaranteed_scenes: [board_narrative_scene, board_metaphor, diagram_moves, board_comparison]
+
+1 (whiteboard story: a manager points at a progress bar "suite: 40 minutes" and says "just add more workers!"; a config line changes from workers: 1 to workers: 8; the progress bar still says 40 minutes, and seven little worker figures stand around a single phone, waiting): "Last time, we saw what a retry does. Now let's talk about speed. Here's a conversation every team has. The suite takes forty minutes. Someone says, easy, set workers to eight. They do it, and the suite still takes forty minutes. Seven of those workers are just standing around one phone, waiting their turn."
+
+2 (board metaphor: a supermarket with four checkout lanes; only one lane has a cashier; the shoppers in the other three lanes have nobody to scan their items, and all of them drift back into the one staffed lane): "Remember the supermarket from the start of this section? Opening more checkout lanes only helps if there's a cashier in each lane. A worker is a lane. A phone is the cashier. Eight lanes and one cashier is still one queue."
+
+3 (diagram that builds: on the left, two worker boxes, "worker 0" and "worker 1"; on the right, two phones, an iPhone and an Android; arrows connect each worker to exactly one phone; test cards flow through each pair; a label: "one phone per worker"; then a third worker box appears with no phone, waiting, labelled "waits for a free phone"): "So the rule is short. One phone per worker. In Mobilewright, every test asks for a phone, and a worker drives one phone at a time. A run on just the Android phone is fine with one worker. But a run on both phones needs at least two. With only one, I watched the iPhone half pass and the Android half wait fifteen minutes for a phone it never got. That's why this repo now defaults to two workers. And a worker with no phone of its own just waits for one to come free."
+
+4 (board comparison, two columns: "parallel" with three test cards side by side, each going to whichever worker is free; "serial" with the same three cards chained in a row, the second one red and the third one greyed out "skipped"): "And inside one file, you get to choose. Parallel mode lets the tests in a file be spread across workers. Serial mode runs them one after another, in order, and if one fails, the rest are skipped. We'll see both, and why serial is almost never what you want. Let me show you this in code."

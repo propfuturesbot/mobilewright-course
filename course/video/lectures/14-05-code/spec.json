@@ -1,0 +1,302 @@
+{
+ "lecture": "14-05",
+ "file": "send-feedback.spec.ts",
+ "code_from": "course/lessons/14-05-from-web-back-to-native/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Okay. New file in the tests folder: send feedback dot spec dot T S. Phones on the sign-in screen. This is the test that ties the whole section together: something happens in the web page, and we check it on both sides of the wall."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-05/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-05/android-help.png"
+    }
+   ],
+   "say": "We start the way we always do now. Imports, the Help link, the iPhone's Open prompt, the native heading, and the page from inside the WebView. You could almost type these ten lines in your sleep by now, and that's a hint: in section 17, they'll move into a screen object."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-05/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-05/android-filled.png"
+    }
+   ],
+   "say": "Now the form. We fill the name with Asha, and the message with: The menu is easy to use. And then we tap Send."
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    12,
+    15
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "fill",
+     "note": "quick and steady"
+    },
+    {
+     "line": 15,
+     "text": "tap()",
+     "note": "the user's real press"
+    }
+   ],
+   "say": "Why fill here, and tap for the button? From the last lecture: fill is quick and steady, and this page doesn't care how a value got in. But the Send button is the moment that matters. That's the press a real user makes. So we make it a real touch."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "say": "Receipt number one. A little comment that says we're inside the web page. And with web expect, we check that the thanks paragraph says: Thanks, Asha! We got your feedback."
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "webExpect",
+     "note": "orange: inside"
+    }
+   ],
+   "say": "This proves the page's own script ran. It read the name we typed, and wrote its thank you. But that's all it proves. Everything here happened inside the shop."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-05/ios-received.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-05/android-received.png"
+    }
+   ],
+   "say": "And receipt number two. A comment that says we're outside now, in the native app. And with the plain expect, we check the native line with test ID help received. It should say: Feedback received from Asha about order."
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "screen.getByTestId('help-received')",
+     "note": "blue: native"
+    },
+    {
+     "line": 22,
+     "text": "about order",
+     "note": "the default topic"
+    }
+   ],
+   "say": "Here's the important part. Help received isn't in the web page at all. It's a native text, drawn by the app above the WebView, and it only appears when the page sends a message out to the app. So if this passes, the message really crossed the wall. And notice the end: about order. The form has a topic dropdown, and order is its default. We never touched it. Hold on to that thought."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 23,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "run": "pass",
+   "say": "N P X mobilewright test. Help screen. Asha goes in, the message goes in. Tap Send. Watch the page: Thanks, Asha. And now watch the top of the screen, above the page: feedback received from Asha about order. That's the app talking. Two receipts, on both phones. Two passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "  await page.locator('#fb-send').tap();",
+    "  await page.locator('#fb-topic').selectOption('app');\n  await page.locator('#fb-send').tap();"
+   ],
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "selectOption('app')",
+     "note": "compiles fine"
+    }
+   ],
+   "say": "Now, about that dropdown. Say we want to send feedback about the app, not an order. In Playwright you'd write select option. And look: the editor is happy. No red underline. It compiles. Let's run it."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And it fails, on both phones, with: select option is not a function. This one is a real limit I hit while building this course. The type says it exists, because it's borrowed from Playwright. But in this version of Mobilewright, web locators don't have it at run time. So the course's test leaves the topic at its default, and checks for about order. Compiling isn't the same as working. Only a run on a phone tells you that."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "From web back to native",
+   "points": [
+    "Check both sides: the web page and the native app.",
+    "webExpect inside the page, expect outside it.",
+    "selectOption() compiles but throws at run time."
+   ],
+   "say": "So, three things from this one. When a web page hands something to the app, check both sides: the page's thank you and the app's native result. Use web expect inside the page and the plain expect outside it. And select option compiles, but throws when it runs, so leave dropdowns at their defaults for now."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.6  One spec for the web browser and the phone",
+   "say": "You may have noticed something. Apart from the way in, the web part of this test is just Playwright. So, could the very same test body run in a desktop browser too? That's the next lecture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test send-feedback.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › send-feedback.spec.ts › feedback sent from the web page reaches the app (8.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › send-feedback.spec.ts › feedback sent from the web page reaches the app (10.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (19.0s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test send-feedback.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › send-feedback.spec.ts › feedback sent from the web page reaches the app",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › send-feedback.spec.ts › feedback sent from the web page reaches the app",
+    "tone": "bad"
+   },
+   {
+    "text": "    TypeError: page.locator(...).selectOption is not a function",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "14-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-05/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "14-05/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-05/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "  await page.locator('#fb-send').tap();",
+    "  await page.locator('#fb-topic').selectOption('app');\n  await page.locator('#fb-send').tap();"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "lecture": "13-06",
+ "file": "rotation.spec.ts",
+ "code_from": "course/lessons/13-06-rotation/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, rotation dot spec dot T S. Both phones upright, on the sign-in screen. One short test, and one clean-up."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "say": "The imports, and our open link helper."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "say": "The clean-up goes first, like with geolocation. An after each that sets the orientation back to portrait. The comment says why: the phone stays sideways unless we turn it back."
+  },
+  {
+   "id": "l14_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    13,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "setOrientation('portrait')",
+     "note": "even if the test failed"
+    }
+   ],
+   "say": "If the landscape test fails halfway, the phone's still on its side. Every test after it would then run in landscape, and fail in strange ways. After each runs even when the test fails, so the next test always gets an upright phone."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 17,
+   "say": "Now the test: the menu still works in landscape. We sign in with the demo link, and wait for the menu, upright."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 21,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-06/ios-landscape.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-06/android-landscape.png"
+    }
+   ],
+   "say": "Then we turn the phone. Set orientation, landscape. And we check it really turned, with get orientation."
+  },
+  {
+   "id": "l22_method",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    23,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "setOrientation('landscape')",
+     "note": "turn the phone"
+    },
+    {
+     "line": 24,
+     "text": "expect.poll",
+     "note": "asks until it agrees"
+    }
+   ],
+   "method": {
+    "signature": "device.setOrientation(o: 'portrait' | 'landscape'): Promise<void>",
+    "text": "Rotates the device. Read it back with device.getOrientation()."
+   },
+   "say": "Why expect dot poll? Because get orientation is a plain value. It answers once, and doesn't wait, like we saw in section 9. Turning takes a moment, so poll asks again and again until it says landscape, or the expect timeout runs out. Without it, we'd be checking a phone that's still halfway through turning."
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 26,
+   "say": "And then the actual point of the test. Search for latte, sideways, and expect six items."
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    27,
+    29
+   ],
+   "say": "Notice the test doesn't check how the screen looks. It checks that the search box can still be typed into, and that the result still comes back. That's what the customer on the train needs. Checking the layout pixel by pixel is a screenshot job, and that's a different tool."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 30,
+   "say": "Let's turn both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 30,
+   "run": "pass",
+   "say": "N P X mobilewright test. The menu appears upright, and then both phones turn on their side. The search box is still there, latte goes in, six items. And then the after each stands them back up. Two passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Rotation",
+   "points": [
+    "device.setOrientation('landscape' | 'portrait') turns the phone.",
+    "getOrientation is a plain value: use expect.poll.",
+    "Turn it back in afterEach."
+   ],
+   "say": "So. Device dot set orientation turns the phone, landscape or portrait. Get orientation is a plain value, so check it with expect dot poll. And always turn the phone back in an after each."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.7  Foldable devices",
+   "say": "Turning a phone changes its shape a little. Folding one changes it a lot. Next up, foldable devices. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-06-rotation",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › the menu still works in landscape",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the menu still works in landscape",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "13-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-06/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

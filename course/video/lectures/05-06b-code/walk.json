@@ -1,0 +1,154 @@
+{
+ "title": "05-06b",
+ "file": "order.ts",
+ "code": "// order.ts: uses the menu without copying it\nimport { latte, espresso, money } from './menu';\n\nconsole.log(`${latte.name}: ${money(latte.price)}`);\nconsole.log(`${espresso.name}: ${money(espresso.price)}`);",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "05-06b-code/audio/open-56a0efbf9563.wav",
+   "duration": 8.684
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "05-06b-code/audio/l2_type-0ec5a01c8d62.wav",
+   "duration": 9.056
+  },
+  {
+   "id": "l2_method",
+   "kind": "method",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "{ latte, espresso, money }",
+     "note": "exported names"
+    },
+    {
+     "line": 2,
+     "text": "'./menu'",
+     "note": "the file next door"
+    }
+   ],
+   "method": {
+    "signature": "import { name } from 'place';",
+    "text": "Borrows exported names. './menu' is a file in this folder; '@mobilewright/test' is a package."
+   },
+   "audio": "05-06b-code/audio/l2_method-a21df902ced4.wav",
+   "duration": 25.542
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "audio": "05-06b-code/audio/l5_type-0993906ec67c.wav",
+   "duration": 6.909
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 5,
+   "audio": "05-06b-code/audio/run_pass-24fc6272cf65.wav",
+   "duration": 17.879,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsx order.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "menu.ts loaded (two shots and steamed milk)"
+     },
+     {
+      "text": "Latte: $4.00"
+     },
+     {
+      "text": "Espresso: $3.00"
+     }
+    ]
+   }
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "recipe",
+     "note": "never exported"
+    }
+   ],
+   "audio": "05-06b-code/audio/break-c159cc7d5276.wav",
+   "duration": 13.978,
+   "code": "// order.ts: uses the menu without copying it\nimport { latte, espresso, money, recipe } from './menu';\n\nconsole.log(`${latte.name}: ${money(latte.price)}`);\nconsole.log(`${espresso.name}: ${money(espresso.price)}`);"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "05-06b-code/audio/run_fail-323ff30bd9c3.wav",
+   "duration": 12.957,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsc --noEmit order.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "order.ts(2,34): error TS2459: Module '\"./menu\"' declares 'recipe' locally, but it is",
+      "tone": "bad"
+     },
+     {
+      "text": "  not exported.",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Imports, exports and files",
+   "points": [
+    "export puts a value on the shared shelf.",
+    "import { name } from './file' borrows it.",
+    "No export means private to that file.",
+    "'@mobilewright/test' is the same idea, from a package."
+   ],
+   "audio": "05-06b-code/audio/remember-14c002c7eab7.wav",
+   "duration": 17.229
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.7  Types: the editor catching your mistakes",
+   "audio": "05-06b-code/audio/outro-8669b3bab238.wav",
+   "duration": 12.725
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-06-imports-exports-files",
+  "        menu.ts",
+  "        order.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

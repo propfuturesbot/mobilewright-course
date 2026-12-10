@@ -1,0 +1,18 @@
+# .github/actions/setup/action.yml
+name: Set up the test project
+description: >-
+  Node, dependencies, and Java
+  (Mobilewright needs Java to talk to Android).
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: 17
+    - run: npm ci
+      shell: bash

@@ -1,0 +1,272 @@
+{
+ "lecture": "07-02",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/07-02-get-by-test-id/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 07-02-get-by-test-id",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "07-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "07-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's our new file, and both phones are on the sign-in screen. One test, one order: a large Masala Chai. And every single element we touch, we'll find by its test ID."
+  },
+  {
+   "id": "signin_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "First, signing in. You know these lines from section six. The email field, the password field, and the Sign in button, each one found by its test ID."
+  },
+  {
+   "id": "signin_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    5,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'login-submit'",
+     "note": "no words, no label"
+    }
+   ],
+   "say": "But now look at what's not in these lines. There's no Sign in text, and no Email label. So if the button becomes Log in, or the app gets translated into Spanish, these lines don't change. And that's the whole point of a test ID. It's written for tests, so nobody else has a reason to change it."
+  },
+  {
+   "id": "testid_method",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "getByTestId('login-email')",
+     "note": "exact match"
+    }
+   ],
+   "method": {
+    "signature": "getByTestId(testId: string): Locator",
+    "text": "Matches the whole ID exactly, capitals included. Android: resource-id. iOS: accessibility identifier."
+   },
+   "say": "So what does get by test ID actually match? The whole ID, exactly, and capital letters count. On Android it reads the element's resource ID. On the iPhone, the accessibility identifier. Brew Stop's developers set one test ID prop, and it lands in the right place on each phone. That's why one call works on both."
+  },
+  {
+   "id": "menu_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-02/ios-menu-tea.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-02/android-menu-tea.png"
+    }
+   ],
+   "say": "With that, we're on the menu. We tap the Tea filter by its test ID. Then the row with test ID menu item one oh one, which is Masala Chai. And we check the drink screen shows the name: Masala Chai."
+  },
+  {
+   "id": "menu_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    11,
+    14
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'menu-item-101'",
+     "note": "built from the drink's ID"
+    }
+   ],
+   "say": "Here's a nice detail. Brew Stop's developers built the row IDs from each drink's number in their data, so every one of the forty rows has its own ID. We don't count rows, and we don't search for the drink's name, which might get shortened on a small screen. And notice, we tapped Tea while the menu was still loading. We didn't wait for anything. The tap on the row waits for the row to appear."
+  },
+  {
+   "id": "size_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-02/ios-item-large.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-02/android-item-large.png"
+    }
+   ],
+   "say": "Now the size. We choose Large by its test ID, and check that the price changes to three dollars fifty."
+  },
+  {
+   "id": "size_why",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "'item-price'",
+     "note": "find by what's stable"
+    },
+    {
+     "line": 18,
+     "text": "'$3.50'",
+     "note": "check what changes"
+    }
+   ],
+   "say": "And this is a pattern worth stealing. The price's words change all the time: two fifty for Small, three fifty for Large. If we searched for the price by its text, we'd need to know the answer before we could even find the question. With a test ID, we find the price box first, then check what it says. Find by something stable. Check the thing that changes."
+  },
+  {
+   "id": "add_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 18,
+   "say": "Last, we tap Add to cart by its test ID, and expect the confirmation to say: Added Large Masala Chai to your cart."
+  },
+  {
+   "id": "wrong_way",
+   "kind": "edit",
+   "edit": [
+    "getByTestId('item-add')",
+    "getByText('Add to cart')"
+   ],
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "getByText('Add to cart')",
+     "note": "breaks when words change"
+    }
+   ],
+   "say": "Now, just for comparison, here's the other way to tap that button. Get by text, Add to cart. It works today. Then marketing asks for Add to order, or the app ships in German, and it fails. Text has its place, and we'll meet it soon. But it's a nickname, not a passport."
+  },
+  {
+   "id": "right_way",
+   "kind": "edit",
+   "edit": [
+    "getByText('Add to cart')",
+    "getByTestId('item-add')"
+   ],
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'item-added'",
+     "note": "the ID finds it"
+    },
+    {
+     "line": 22,
+     "text": "toHaveText",
+     "note": "the words are checked"
+    }
+   ],
+   "say": "So let's put the test ID back. And look at the last check. The ID finds the message, and to have text checks the words. Same split as the price. If this ever fails, the report tells you exactly which words were wrong, instead of just element not found, which could mean ten different things."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "run": "pass",
+   "say": "Let's run it. Watch both phones pick Tea, open Masala Chai, switch to Large, and add it. Under the hood, the iPhone matched accessibility identifiers and the Android phone matched resource IDs. Our test never had to know. Two green results."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "getByTestId",
+   "points": [
+    "Test IDs are made for tests: redesigns don't break them.",
+    "Android: resource-id. iPhone: accessibility identifier.",
+    "Find by something stable, check the thing that changes.",
+    "No test ID? Ask the developers for one."
+   ],
+   "say": "So from this lecture: a test ID is made for tests, so redesigns and translations don't break it. On Android, get by test ID reads the resource ID, and on the iPhone, the accessibility identifier. Find by something stable, then check the thing that changes. And if an element has no test ID, ask the developers to add one."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.3  getByRole with a name",
+   "say": "But what if you join a team where nobody added test IDs? In the next lecture, we find elements the way a screen reader does: by what they are, and what they're called. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › orders a large chai using only test IDs (9.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › orders a large chai using only test IDs (11.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (15.3s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "07-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "07-02/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

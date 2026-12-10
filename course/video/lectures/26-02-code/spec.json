@@ -1,0 +1,223 @@
+{
+ "lecture": "26-02",
+ "file": "LAYERS.md",
+ "language": "markdown",
+ "code_from": "course/lessons/26-02-the-layer-map/maps/LAYERS.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-02-the-layer-map",
+  "      ▾ maps",
+  "          LAYERS.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "prompt",
+   "showLines": 0,
+   "say": "So here's what I'm giving Claude Code. Follow the map framework skill, but only build the first map, the layer map. Save it in this lecture's folder, so you can open exactly what it wrote. In your company, the skill would put it in docs slash maps. Read the two docs, and every import line in the code. Name a file for every claim. And list any import that goes the wrong way."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "There's no phone in this one, so watch the terminal. It reads the skill first, so it knows the job. Then CLAUDE dot M D and the architecture doc, for what the layers are supposed to be. And then the part I care about most: it searches every import line in source and tests. That's the evidence. The docs say what should be true. The import lines say what is."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Here's the map it wrote. A title, and right under it, where the map came from: the two docs and every import line. I like that. Before you read a single claim, you know what it's based on."
+  },
+  {
+   "id": "t_mermaid",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 4,
+   "say": "Then a diagram, in Mermaid, which GitHub draws as a picture when you open the file. Each arrow means imports from. Tests import fixtures. Fixtures import flows, screens, data and utils. And at the very bottom, data imports config."
+  },
+  {
+   "id": "why_mermaid",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    6,
+    5
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "T[tests] --> FX[6 fixtures]",
+     "note": "tests use fixtures only"
+    },
+    {
+     "line": 18,
+     "text": "D --> C[1 config]",
+     "note": "the bottom floor"
+    }
+   ],
+   "say": "Look at which way the arrows go. They all point down. Nothing points back up to the tests, and nothing points from a screen to a flow. That's the one rule of a layered framework, drawn as a picture. If you only remember one thing from this map, make it that."
+  },
+  {
+   "id": "t_layers",
+   "kind": "type",
+   "showLines": 37,
+   "typeFrom": 6,
+   "say": "Under the diagram, the layers from the bottom up. One to seven, each with its folder, what it holds, and a file you can open to see it. Config reads the environment. Utils know nothing about Brew Stop's screens. Data, screens, flows, fixtures, and finally the tests."
+  },
+  {
+   "id": "why_fixtures",
+   "kind": "explain",
+   "showLines": 37,
+   "focus": [
+    33,
+    37
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "The only import a test needs",
+     "note": "one import line"
+    },
+    {
+     "line": 36,
+     "text": "'../../src/fixtures'",
+     "note": "all 8 spec files"
+    }
+   ],
+   "say": "Here's the line I'd underline for a new joiner. Fixtures build every screen and every flow, and they're the only import a test needs. So when you write your first test, you won't create any objects yourself. You just ask for them by name."
+  },
+  {
+   "id": "t_reality",
+   "kind": "type",
+   "showLines": 49,
+   "typeFrom": 37,
+   "say": "And the last section, the reality check. This is where the map stops repeating the docs and starts checking them."
+  },
+  {
+   "id": "why_reality",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    38,
+    49
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "none found",
+     "note": "checked, not assumed"
+    },
+    {
+     "line": 49,
+     "text": "navigator.ts is missing",
+     "note": "doc and code differ"
+    }
+   ],
+   "say": "No import goes the wrong way. Good. Two layers also borrow from at mobilewright slash test, for test dot step and expect, which is fine. There's one exception to find by test ID, and it's commented. And look at the last one. The architecture doc lists three files in utils, but there are four. A small thing, but it's the first sign that the docs and the code have drifted apart. Keep that in mind for later in this section."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The layer map",
+   "points": [
+    "A layer map shows the folders and who may import whom.",
+    "Docs say what should be true. Import lines say what is.",
+    "Every claim names a file you can open.",
+    "Read the reality check first."
+   ],
+   "say": "So, from the layer map. It shows the folders, and which one may import which. Docs tell you what should be true, but the import lines tell you what is. Every claim names a file you can open. And when you get a map, read the reality check first: that's where the surprises are."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.3  One test, end to end",
+   "say": "We know where the floors are. In the next lecture, we follow one test as it walks through them, call by call, all the way down to a tap on the phone. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow .claude/skills/map-framework/SKILL.md, but"
+   },
+   {
+    "text": "  build only map 1, the layer map. Write it to"
+   },
+   {
+    "text": "  course/lessons/26-02-the-layer-map/maps/LAYERS.md"
+   },
+   {
+    "text": "  instead of docs/maps. Read CLAUDE.md,"
+   },
+   {
+    "text": "  docs/ARCHITECTURE.md and every import line in src/ and"
+   },
+   {
+    "text": "  tests/. Name a file for every claim, and list any"
+   },
+   {
+    "text": "  import that goes the wrong way. Keep every line under"
+   },
+   {
+    "text": "  68 characters. Do not change any other file."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read .claude/skills/map-framework/SKILL.md",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read CLAUDE.md"
+   },
+   {
+    "text": "● Read docs/ARCHITECTURE.md"
+   },
+   {
+    "text": "● Grep \"^import\" src tests  → 41 lines"
+   },
+   {
+    "text": "● Read src/fixtures/index.ts"
+   },
+   {
+    "text": "● Read src/screens/menu.screen.ts"
+   },
+   {
+    "text": "● Write maps/LAYERS.md",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "prompt": {
+   "cmd": "MANUAL",
+   "what": "The prompt given to claude -p (terminal text only), exactly as in recordings.agent.prompt."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Follow .claude/skills/map-framework/SKILL.md, but build only map 1, the layer map. Write it to course/lessons/26-02-the-layer-map/maps/LAYERS.md instead of docs/maps. Read CLAUDE.md, docs/ARCHITECTURE.md and every import line in src/ and tests/. Name a file for every claim, and list any import that goes the wrong way. Keep every line under 68 characters. Do not change any other file.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/26-02-the-layer-map/maps/LAYERS.md"
+  }
+ }
+}

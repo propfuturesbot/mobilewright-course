@@ -1,0 +1,379 @@
+{
+ "lecture": "13-03",
+ "file": "dialogs.spec.ts",
+ "code_from": "course/lessons/13-03-dialogs/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file: dialogs dot spec dot T S. Both phones on the sign-in screen. Every test in this file starts in the same place, a cart with two items, so let's set that up once."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "say": "The imports and our open link helper, the same one as before."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-03/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-03/android-cart.png"
+    }
+   ],
+   "say": "And a before each that opens the cart link from last lecture, an espresso and a croissant, and checks the total is five dollars. Section 12's hook and section 13's link, working together."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 18,
+   "say": "The first test: placing an order asks first, then confirms. Look at the order of these three lines. First we start waiting for a dialog. Then we tap Place order. Then we await the dialog we were waiting for."
+  },
+  {
+   "id": "l20_method",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    21,
+    23
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-03/ios-place-order.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-03/android-place-order.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "screen.waitForEvent('dialog')",
+     "note": "1. start waiting"
+    },
+    {
+     "line": 22,
+     "text": ".tap()",
+     "note": "2. open it"
+    },
+    {
+     "line": 23,
+     "text": "await asked",
+     "note": "3. get the dialog"
+    }
+   ],
+   "method": {
+    "signature": "screen.waitForEvent('dialog', opts?): Promise<Dialog>",
+    "text": "Waits for the next alert or permission dialog. Start it before the action that opens one. Leaves it for you to answer."
+   },
+   "say": "Here's the careful waiter. Notice there's no await on the first line. We don't wait for it yet, we just start listening, and keep the promise in a variable called asked. Then we tap. Then we await asked, and get the dialog. If we tapped first and only then started waiting, the dialog could already be there, or already gone. Start waiting, then act."
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 24,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-03/ios-order.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-03/android-order.png"
+    }
+   ],
+   "say": "Now we read it. We expect the dialog's message to be: your total is five dollars. Then we accept, which presses Place order. And finally, the order screen shows an order number."
+  },
+  {
+   "id": "l28_why",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    25,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "dialog.message()",
+     "note": "the same on both phones"
+    },
+    {
+     "line": 27,
+     "text": "dialog.accept()",
+     "note": "the yes button"
+    }
+   ],
+   "say": "Two honest details here. First, the comment. On Android, Mobilewright reports this alert's title as an empty string. The message is right on both phones, so that's what we check. Second, accept. We don't look for a button that says Place order. On Android it's written in capitals. Accept just presses the yes button, whatever it says, on both."
+  },
+  {
+   "id": "l37_type",
+   "kind": "type",
+   "showLines": 42,
+   "typeFrom": 32,
+   "say": "The second test: Keep items leaves the cart alone. Same pattern. Start waiting, tap Clear cart, and this time we answer with tap, and the name of the button, Keep items. Then the total's still five dollars, and the empty cart message is hidden."
+  },
+  {
+   "id": "l37_method",
+   "kind": "method",
+   "showLines": 42,
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "tap('Keep items')",
+     "note": "a button by name"
+    }
+   ],
+   "method": {
+    "signature": "dialog.tap(name: string): Promise<void>",
+    "text": "Presses the button with this caption. Case-insensitive, because Android may show it in capitals."
+   },
+   "say": "When do you use tap instead of accept or dismiss? When a dialog has more than a plain yes and no, or when the name makes the test read better. Here, dismiss would press the very same button. But tap Keep items says what the customer does. And it matches without caring about capitals, so KEEP ITEMS on Android still matches."
+  },
+  {
+   "id": "l45_type",
+   "kind": "type",
+   "showLines": 49,
+   "typeFrom": 42,
+   "say": "And the last test uses the other style. Screen dot on dialog, accept. A standing answer. Then we tap Clear cart, and expect the message, your cart is empty."
+  },
+  {
+   "id": "l45_method",
+   "kind": "method",
+   "showLines": 49,
+   "focus": [
+    44,
+    48
+   ],
+   "marks": [
+    {
+     "line": 44,
+     "text": "screen.on('dialog'",
+     "note": "answers every dialog"
+    }
+   ],
+   "method": {
+    "signature": "screen.on('dialog', handler): Screen",
+    "text": "Calls handler for every dialog seen while an action or expect checks the screen. Also once() and off()."
+   },
+   "say": "How does the standing answer actually fire? The phone doesn't announce dialogs. Mobilewright notices them while an action or an expect is looking at the screen. So here, the expect on the last line is what spots the Clear cart dialog, hands it to our handler, and keeps checking until the cart's empty. Use on when you don't care what the dialog says, like a permission prompt in the next lecture. Use wait for event when you want to read it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 49,
+   "say": "Three dialogs, three ways to answer. Let's run it."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 49,
+   "run": "pass",
+   "say": "N P X mobilewright test. Watch the dialogs. Place order: the box appears, and it's answered almost before you see it. Order number. Clear cart, Keep items, and the cart's untouched. Clear cart again, and this time it's emptied. Six passed. And notice how different the boxes look on the two phones. Same test lines for both."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "await dialog.accept();",
+    "await dialog.dismiss();"
+   ],
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "dismiss()",
+     "note": "the no button, on purpose"
+    }
+   ],
+   "say": "And let's prove the answer matters. In the first test, I'll change accept to dismiss, which presses Cancel. The order should never be placed."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "The first test fails on both phones. It waited for an order number that never came, because we said cancel. The message still matched, so we know the right dialog came up. We just gave it the wrong answer."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Dialogs",
+   "points": [
+    "Start waitForEvent('dialog') before the tap that opens it.",
+    "accept() is yes, dismiss() is no, tap(name) is a named button.",
+    "screen.on('dialog') is a standing answer for every dialog.",
+    "Check message(), not title(): Android reports the title empty."
+   ],
+   "say": "Four things to keep. Start waiting for the dialog before the tap that opens it. Accept is yes, dismiss is no, and tap presses a button by its name. Screen dot on gives a standing answer to every dialog. And check the message, not the title, because Android reports the title as empty."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.4  Geolocation: test \"near me\" without leaving your desk",
+   "say": "There's one kind of dialog we haven't met yet: the permission prompt, the one that asks to use your location. Next up, geolocation, where we move the phone to Tokyo without leaving the desk. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-03-dialogs",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › placing an order asks first, then confirms",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › placing an order asks first, then confirms",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › \"Keep items\" leaves the cart alone",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › \"Keep items\" leaves the cart alone",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › a standing answer: clear the cart",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a standing answer: clear the cart",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-03-dialogs",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › placing an order asks first, then confirms",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › placing an order asks first, then confirms",
+    "tone": "bad"
+   },
+   {
+    "text": "    Locator: getByTestId('order-number')",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected substring: \"Order #\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: element not found",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "13-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-03/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "13-03/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-03/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "await dialog.accept();",
+    "await dialog.dismiss();"
+   ],
+   "expect": "fail",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

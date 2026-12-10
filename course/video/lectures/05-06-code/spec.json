@@ -1,0 +1,23 @@
+{
+ "lecture": "05-06",
+ "file": "menu.ts",
+ "code_from": "course/lessons/05-06-imports-exports-files/menu.ts",
+ "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▾ course/lessons", "    ▾ 05-06-imports-exports-files", "        menu.ts", "  ▸ src", "  ▸ tests", "  package.json"],
+ "phones": [],
+ "steps": [
+  {"id": "open", "kind": "explain", "showLines": 0,
+   "say": "This time we'll make two files. The first one is menu dot T S. It's the pantry: the one place where our drinks are written down."},
+  {"id": "l3_type", "kind": "type", "showLines": 3, "typeFrom": 0,
+   "say": "Two drinks, as objects, just like last time: a latte and an espresso, with their real Brew Stop IDs and prices. But now each line starts with a new word: export."},
+  {"id": "l3_why", "kind": "explain", "showLines": 3, "focus": [2, 3],
+   "marks": [{"line": 2, "text": "export", "note": "other files may use it"}],
+   "say": "Export is the shared shelf. It says: other files are allowed to use this. Without it, the latte would be stuck inside this file. Nothing else about the line changes. It's still a const holding an object."},
+  {"id": "l5_type", "kind": "type", "showLines": 5, "typeFrom": 3,
+   "say": "We can share functions too. Here's our money function from lecture five point three, exported, so every file formats prices the same way."},
+  {"id": "l9_type", "kind": "type", "showLines": 9, "typeFrom": 5,
+   "say": "And one thing we keep private. A recipe, with no export in front. And a line that prints a message, so we can see when this file gets loaded."},
+  {"id": "l9_why", "kind": "explain", "showLines": 9, "focus": [7, 9],
+   "marks": [{"line": 8, "text": "const recipe", "note": "no export: private"}, {"line": 9, "text": "console.log", "note": "runs when loaded"}],
+   "say": "So the recipe stays at the back of the pantry. This file can use it, but no other file can. That's useful. It means you can change private things freely, without worrying about breaking someone else's code. And that print line is just there so we can see something: the first time another file imports this one, this whole file runs once. With the pantry stocked, let's go and borrow from it, in a second file."}
+ ]
+}

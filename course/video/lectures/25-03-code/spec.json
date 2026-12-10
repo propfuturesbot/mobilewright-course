@@ -1,0 +1,157 @@
+{
+ "lecture": "25-03",
+ "file": "cart.screen.ts",
+ "code_from": "course/lessons/25-03-when-the-framework-is-missing-a-piece/cart.screen.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "25-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Same shape of prompt as last time. Slash write test: automate O R D zero fourteen, from the ordering catalog. Keep lines to sixty-eight characters, and stop after npm run check. I've said nothing about the missing heading. I want to see if it notices."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "Here's the real session, in the same scratch copy as before. It reads the scenario and the cart screen object, and looks for a getter for the Order placed heading. There isn't one. So it checks the test ID, order title, in the app's source, adds one line to the cart screen object, and then writes the test."
+  },
+  {
+   "id": "getter",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "get orderTitle() { return this.id('order-title'); }",
+     "note": "the one new line"
+    }
+   ],
+   "say": "Here's the cart screen object it changed. One new line: a getter called order title, that returns this dot id, order title. Right next to its neighbours, order number and order done, in exactly the same shape. That's step three of write test: an element not yet in a screen object becomes a getter in that screen object."
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    10
+   ],
+   "say": "And why does that matter so much for one heading? Because the next test that needs it won't need to think. Tomorrow someone writes a test about the order screen, and order title is already there, with its test ID, in one place. If the app team ever renames that ID, we change one line."
+  },
+  {
+   "id": "t2",
+   "kind": "explain",
+   "showLines": 12,
+   "say": "The duct tape would have been screen dot get by test ID, order title, right inside the test. It would even have passed on both phones. But rule T2 says tests don't locate elements, the handbook says it in plain words, and the rule checker would have stopped it in a second. We saw that rule fire back in section nineteen."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /write-test Automate ORD-014 from"
+   },
+   {
+    "text": "  docs/scenarios/ordering.md. Keep every line 68"
+   },
+   {
+    "text": "  characters or fewer. Stop after npm run check: don't run"
+   },
+   {
+    "text": "  it on the phones yet."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Skill write-test"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Read src/screens/cart.screen.ts"
+   },
+   {
+    "text": "● Grep order-title demo-app/src"
+   },
+   {
+    "text": "● Edit cart.screen.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Edit order.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Bash npm run check"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "25-03/agent-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "/write-test Automate ORD-014 from docs/scenarios/ordering.md. Keep every line 68 characters or fewer. Stop after npm run check: don't run it on the phones yet.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__*",
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(git diff *)"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/25",
+   "writes": "src/screens/cart.screen.ts"
+  }
+ }
+}

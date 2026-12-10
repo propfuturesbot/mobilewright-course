@@ -1,0 +1,385 @@
+{
+ "title": "06-02",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "06-02-code/audio/open-bfd3e596572f.wav",
+   "duration": 17.136
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test",
+     "note": "writes one recipe"
+    },
+    {
+     "line": 1,
+     "text": "expect",
+     "note": "the tasting spoon"
+    }
+   ],
+   "audio": "06-02-code/audio/l1_type-11299243431d.wav",
+   "duration": 10.635
+  },
+  {
+   "id": "l1_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    1,
+    1
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "'@mobilewright/test'",
+     "note": "the test runner"
+    }
+   ],
+   "audio": "06-02-code/audio/l1_why-bdb50cf3d340.wav",
+   "duration": 16.068
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 2,
+   "audio": "06-02-code/audio/l3_type-0bfee38ad6d6.wav",
+   "duration": 8.638
+  },
+  {
+   "id": "l3_name",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'signs in and sees the menu'",
+     "note": "what the report shows"
+    }
+   ],
+   "audio": "06-02-code/audio/l3_name-a8375a29d1af.wav",
+   "duration": 12.074
+  },
+  {
+   "id": "l3_screen",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "screen"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) screen: Screen",
+    "text": "What the user sees and touches. The runner connects the phone and opens the app before your first line runs."
+   },
+   "audio": "06-02-code/audio/l3_screen-a9e7588bf637.wav",
+   "duration": 14.675
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "audio": "06-02-code/audio/l6_type-3098a89a6a22.wav",
+   "duration": 13.235
+  },
+  {
+   "id": "l6_testid",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    4,
+    6
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "06-02/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "06-02/android-filled.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId('login-email')",
+     "note": "same ID on both phones"
+    },
+    {
+     "line": 4,
+     "text": "await",
+     "note": "finish, then next"
+    }
+   ],
+   "audio": "06-02-code/audio/l6_testid-c8af09be1a0b.wav",
+   "duration": 25.542
+  },
+  {
+   "id": "l6_fill",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "mask: true",
+     "note": "hidden in the report"
+    }
+   ],
+   "method": {
+    "signature": "fill(value: string, options?: { mask?: boolean })",
+    "text": "Clears the field, then types the value. mask: true hides the typed text in the report."
+   },
+   "audio": "06-02-code/audio/l6_fill-abf8b4f253af.wav",
+   "duration": 16.393
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 6,
+   "audio": "06-02-code/audio/l7_type-faf40a3399ab.wav",
+   "duration": 7.152
+  },
+  {
+   "id": "l7_tap",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": ".tap()",
+     "note": "waits until ready"
+    }
+   ],
+   "method": {
+    "signature": "tap(): Promise<void>",
+    "text": "Waits until the element is visible, enabled and still, then taps its centre."
+   },
+   "audio": "06-02-code/audio/l7_tap-7fa3960d92de.wav",
+   "duration": 21.177
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "audio": "06-02-code/audio/l9_type-9e942cb96174.wav",
+   "duration": 6.92
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "06-02/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "06-02/android-menu.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Hi Demo, what would you like?'",
+     "note": "proves who signed in"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp)",
+    "text": "Keeps checking until the text matches. In this project it gives up after five seconds and reports what it saw."
+   },
+   "audio": "06-02-code/audio/l9_method-a1f4d5056707.wav",
+   "duration": 18.112
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 10,
+   "audio": "06-02-code/audio/bridge-5ee2e621b785.wav",
+   "duration": 5.387
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "06-02-code/audio/run_pass-0e820e0730aa.wav",
+   "duration": 26.146,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (11.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "Tejasvi",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "06-02-code/audio/break-89abfa57903d.wav",
+   "duration": 8.824,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Tejasvi, what would you like?');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "06-02-code/audio/run_fail-aa90a02ede54.wav",
+   "duration": 14.768,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › test.spec.ts:3:1 › signs in and sees the menu (8.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Hi Tejasvi, what would you like?\", but got \"Hi Demo, what would you like?\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Hi Tejasvi, what would you like?\", but got \"Hi Demo, what would you like?\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-02/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-02/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Your first test",
+   "points": [
+    "A test is steps, then a check.",
+    "Ask for screen: the app is already open.",
+    "Find things by test ID, so it works on both phones.",
+    "await in front of every step and every expect."
+   ],
+   "audio": "06-02-code/audio/remember-9a389ab3db4c.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.3  The three fixtures: screen, device, app",
+   "audio": "06-02-code/audio/outro-9f601756ab9b.wav",
+   "duration": 12.028
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-02-your-first-test",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

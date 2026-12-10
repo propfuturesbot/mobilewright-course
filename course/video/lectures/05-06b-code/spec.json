@@ -1,0 +1,163 @@
+{
+ "lecture": "05-06b",
+ "file": "order.ts",
+ "code_from": "course/lessons/05-06-imports-exports-files/order.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-06-imports-exports-files",
+  "        menu.ts",
+  "        order.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the second file, order dot T S, sitting right next to menu dot T S in the same folder. This one doesn't define a single drink. It borrows them."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "One import line. In curly braces, the three things we want: latte, espresso and money. And after from, where they live: dot slash menu."
+  },
+  {
+   "id": "l2_method",
+   "kind": "method",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "{ latte, espresso, money }",
+     "note": "exported names"
+    },
+    {
+     "line": 2,
+     "text": "'./menu'",
+     "note": "the file next door"
+    }
+   ],
+   "method": {
+    "signature": "import { name } from 'place';",
+    "text": "Borrows exported names. './menu' is a file in this folder; '@mobilewright/test' is a package."
+   },
+   "say": "Two details here. The names in the curly braces must be names that menu dot T S exported, spelled exactly the same. And dot slash means: a file in this same folder. We leave off the dot T S. Now compare this with the first line of every test: import test and expect from at mobilewright slash test. No dot slash there, because that's a package, not a file next door. Same idea, different place."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "say": "Then we use what we borrowed. The latte's name and its price as money. And the same for the espresso."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 5,
+   "run": "pass",
+   "say": "Let's run the order file, with npx tsx order dot T S. And look at the first line. Menu dot T S loaded. We only ran the order file, but the import loaded the menu file first. Then Latte, four dollars, and Espresso, three dollars. Values written once, used from somewhere else."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "money } from './menu';",
+    "money, recipe } from './menu';"
+   ],
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "recipe",
+     "note": "never exported"
+    }
+   ],
+   "say": "Now, let's try to sneak into the back of the pantry. I'll add recipe to the import. Remember, recipe was never exported. This time, instead of running the file, I'll ask the TypeScript checker, tsc, to look at it."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And the checker catches it straight away. Module menu declares recipe locally, but it is not exported. It even tells us the line and the column. So private really means private. If you need something from another file, it has to be exported there first."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Imports, exports and files",
+   "points": [
+    "export puts a value on the shared shelf.",
+    "import { name } from './file' borrows it.",
+    "No export means private to that file.",
+    "'@mobilewright/test' is the same idea, from a package."
+   ],
+   "say": "So let's remember this. Export puts a value on the shared shelf. Import, with curly braces and a path, borrows it. Without export, a value stays private to its file. And the first line of every test is exactly this idea, borrowing test and expect from Mobilewright's package."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.7  Types: the editor catching your mistakes",
+   "say": "That error just now came from the TypeScript checker, before we ran anything. In the next lecture, we'll lean on that on purpose, with types, and learn to read the red squiggle in your editor. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx tsx order.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "menu.ts loaded (two shots and steamed milk)"
+   },
+   {
+    "text": "Latte: $4.00"
+   },
+   {
+    "text": "Espresso: $3.00"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx tsc --noEmit order.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "order.ts(2,34): error TS2459: Module '\"./menu\"' declares 'recipe' locally, but it is",
+    "tone": "bad"
+   },
+   {
+    "text": "  not exported.",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx tsc --noEmit --ignoreConfig --strict --skipLibCheck --module nodenext --target es2022 {spec}",
+   "platforms": [],
+   "edit": [
+    "money } from './menu';",
+    "money, recipe } from './menu';"
+   ],
+   "expect": "fail",
+   "show": "npx tsc --noEmit {spec}"
+  }
+ }
+}

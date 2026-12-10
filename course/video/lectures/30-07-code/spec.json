@@ -1,0 +1,271 @@
+{
+ "lecture": "30-07",
+ "file": "terminal.sh",
+ "language": "bash",
+ "code_from": "course/lessons/30-07-browserstack-and-testmu-ai-not-installable-today/peer-check.sh.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      targets.ts",
+  "  docs/CLOUD.md",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "No test file today, just the terminal and a handful of commands. I've written them in a small script on the left so you can see them all, and we'll run them one by one."
+  },
+  {
+   "id": "t_view",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "First: npm view, the package name, peer dependencies. That asks the npm registry which versions of other packages this one promises to work with. Nothing gets installed."
+  },
+  {
+   "id": "run_bs",
+   "kind": "run",
+   "run": "bs",
+   "showLines": 3,
+   "say": "BrowserStack first. Three entries, and every one says the same thing: greater than or equal to 0.0.53, and less than 0.1.0. That's Mobilewright's early versions. We're on 1.0.1."
+  },
+  {
+   "id": "run_tmu",
+   "kind": "run",
+   "run": "tmu",
+   "showLines": 3,
+   "say": "And TestMu AI. Just one entry, the protocol package, and again: less than 0.1.0."
+  },
+  {
+   "id": "why_peer",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    1,
+    3
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "peerDependencies",
+     "note": "which versions it supports"
+    }
+   ],
+   "say": "So here's how to read that. A peer dependency is the driver saying: I'll only work next to these versions. Both of these drivers were written for Mobilewright's early zero point zero releases, and they haven't been updated for 1.0 yet."
+  },
+  {
+   "id": "t_compare",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "say": "Let's compare that with a driver that does install. Same command, for TestingBot."
+  },
+  {
+   "id": "run_tb",
+   "kind": "run",
+   "run": "tb",
+   "showLines": 6,
+   "say": "And there's the difference. The protocol package can be below 0.1.0, or, after those two bars, caret 1.0.0. That's version 1, which is us. The tunnel launcher is optional, it's only for tunnels."
+  },
+  {
+   "id": "t_install",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "say": "So what happens if you ignore all that and install BrowserStack's driver anyway?"
+  },
+  {
+   "id": "run_install",
+   "kind": "run",
+   "run": "install",
+   "showLines": 9,
+   "say": "npm refuses. The error's long, but you only need two lines of it: found mobilewright 1.0.1, and could not resolve, peer mobilewright, below 0.1.0. That's the same mismatch we just read, now as an error. And notice nothing was installed: npm stops before it changes anything."
+  },
+  {
+   "id": "code_path",
+   "kind": "explain",
+   "showLines": 9,
+   "say": "And here's something nice. The code for both targets is already written in targets dot T S. If you set M W underscore target to browser stack today, the load helper can't find the package, and it tells you so: it needs the package, here's the install command, and if npm reports a peer conflict, that driver doesn't support this Mobilewright version yet. So the day they publish an update, you install it, and it works."
+  },
+  {
+   "id": "t_force",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "say": "And last, the escape hatch you'll find on every forum."
+  },
+  {
+   "id": "why_force",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "--legacy-peer-deps",
+     "note": "at your own risk"
+    }
+   ],
+   "say": "Dash dash legacy peer deps tells npm to ignore the peer rules and install anyway. It might work. It might break halfway through a run in ways nobody's tested. So it's at your own risk, and we don't use it in this course. Notice it's commented out."
+  },
+  {
+   "id": "recheck",
+   "kind": "explain",
+   "showLines": 12,
+   "say": "So how do you know when they catch up? Run that same npm view command again. When the peer range includes version 1, npm i dash D the package, and run with M W underscore target. One command to check, once a month, is all it takes."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Not installable today",
+   "points": [
+    "A peer dependency says which Mobilewright versions a driver supports.",
+    "BrowserStack and TestMu still require below 0.1.0.",
+    "Check with npm view <package> peerDependencies.",
+    "Don't force it with --legacy-peer-deps."
+   ],
+   "say": "So, from this one. A peer dependency says which Mobilewright versions a driver supports. BrowserStack's and TestMu's still say below 0.1.0. You check with npm view, the package, peer dependencies, before you plan around it. And don't force it with legacy peer deps."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.8  The cloud workflow",
+   "say": "We've got three providers that work. Next, we run them from CI, with a workflow that skips any provider you haven't set up. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "bs": [
+   {
+    "text": "$ npm view @browserstack/mobilewright peerDependencies",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "{"
+   },
+   {
+    "text": "  '@mobilewright/core': '>=0.0.53 <0.1.0',"
+   },
+   {
+    "text": "  '@mobilewright/protocol': '>=0.0.53 <0.1.0',"
+   },
+   {
+    "text": "  mobilewright: '>=0.0.53 <0.1.0'"
+   },
+   {
+    "text": "}"
+   }
+  ],
+  "tmu": [
+   {
+    "text": "$ npm view @testmuai/mobilewright peerDependencies",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "{ '@mobilewright/protocol': '>=0.0.56 <0.1.0' }"
+   }
+  ],
+  "tb": [
+   {
+    "text": "$ npm view @testingbot/mobilewright-driver peerDependencies",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "{"
+   },
+   {
+    "text": "  '@mobilewright/protocol': '>=0.0.53 <0.1.0 || ^1.0.0',"
+   },
+   {
+    "text": "  'testingbot-tunnel-launcher': '>=1.1.0'"
+   },
+   {
+    "text": "}"
+   }
+  ],
+  "install": [
+   {
+    "text": "$ npm i -D @browserstack/mobilewright",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "npm error code ERESOLVE",
+    "tone": "bad"
+   },
+   {
+    "text": "npm error ERESOLVE unable to resolve dependency tree",
+    "tone": "bad"
+   },
+   {
+    "text": "npm error"
+   },
+   {
+    "text": "npm error While resolving: mobilewright-framework@1.0.0"
+   },
+   {
+    "text": "npm error Found: mobilewright@1.0.1"
+   },
+   {
+    "text": "npm error node_modules/mobilewright"
+   },
+   {
+    "text": "npm error   dev mobilewright@\"1.0.1\" from the root project"
+   },
+   {
+    "text": "npm error"
+   },
+   {
+    "text": "npm error Could not resolve dependency:",
+    "tone": "bad"
+   },
+   {
+    "text": "npm error peer mobilewright@\">=0.0.53 <0.1.0\" from",
+    "tone": "bad"
+   },
+   {
+    "text": "npm error   @browserstack/mobilewright@0.1.1",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "bs": {
+   "cmd": "npm view @browserstack/mobilewright peerDependencies",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "tmu": {
+   "cmd": "npm view @testmuai/mobilewright peerDependencies",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "tb": {
+   "cmd": "npm view @testingbot/mobilewright-driver peerDependencies",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "install": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "fail",
+   "what": "NEVER in the real repo (it could change package.json / package-lock.json). In a scratch copy of the repo (cp -R without node_modules, then npm ci), run `npm i -D @browserstack/mobilewright` and capture the real terminal text for terminal.install (replace the placeholder; keep the lines that show 'Found: mobilewright@1.0.1' and 'Could not resolve dependency ... peer mobilewright@...'). Then delete the scratch copy. If the install SUCCEEDS on recording day, BrowserStack has caught up: stop and tell the writer (30.7 becomes a full walkthrough)."
+  }
+ }
+}

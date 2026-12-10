@@ -1,0 +1,248 @@
+{
+ "lecture": "07-06",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/07-06-narrowing-down/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 07-06-narrowing-down",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "07-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "07-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's our file, and both phones are on the sign-in screen. One test, and it'll pick three different rows out of the menu, each a different way."
+  },
+  {
+   "id": "signin_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "First, we sign in by test ID, exactly like before. Nothing new here, and that's on purpose. When this test fails, we want it to fail because of the new lines we're learning, not because sign-in found the wrong field."
+  },
+  {
+   "id": "problem",
+   "kind": "explain",
+   "showLines": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-06/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-06/android-menu.png"
+    }
+   ],
+   "say": "Now we're on the menu, and here's the problem in one line. If I wrote screen dot get by role, button, on its own, it would match the four filter buttons and every menu row on the screen. And when a locator matches many elements, an action uses the first one. No error, no warning. That's the most dangerous kind of test bug: it taps the wrong thing, and still passes."
+  },
+  {
+   "id": "chain_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "say": "So let's go to the right stand. We start from the menu list, found by its test ID, and then ask for buttons inside it. And we keep that in a variable called rows. The filter buttons are out now, because they're not inside the list."
+  },
+  {
+   "id": "chain_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "getByTestId('menu-list')",
+     "note": "the fence"
+    },
+    {
+     "line": 12,
+     "text": ".getByRole('button')",
+     "note": "only inside it"
+    }
+   ],
+   "method": {
+    "signature": "locator.getByRole(role, options?): Locator",
+    "text": "Every locator has the same getBy methods as screen. Called on a locator, they search only inside what it matched."
+   },
+   "say": "That's chaining. The outer locator draws a fence, and the inner one only looks inside it. Every locator has the same get by methods as screen, and you can chain as many levels as you need. It's the cleanest way to narrow down, because it follows the real shape of the screen. And storing it costs nothing. A locator's only a description until we use it."
+  },
+  {
+   "id": "filter_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "say": "Now the red hat. Out of all the rows, we keep only the one that has the text Cappuccino, and tap it. We check the drink screen says Cappuccino, and then tap Back to the menu."
+  },
+  {
+   "id": "filter_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "filter({ hasText: 'Cappuccino' })",
+     "note": "pick by content"
+    }
+   ],
+   "method": {
+    "signature": "filter({ hasText?, hasNotText?, has?, hasNot? }): Locator",
+    "text": "Keeps only matches that pass. hasText: contains the text anywhere inside, ignoring case. has: contains another locator."
+   },
+   "say": "So we're describing the row by what's in it. If the menu gets reordered tomorrow, we still get Cappuccino. And has text works on both phones here. On the iPhone, the row's label contains Cappuccino. On Android, the label and the text inside it both do. Has text looks anywhere inside the element, ignoring capitals. There's also has not text, which does the opposite, and has, which keeps elements that contain another locator."
+  },
+  {
+   "id": "nth_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 18,
+   "say": "Back on the menu, let's count seats. We tap row number one. And the check says we get Americano. Not Espresso, which is the very first row. That's because nth counts from zero. Zero is Espresso, one is Americano."
+  },
+  {
+   "id": "nth_method",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "nth(1)",
+     "note": "counts from zero"
+    }
+   ],
+   "method": {
+    "signature": "nth(index: number): Locator",
+    "text": "Picks one match by position, from zero. first() is nth(0); last() is the final match."
+   },
+   "say": "Now, look at what happened between those two taps. We left the menu, and when we came back, it loaded again from scratch. Our rows locator still works, because it reads the screen fresh every time. But nth is a seat number. If the developers add a new drink at the top tomorrow, row one is something else, and this test checks the wrong drink. So use nth only when the position is what you're testing, like the newest message being at the top."
+  },
+  {
+   "id": "first_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 23,
+   "say": "And one more. We filter for rows with Latte. But that can match several: Latte, Iced Latte, Vanilla Latte. So we add first, to take the first of them, and we get plain Latte."
+  },
+  {
+   "id": "first_why",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    24,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": ".first()",
+     "note": "chosen on purpose"
+    }
+   ],
+   "say": "Saying first out loud is better than letting a loose locator quietly take the first match. Anyone reading this line can see we knew there were several, and chose one on purpose. But notice it still depends on order. If you need one specific drink, filter by something only that drink has."
+  },
+  {
+   "id": "testid_note",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    24,
+    26
+   ],
+   "say": "And honestly? Brew Stop gives every row its own test ID. Menu item five is always Latte, whatever the order. So everything in this lecture is for screens where that isn't true: a cart with lines added at runtime, a list from a server, an app you can't change. When a test ID exists, it beats any amount of filtering and counting."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 27,
+   "run": "pass",
+   "say": "Let's run it on both phones. Watch each one open Cappuccino, go back, open Americano, go back, and open Latte. And notice the short loading moment every time the menu comes back. We wrote no waits for it, because every tap waits for its row to appear."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Narrowing down",
+   "points": [
+    "Several matches? Actions quietly use the first. Narrow it.",
+    "Chain to look inside one area.",
+    "filter({ hasText }) picks by content and survives reordering.",
+    "nth and first pick by position: use them on purpose."
+   ],
+   "say": "So from this lecture. If a locator matches several elements, actions quietly use the first, so narrow it down. Chain to look inside one area, like menu list, then button. Filter with has text picks by content, and survives reordering. And nth and first pick by position, which breaks when the order changes, so use them on purpose."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.7  The Inspector",
+   "say": "All lecture long, I've just told you things like, the row's label contains Cappuccino. In the next lecture, you'll see that for yourself, with the Inspector, a tool that shows you exactly what your tests see. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › picks single rows out of the menu list (11.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › picks single rows out of the menu list (13.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (17.6s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "07-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "07-06/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

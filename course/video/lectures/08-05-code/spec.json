@@ -1,0 +1,291 @@
+{
+ "lecture": "08-05",
+ "file": "swiping.spec.ts",
+ "code_from": "course/lessons/08-05-swiping/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: swiping dot spec dot T S. Two tests. The first one flicks the menu list. The second one does a small, slow drag, and proves exactly how far the list moved."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-05/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-05/android-menu.png"
+    }
+   ],
+   "say": "First test: a swipe on the menu list scrolls it. We start on the menu with the demo deep link, and answer the iPhone's Open prompt, same as every test in this section. Nothing new up here, so let's get to the swipe."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "say": "Then two locators. The whole menu list, and the Espresso row, which is the first row. And before we swipe, we expect Espresso to be visible."
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "say": "That assertion does two jobs. It waits for the menu to load. And it proves where we're starting: Espresso is on the screen. Without a known starting point, the check after the swipe would prove nothing."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-05/ios-scrolled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-05/android-scrolled.png"
+    }
+   ],
+   "say": "Now we swipe up on the list. And then we expect Espresso to be hidden, because it's scrolled off the top."
+  },
+  {
+   "id": "l14_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "list.swipe",
+     "note": "starts on the element"
+    }
+   ],
+   "method": {
+    "signature": "swipe(opts: { direction: 'up' | 'down' | 'left' | 'right' }): Promise<void>",
+    "text": "Waits for the element like tap, then swipes from its centre in that direction."
+   },
+   "say": "Why swipe on the list and not on the screen? Because a locator swipe starts from the middle of that element. If a list only fills part of the screen, a swipe from the screen's centre could land on a header, and nothing would scroll. And like tap, a locator swipe waits for the element to be ready first. Use it for anything you can name. A list, a carousel, a card."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 16,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-05/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-05/android-menu.png"
+    }
+   ],
+   "say": "Now the second test: a short, slow swipe moves the list a little. It starts exactly the same way, with the demo deep link and the Open check, so each test can run on its own, in any order."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 22,
+   "say": "Then we pick the Cappuccino row, the fourth one, and wait for it to be visible. And then we read its bounding box. That's where it is on the screen, and how big it is."
+  },
+  {
+   "id": "l25_method",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    23,
+    25
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "boundingBox()",
+     "note": "x, y, width, height"
+    }
+   ],
+   "method": {
+    "signature": "boundingBox(opts?: { timeout?: number }): Promise<{ x; y; width; height }>",
+    "text": "Waits until the element is visible, then returns its position and size in screen points."
+   },
+   "say": "Why measure it? Because a small scroll doesn't hide anything, so to be hidden can't prove it. What does change is the row's position. So we write down where it is before, and compare after. Reading a value like this is fine when the thing you care about really is a number, like a position."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 26,
+   "say": "Now we swipe the whole screen up. By one hundred and fifty points, over eight hundred milliseconds."
+  },
+  {
+   "id": "l27_method",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "distance: 150",
+     "note": "a short way"
+    },
+    {
+     "line": 27,
+     "text": "duration: 800",
+     "note": "slowly: a drag"
+    }
+   ],
+   "method": {
+    "signature": "swipe(direction, opts?: { distance?; duration?; startX?; startY? }): Promise<void>",
+    "text": "Swipes the screen, from the middle by default. It does not wait for anything."
+   },
+   "say": "This is the slow page turn. A short distance moves only a little. A long duration makes it a drag, not a flick, so the list doesn't keep sliding after the finger lifts. And notice, screen dot swipe doesn't wait for anything. It just swipes, from the middle of the screen unless you give it a start point. That's why we waited for Cappuccino first."
+  },
+  {
+   "id": "l31_type",
+   "kind": "type",
+   "showLines": 31,
+   "typeFrom": 28,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-05/ios-nudged.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-05/android-nudged.png"
+    }
+   ],
+   "say": "Then we read the box again, and expect the new y, the distance from the top of the screen, to be smaller than before. Smaller means higher up."
+  },
+  {
+   "id": "l31_why",
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    29,
+    30
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "toBeLessThan",
+     "note": "it moved up"
+    }
+   ],
+   "say": "We compare, instead of expecting an exact number, because one hundred and fifty points of finger movement doesn't scroll exactly one hundred and fifty points on every phone. It moved up. That's the behaviour we care about, and it's true on both phones."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 31,
+   "say": "Let's run both, and watch the difference between the two swipes."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 31,
+   "run": "pass",
+   "say": "In the first test, the list flies up and Espresso disappears. In the second, watch closely. The list creeps up a little and stops. Same direction, very different swipe. Four passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Swiping",
+   "points": [
+    "'up' moves the finger up: you see items further down.",
+    "locator.swipe starts on the element. screen.swipe starts mid-screen.",
+    "distance and duration turn a flick into a drag.",
+    "To find something, scrollIntoViewIfNeeded. Swipe when the swipe is the test."
+   ],
+   "say": "To sum up. Up moves the finger up, so the list shows items further down. A locator swipe starts on the element, and a screen swipe starts in the middle of the screen. Distance and duration turn a flick into a controlled drag. And to find something in a list, use scroll into view if needed. Swipe yourself only when the swipe is what you're testing."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.6  The keyboard",
+   "say": "Next, we deal with something that pops up whenever you type, and gets in the way: the on-screen keyboard. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › swiping.spec.ts:3:1 › a swipe on the menu list scrolls it (4.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › swiping.spec.ts:3:1 › a swipe on the menu list scrolls it (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › swiping.spec.ts:17:1 › a short, slow swipe moves the list a little (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › swiping.spec.ts:17:1 › a short, slow swipe moves the list a little (4.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (15.4s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-05/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

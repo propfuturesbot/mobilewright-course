@@ -1,0 +1,322 @@
+{
+ "lecture": "09-04",
+ "file": "text.spec.ts",
+ "code_from": "course/lessons/09-04-text-and-value-assertions/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: text dot spec dot T S. One test, on the menu. We'll check the count line, the greeting, the search field, and the message you get when nothing matches."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "The test is called: checks the menu text and the value in the search field. And it signs in with the same three lines as before. Email, masked password, tap Sign in. Every test in this section starts on the sign-in form, so you'll see these lines at the top of each one, and I won't keep explaining them."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-04/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-04/android-menu.png"
+    }
+   ],
+   "say": "Now we store the count line in count. And we expect it to have text that matches a pattern: a number, a space, and the word items. The slashes mean this is a regular expression. A pattern, not fixed text."
+  },
+  {
+   "id": "l11_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "/^\\d+ items$/",
+     "note": "any number of items"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp, opts?: { ignoreCase?: boolean; timeout?: number })",
+    "text": "A string must match the whole text. A pattern must match the text."
+   },
+   "say": "Sometimes the exact value isn't the point. Here we only want to know the menu has finished loading, and the menu won't always have forty items. A pattern says any number of items, so the test survives when the café adds a new muffin. And it still waits. While the line says Loading menu, the pattern doesn't match, so the assertion keeps looking. The little hat at the start and the dollar at the end mean from the very start to the very end, so nothing extra can sneak in around it."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 11,
+   "say": "Next, the greeting. It says Hi Demo, what would you like? But we only check that it contains the word Demo."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "toContainText('Demo')",
+     "note": "only the part we need"
+    }
+   ],
+   "say": "This test is about the menu count and the search, not the greeting. So we check only the part we care about: the right user signed in. If the writers change the greeting to Welcome back, Demo, this still passes, and it should. Use to have text when every word matters, like a price or an error message. Use to contain text when only one part does."
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-04/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-04/android-latte.png"
+    }
+   ],
+   "say": "Now the search. We fill it with latte. Then two checks. The field's value is latte. And the count line now says exactly six items."
+  },
+  {
+   "id": "l18_method",
+   "kind": "method",
+   "showLines": 19,
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "toHaveValue('latte')",
+     "note": "what's inside the field"
+    },
+    {
+     "line": 18,
+     "text": "'6 items'",
+     "note": "exact on purpose"
+    }
+   ],
+   "method": {
+    "signature": "toHaveValue(expected: string | RegExp): Promise<void>",
+    "text": "Checks what is inside a text field. Retries until it matches."
+   },
+   "say": "A text field is different from a label. Its contents are its value, so we use to have value. That catches fields that change what you type, like one that adds capitals or cuts the text short. And for the count, this time we do want the exact number, because six lattes is the result we're testing. A pattern here would let a broken search that shows all forty items pass."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-04/ios-empty.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-04/android-empty.png"
+    }
+   ],
+   "say": "Last, we search for pizza. Brew Stop doesn't sell pizza, so the app shows Nothing matches your search. We check that it contains nothing matches, with ignore case set to true."
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    21,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "ignoreCase: true",
+     "note": "words, not capitals"
+    }
+   ],
+   "say": "This is the designer from the start. The meaning of this message is nothing matched. Whether the N is a capital is a design choice, not a bug. Ignore case makes the test care about the words, not the capitals. But don't use it for everything. For a name or a code that must be exact, capitals are part of the answer."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 23,
+   "say": "Let's run it, and watch the count line."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "run": "pass",
+   "say": "It says Loading menu for a moment, then a number. Then the search fills in, and the list drops to six lattes. Then pizza, and the empty message. Two passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "toHaveText('6 items')",
+    "toHaveText('5 items')"
+   ],
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "'5 items'",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now let's break it. I'll change six items to five items, and run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red. And the report says expected five items, received six items. Notice how much that tells you. You don't need to open the app to know the search found one more latte than you expected."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Text and value",
+   "points": [
+    "toHaveText checks the whole text. toContainText checks part.",
+    "Pass a /pattern/ when the exact value isn't the point.",
+    "toHaveValue checks what's typed in a field.",
+    "ignoreCase: true when capitals are a design choice."
+   ],
+   "say": "So. To have text checks the whole text, and to contain text checks part of it. Pass a pattern when the exact value isn't the point. To have value checks what's typed in a field. And ignore case true, when capitals are a design choice, not a requirement."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.5  not, and the two assertions that pass when nothing is there",
+   "say": "Next, a small word with a big trap: not. And the two assertions that pass even when the element doesn't exist. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › text.spec.ts:3:1 › checks the menu text and the value in the search field (7.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › text.spec.ts:3:1 › checks the menu text and the value in the search field (13.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (18.0s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › text.spec.ts:3:1 › checks the menu text and the value in the search field (11.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › text.spec.ts:3:1 › checks the menu text and the value in the search field (16.0s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"5 items\", but got \"6 items\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"5 items\", but got \"6 items\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-04/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "09-04/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-04/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "toHaveText('6 items')",
+    "toHaveText('5 items')"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

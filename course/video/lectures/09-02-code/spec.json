@@ -1,0 +1,270 @@
+{
+ "lecture": "09-02",
+ "file": "waiting.spec.ts",
+ "code_from": "course/lessons/09-02-auto-waiting-no-sleeps/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: waiting dot spec dot T S. And notice the phones. For this whole section, we're back on the sign-in form, signing in the normal way. That's on purpose. The sign-in has a spinner, and the menu has its own loading moment. Two perfect things to wait for."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "First test: waits for sign-in without a sleep. And this time we only need the screen fixture. No device, no deep links."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-02/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-02/android-filled.png"
+    }
+   ],
+   "say": "Then the sign-in you've seen many times. We fill the email, fill the password with mask true, and tap Sign in. Nothing special so far. The interesting part is what comes after the tap."
+  },
+  {
+   "id": "l7_method",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": ".tap()",
+     "note": "waits before it acts"
+    }
+   ],
+   "method": {
+    "signature": "tap(opts?: { timeout?: number }): Promise<void>",
+    "text": "Waits until the element exists, is visible, enabled and still. Then taps. Gives up after 5 s by default."
+   },
+   "say": "And here's the first half of the waiting story. Tap has already waited before it touched the button. It checked four things. The button exists, it's visible, it's enabled, and it's stopped moving. Fill and long press do the same. So the waiting before an action is handled for us. What's left is the waiting after it."
+  },
+  {
+   "id": "nosleep",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    7,
+    8
+   ],
+   "say": "Now, this is the spot where people write the first waiter. Tap Sign in, then sleep for two seconds, then check. It's wrong in both directions. Sign-in takes about a second on these phones, so on a fast phone we waste a second in every test. Across a few hundred tests, that's minutes. And on a slow cloud phone, sign-in might take three seconds, so two isn't enough, and the test fails. So no sleep. The very next line is the check."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-02/ios-spinner.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-02/android-spinner.png"
+    }
+   ],
+   "say": "We expect the menu title to be visible. And we expect the sign-in spinner to be hidden. Neither line fails straight away. Each one keeps looking at the screen until what we said is true."
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "toBeVisible()",
+     "note": "keeps looking until true"
+    },
+    {
+     "line": 10,
+     "text": "toBeHidden()",
+     "note": "also passes when gone"
+    }
+   ],
+   "method": {
+    "signature": "toBeVisible(): Promise<void>",
+    "text": "Retries until the element is visible, for up to 5 seconds by default."
+   },
+   "say": "This is the waiter watching the table. If sign-in takes three hundred milliseconds, the first line passes after three hundred milliseconds. If it takes three seconds on a slow phone, it passes after three seconds. The test is always as fast as the app, and never faster. And to be hidden has a nice property. It also passes when the element isn't there at all. That's what we want here, because the app removes the spinner when it's done."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-02/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-02/android-menu.png"
+    }
+   ],
+   "say": "Then the menu's own loading moment. While it loads, the count line says Loading menu. When it's ready, the same line says forty items. So we expect it to have the text forty items."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'40 items'",
+     "note": "reads again until right"
+    }
+   ],
+   "say": "And here's where a hand-written check goes wrong. If we read the text ourselves, right now, we'd get Loading menu, and fail. To have text doesn't read once. It reads, sees the wrong text, waits a moment, and reads again, until the text is right. Reading gives you this instant. Asserting gives you the instant when it becomes true."
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 14,
+   "say": "Now a second test: gives one slow step more time, and only that step. It signs in exactly the same way as the first one. Email, masked password, tap. Each test has to stand on its own, so we repeat those lines."
+  },
+  {
+   "id": "l24b_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 21,
+   "say": "And then the same check on the count line, but this time we pass a timeout of ten thousand milliseconds. Ten seconds."
+  },
+  {
+   "id": "l24_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "timeout: 10_000",
+     "note": "a limit, not a delay"
+    }
+   ],
+   "say": "Sometimes one step really is slow. A big download, a payment, a map. But look, this is still not a sleep. A sleep of ten seconds always costs ten seconds. A timeout of ten seconds costs ten seconds only when the app is broken. When the app is healthy, this line passes the moment the text appears. So a timeout is a limit on our patience, not a delay. And we raise it on one line only, because raising it everywhere means every real failure takes twice as long to report."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "say": "Let's run both tests, and keep an eye on the spinner."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 24,
+   "run": "pass",
+   "say": "Watch the spinner on each phone. It shows for a moment, and the test carries on the instant it's gone. Then the menu count. Now look at the times in the terminal. Almost all of it is typing. There's no dead time anywhere. Four passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Auto-waiting",
+   "points": [
+    "Never write a sleep. It's always too long or too short.",
+    "Actions wait before they act: exists, visible, enabled, still.",
+    "Assertions wait after: they retry until true, 5 s by default.",
+    "A timeout is a limit, not a delay. Raise it on one line."
+   ],
+   "say": "Four things to keep. Never write a sleep, it's always too long or too short. Actions wait before they act: exists, visible, enabled, not moving. Assertions wait after: they keep checking until true, five seconds by default. And a timeout is a limit, not a delay, so raise it only on the one slow line."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.3  State assertions",
+   "say": "Next, we look at the whole family of yes or no checks. Visible, hidden, enabled, disabled, and checked. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › waiting.spec.ts:3:1 › waits for sign-in without a sleep (5.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › waiting.spec.ts:3:1 › waits for sign-in without a sleep (7.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › waiting.spec.ts:15:1 › gives one slow step more time, and only that step (5.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › waiting.spec.ts:15:1 › gives one slow step more time, and only that step (8.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (23.1s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-02/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

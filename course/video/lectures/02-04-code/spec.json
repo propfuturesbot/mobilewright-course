@@ -1,0 +1,310 @@
+{
+ "lecture": "02-04",
+ "file": "accessibility-tree.spec.ts",
+ "code_from": "course/lessons/02-04-the-accessibility-tree/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "02-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "02-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here we are back in the editor, and I'm creating a new file in the tests folder called accessibility tree dot spec dot T S. On the right, both phones are on the Brew Stop sign-in screen. And notice the Sign in button. It's greyed out, because we haven't typed anything yet. Keep an eye on that, because it's going to matter."
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "We start the way every test in this course starts. We bring in test and expect from Mobilewright's test runner."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "say": "Next, I'm writing a small comment, just for us. It's the Sign in button, the way each phone describes it in its tree. This is the same thing we saw on the whiteboard a moment ago."
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    3,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "identifier",
+     "note": "iOS calls it this"
+    },
+    {
+     "line": 5,
+     "text": "resource-id",
+     "note": "Android calls it this"
+    }
+   ],
+   "say": "Read across the two rows. Both phones say it's a button. Both say its label is Sign in. And both carry the ID login submit. The only thing that's different is the name of that last property. iOS calls it the identifier, and Android calls it the resource ID. So the value is the same, and only the label on the box changes. That's exactly the gap Mobilewright closes for us."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "say": "Now the test itself. I'm making two locators for the same button. The first one finds it by its test ID. The second finds it by its role, button, and its name, Sign in."
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "getByTestId('login-submit')",
+     "note": "reads the ID"
+    },
+    {
+     "line": 9,
+     "text": "'button'",
+     "note": "reads the role"
+    },
+    {
+     "line": 9,
+     "text": "'Sign in'",
+     "note": "reads the label"
+    }
+   ],
+   "method": {
+    "signature": "getByRole(role: Role, opts?: { name?: string | RegExp })",
+    "text": "Finds an element by what it is, like button or textfield, and the name a screen reader would say."
+   },
+   "say": "Here's what I want you to notice. Neither of these says where the button is on the screen. No coordinates, no colours. Get by test ID reads the ID from the tree. Get by role reads the role and the label. And here's another thing. Making a locator doesn't touch the phone at all. It's just a description. The phone only gets asked when we actually use it."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "So let's use them. We expect the button found by ID to be visible, and the button found by role to be disabled."
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "toBeDisabled()",
+     "note": "state lives in the tree"
+    }
+   ],
+   "say": "Why disabled? Because the tree doesn't only hold names. It holds state too. The app says this button is switched off until both fields are filled in, and that fact is sitting right there in the tree, for both phones. We're not checking that it looks grey. We're checking what the app says about it."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "say": "Now we fill in the form. The email goes in, and then the password, with mask true so it stays hidden in the report."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 17,
+   "say": "And now both locators should agree that the button is switched on."
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    18,
+    19
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "02-04/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "02-04/android-filled.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "byId",
+     "note": "same element"
+    },
+    {
+     "line": 19,
+     "text": "byRole",
+     "note": "same element"
+    }
+   ],
+   "say": "So from this, we learn two things. One, two very different descriptions lead to the same element, because they both read the same tree. And two, the tree is live. When the app changes, the tree changes, and the next time Mobilewright asks, it gets the new answer. With that in place, let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 20,
+   "run": "pass",
+   "say": "I type npx mobilewright test, and the file name. Watch both phones. The button starts grey, the email goes in, the password goes in, and the button switches on. And in the terminal, two passed. One on iOS, one on Android, from one file, and not a single coordinate."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "name: 'Sign in'",
+    "name: 'Sign In'"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Sign In'",
+     "note": "capital I on purpose"
+    }
+   ],
+   "say": "Now let's break it, so we see what happens when the tree doesn't have what we asked for. I'll change the name to Sign In, with a capital I. To us that's the same button. But it isn't what the app wrote in its tree."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And it fails, on both phones. Mobilewright kept asking the tree for a button called Sign In, capital I, for the whole timeout, and there just wasn't one. Here's the thing to take away from this. A locator has to match what's in the tree exactly. We'll get a tool in section seven, the Inspector, that shows you the tree, so you never have to guess."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The accessibility tree",
+   "points": [
+    "Every screen is a tree of elements: role, label, ID.",
+    "Tests find elements through the tree, not through pixels.",
+    "iOS and Android name the properties differently. Mobilewright hides that.",
+    "The tree holds state too, like enabled and disabled."
+   ],
+   "say": "So let's remember four things. Every screen is a tree of elements, each with a role, a label and often an ID. Tests find elements through that tree, not through pixels, so moving a button doesn't break them. iOS and Android use different names for those properties, and Mobilewright hides most of that. And the tree holds state too, like whether a button is switched on."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "2.5  Native, React Native, Flutter, WebView: what Mobilewright supports",
+   "say": "Brew Stop is a React Native app, and its tree is nice and tidy. But not every app is built that way. In the next lecture, we'll look at native, React Native, Flutter and WebView apps, and what Mobilewright can see in each. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (6.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (20.5s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (5.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (5.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to be disabled, but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to be disabled, but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "02-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "02-04/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "02-04/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "02-04/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "name: 'Sign in'",
+    "name: 'Sign In'"
+   ],
+   "expect": "fail"
+  }
+ }
+}

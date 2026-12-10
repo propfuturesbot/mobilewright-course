@@ -1,0 +1,252 @@
+{
+ "title": "07-06",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('picks single rows out of the menu list',\n  async ({ screen }) => {\n    await screen.getByTestId('login-email')\n      .fill('demo@brewstop.app');\n    await screen.getByTestId('login-password')\n      .fill('coffee123', { mask: true });\n    await screen.getByTestId('login-submit').tap();\n\n    const rows = screen.getByTestId('menu-list')\n      .getByRole('button');\n\n    await rows.filter({ hasText: 'Cappuccino' }).tap();\n    await expect(screen.getByTestId('item-name'))\n      .toHaveText('Cappuccino');\n    await screen.getByTestId('item-back').tap();\n\n    await rows.nth(1).tap();\n    await expect(screen.getByTestId('item-name'))\n      .toHaveText('Americano');\n    await screen.getByTestId('item-back').tap();\n\n    await rows.filter({ hasText: 'Latte' }).first().tap();\n    await expect(screen.getByTestId('item-name'))\n      .toHaveText('Latte');\n  });",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "07-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "07-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "07-06-code/audio/open-7c8414700a6f.wav",
+   "duration": 7.338
+  },
+  {
+   "id": "signin_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "07-06-code/audio/signin_type-a10bc1cc162e.wav",
+   "duration": 19.509
+  },
+  {
+   "id": "problem",
+   "kind": "explain",
+   "showLines": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-06/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-06/android-menu.png"
+    }
+   ],
+   "audio": "07-06-code/audio/problem-ed5ee00946ad.wav",
+   "duration": 20.573
+  },
+  {
+   "id": "chain_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "audio": "07-06-code/audio/chain_type-eab629912195.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "chain_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "getByTestId('menu-list')",
+     "note": "the fence"
+    },
+    {
+     "line": 12,
+     "text": ".getByRole('button')",
+     "note": "only inside it"
+    }
+   ],
+   "method": {
+    "signature": "locator.getByRole(role, options?): Locator",
+    "text": "Every locator has the same getBy methods as screen. Called on a locator, they search only inside what it matched."
+   },
+   "audio": "07-06-code/audio/chain_method-34107004d0d4.wav",
+   "duration": 19.876
+  },
+  {
+   "id": "filter_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "audio": "07-06-code/audio/filter_type-d5b13e100dbe.wav",
+   "duration": 11.109
+  },
+  {
+   "id": "filter_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "filter({ hasText: 'Cappuccino' })",
+     "note": "pick by content"
+    }
+   ],
+   "method": {
+    "signature": "filter({ hasText?, hasNotText?, has?, hasNot? }): Locator",
+    "text": "Keeps only matches that pass. hasText: contains the text anywhere inside, ignoring case. has: contains another locator."
+   },
+   "audio": "07-06-code/audio/filter_method-b309d0b5f4eb.wav",
+   "duration": 24.195
+  },
+  {
+   "id": "nth_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 18,
+   "audio": "07-06-code/audio/nth_type-dadb5c156d7e.wav",
+   "duration": 13.421
+  },
+  {
+   "id": "nth_method",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "nth(1)",
+     "note": "counts from zero"
+    }
+   ],
+   "method": {
+    "signature": "nth(index: number): Locator",
+    "text": "Picks one match by position, from zero. first() is nth(0); last() is the final match."
+   },
+   "audio": "07-06-code/audio/nth_method-1dfb87fa97c1.wav",
+   "duration": 24.335
+  },
+  {
+   "id": "first_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 23,
+   "audio": "07-06-code/audio/first_type-220d9f1cb588.wav",
+   "duration": 10.913
+  },
+  {
+   "id": "first_why",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    24,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": ".first()",
+     "note": "chosen on purpose"
+    }
+   ],
+   "audio": "07-06-code/audio/first_why-950cf8c44988.wav",
+   "duration": 16.765
+  },
+  {
+   "id": "testid_note",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    24,
+    26
+   ],
+   "audio": "07-06-code/audio/testid_note-d0801b1cba8b.wav",
+   "duration": 20.619
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 27,
+   "audio": "07-06-code/audio/run_pass-7e6fd96c989e.wav",
+   "duration": 14.582,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › picks single rows out of the menu list (11.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › picks single rows out of the menu list (13.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (17.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "07-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "07-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Narrowing down",
+   "points": [
+    "Several matches? Actions quietly use the first. Narrow it.",
+    "Chain to look inside one area.",
+    "filter({ hasText }) picks by content and survives reordering.",
+    "nth and first pick by position: use them on purpose."
+   ],
+   "audio": "07-06-code/audio/remember-498ce98c75bd.wav",
+   "duration": 20.016
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.7  The Inspector",
+   "audio": "07-06-code/audio/outro-b98bc50a5ae8.wav",
+   "duration": 14.071
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 07-06-narrowing-down",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,333 @@
+{
+ "title": "08-06",
+ "file": "keyboard.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('hides the keyboard before tapping the tab bar',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await screen.getByTestId('menu-search').fill('latte');\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('6 items');\n\n  await screen.keyboard.hide();\n  await expect.poll(() => screen.keyboard.isVisible()).toBe(false);\n\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-title')).toBeVisible();\n});\n\ntest('saving the name closes the keyboard',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await screen.getByTestId('settings-name').fill('Asha');\n  await screen.getByTestId('settings-save').tap();\n  await expect(screen.getByTestId('settings-saved'))\n    .toHaveText('Name saved');\n  await expect.poll(() => screen.keyboard.isVisible()).toBe(false);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-06-code/audio/open-aa933f6684db.wav",
+   "duration": 10.124
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-menu.png"
+    }
+   ],
+   "audio": "08-06-code/audio/l7_type-48c578fca1f4.wav",
+   "duration": 18.636
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-search.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-search.png"
+    }
+   ],
+   "audio": "08-06-code/audio/l11_type-bba673b06951.wav",
+   "duration": 8.109
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "'6 items'",
+     "note": "lets the app react"
+    }
+   ],
+   "audio": "08-06-code/audio/l11_why-b8cd550533a2.wav",
+   "duration": 20.48
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 12,
+   "audio": "08-06-code/audio/l14_type-ddca1a14707a.wav",
+   "duration": 8.452
+  },
+  {
+   "id": "l14_method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    13,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "keyboard.hide()",
+     "note": "safe if none is showing"
+    },
+    {
+     "line": 14,
+     "text": "expect.poll",
+     "note": "asks again until false"
+    }
+   ],
+   "method": {
+    "signature": "keyboard.isVisible(): Promise<boolean>",
+    "text": "Is the on-screen keyboard showing right now? It does not wait."
+   },
+   "audio": "08-06-code/audio/l14_method-67e08e6710bb.wav",
+   "duration": 25.913
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-settings.png"
+    }
+   ],
+   "audio": "08-06-code/audio/l17_type-93e23441bee0.wav",
+   "duration": 7.455
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "tap()",
+     "note": "would have hit a key"
+    }
+   ],
+   "audio": "08-06-code/audio/l17_why-c173353270f0.wav",
+   "duration": 15.418
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 19,
+   "audio": "08-06-code/audio/l24_type-ba52ff7aee57.wav",
+   "duration": 14.982
+  },
+  {
+   "id": "l31_type",
+   "kind": "type",
+   "showLines": 31,
+   "typeFrom": 25,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-saved.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-saved.png"
+    }
+   ],
+   "audio": "08-06-code/audio/l31_type-579ec35abaf1.wav",
+   "duration": 15.2
+  },
+  {
+   "id": "l31_why",
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    26,
+    30
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "toBe(false)",
+     "note": "the app closed it"
+    }
+   ],
+   "audio": "08-06-code/audio/l31_why-136c8995d2d0.wav",
+   "duration": 18.251
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 31,
+   "audio": "08-06-code/audio/bridge-3e4a95cd55ca.wav",
+   "duration": 1.486
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 31,
+   "audio": "08-06-code/audio/run_pass-93dcada2f1dc.wav",
+   "duration": 11.935,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › keyboard.spec.ts:3:1 › hides the keyboard before tapping the tab bar (4.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › keyboard.spec.ts:3:1 › hides the keyboard before tapping the tab bar (8.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › keyboard.spec.ts:20:1 › saving the name closes the keyboard (4.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › keyboard.spec.ts:20:1 › saving the name closes the keyboard (5.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (21.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "showLines": 28,
+   "focus": [
+    13,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "tab-settings",
+     "note": "straight after the search"
+    }
+   ],
+   "audio": "08-06-code/audio/break-80c0c8b44fe6.wav",
+   "duration": 16.997,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('hides the keyboard before tapping the tab bar',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await screen.getByTestId('menu-search').fill('latte');\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('6 items');\n\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-title')).toBeVisible();\n});\n\ntest('saving the name closes the keyboard',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await screen.getByTestId('settings-name').fill('Asha');\n  await screen.getByTestId('settings-save').tap();\n  await expect(screen.getByTestId('settings-saved'))\n    .toHaveText('Name saved');\n  await expect.poll(() => screen.keyboard.isVisible()).toBe(false);\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 28,
+   "audio": "08-06-code/audio/run_fail-bebee8b1476e.wav",
+   "duration": 15.325,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › keyboard.spec.ts:3:1 › hides the keyboard before tapping the tab bar (8.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › keyboard.spec.ts:17:1 › saving the name closes the keyboard (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected element to be visible, but it was not",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (16.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "08-06/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The keyboard",
+   "points": [
+    "The keyboard can cover buttons near the bottom.",
+    "On Android it opens after fill returns. Let the app react first.",
+    "keyboard.hide() is safe when no keyboard is showing.",
+    "If the app should close it, assert with expect.poll."
+   ],
+   "audio": "08-06-code/audio/remember-d12dff44bb25.wav",
+   "duration": 21.455
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.7  Hardware buttons and Back",
+   "audio": "08-06-code/audio/outro-ce3f6b79b62f.wav",
+   "duration": 7.291
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

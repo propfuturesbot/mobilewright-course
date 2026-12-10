@@ -1,0 +1,121 @@
+{
+ "lecture": "25-03",
+ "file": "order.spec.ts",
+ "code_from": "course/lessons/25-03-when-the-framework-is-missing-a-piece/order.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "25-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "test_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "marks": [
+    {
+     "line": 12,
+     "text": "// ORD-014",
+     "note": "the scenario"
+    },
+    {
+     "line": 15,
+     "text": "'@regression'",
+     "note": "P3 means regression"
+    }
+   ],
+   "say": "Now the test, in the same ordering spec. The scenario id in a comment, the scenario's title as the name, and at regression, because it's a P3."
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 16,
+   "say": "The body is three short blocks. Start with an espresso in the cart, with a deep link. Place the order and accept the confirmation. Then expect the heading to say Order placed, and the order number to contain Order hash."
+  },
+  {
+   "id": "uses",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    21,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "cartScreen.orderTitle",
+     "note": "the new getter, used"
+    }
+   ],
+   "say": "And there's the new getter, in use. The test says cart screen, order title. It doesn't know or care what the test ID is. That's the line between the layers, holding."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "run": "check",
+   "showLines": 26,
+   "say": "npm run check, in the scratch copy. The typecheck, and the rule checker, which now reads the new getter and the new test. All green. Still not run on a phone; that's the next lecture."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "When the framework is missing a piece",
+   "points": [
+    "A missing element becomes a getter in its screen object.",
+    "Never a locator in the test: that's rule T2.",
+    "A whole missing screen is a job for /add-screen.",
+    "Fix it once, low down, for every test after this one."
+   ],
+   "say": "So, four things to remember. A missing element becomes a getter in its screen object. Never a locator in the test: that's rule T2. A whole missing screen is a job for add screen. And fix it once, low down in the layers, for every test that comes after."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.4  Three green runs on both phones",
+   "say": "Two new tests, and neither has touched a phone. In the next lecture, the agent runs them, three times on each phone, and fixes whatever fails. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "check": [
+   {
+    "text": "$ npm run check",
+    "tone": "plain"
+   },
+   {
+    "text": "> tsc --noEmit -p ."
+   },
+   {
+    "text": "✓ 29 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "✓ [TODO(verify)] lesson(s) follow the format",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "check": {
+   "cmd": "npm run check",
+   "cwd": "../mw-scratch/25",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

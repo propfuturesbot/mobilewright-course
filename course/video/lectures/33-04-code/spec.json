@@ -1,0 +1,393 @@
+{
+ "lecture": "33-04",
+ "file": "ship.sh",
+ "language": "bash",
+ "code_from": "course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/ship.sh",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "33-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "33-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "Here's ship dot S H. Five steps, from my laptop to a triaged failure. Some of them run right here. The GitHub ones, you'll see on GitHub.",
+   "showLines": 0
+  },
+  {
+   "id": "t_check",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Step one: the same gate CI runs first. N P M run check: the typecheck, the framework rules, and the lesson format."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "run": "check",
+   "say": "Green. And if it weren't, there'd be no point opening a pull request. The rules job would refuse it in about a minute anyway.",
+   "showLines": 2
+  },
+  {
+   "id": "t_pr",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 2,
+   "say": "Step two: a branch, a push, and a pull request. G H P R create, with fill, takes the title and the description from the commit."
+  },
+  {
+   "id": "why_pr",
+   "kind": "explain",
+   "say": "And from here, CI takes over. The rules job, then the two smoke jobs, one per phone. Our new test is tagged regression, so the smoke jobs don't run it. Their job is to prove nothing else broke.",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "gh pr create --fill",
+     "note": "CI takes over"
+    }
+   ]
+  },
+  {
+   "id": "pr",
+   "kind": "run",
+   "run": "pr",
+   "say": "Here's the pull request on GitHub, in the test repository I pushed the course repo to. Rules, android smoke, and iOS smoke. All three green.",
+   "showLines": 7,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "33-04/github-pr-checks.png"
+    }
+   ]
+  },
+  {
+   "id": "t_cloud",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "say": "Step three: the cloud run. Cloud dot yml runs on Mondays, but you can start it by hand, with a grep. Here: the regression set. In your fork, where this test lives in tests slash settings, that includes our new one."
+  },
+  {
+   "id": "cloud",
+   "kind": "run",
+   "run": "cloud",
+   "say": "And the cloud run. One job per provider in the matrix. The providers without secrets skip themselves, and the one with secrets runs on its devices, and uploads an HTML report and an Allure report.",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "33-04/github-cloud-run.png"
+    }
+   ]
+  },
+  {
+   "id": "t_allure",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 10,
+   "say": "Step four: an Allure report of the new test. Dash g runs only the test whose name matches."
+  },
+  {
+   "id": "run_allure",
+   "kind": "run",
+   "run": "allure",
+   "say": "Both phones, once each. Two passed. And then the report is generated from the results.",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "33-04/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "33-04/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "allure_report",
+   "kind": "run",
+   "run": "allure-report",
+   "say": "And in Allure: Settings, and our test, once for each phone, green, with every action it took listed under it. That's the page you'd send to the product owner who asked for this.",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "33-04/allure-capstone.png"
+    }
+   ]
+  },
+  {
+   "id": "t_triage",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 14,
+   "say": "Step five isn't a command. It's what happens when something goes red."
+  },
+  {
+   "id": "why_triage",
+   "kind": "explain",
+   "say": "In CI, the triage workflow from section 32 comments on the pull request. On my machine, the same skill does the same job. So let's make one failure, and triage it.",
+   "showLines": 17,
+   "focus": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "In a copy of the test, I flip one assertion: after typing Asha, expect save name to be disabled. That's wrong on purpose. Android, and red.",
+   "showLines": 17,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "33-04/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "say": "And the triage failure skill, on my machine, with the same prompt as in lecture 32.3, plus where the scenario lives. It reads the JUnit file, the error context with the test's source, the view tree, and this time, SET-003 from the catalog.",
+   "showLines": 17
+  },
+  {
+   "id": "diagnosis",
+   "kind": "run",
+   "run": "diagnosis",
+   "say": "Here's what it wrote. Test bug. The test expects save name to be disabled after a real new name, but the app enabled it, and SET-003 says it should be on. So the app is right, and the test owner should flip the assertion back. Exactly right. In CI, that would have been the comment on the pull request.",
+   "showLines": 17,
+   "phones": [
+    {
+     "label": "diagnosis.md",
+     "src": "33-04/diagnosis.png"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Part 3: CI, cloud and reports",
+   "points": [
+    "Run npm run check before you push.",
+    "PR checks, cloud run, Allure: one test, three views.",
+    "A red run is triaged before anyone fixes it."
+   ],
+   "say": "So, from part three. Run the same gate on your machine before you push. The pull request checks, the cloud run and the Allure report are three views of the same test. And when something goes red, read the triage before you touch the code."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "33.5  Putting it on your CV and GitHub",
+   "say": "And that's the capstone, done end to end. In the next lecture: how to show it, on your CV and on GitHub, honestly. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "check": [
+   {
+    "text": "$ npm run check",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 31 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "✓ 250 lesson(s) follow the format",
+    "tone": "ok"
+   }
+  ],
+  "pr": [
+   {
+    "text": "$ gh pr create --fill",
+    "tone": "plain"
+   },
+   {
+    "text": "Creating pull request for settings-save-name into main"
+   },
+   {
+    "text": "https://github.com/<you>/mobilewright-course/pull/3",
+    "tone": "ok"
+   }
+  ],
+  "cloud": [
+   {
+    "text": "$ gh workflow run cloud.yml -f grep=@regression",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ Created workflow_dispatch event for cloud.yml at main",
+    "tone": "ok"
+   }
+  ],
+  "allure": [
+   {
+    "text": "$ ALLURE=1 npx mobilewright test -g \"save name stays off\"",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   },
+   {
+    "text": "Report successfully generated to allure-report",
+    "tone": "ok"
+   }
+  ],
+  "allure-report": [
+   {
+    "text": "$ allure open allure-report",
+    "tone": "plain"
+   },
+   {
+    "text": "Server started at <http://127.0.0.1:52134/>. Press <Ctrl+C> to exit",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test settings-save.spec.ts --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: disabled",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: enabled",
+    "tone": "ok"
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read SKILL.md",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read test-results/junit.xml"
+   },
+   {
+    "text": "● Read error-context.md"
+   },
+   {
+    "text": "● Read settings.md (SET-003)"
+   },
+   {
+    "text": "● Write diagnosis.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  9 turns · 45 s · $0.24",
+    "tone": "ok"
+   }
+  ],
+  "diagnosis": [
+   {
+    "text": "$ cat diagnosis.md",
+    "tone": "plain"
+   },
+   {
+    "text": "1 failed, 1 distinct problem, most likely a test bug."
+   }
+  ]
+ },
+ "recordings": {
+  "check": {
+   "cmd": "npm run check --silent",
+   "platforms": [],
+   "expect": "pass",
+   "show": "npm run check"
+  },
+  "pr": {
+   "cmd": "MANUAL",
+   "what": "BLOCKER: the repo has never run on GitHub. In the test repository (same one as 32.4), on a branch `settings-save-name`, add the capstone test as tests/settings/settings-save.spec.ts (import path ../../src/fixtures), push, `gh pr create --fill`, and capture 33-04/github-pr-checks.png: the PR's checks box with rules, android-smoke and ios-smoke green. Terminal block: the `gh pr create` output (URL).",
+   "platforms": []
+  },
+  "cloud": {
+   "cmd": "MANUAL",
+   "what": "BLOCKER: needs one cloud provider's secrets in the test repository (section 30). `gh workflow run cloud.yml -f grep=@regression`, wait for it, and capture 33-04/github-cloud-run.png: the run page with the matrix (providers without secrets skipped, one run green) and its artifacts (cloud-report-<provider>). Terminal block: the `gh workflow run` output.",
+   "platforms": []
+  },
+  "allure": {
+   "cmd": "rm -rf allure-results && ALLURE=1 npx mobilewright test -g \"save name stays off\" --workers=2 && allure generate allure-results --clean -o allure-report",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass",
+   "show": "ALLURE=1 npx mobilewright test -g \"save name stays off\""
+  },
+  "allure-report": {
+   "cmd": "MANUAL",
+   "what": "After `allure`, run `allure open allure-report` and capture 33-04/allure-capstone.png: Suites (or Behaviors) with the Settings test passed on both platforms, one result opened to show its actions. Ctrl+C after.",
+   "platforms": []
+  },
+  "fail": {
+   "cmd": "sed 's/toBeEnabled()/toBeDisabled()/' course/lessons/33-03-walkthrough-part-2-tests-on-both-phones/settings-save.spec.ts > course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/settings-save.spec.ts && npx mobilewright test course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/settings-save.spec.ts --project=android",
+   "platforms": [
+    "android"
+   ],
+   "expect": "fail",
+   "show": "npx mobilewright test settings-save.spec.ts --project=android"
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Follow the skill in .claude/skills/triage-failure/SKILL.md. A Mobilewright test run on this machine just failed on the Android emulator. Its reports are on disk: test-results/ (junit.xml, and one folder per failed test with error-context.md) and mobilewright-report/ (the HTML report; the screenshot and the view-tree-on-failure attachment are in its data folder). The failed test file is course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/settings-save.spec.ts. Its scenario is SET-003 in course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.md. There is no pull request and no diff. Write your diagnosis to course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/diagnosis.md in the shape the skill describes, every line 68 characters or fewer. Do not change any other file, and do not run any tests or commands.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/diagnosis.md"
+  },
+  "diagnosis": {
+   "cmd": "MANUAL",
+   "what": "After `agent`, open course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/diagnosis.md in the editor's Markdown preview (or the plain file, if short) and capture 33-04/diagnosis.png. Paste its text into notes.md so the narration can be checked.",
+   "platforms": []
+  },
+  "cleanup": {
+   "cmd": "rm -f course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/settings-save.spec.ts",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

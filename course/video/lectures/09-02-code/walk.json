@@ -1,0 +1,275 @@
+{
+ "title": "09-02",
+ "file": "waiting.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('waits for sign-in without a sleep', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  await expect(screen.getByTestId('login-spinner')).toBeHidden();\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('40 items');\n});\n\ntest('gives one slow step more time, and only that step',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('40 items', { timeout: 10_000 });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "09-02-code/audio/open-32ee934d8e3f.wav",
+   "duration": 16.718
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "09-02-code/audio/l3_type-256c1170c308.wav",
+   "duration": 7.182
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-02/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-02/android-filled.png"
+    }
+   ],
+   "audio": "09-02-code/audio/l7_type-44dbb8836e9d.wav",
+   "duration": 11.927
+  },
+  {
+   "id": "l7_method",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": ".tap()",
+     "note": "waits before it acts"
+    }
+   ],
+   "method": {
+    "signature": "tap(opts?: { timeout?: number }): Promise<void>",
+    "text": "Waits until the element exists, is visible, enabled and still. Then taps. Gives up after 5 s by default."
+   },
+   "audio": "09-02-code/audio/l7_method-9dac4d436da1.wav",
+   "duration": 16.3
+  },
+  {
+   "id": "nosleep",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    7,
+    8
+   ],
+   "audio": "09-02-code/audio/nosleep-f572c26c3a74.wav",
+   "duration": 25.96
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-02/ios-spinner.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-02/android-spinner.png"
+    }
+   ],
+   "audio": "09-02-code/audio/l10_type-bc1280aafefd.wav",
+   "duration": 9.752
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "toBeVisible()",
+     "note": "keeps looking until true"
+    },
+    {
+     "line": 10,
+     "text": "toBeHidden()",
+     "note": "also passes when gone"
+    }
+   ],
+   "method": {
+    "signature": "toBeVisible(): Promise<void>",
+    "text": "Retries until the element is visible, for up to 5 seconds by default."
+   },
+   "audio": "09-02-code/audio/l10_method-3b7a6f44671e.wav",
+   "duration": 24.799
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-02/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-02/android-menu.png"
+    }
+   ],
+   "audio": "09-02-code/audio/l13_type-af47ff8a9518.wav",
+   "duration": 11.424
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'40 items'",
+     "note": "reads again until right"
+    }
+   ],
+   "audio": "09-02-code/audio/l13_why-cadf9217633e.wav",
+   "duration": 17.926
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 14,
+   "audio": "09-02-code/audio/l24_type-8adc0f78a2d4.wav",
+   "duration": 16.509
+  },
+  {
+   "id": "l24b_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 21,
+   "audio": "09-02-code/audio/l24b_type-76ec7b630e3f.wav",
+   "duration": 6.594
+  },
+  {
+   "id": "l24_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "timeout: 10_000",
+     "note": "a limit, not a delay"
+    }
+   ],
+   "audio": "09-02-code/audio/l24_why-75032b9516f8.wav",
+   "duration": 28.375
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "audio": "09-02-code/audio/bridge-7aa8fcd617c4.wav",
+   "duration": 3.297
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "09-02-code/audio/run_pass-a27033f3a2ad.wav",
+   "duration": 13.143,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › waiting.spec.ts:3:1 › waits for sign-in without a sleep (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › waiting.spec.ts:3:1 › waits for sign-in without a sleep (7.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › waiting.spec.ts:15:1 › gives one slow step more time, and only that step (5.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › waiting.spec.ts:15:1 › gives one slow step more time, and only that step (8.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (23.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Auto-waiting",
+   "points": [
+    "Never write a sleep. It's always too long or too short.",
+    "Actions wait before they act: exists, visible, enabled, still.",
+    "Assertions wait after: they retry until true, 5 s by default.",
+    "A timeout is a limit, not a delay. Raise it on one line."
+   ],
+   "audio": "09-02-code/audio/remember-6c1954cbc3af.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.3  State assertions",
+   "audio": "09-02-code/audio/outro-12e3083e6632.wav",
+   "duration": 8.452
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,228 @@
+{
+ "lecture": "29-08",
+ "file": "docker.sh",
+ "language": "bash",
+ "code_from": "course/lessons/29-08-docker-for-android/docker.sh.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .github",
+  "  ▸ apps",
+  "  ▾ docs",
+  "      CI.md",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "This lecture is one command, and it's not in any of our workflows. It's in the C I guide in docs. I've put it in a little shell file so we can read it line by line. The backslashes at the ends of lines just continue the command onto the next line."
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "Two comments first, which say the most important thing about this image. Then docker run, dash dash R M."
+  },
+  {
+   "id": "why_rm",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "--rm",
+     "note": "delete it afterwards"
+    }
+   ],
+   "say": "Docker run starts a container from an image. Dash dash R M deletes the container as soon as it finishes. On a C I machine that's thrown away anyway, it hardly matters. On your laptop, it saves you a pile of dead containers."
+  },
+  {
+   "id": "t_mount",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 3,
+   "say": "Next, dash V: our project folder, mounted inside the container."
+  },
+  {
+   "id": "why_mount",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "$(pwd):/home/mwuser",
+     "note": "our repo, inside the box"
+    }
+   ],
+   "say": "Dash V takes the folder you're in, our repo, and makes it appear inside the container at slash home slash M W user. So the container sees our tests, our config, and our apps folder, without copying anything. The container brings the tools. We bring the code."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 4,
+   "say": "Then three environment variables, each with dash E."
+  },
+  {
+   "id": "why_env",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "MW_TARGET=testingbot",
+     "note": "phones in a cloud"
+    },
+    {
+     "line": 6,
+     "text": "-e TESTINGBOT_KEY",
+     "note": "copied from your shell"
+    }
+   ],
+   "method": {
+    "signature": "docker run -e NAME[=value]",
+    "text": "Sets NAME inside the container. With no =value, Docker copies NAME's value from your own environment."
+   },
+   "say": "M W target equals testing bot. That's the one setting that moves the phones into a cloud, and section 30 is all about it. Then the two TestingBot keys, with no equals sign. That means: copy the value from my own environment. So the secret is never typed into the command, and never ends up in your shell history or in a workflow file."
+  },
+  {
+   "id": "t_image",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 6,
+   "say": "And last: the image, and what to run inside it."
+  },
+  {
+   "id": "why_image",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    7,
+    8
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "ghcr.io/mobile-next/mobilewright",
+     "note": "the official image"
+    },
+    {
+     "line": 8,
+     "text": "--project=android",
+     "note": "the Android half"
+    }
+   ],
+   "say": "G H C R dot I O, slash mobile next, slash mobilewright. That's the official image, published by the people who make Mobilewright. Everything after it goes to Mobilewright inside the container: test, the tests folder, the Android project, grep at smoke. In the C I guide the command has no project flag. I've added dash dash project android here, because running both platforms in one cloud run has a catch that we'll meet in section 30."
+  },
+  {
+   "id": "why_no_ios",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    1,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "no iPhone simulator possible",
+     "note": "Linux, not macOS"
+    }
+   ],
+   "say": "Now, why is there no iPhone simulator in it? Because the image is Linux, and a simulator needs macOS. No container can change that. So be precise about what this box is. It's a test runner. The phone is somewhere else, here a TestingBot Android emulator in their data centre. That's also why the image needs no Android tools inside: the emulator isn't in the box."
+  },
+  {
+   "id": "why_not_ours",
+   "kind": "explain",
+   "showLines": 8,
+   "say": "And why don't our own workflows use it? Because on GitHub, the emulator runner action from twenty-nine point four puts a real emulator on the runner for free. Docker shines on the other C I systems, GitLab, Jenkins, anything that can run a container, especially when the phones are in a cloud. Could the container drive an emulator on the C I machine itself instead? Maybe, but this repo hasn't tried it, so I'm not going to show you something I haven't seen work."
+  },
+  {
+   "id": "run_docker",
+   "kind": "run",
+   "run": "docker",
+   "showLines": 8,
+   "say": "Here's the run. The first time, Docker downloads the image, which takes a moment. Then it's the same Mobilewright output as on your laptop, except the phone is a TestingBot emulator."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Docker for Android",
+   "points": [
+    "The official image is ghcr.io/mobile-next/mobilewright.",
+    "Mount the repo with -v; pass secrets with -e NAME.",
+    "It's Linux: no iPhone simulator, ever.",
+    "Best with cloud phones, on any CI system."
+   ],
+   "say": "So, Docker. The official image is G H C R dot I O slash mobile next slash mobilewright. Mount your repo with dash V, and pass secrets by name with dash E. It's Linux, so there's never an iPhone simulator in it. And it's at its best with cloud phones, on any C I system that runs containers."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.9  Sharding",
+   "say": "Back to GitHub, and the nightly run. In the next lecture, we split the Android half across three machines, and see how Mobilewright makes sure every test runs exactly once. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "docker": [
+   {
+    "text": "$ docker run --rm -v \"$(pwd):/home/mwuser\" -e MW_TARGET=testingbot …",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Unable to find image 'ghcr.io/mobile-next/mobilewright:latest' locally"
+   },
+   {
+    "text": "latest: Pulling from mobile-next/mobilewright"
+   },
+   {
+    "text": "…"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "docker": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs Docker on the recording Mac (the image is pulled: ask the owner first) and a TestingBot account with TESTINGBOT_KEY / TESTINGBOT_SECRET exported in the shell (never typed on screen). From the repo root run exactly the command in docker.sh.txt. Capture the real terminal text (pull lines trimmed to 2-3) into terminal.docker. If the image is not arm64-compatible or its entrypoint is not `mobilewright`, stop and tell the writer."
+  }
+ }
+}

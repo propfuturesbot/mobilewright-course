@@ -1,0 +1,318 @@
+{
+ "lecture": "12-06",
+ "file": "parallel.spec.ts",
+ "code_from": "course/lessons/12-06-workers-and-fullyparallel/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's a new file, parallel dot spec dot T S. Both phones on the sign-in screen. The tests themselves are short and simple on purpose, three sign-in screen checks you already know. What's new is how we run them."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "After the import, one setting for this file: test dot describe dot configure, mode parallel."
+  },
+  {
+   "id": "l5_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "mode: 'parallel'",
+     "note": "spread over workers"
+    }
+   ],
+   "method": {
+    "signature": "test.describe.configure({ mode: 'default' | 'parallel' | 'serial' })",
+    "text": "parallel: tests in this file may run at once on different workers. serial: in order, and the rest are skipped after a failure."
+   },
+   "say": "By default, the tests in one file run one after another, on one worker. Mode parallel says they may be spread across workers, at the same time. The config has a switch that does this for every file at once, called fully parallel. This repo turns it on whenever there's more than one worker. But read the comment. Each worker still needs a phone of its own."
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 6,
+   "say": "And the three tests. The sign-in title, the Sign in button starts switched off, and a wrong password shows an error. None of them depends on another, which is exactly what makes them safe to run in any order, on any worker."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "say": "Now let's run this file three ways, and watch which phones move each time."
+  },
+  {
+   "id": "run_one",
+   "kind": "run",
+   "showLines": 24,
+   "run": "one",
+   "say": "First, only Android, with dash dash project equals android, and dash dash workers equals one. One project, one phone, one worker. That's a perfect fit, and it works fine. Three tests, one after another, on the Android phone. The iPhone just sits there, because we didn't ask for it."
+  },
+  {
+   "id": "run_two",
+   "kind": "run",
+   "showLines": 24,
+   "run": "two",
+   "say": "Now both phones, with dash dash workers equals two. Two projects, two phones, two workers, so both phones move at once. Six tests, about thirteen seconds. And here's the honest part. I tried this same run with only one worker. The iPhone half passed, and then the Android half never got its phone. It waited, and failed fifteen minutes later with device allocation timed out. So today, a run that covers both phones needs at least two workers. That's why this repo now defaults to two."
+  },
+  {
+   "id": "run_queue",
+   "kind": "run",
+   "showLines": 24,
+   "run": "queue",
+   "say": "And the other way round. Only Android, but two workers. There's only one Android phone, so the second worker has no cashier. It has to wait for a free phone, and the run is no faster than with one worker. More workers than phones buys you nothing. When you need more speed, add phones first: a second emulator, or cloud devices. Then raise the workers to match."
+  },
+  {
+   "id": "serial",
+   "kind": "edit",
+   "edit": [
+    "mode: 'parallel'",
+    "mode: 'serial'"
+   ],
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "mode: 'serial'",
+     "note": "in order, stop on failure"
+    }
+   ],
+   "say": "And the other mode. If I change this to serial, the tests in this file run in order, on one worker. And if the second test fails, the third one doesn't even run. It's marked skipped."
+  },
+  {
+   "id": "serial_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    5,
+    5
+   ],
+   "say": "Here's the thing about serial. It exists for tests that depend on each other, and we decided two lectures ago that tests shouldn't. So if you're reaching for serial, take it as a sign that two tests want to be one test, or that they each need their own setup. I'll put it back to parallel."
+  },
+  {
+   "id": "back",
+   "kind": "edit",
+   "edit": [
+    "mode: 'serial'",
+    "mode: 'parallel'"
+   ],
+   "focus": [
+    5,
+    5
+   ],
+   "say": "Back to parallel. Independent tests, spread over as many phones as we have."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Workers and parallel",
+   "points": [
+    "One worker drives one phone at a time.",
+    "Both phones in one run? At least two workers.",
+    "More workers than phones just wait for a phone.",
+    "serial: in order, and skips the rest after a failure. Avoid it."
+   ],
+   "say": "So, from this lecture. One worker drives one phone at a time, so a single-project run is fine with one worker. A run that covers both phones needs at least two. More workers than phones just wait for a free one, so add phones before you add workers. And serial mode runs tests in order and skips the rest after a failure, so avoid it."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.7  Tags and --grep",
+   "say": "So far we've run everything, or one file. Next up, tags, and how to run just the smoke tests, or everything except them. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "one": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-06-workers-and-fullyparallel --project=android --workers=1",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 3 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the sign-in button starts switched off",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a wrong password shows an error",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  3 passed (20s)",
+    "tone": "ok"
+   }
+  ],
+  "two": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-06-workers-and-fullyparallel --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › the sign-in button starts switched off",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the sign-in button starts switched off",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › a wrong password shows an error",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a wrong password shows an error",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed (13s)",
+    "tone": "ok"
+   }
+  ],
+  "queue": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-06-workers-and-fullyparallel --project=android --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 3 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › shows the sign-in title",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the sign-in button starts switched off",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a wrong password shows an error",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  3 passed (20s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "one": [
+   {
+    "label": "iPHONE",
+    "src": "12-06/ios-login.png"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-06/one-android-t.mp4"
+   }
+  ],
+  "two": [
+   {
+    "label": "iPHONE",
+    "video": "12-06/two-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-06/two-android-t.mp4"
+   }
+  ],
+  "queue": [
+   {
+    "label": "iPHONE",
+    "src": "12-06/ios-login.png"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-06/queue-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "one": {
+   "cmd": "npx mobilewright test {spec} --project=android --workers=1",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "two": {
+   "cmd": "npx mobilewright test {spec} --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "queue": {
+   "cmd": "npx mobilewright test {spec} --project=android --workers=2",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

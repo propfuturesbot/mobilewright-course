@@ -1,0 +1,17 @@
+// 1. Install the reporter (one time)
+//    npm i -D @checkly/playwright-reporter
+
+// 2. src/config/env.ts: the only file that reads the environment
+  reporting: {
+    allure: process.env.ALLURE === '1',
+    checkly: process.env.CHECKLY === '1',
+    blob: process.env.MW_BLOB === '1',
+  },
+
+// 3. mobilewright.config.ts: add it the same way as Allure
+if (env.reporting.checkly) {
+  reporters.push(['@checkly/playwright-reporter']);
+}
+
+// 4. Run it. Checkly's keys come from .env, never from code.
+//    CHECKLY=1 npm test

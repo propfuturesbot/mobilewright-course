@@ -1,0 +1,272 @@
+{
+ "title": "08-02",
+ "file": "typing.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('fill replaces text, clear empties a field',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const email = screen.getByTestId('login-email');\n  const password = screen.getByTestId('login-password');\n  const signIn = screen.getByTestId('login-submit');\n\n  await email.fill('someone@example.com');\n  await email.fill('demo@brewstop.app');\n  await expect(email).toHaveValue('demo@brewstop.app');\n\n  await password.fill('coffee123', { mask: true });\n  await expect(signIn).toBeEnabled();\n\n  await email.clear();\n  await expect(email).toBeEmpty();\n  await expect(signIn).toBeDisabled();\n\n  await email.fill('demo@brewstop.app');\n  await signIn.tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-02-code/audio/open-dd76f1175e86.wav",
+   "duration": 12.817
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "audio": "08-02-code/audio/l7_type-cbab4df26be7.wav",
+   "duration": 17.927
+  },
+  {
+   "id": "l7_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'brewstop://login'",
+     "note": "signs out, shows the form"
+    }
+   ],
+   "audio": "08-02-code/audio/l7_why-2ecff514698f.wav",
+   "duration": 21.13
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 7,
+   "audio": "08-02-code/audio/l11_type-6ccf56c7a39b.wav",
+   "duration": 9.636
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "audio": "08-02-code/audio/l11_why-100f50535757.wav",
+   "duration": 19.273
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-02/ios-email.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-02/android-email.png"
+    }
+   ],
+   "audio": "08-02-code/audio/l15_type-df136e586d88.wav",
+   "duration": 9.752
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "fill('demo@brewstop.app')",
+     "note": "replaces, never adds"
+    },
+    {
+     "line": 15,
+     "text": "toHaveValue",
+     "note": "what's typed in the field"
+    }
+   ],
+   "method": {
+    "signature": "fill(text: string, opts?: { timeout?: number; mask?: boolean }): Promise<void>",
+    "text": "Taps the field to focus it, clears it, then types the new text."
+   },
+   "audio": "08-02-code/audio/l15_method-1a029116397a.wav",
+   "duration": 20.666
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 16,
+   "audio": "08-02-code/audio/l18_type-d8cacf6d3daf.wav",
+   "duration": 9.52
+  },
+  {
+   "id": "l18_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "mask: true",
+     "note": "*** in the report"
+    },
+    {
+     "line": 18,
+     "text": "toBeEnabled",
+     "note": "proof the app got it"
+    }
+   ],
+   "audio": "08-02-code/audio/l18_why-5dd703c191fd.wav",
+   "duration": 24.335
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-02/ios-cleared.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-02/android-cleared.png"
+    }
+   ],
+   "audio": "08-02-code/audio/l22_type-cd2a298b8b39.wav",
+   "duration": 6.548
+  },
+  {
+   "id": "l22_method",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeDisabled",
+     "note": "the app noticed"
+    }
+   ],
+   "method": {
+    "signature": "clear(opts?: { timeout?: number }): Promise<void>",
+    "text": "Empties the field, like fill with an empty string."
+   },
+   "audio": "08-02-code/audio/l22_method-ef9763f99da7.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 23,
+   "audio": "08-02-code/audio/l27_type-9c495fce5d11.wav",
+   "duration": 9.8
+  },
+  {
+   "id": "l27_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    24,
+    27
+   ],
+   "audio": "08-02-code/audio/l27_why-97c75652406e.wav",
+   "duration": 10.17
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 28,
+   "audio": "08-02-code/audio/bridge-0efe398ce1dc.wav",
+   "duration": 2.833
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 28,
+   "audio": "08-02-code/audio/run_pass-10ab33b5ed33.wav",
+   "duration": 14.396,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › typing.spec.ts:3:1 › fill replaces text, clear empties a field (10.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › typing.spec.ts:3:1 › fill replaces text, clear empties a field (17.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (21.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Typing",
+   "points": [
+    "fill wipes the field, then types. You get exactly your text.",
+    "clear empties a field. Check what the app does next.",
+    "Put mask: true on every secret."
+   ],
+   "audio": "08-02-code/audio/remember-2d1e84b1d145.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.3  Switches: check, uncheck and setChecked",
+   "audio": "08-02-code/audio/outro-9903d988cb7c.wav",
+   "duration": 5.759
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

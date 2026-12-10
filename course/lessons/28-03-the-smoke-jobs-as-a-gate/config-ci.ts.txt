@@ -1,0 +1,15 @@
+// src/config/env.ts: GitHub Actions sets CI=true
+export const env = {
+  ci: !!process.env.CI,
+  // ...
+};
+
+// mobilewright.config.ts
+export default defineConfig({
+  // A retry in CI separates "broken" from "flaky".
+  // Locally we want to see the first failure.
+  retries: env.ci ? 1 : 0,
+  // A stray test.only must never reach the main branch.
+  forbidOnly: env.ci,
+  // ...
+});

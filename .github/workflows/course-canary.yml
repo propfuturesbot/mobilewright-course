@@ -1,0 +1,39 @@
+# For the course authors: every night, try the newest Mobilewright against every
+# lesson. If a release breaks a lesson, we know which lecture to re-record.
+name: Course canary
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Install the newest Mobilewright (the repo pins an exact version)
+        run: |
+          npm install --no-save mobilewright@latest @mobilewright/test@latest
+          npx mobilewright --version
+      - name: Do the lessons and the framework still compile?
+        run: npm run check
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Do the lessons still pass on Android?
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_8
+          disable-animations: true
+          script: npx mobilewright test course/lessons --project=android --reporter list

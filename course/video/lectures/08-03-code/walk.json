@@ -1,0 +1,296 @@
+{
+ "title": "08-03",
+ "file": "switches.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('turns the settings switches on and off',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const orderUpdates = screen.getByTestId('settings-order-updates');\n  const marketing = screen.getByTestId('settings-marketing');\n  await expect(orderUpdates).toBeChecked();\n  await expect(marketing).not.toBeChecked();\n\n  await marketing.check();\n  await orderUpdates.uncheck();\n  await expect(marketing).toBeChecked();\n  await expect(orderUpdates).not.toBeChecked();\n\n  await marketing.check();\n  await expect(marketing).toBeChecked();\n});\n\ntest('sets Remember me to the state the test wants',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const remember = screen.getByTestId('login-remember');\n  const wantRemember = true;\n  await remember.setChecked(wantRemember);\n  await expect(remember).toBeChecked();\n\n  await remember.setChecked(false);\n  await expect(remember).not.toBeChecked();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-03-code/audio/open-ea16d755b3ba.wav",
+   "duration": 9.381
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-settings.png"
+    }
+   ],
+   "audio": "08-03-code/audio/l7_type-eff1b3f84808.wav",
+   "duration": 17.927
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 7,
+   "audio": "08-03-code/audio/l12_type-2b4f71325dfb.wav",
+   "duration": 12.855
+  },
+  {
+   "id": "l12_method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "not.toBeChecked()",
+     "note": "expects the opposite"
+    }
+   ],
+   "method": {
+    "signature": "toBeChecked(): Promise<void>",
+    "text": "Passes when a switch, checkbox or radio button is on. Retries until it is, or time runs out."
+   },
+   "audio": "08-03-code/audio/l12_method-692420824e57.wav",
+   "duration": 18.576
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-switched.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-switched.png"
+    }
+   ],
+   "audio": "08-03-code/audio/l17_type-2460a855d83a.wav",
+   "duration": 8.873
+  },
+  {
+   "id": "l17_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "check()",
+     "note": "looks first, then taps"
+    },
+    {
+     "line": 15,
+     "text": "uncheck()",
+     "note": "makes sure it's off"
+    }
+   ],
+   "method": {
+    "signature": "check(opts?: { timeout?: number }): Promise<void>",
+    "text": "Ensures a switch, checkbox or radio is on. Taps only if it is off."
+   },
+   "audio": "08-03-code/audio/l17_method-6085736ce8c6.wav",
+   "duration": 14.257
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "audio": "08-03-code/audio/l20_type-e3dd8d982909.wav",
+   "duration": 6.827
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    19,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "marketing.check()",
+     "note": "already on: nothing happens"
+    }
+   ],
+   "audio": "08-03-code/audio/l20_why-539ec644da73.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-login.png"
+    }
+   ],
+   "audio": "08-03-code/audio/l27_type-5d0c970f9971.wav",
+   "duration": 15.309
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 28,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-03/ios-remember.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-03/android-remember.png"
+    }
+   ],
+   "audio": "08-03-code/audio/l32_type-a8e2e1fc2b5b.wav",
+   "duration": 10.449
+  },
+  {
+   "id": "l32_method",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    30,
+    31
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "setChecked(wantRemember)",
+     "note": "state comes from data"
+    }
+   ],
+   "method": {
+    "signature": "setChecked(checked: boolean, opts?: { timeout?: number }): Promise<void>",
+    "text": "true is the same as check(), false is the same as uncheck()."
+   },
+   "audio": "08-03-code/audio/l32_method-ca2cc1f19a9e.wav",
+   "duration": 16.811
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 33,
+   "audio": "08-03-code/audio/l36_type-1c675b77df67.wav",
+   "duration": 6.037
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    34,
+    35
+   ],
+   "audio": "08-03-code/audio/l36_why-25425091034f.wav",
+   "duration": 19.18
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 36,
+   "audio": "08-03-code/audio/bridge-37700eadebab.wav",
+   "duration": 2.136
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 36,
+   "audio": "08-03-code/audio/run_pass-4ca1f04691e9.wav",
+   "duration": 13.143,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › switches.spec.ts:3:1 › turns the settings switches on and off (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › switches.spec.ts:3:1 › turns the settings switches on and off (5.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › switches.spec.ts:23:1 › sets Remember me to the state the test wants (4.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › switches.spec.ts:23:1 › sets Remember me to the state the test wants (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (17.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Switches",
+   "points": [
+    "Don't tap a switch. Say the state: check, uncheck, setChecked.",
+    "check on a switch that's already on does nothing.",
+    "Assert with toBeChecked and not.toBeChecked."
+   ],
+   "audio": "08-03-code/audio/remember-6e6b5dbc1caa.wav",
+   "duration": 13.978
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.4  Scrolling to an element",
+   "audio": "08-03-code/audio/outro-742f1f30a8ce.wav",
+   "duration": 8.916
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

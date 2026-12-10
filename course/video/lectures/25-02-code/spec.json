@@ -1,0 +1,268 @@
+{
+ "lecture": "25-02",
+ "file": "order.spec.ts",
+ "code_from": "course/lessons/25-02-automating-one-scenario/order.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "25-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Here's the prompt, and it's short on purpose. Slash write test: automate O R D zero zero seven, from docs slash scenarios slash ordering dot M D. Keep lines to sixty-eight characters. And stop after npm run check, because I want to review the code before it runs on a phone. No hints about which screens or flows to use. That's the skill's job, and the handbook's."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "This is the real session, in a scratch copy of the repo, so nothing it does can touch the real one. It loads the write test skill, reads the scenario, then the handbook's rules, the existing ordering tests, and the cart screen object. Then it adds one test to the ordering spec, and runs npm run check."
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "say": "So here's the file it changed: tests slash cart slash order dot spec. The import is the one that was already there: test, expect, and the menu data, all from our fixtures. And the six tests that were already in the file, I've folded away."
+  },
+  {
+   "id": "test_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "marks": [
+    {
+     "line": 12,
+     "text": "// ORD-007",
+     "note": "traces back to the scenario"
+    },
+    {
+     "line": 15,
+     "text": "'@regression'",
+     "note": "P2 means regression"
+    }
+   ],
+   "say": "And the new test. A comment with the scenario id, like the skill asks, so anyone can trace it back. The name is the scenario's title. And the tag is at regression, because O R D zero zero seven is a P2."
+  },
+  {
+   "id": "arrange_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 15,
+   "marks": [
+    {
+     "line": 17,
+     "text": "order.startWithCart([",
+     "note": "arrange: a deep link"
+    }
+   ],
+   "say": "It asks for two fixtures: the order flow, and the cart screen. And it arranges the cart with a deep link: start with cart, an espresso and a butter croissant. Two different items, exactly as the scenario's preconditions say. No tapping through the menu."
+  },
+  {
+   "id": "clear_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 21,
+   "say": "Then the one action this test is about. Clear the cart, and accept the confirmation."
+  },
+  {
+   "id": "clear",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    22,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "cartScreen.clearAnd('accept')"
+    }
+   ],
+   "method": {
+    "signature": "clearAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen>",
+    "text": "Starts waiting for the dialog, taps Clear cart, answers it, and returns what the dialog said."
+   },
+   "say": "Clear and accept is the method the catalog pointed at. It starts listening for the dialog before it taps, so the dialog can't slip past. Then it taps Clear cart, answers Clear, and hands back what the dialog said."
+  },
+  {
+   "id": "assert_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 22,
+   "say": "And the assertions. The dialog's message is: this removes every item. And afterwards, the cart says: your cart is empty."
+  },
+  {
+   "id": "title",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    24,
+    26
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "Android reports",
+     "note": "a known platform limit"
+    }
+   ],
+   "say": "Now, here's a detail worth slowing down for. The scenario says the confirmation is titled Clear cart. But the test checks the message, not the title, with a comment explaining why: Android reports this alert's title as empty. That's a fact in docs slash verified, and our other ordering tests already use the same comment. So the agent reused a lesson the framework had already learned. Hold that thought: we'll question it in the review."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "run": "check",
+   "showLines": 32,
+   "say": "And the last thing it did: npm run check. Types, framework rules, lesson format. All green. And then it stopped, like I asked. It hasn't touched a phone."
+  },
+  {
+   "id": "reuse",
+   "kind": "explain",
+   "showLines": 32,
+   "say": "So look at what it didn't write. No new flow, no new screen method, no locator, no sleep. Twelve lines of test, built entirely from pieces that already existed. That's what reuse before adding looks like. [TODO(verify): the real session's time and cost, from its result line.]"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Automating one scenario",
+   "points": [
+    "Give the scenario id. The skill and the handbook do the rest.",
+    "Reuse before adding: flows, screens, fixtures.",
+    "The test names its scenario and takes its tag from the priority.",
+    "Read the code before it runs on a phone."
+   ],
+   "say": "So, four things to remember. Give the agent the scenario id, and let the skill and the handbook do the rest. Reuse before adding: flows, screens, fixtures. The test names its scenario, and takes its tag from the priority. And read the code before it ever runs on a phone."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.3  When the framework is missing a piece",
+   "say": "That was the easy case: everything already existed. In the next lecture, the scenario needs something the framework doesn't have yet. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /write-test Automate ORD-007 from"
+   },
+   {
+    "text": "  docs/scenarios/ordering.md. Keep every line 68"
+   },
+   {
+    "text": "  characters or fewer. Stop after npm run check: don't run"
+   },
+   {
+    "text": "  it on the phones yet, I want to review the code first."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Skill write-test"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Read tests/cart/order.spec.ts"
+   },
+   {
+    "text": "● Read src/screens/cart.screen.ts"
+   },
+   {
+    "text": "● Read src/flows/order.flow.ts"
+   },
+   {
+    "text": "● Edit order.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Bash npm run check"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ],
+  "check": [
+   {
+    "text": "$ npm run check",
+    "tone": "plain"
+   },
+   {
+    "text": "> tsc --noEmit -p ."
+   },
+   {
+    "text": "✓ 29 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "✓ [TODO(verify)] lesson(s) follow the format",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "25-02/agent-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "/write-test Automate ORD-007 from docs/scenarios/ordering.md. Keep every line 68 characters or fewer. Stop after npm run check: don't run it on the phones yet, I want to review the code first.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__*",
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(git diff *)"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/25",
+   "writes": "tests/cart/order.spec.ts"
+  },
+  "check": {
+   "cmd": "npm run check",
+   "cwd": "../mw-scratch/25",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

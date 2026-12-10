@@ -1,0 +1,151 @@
+{
+ "lecture": "29-03",
+ "file": "build-once.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/29-03-where-the-app-comes-from/build-once.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 29-03-where-the-app-comes-from",
+  "        build-once.yml",
+  "  ▸ .github",
+  "  ▸ apps",
+  "  ▾ tools",
+  "      build-apps.sh"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's a new file, build once dot Y M L. And I want to be really clear: this is not one of our workflows. Our repo doesn't need it, because the apps are committed. This is the shape you'd use at work, written for Brew Stop, so you can see every piece."
+  },
+  {
+   "id": "t_build",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 0,
+   "say": "First, a job called build Android. Check out, set up, install the demo app's own packages, and build it with the same script I use to make the files in the apps folder. Then upload the A P K as an artifact called app Android."
+  },
+  {
+   "id": "why_build",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "npm ci --prefix demo-app",
+     "note": "the app's own packages"
+    },
+    {
+     "line": 10,
+     "text": "tools/build-apps.sh android",
+     "note": "the slow build, once"
+    }
+   ],
+   "say": "Two lines do the real work. N P M C I, with prefix demo app, installs the app's own packages, which are separate from the test project's. And tools slash build apps dot S H, Android, builds a release A P K and puts it in apps slash BrewStop dot A P K. That's the slow part, and it happens exactly once per run."
+  },
+  {
+   "id": "why_upload",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    11,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "name: app-android",
+     "note": "how other jobs find it"
+    }
+   ],
+   "say": "Then the artifact. An artifact is a file a job hands to GitHub, so that another job, on another machine, can pick it up. Its name, app Android, is how the other job asks for it. And three days is plenty: nobody needs yesterday's build."
+  },
+  {
+   "id": "t_test",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 15,
+   "say": "Now the test job. It needs build Android, sets one environment variable, checks out, sets up, and then downloads the artifact into a folder called build."
+  },
+  {
+   "id": "why_needs",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    17,
+    21
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "needs: build-android",
+     "note": "waits for the build"
+    },
+    {
+     "line": 21,
+     "text": "ANDROID_APP: build/BrewStop.apk",
+     "note": "env.ts reads this"
+    }
+   ],
+   "say": "Here's how the two jobs connect. Needs build Android means this job waits, and only starts once the build is green. If the build fails, there's no point booting an emulator. And the environment variable, Android app, points at build slash BrewStop dot A P K. Remember env dot T S from a minute ago? This is the variable it checks first."
+  },
+  {
+   "id": "why_download",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    25,
+    28
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "name: app-android",
+     "note": "same name as upload"
+    },
+    {
+     "line": 28,
+     "text": "path: build",
+     "note": "lands in build/"
+    }
+   ],
+   "method": {
+    "signature": "actions/download-artifact@v4",
+    "text": "Downloads an artifact uploaded earlier in the same workflow run, into path."
+   },
+   "say": "Download artifact, with the same name as the upload, into the build folder. And after that, the job carries on exactly as our real Android job does: K V M, emulator, tests. The tests don't change. The config doesn't change. One variable says where the app is."
+  },
+  {
+   "id": "why_once",
+   "kind": "explain",
+   "showLines": 29,
+   "say": "And the payoff. Add a nightly job, three shards, an iPhone job: they all download the same one build. Build once, test it everywhere. Every job tests the exact same app, and you pay for the slow build one time."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Where the app comes from",
+   "points": [
+    "This course commits the built apps in apps/.",
+    "At work: build once, in its own job.",
+    "Hand the file over as an artifact.",
+    "ANDROID_APP and IOS_SIM_APP point at it."
+   ],
+   "say": "So, where the app comes from. In this course, the built apps are committed in the apps folder, so you never build them. At work, you build once, in its own job, and hand the file to the test jobs as an artifact. And the variables Android app and I O S sim app tell the framework where it landed."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.4  Android smoke tests on a Linux runner",
+   "say": "Now we've got the code, the tools and the app on the machine. What's missing is a phone. In the next lecture, we start an Android emulator on a Linux runner, and run the smoke tests on it. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "recordings": {}
+}

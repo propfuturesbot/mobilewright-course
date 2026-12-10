@@ -1,0 +1,245 @@
+{
+ "lecture": "29-05",
+ "file": "pr.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/29-05-ios-smoke-tests-on-a-macos-runner/ios-smoke.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Same file, pr dot Y M L, and now the iOS smoke job, again with only the upload left out. One long line is wrapped over four, and it means the same thing to the shell."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "It also needs rules, so it starts at the same moment as the Android job, on a different machine. And that machine is macOS latest. Thirty minutes. Check out, set up."
+  },
+  {
+   "id": "why_mac",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "runs-on: macos-latest",
+     "note": "simulators need macOS"
+    }
+   ],
+   "say": "Mac OS latest is the one line in this job you can't change. An iPhone simulator is part of Xcode, and Xcode only runs on macOS. So there is no Linux trick here, no K V M step, nothing to switch on. And GitHub's Mac images come with Xcode and a set of simulators already installed."
+  },
+  {
+   "id": "t_boot",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 9,
+   "say": "Then the step that picks a phone and switches it on. Boot the newest iPhone simulator. Let's take it apart, because there's a lot packed in here."
+  },
+  {
+   "id": "why_pick",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    12,
+    15
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "xcrun simctl list devices available --json",
+     "note": "every simulator, as JSON"
+    },
+    {
+     "line": 14,
+     "text": "startswith(\"iPhone\")",
+     "note": "iPhones only, no iPads"
+    },
+    {
+     "line": 15,
+     "text": "last | .udid",
+     "note": "the last one's ID"
+    }
+   ],
+   "method": {
+    "signature": "jq -r '<filter>'",
+    "text": "Reads JSON and prints what the filter selects. -r prints plain text, without quotes."
+   },
+   "say": "X C run sim C T L list devices available, dash dash J S O N, asks the Mac for every simulator it can run, as JSON. Then J Q filters that JSON. Keep only devices whose name starts with iPhone, so no iPads, no watches. Take the last one. And print its U D I D, the simulator's ID. That ID goes into a shell variable called U D I D."
+  },
+  {
+   "id": "why_last",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "last",
+     "note": "usually the newest"
+    }
+   ],
+   "say": "Now, the step's name says newest, but the code says last. The list is grouped by iOS version, so on a typical Mac, last means an iPhone on the newest iOS that's installed. Usually. It's a reasonable guess, not a promise. So if a run ever picks a surprising phone, this is the line to look at."
+  },
+  {
+   "id": "run_pick",
+   "kind": "run",
+   "run": "pick",
+   "showLines": 17,
+   "say": "Let's run just that selection on my Mac. Same command, but I print the name as well as the ID. This is the iPhone the job would pick on this machine."
+  },
+  {
+   "id": "why_boot",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "xcrun simctl boot \"$UDID\"",
+     "note": "switch it on"
+    },
+    {
+     "line": 17,
+     "text": "bootstatus \"$UDID\" -b",
+     "note": "wait until it's ready"
+    }
+   ],
+   "say": "Then two commands. Sim C T L boot switches that simulator on. But switched on isn't the same as ready. Boot status, dash B, waits until the simulator has completely finished booting. Skip that line, and the first test can start while the phone is still on the Apple logo."
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 17,
+   "say": "And the tests themselves: npx mobilewright test, the tests folder, the iOS project, grep at smoke."
+  },
+  {
+   "id": "why_run",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "--project=ios",
+     "note": "the iPhone project only"
+    }
+   ],
+   "say": "Notice what's not here. No step installs the app. The iOS project's install apps setting points at the simulator build in our apps folder, so Mobilewright installs it on this fresh simulator by itself. And one more thing we've met before. On a fresh simulator, iOS offers to save the password after sign-in. On my Mac I switched that off with the setup script. Here, we don't, and our sign-in flow taps Not Now when the sheet appears. So the same test works on both."
+  },
+  {
+   "id": "gh_ios",
+   "kind": "run",
+   "run": "gh_ios",
+   "showLines": 20,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-05/github-ios-smoke.png"
+    }
+   ],
+   "say": "And on GitHub. Open the iOS smoke job. The boot step finishes, then the same smoke tests run on the iPhone simulator, and you get the same summary you'd see on your Mac."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "iOS smoke tests on macOS",
+   "points": [
+    "iPhone simulators need a macOS runner.",
+    "Pick a simulator that's already installed.",
+    "bootstatus -b waits until it's really ready.",
+    "Mac minutes are pricey: smoke only on PRs."
+   ],
+   "say": "So, the iPhone half. Simulators need a macOS runner, and there's no way around that. GitHub's Macs already have simulators, so we pick one instead of creating it. Boot status dash B waits until it's really ready. And Mac minutes are expensive, so pull requests only get the smoke tests."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.6  Reports as artifacts",
+   "say": "Both smoke jobs run now. But when one goes red, the machine is gone, and so is its report. In the next lecture, we keep the report. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pick": [
+   {
+    "text": "$ xcrun simctl list devices available --json | jq -r '…'",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "iPhone 18 Pro  1A2B3C4D-…"
+   }
+  ],
+  "gh_ios": [
+   {
+    "text": "$ npx mobilewright test tests --project=ios --grep @smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "pick": {
+   "cmd": "xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith(\"iPhone\"))] | last | \"\\(.name)  \\(.udid)\"'",
+   "show": "xcrun simctl list devices available --json | jq -r '[…] | last | .name, .udid'",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "gh_ios": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs the repo pushed to GitHub. Open a pr.yml run, job 'ios-smoke', expand 'Boot the newest iPhone simulator' and 'Run @smoke on the iPhone simulator' so the boot finishing and the test summary are both visible. Screenshot to public/29-05/github-ios-smoke.png. Copy the real test output (from 'Running N tests' to the summary) into terminal.gh_ios, replacing the placeholder."
+  }
+ }
+}

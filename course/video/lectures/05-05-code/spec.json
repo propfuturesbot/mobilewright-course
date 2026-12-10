@@ -1,0 +1,232 @@
+{
+ "lecture": "05-05",
+ "file": "async.ts",
+ "code_from": "course/lessons/05-05-async-and-await/async.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-05-async-and-await",
+  "        async.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So, a new file: async dot T S. We're building a pretend phone, where every tap takes a moment, just like a real one. Then we'll sign in on it, with await, and then without it."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "First, a small helper called wait. You give it a number of milliseconds, and it hands you back a promise that's kept after that much time."
+  },
+  {
+   "id": "l3_method",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "new Promise",
+     "note": "the ticket"
+    },
+    {
+     "line": 3,
+     "text": "setTimeout(resolve, ms)",
+     "note": "called after ms"
+    }
+   ],
+   "method": {
+    "signature": "wait(ms: number): Promise<unknown>",
+    "text": "Returns a promise that resolves after ms milliseconds. Our stand-in for a slow phone."
+   },
+   "say": "Don't worry about every word on line three. You won't write this in your tests; it's only here to fake a slow phone. What matters is what it returns: a promise. A ticket. The coffee isn't ready yet, but it will be in three hundred milliseconds."
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "say": "Next, our pretend tap. It's an async function. It waits three hundred milliseconds, like a real phone would, and then it says which test ID it tapped."
+  },
+  {
+   "id": "l8_why",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "async",
+     "note": "there's waiting in here"
+    },
+    {
+     "line": 6,
+     "text": "await",
+     "note": "hold the ticket"
+    }
+   ],
+   "say": "Two little words, and they always come as a pair. Async on the function says: there's waiting inside me, so I'll give you a promise too. And await inside it says: stop here until this promise is kept. Without async on the outside, you're not allowed to write await on the inside."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 8,
+   "say": "And now, a sign-in, using the real Brew Stop test IDs. We print that we're starting, then tap the email, the password and the Sign in button, each with await in front. And at the end, we say it's time to check the menu."
+  },
+  {
+   "id": "l16_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    12,
+    14
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "await",
+     "note": "finish this first"
+    }
+   ],
+   "say": "Look how much this already looks like a real test. Every line that talks to the phone starts with await. That's the rule of thumb for this whole course: if it touches the phone, it gets an await. Await means: finish this before the next line."
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 16,
+   "say": "And last, we call sign in, to set it all going."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 18,
+   "run": "pass",
+   "say": "Let's run it with npx tsx async dot T S. Start signing in. Then the taps come out one at a time, a moment apart: email, password, submit. And only then: now check the menu. Exactly the order we wrote."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "  await tap(",
+    "  tap("
+   ],
+   "focus": [
+    12,
+    14
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "tap('login-email')",
+     "note": "no await"
+    },
+    {
+     "line": 14,
+     "text": "tap('login-submit')",
+     "note": "no await"
+    }
+   ],
+   "say": "Now let's take the await off the three taps. This is the mistake everybody makes at least once. The code looks almost the same. Let's see if it behaves the same."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Look at the order. Start signing in, and then straight away: now check the menu. The taps only show up afterwards. The code fired off all three, didn't wait for any of them, and raced to the end. In a real test, that's the check running before the Sign in button was even tapped. So it fails, or worse, it passes by luck on a fast day and fails on a slow one. That's a flaky test, made by one missing word."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "async and await",
+   "points": [
+    "Phone commands take time and return a Promise.",
+    "await means: finish this before the next line.",
+    "await only works inside an async function.",
+    "If it touches the phone, it gets an await."
+   ],
+   "say": "So let's remember this. Phone commands take time, so they hand you a promise. Await means: finish this before the next line. Await only works inside an async function, which is why every test says async. And the simple rule: if it touches the phone, it gets an await."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.6  Imports, exports and files",
+   "say": "Up to now, everything has lived in one file. In the next lecture, we'll share code between files with import and export, which is exactly what the first line of every test does. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx tsx async.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "start signing in"
+   },
+   {
+    "text": "tapped login-email"
+   },
+   {
+    "text": "tapped login-password"
+   },
+   {
+    "text": "tapped login-submit"
+   },
+   {
+    "text": "now check the menu"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx tsx async.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "start signing in"
+   },
+   {
+    "text": "now check the menu"
+   },
+   {
+    "text": "tapped login-email"
+   },
+   {
+    "text": "tapped login-password"
+   },
+   {
+    "text": "tapped login-submit"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "edit": [
+    "  await tap(",
+    "  tap("
+   ],
+   "expect": "pass"
+  }
+ }
+}

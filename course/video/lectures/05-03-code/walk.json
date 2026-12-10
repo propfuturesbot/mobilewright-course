@@ -1,0 +1,279 @@
+{
+ "title": "05-03",
+ "file": "functions.ts",
+ "code": "// A function: a recipe with a name, run as often as you like\nfunction priceOf(base: number, extra: number) {\n  return base + extra;\n}\n\nconsole.log(priceOf(4, 1));\nconsole.log(priceOf(3, 0.5));\n\n// The same idea, written as a short arrow function\nconst money = (amount: number) => `$${amount.toFixed(2)}`;\n\nconsole.log(money(priceOf(4, 1)));\n\n// A tiny test runner: a name, and a function to run\nfunction test(name: string, body: () => void) {\n  console.log(`running: ${name}`);\n  body();\n}\n\ntest('a large latte costs $5.00', () => {\n  console.log(money(priceOf(4, 1)));\n});",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "05-03-code/audio/open-e15ed5a9b7a4.wav",
+   "duration": 13.189
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "05-03-code/audio/l4_type-4aa4e8bca614.wav",
+   "duration": 12.632
+  },
+  {
+   "id": "l4_method",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    2,
+    4
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "base: number",
+     "note": "what goes in"
+    },
+    {
+     "line": 3,
+     "text": "return",
+     "note": "what comes out"
+    }
+   ],
+   "method": {
+    "signature": "function priceOf(base: number, extra: number): number",
+    "text": "Takes a base price and an extra, and returns the total."
+   },
+   "audio": "05-03-code/audio/l4_method-67b25fd4f6b3.wav",
+   "duration": 18.483
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "05-03-code/audio/l7_type-87ca0ffe1a77.wav",
+   "duration": 9.52
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "audio": "05-03-code/audio/l10_type-e0ef6b1348ad.wav",
+   "duration": 8.684
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "(amount: number)",
+     "note": "what goes in"
+    },
+    {
+     "line": 10,
+     "text": "=>",
+     "note": "the arrow"
+    }
+   ],
+   "audio": "05-03-code/audio/l10_why-a304d83f0ca8.wav",
+   "duration": 19.83
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 10,
+   "audio": "05-03-code/audio/l12_type-00795423752c.wav",
+   "duration": 6.78
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "audio": "05-03-code/audio/l18_type-16c210decf8f.wav",
+   "duration": 10.635
+  },
+  {
+   "id": "l18_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "body: () => void",
+     "note": "a function, passed in"
+    },
+    {
+     "line": 17,
+     "text": "body()",
+     "note": "run it now"
+    }
+   ],
+   "method": {
+    "signature": "test(name: string, body: () => void): void",
+    "text": "Our pretend test runner: print the name, then call the function it was given."
+   },
+   "audio": "05-03-code/audio/l18_method-d3adfe7d20e2.wav",
+   "duration": 17.043
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "audio": "05-03-code/audio/l22_type-d9f074109736.wav",
+   "duration": 5.805
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "() => {",
+     "note": "the test body"
+    }
+   ],
+   "audio": "05-03-code/audio/l22_why-86661a0196e3.wav",
+   "duration": 15.557
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 22,
+   "audio": "05-03-code/audio/run_pass-7262e4332fec.wav",
+   "duration": 15.372,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsx functions.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "5"
+     },
+     {
+      "text": "3.5"
+     },
+     {
+      "text": "$5.00"
+     },
+     {
+      "text": "running: a large latte costs $5.00"
+     },
+     {
+      "text": "$5.00"
+     }
+    ]
+   }
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "base + extra;",
+     "note": "no return"
+    }
+   ],
+   "audio": "05-03-code/audio/break-f7a0e10e09af.wav",
+   "duration": 8.173,
+   "code": "// A function: a recipe with a name, run as often as you like\nfunction priceOf(base: number, extra: number) {\n  base + extra;\n}\n\nconsole.log(priceOf(4, 1));\nconsole.log(priceOf(3, 0.5));\n\n// The same idea, written as a short arrow function\nconst money = (amount: number) => `$${amount.toFixed(2)}`;\n\nconsole.log(money(priceOf(4, 1)));\n\n// A tiny test runner: a name, and a function to run\nfunction test(name: string, body: () => void) {\n  console.log(`running: ${name}`);\n  body();\n}\n\ntest('a large latte costs $5.00', () => {\n  console.log(money(priceOf(4, 1)));\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "05-03-code/audio/run_fail-b6c8ac6e9e4d.wav",
+   "duration": 17.972,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsx functions.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "undefined"
+     },
+     {
+      "text": "undefined"
+     },
+     {
+      "text": "functions.ts:10"
+     },
+     {
+      "text": "const money = (amount: number) => `$${amount.toFixed(2)}`;"
+     },
+     {
+      "text": "                                             ^"
+     },
+     {
+      "text": "TypeError: Cannot read properties of undefined (reading 'toFixed')",
+      "tone": "bad"
+     },
+     {
+      "text": "    at money (functions.ts:10:46)"
+     },
+     {
+      "text": "    at <anonymous> (functions.ts:12:13)"
+     },
+     {
+      "text": "    at Object.<anonymous> (functions.ts:22:2)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Functions and arrow functions",
+   "points": [
+    "A function is a named recipe: values in, one value out.",
+    "Long form needs return; a one-line arrow returns by itself.",
+    "A function can be passed to another function.",
+    "test(name, () => { ... }) is exactly that."
+   ],
+   "audio": "05-03-code/audio/remember-92d3fdad87dc.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.4  Objects and arrays",
+   "audio": "05-03-code/audio/outro-2b89b538f9c6.wav",
+   "duration": 14.721
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-03-functions-and-arrow-functions",
+  "        functions.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

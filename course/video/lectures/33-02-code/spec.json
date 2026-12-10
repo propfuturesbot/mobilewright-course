@@ -1,0 +1,190 @@
+{
+ "lecture": "33-02",
+ "file": "settings.md",
+ "language": "markdown",
+ "code_from": "course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.md",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "33-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "Part one starts with the agent. My prompt runs the explore app skill on the Settings feature, on the Android emulator. And it asks for the catalog in this lesson's folder, instead of in docs slash scenarios, so the course repo stays exactly as you know it.",
+   "showLines": 0
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "say": "Here's the prompt. Explore Settings: the name field and the Save button, with a new name, the same name, an empty one, and spaces only. The two switches, help, the sign-out dialog, and the version. IDs SET 001 and up. And check the existing settings tests, so each scenario says whether it's already automated.",
+   "showLines": 0
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "say": "Now watch the phone. It checks that a phone is connected. It reads the existing scenarios and the settings tests, so it knows what's already covered. Then it opens Settings and reads the element list. It tries the name field: a new name, an empty one, spaces only. It flips both switches. It opens the sign-out dialog and cancels it. And then it writes.",
+   "showLines": 0
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "And here's the catalog it wrote. A title, and the feature folder: tests slash settings."
+  },
+  {
+   "id": "t_table",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 3,
+   "say": "Then the summary table. Eight scenarios, each with an ID, a title, a priority and a status."
+  },
+  {
+   "id": "review_table",
+   "kind": "explain",
+   "say": "And my review starts right here. Five say automated, and I check each one against tests slash settings: who's signed in, the new name on the menu, the switches, signing out, and cancelling. All five are real tests. Three aren't automated: Save waiting for a new name, help and feedback, and the version line. Those are our gaps.",
+   "showLines": 14,
+   "focus": [
+    7,
+    14
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "Not automated",
+     "note": "gap"
+    },
+    {
+     "line": 13,
+     "text": "Not automated",
+     "note": "gap"
+    },
+    {
+     "line": 14,
+     "text": "Not automated",
+     "note": "gap"
+    }
+   ]
+  },
+  {
+   "id": "t_detail",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 14,
+   "say": "Then each scenario in full. Here's SET-003: the preconditions, the steps in the user's words, and what should happen."
+  },
+  {
+   "id": "why_003",
+   "kind": "explain",
+   "say": "This is the one I'd automate first. It's a P2, it's an edge case, and it's the kind of rule people forget. Save name stays off until there's a real new name. Not the same name, not empty, not spaces. I checked the app's source too: the button is disabled when the trimmed name is empty, or unchanged.",
+   "showLines": 29,
+   "focus": [
+    24,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "Replace it with spaces",
+     "note": "the edge case"
+    },
+    {
+     "line": 27,
+     "text": "off, then on, then off again",
+     "note": "three states"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "say": "So the catalog is written, and reviewed. Now the second half of part one: does the framework need anything new before we can automate SET-003?",
+   "showLines": 29
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /explore-app Explore the Settings feature of Brew"
+   },
+   {
+    "text": "  Stop on the Android emulator: the name and Save,"
+   },
+   {
+    "text": "  the switches, help, sign-out, the version. Write"
+   },
+   {
+    "text": "  settings.md here, ids SET-001 and up. Mark what"
+   },
+   {
+    "text": "  tests/settings already covers. No test code."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Bash npx mobilewright devices",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read docs/scenarios/README.md"
+   },
+   {
+    "text": "● Read tests/settings/settings.spec.ts"
+   },
+   {
+    "text": "● mobile_open_url brewstop://settings"
+   },
+   {
+    "text": "● read elements"
+   },
+   {
+    "text": "● tap settings-name · type Asha"
+   },
+   {
+    "text": "  … 14 more steps"
+   },
+   {
+    "text": "● Write settings.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  31 turns · 4 min · $1.10",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Nothing to record. record.py writes terminal['agent-prompt'] from the agent prompt only if that key is missing: see notes.md.",
+   "platforms": []
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "/explore-app Explore the Settings feature of Brew Stop (com.mwcourse.brewstop) on the Android emulator: who is signed in, the display name field and the Save name button (try a new name, the same name, an empty name and spaces only), the two switches, Help and feedback, the sign-out dialog (cancel it; do not sign out more than once), and the version line. Write the scenarios to course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.md instead of docs/scenarios/, in the format of docs/scenarios/README.md, with ids SET-001 and up, and set each scenario's Automated by and Status by reading tests/settings/settings.spec.ts. Write your step 5 report to course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/report.md. Do not write test code and do not change any other file.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__*",
+    "Read",
+    "Write",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npx mobilewright devices)"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.md"
+  }
+ }
+}

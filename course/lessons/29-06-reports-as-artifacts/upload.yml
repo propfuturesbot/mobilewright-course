@@ -1,0 +1,10 @@
+# pr.yml: the last step of the android-smoke job
+steps:
+  - uses: actions/upload-artifact@v4
+    if: ${{ !cancelled() }}
+    with:
+      name: report-android-smoke
+      path: |
+        mobilewright-report/
+        test-results/
+      retention-days: 14

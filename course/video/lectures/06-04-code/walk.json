@@ -1,0 +1,380 @@
+{
+ "title": "06-04",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows the sign-in screen', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "06-04-code/audio/open-6ece82e9a457.wav",
+   "duration": 9.752
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "06-04-code/audio/t1_type-e2b3066bdaf9.wav",
+   "duration": 11.873
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 6,
+   "audio": "06-04-code/audio/t2_type-049cbd52bccb.wav",
+   "duration": 20.764
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 15,
+   "audio": "06-04-code/audio/t3_type-26598598269b.wav",
+   "duration": 21.309
+  },
+  {
+   "id": "names",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    17,
+    20
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'shows the sign-in screen'",
+     "note": "unique name"
+    },
+    {
+     "line": 17,
+     "text": "'shows an error for a wrong password'",
+     "note": "unique name"
+    },
+    {
+     "line": 20,
+     "text": "mask: true",
+     "note": "a habit"
+    }
+   ],
+   "audio": "06-04-code/audio/names-0a3a8fa520aa.wav",
+   "duration": 22.616
+  },
+  {
+   "id": "run_all",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "06-04-code/audio/run_all-e2f70914d729.wav",
+   "duration": 23.499,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/06-04-running-tests",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:8:1 › signs in and sees the menu (7.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › shows the sign-in screen (280ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › shows the sign-in screen (380ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:8:1 › signs in and sees the menu (5.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (30.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-04/all-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-04/all-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_file",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "06-04-code/audio/run_file-71d37aa15fcd.wav",
+   "duration": 14.536,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:8:1 › signs in and sees the menu (7.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › shows the sign-in screen (301ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › shows the sign-in screen (734ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:8:1 › signs in and sees the menu (5.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (28.8s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "line_focus",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "test(",
+     "note": "line 17"
+    }
+   ],
+   "audio": "06-04-code/audio/line_focus-4647e2a0d5d2.wav",
+   "duration": 9.242
+  },
+  {
+   "id": "run_line",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "06-04-code/audio/run_line-e410e53a91db.wav",
+   "duration": 17.461,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test:17",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (12.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-04/line-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-04/line-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_grep",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "06-04-code/audio/run_grep-022cbd032097.wav",
+   "duration": 25.124,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/06-04-running-tests -g \"wrong password\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:17:1 › shows an error for a wrong password (7.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (12.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-04/grep-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-04/grep-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_android",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "06-04-code/audio/run_android-72b986d91450.wav",
+   "duration": 22.152,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/06-04-running-tests --project=android -g \"wrong password\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (6.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "06-04/android-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "06-04-code/audio/run_list-23abad54bcac.wav",
+   "duration": 17.183,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/06-04-running-tests --list",
+      "tone": "plain"
+     },
+     {
+      "text": "Listing tests:"
+     },
+     {
+      "text": "  [ios] › test.spec.ts:3:1 › shows the sign-in screen"
+     },
+     {
+      "text": "  [ios] › test.spec.ts:8:1 › signs in and sees the menu"
+     },
+     {
+      "text": "  [ios] › test.spec.ts:17:1 › shows an error for a wrong password",
+      "tone": "bad"
+     },
+     {
+      "text": "  [android] › test.spec.ts:3:1 › shows the sign-in screen"
+     },
+     {
+      "text": "  [android] › test.spec.ts:8:1 › signs in and sees the menu"
+     },
+     {
+      "text": "  [android] › test.spec.ts:17:1 › shows an error for a wrong password",
+      "tone": "bad"
+     },
+     {
+      "text": "Total: 6 tests in 1 file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Running tests",
+   "points": [
+    "npx mobilewright test runs everything; add a path for a folder or file.",
+    "file.spec.ts:17 runs one test. -g \"words\" runs by name.",
+    "--project=ios or --project=android picks the phone.",
+    "--list shows what would run, without a phone."
+   ],
+   "audio": "06-04-code/audio/remember-080358f3d4b7.wav",
+   "duration": 17.183
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.5  Reading a failure",
+   "audio": "06-04-code/audio/outro-c1c384d4f31c.wav",
+   "duration": 11.099
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-04-running-tests",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,305 @@
+{
+ "lecture": "30-08",
+ "file": "cloud.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/30-08-the-cloud-workflow/cloud.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        cloud.yml",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the workflow, cloud dot Y M L, in dot github slash workflows. It's the real file. I've only re-wrapped a few long lines so they fit on screen, and every one of them means exactly the same thing to GitHub."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 0,
+   "say": "At the top, a comment that says the whole idea: nothing in the tests changes, only M W underscore target. Then when it runs. You can start it by hand, with an input called grep, and it also runs on a schedule."
+  },
+  {
+   "id": "why_triggers",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    8,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "default: '@smoke'",
+     "note": "smoke unless you say"
+    },
+    {
+     "line": 15,
+     "text": "'0 4 * * 1'",
+     "note": "Mondays, 04:00 UTC"
+    }
+   ],
+   "say": "Two triggers. Workflow dispatch gives you a Run workflow button in GitHub, with a box for which tests to run, and at smoke if you leave it alone. And the cron line means Mondays at four in the morning, U T C. Weekly, not nightly, because cloud minutes cost money."
+  },
+  {
+   "id": "t_matrix",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 18,
+   "say": "Then one job, called cloud. It runs on Ubuntu, with a forty-five minute limit, and a matrix."
+  },
+  {
+   "id": "why_runner",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "ubuntu-latest",
+     "note": "no phone on the runner"
+    }
+   ],
+   "say": "Notice the runner: plain Ubuntu, no emulator, no Mac. The phones are in the provider's data centre. The runner just sends the commands, so the cheapest machine is all we need, even for the iPhone half."
+  },
+  {
+   "id": "why_matrix",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    27,
+    35
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "fail-fast: false",
+     "note": "others keep running"
+    },
+    {
+     "line": 30,
+     "text": "target: testingbot",
+     "note": "becomes MW_TARGET"
+    },
+    {
+     "line": 31,
+     "text": "key: TESTINGBOT_KEY",
+     "note": "this row's switch"
+    }
+   ],
+   "say": "And the matrix makes three copies of this job, one per row. Each row has a target, and the name of the secret that switches it on. Fail fast false means one provider failing doesn't cancel the other two."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 35,
+   "say": "Then the environment for every step. M W underscore target from the matrix, two workers, Allure switched on, and all the provider keys from GitHub secrets."
+  },
+  {
+   "id": "m_secret",
+   "kind": "method",
+   "showLines": 45,
+   "focus": [
+    37,
+    40
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "secrets[matrix.key]"
+    },
+    {
+     "line": 37,
+     "text": "${{ matrix.target }}",
+     "note": "testingbot, mobilenext..."
+    }
+   ],
+   "method": {
+    "signature": "PROVIDER_KEY: ${{ secrets[matrix.key] }}",
+    "text": "Looks up the secret whose name is in this matrix row. Empty when that secret isn't set."
+   },
+   "say": "Now this line is the clever one. Provider key looks up the secret whose name is in this row: testing bot key, mobile next A P I key, or sauce access key. If you haven't added that secret, it's just empty. And that's the switch."
+  },
+  {
+   "id": "t_skip",
+   "kind": "type",
+   "showLines": 53,
+   "typeFrom": 45,
+   "say": "And here's the switch being used. The first step only runs when provider key is empty, and just says: no secrets, skipping. Every other step only runs when it's not empty."
+  },
+  {
+   "id": "why_skip",
+   "kind": "explain",
+   "showLines": 53,
+   "focus": [
+    47,
+    53
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "env.PROVIDER_KEY == ''",
+     "note": "no key: skip"
+    },
+    {
+     "line": 51,
+     "text": "env.PROVIDER_KEY != ''",
+     "note": "key: run"
+    }
+   ],
+   "say": "So a provider you don't use doesn't fail. It goes green, with one line in the log. That's why it's safe to keep this file even if you only ever pay for one provider. And it's why a fork, which gets no secrets, never tries to use your accounts."
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 72,
+   "typeFrom": 53,
+   "say": "Then the real work: run the tests, build the Allure report, and upload the reports."
+  },
+  {
+   "id": "why_run",
+   "kind": "explain",
+   "showLines": 72,
+   "focus": [
+    54,
+    67
+   ],
+   "marks": [
+    {
+     "line": 58,
+     "text": "inputs.grep || '@smoke'",
+     "note": "@smoke by default"
+    },
+    {
+     "line": 67,
+     "text": "cloud-report-${{ matrix.target }}",
+     "note": "one report per provider"
+    }
+   ],
+   "say": "The run line is npx mobilewright test tests, grep, and then the input from the button, or at smoke if there isn't one, like on the schedule. And the upload's name has the target in it, so you get three separate reports, one per provider."
+  },
+  {
+   "id": "caution",
+   "kind": "explain",
+   "showLines": 72,
+   "focus": [
+    37,
+    38
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "MW_WORKERS: '2'",
+     "note": "2 workers, 2 projects"
+    }
+   ],
+   "say": "And one caution I want you to hear before you rely on this. For TestingBot, this single run asks for both Android and iPhone, with two workers. TestingBot's own docs say that with no more workers than projects, the iPhone tests can wait for a device that never comes. So if your TestingBot job sits waiting on iOS, raise M W underscore workers to three, or split it into one run per project."
+  },
+  {
+   "id": "secrets",
+   "kind": "explain",
+   "showLines": 72,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "30-08/github-secrets.png"
+    }
+   ],
+   "say": "So where do the secrets go? In your repository on GitHub: Settings, Secrets and variables, Actions, then New repository secret. Add only the ones for the provider you use, with exactly these names."
+  },
+  {
+   "id": "run_noskip",
+   "kind": "run",
+   "run": "dispatch",
+   "showLines": 72,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "30-08/github-cloud-run.png"
+    }
+   ],
+   "say": "Then Actions, Cloud devices, Run workflow, and leave grep at smoke. With only the TestingBot secrets set, you get three jobs. TestingBot runs the tests. Mobile Next and Sauce Labs each say skipping, and go green."
+  },
+  {
+   "id": "artifact",
+   "kind": "explain",
+   "showLines": 72,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "30-08/github-cloud-artifact.png"
+    }
+   ],
+   "say": "And at the bottom of the run, the artifact for TestingBot: the H T M L report, the Allure report and the test results. Download it, unzip it, and open it with npx mobilewright show report, just like in section 29."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The cloud workflow",
+   "points": [
+    "One job per provider from a matrix.",
+    "A provider with no secret is skipped, not failed.",
+    "The runner is plain Ubuntu: the phones are in the cloud.",
+    "@smoke by default, any tag from the Run workflow box."
+   ],
+   "say": "So, the cloud workflow. One job per provider, from a matrix. A provider with no secret is skipped, not failed. The runner is plain Ubuntu, because the phones are in the cloud. And it runs at smoke by default, or any tag you type in the Run workflow box."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.9  Timeouts, parallel runs and test data on cloud",
+   "say": "Next, the three settings that behave differently on a cloud: timeouts, how many phones at once, and test data. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "dispatch": [
+   {
+    "text": "Cloud devices #1: manually run by you",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ cloud (testingbot)   4m 12s",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ cloud (mobilenext)   3s   No secrets for mobilenext; skipping.",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ cloud (saucelabs)    3s   No secrets for saucelabs; skipping.",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "dispatch": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs the repo pushed to GitHub (it has never run there) and a TestingBot account. Add repository secrets TESTINGBOT_KEY and TESTINGBOT_SECRET only. Screenshot Settings > Secrets and variables > Actions showing the two secret NAMES (values are never shown) -> public/30-08/github-secrets.png. Then Actions > Cloud devices > Run workflow (grep left at @smoke). When it finishes, screenshot the run summary with the three matrix jobs (testingbot ran, mobilenext and saucelabs green after 'No secrets ...; skipping.') -> public/30-08/github-cloud-run.png, and the Artifacts section showing cloud-report-testingbot -> public/30-08/github-cloud-artifact.png. Rewrite terminal.dispatch from the real job list and durations."
+  },
+  "secrets_page": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Covered by `dispatch`: public/30-08/github-secrets.png."
+  }
+ }
+}

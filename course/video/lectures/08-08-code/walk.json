@@ -1,0 +1,354 @@
+{
+ "title": "08-08",
+ "file": "reading.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a bigger size changes the price',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://item/5');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const price = screen.getByTestId('item-price');\n  const smallPrice = await price.getText();\n  await screen.getByTestId('item-size-large').tap();\n  await expect(price).not.toHaveText(smallPrice);\n});\n\ntest('a renamed user can be put back the way they were',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const nameField = screen.getByTestId('settings-name');\n  const originalName = await nameField.getValue();\n\n  await nameField.fill('Asha');\n  await screen.getByTestId('settings-save').tap();\n  await expect(screen.getByTestId('settings-saved'))\n    .toHaveText('Name saved');\n\n  await nameField.fill(originalName);\n  await screen.getByTestId('settings-save').tap();\n  await expect(nameField).toHaveValue(originalName);\n});\n\ntest('adding a drink adds one to the cart count',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const cartTab = screen.getByTestId('tab-cart');\n  await expect(cartTab).toHaveText(/^Cart \\(\\d+\\)$/);\n  const itemsBefore = Number(\n    (await cartTab.getText()).match(/\\d+/)?.[0],\n  );\n\n  await device.openUrl('brewstop://item/5');\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await screen.getByTestId('item-add').tap();\n\n  await expect(cartTab).toHaveText(`Cart (${itemsBefore + 1})`);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-08/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-08-code/audio/open-9b66cb68e10f.wav",
+   "duration": 11.238
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-latte.png"
+    }
+   ],
+   "audio": "08-08-code/audio/l7_type-56176326884e.wav",
+   "duration": 17.491
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-large.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-large.png"
+    }
+   ],
+   "audio": "08-08-code/audio/l12_type-94a2bb9688af.wav",
+   "duration": 11.709
+  },
+  {
+   "id": "l12_method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    9,
+    12
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "getText()",
+     "note": "one photo, right now"
+    },
+    {
+     "line": 12,
+     "text": "not.toHaveText(smallPrice)",
+     "note": "waits for the change"
+    }
+   ],
+   "method": {
+    "signature": "getText(opts?: { timeout?: number }): Promise<string>",
+    "text": "Waits until the element is visible, then returns its text once. It does not keep checking."
+   },
+   "audio": "08-08-code/audio/l12_method-4e9082f193b4.wav",
+   "duration": 17.74
+  },
+  {
+   "id": "trap",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    12
+   ],
+   "audio": "08-08-code/audio/trap-57c482379cd3.wav",
+   "duration": 24.149
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-settings.png"
+    }
+   ],
+   "audio": "08-08-code/audio/l20_type-c0f30cc1fecf.wav",
+   "duration": 15.745
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 20,
+   "audio": "08-08-code/audio/l22_type-1cb086a8331b.wav",
+   "duration": 6.691
+  },
+  {
+   "id": "l22_method",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    21,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "getValue()",
+     "note": "what's typed in a field"
+    }
+   ],
+   "method": {
+    "signature": "getValue(opts?: { timeout?: number }): Promise<string>",
+    "text": "Returns what is typed in a field. getText returns the words an element shows."
+   },
+   "audio": "08-08-code/audio/l22_method-c5f12d9fbff1.wav",
+   "duration": 21.362
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 23,
+   "audio": "08-08-code/audio/l27_type-ff410e9d6142.wav",
+   "duration": 9.909
+  },
+  {
+   "id": "l31_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 28,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-saved.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-saved.png"
+    }
+   ],
+   "audio": "08-08-code/audio/l31_type-1f1dbf581227.wav",
+   "duration": 8.764
+  },
+  {
+   "id": "l31_why",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    29,
+    31
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "toHaveValue(originalName)",
+     "note": "read to remember, assert"
+    }
+   ],
+   "audio": "08-08-code/audio/l31_why-cd3bff4eb2f9.wav",
+   "duration": 11.006
+  },
+  {
+   "id": "l41_type",
+   "kind": "type",
+   "showLines": 41,
+   "typeFrom": 33,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-cart.png"
+    }
+   ],
+   "audio": "08-08-code/audio/l41_type-1d6f36490bf2.wav",
+   "duration": 21.309
+  },
+  {
+   "id": "l44_type",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 41,
+   "audio": "08-08-code/audio/l44_type-2844a3904315.wav",
+   "duration": 6.223
+  },
+  {
+   "id": "l44_why",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    40,
+    44
+   ],
+   "marks": [
+    {
+     "line": 41,
+     "text": "/^Cart \\(\\d+\\)$/",
+     "note": "wait for a number"
+    }
+   ],
+   "audio": "08-08-code/audio/l44_why-6c051760d5da.wav",
+   "duration": 23.127
+  },
+  {
+   "id": "l51_type",
+   "kind": "type",
+   "showLines": 51,
+   "typeFrom": 45,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-cart3.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-cart3.png"
+    }
+   ],
+   "audio": "08-08-code/audio/l51_type-64da4ef214c3.wav",
+   "duration": 13.127
+  },
+  {
+   "id": "l51_why",
+   "kind": "explain",
+   "showLines": 51,
+   "focus": [
+    50,
+    50
+   ],
+   "marks": [
+    {
+     "line": 50,
+     "text": "itemsBefore + 1",
+     "note": "the number came from a read"
+    }
+   ],
+   "audio": "08-08-code/audio/l51_why-00e45ff479d0.wav",
+   "duration": 7.523
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 51,
+   "audio": "08-08-code/audio/bridge-eb69d5658246.wav",
+   "duration": 2.368
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 51,
+   "audio": "08-08-code/audio/run_pass-64c69532fced.wav",
+   "duration": 8.127,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › reading.spec.ts:3:1 › a bigger size changes the price (3.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › reading.spec.ts:3:1 › a bigger size changes the price (3.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › reading.spec.ts:15:1 › a renamed user can be put back the way they were (6.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › reading.spec.ts:34:1 › adding a drink adds one to the cart count (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › reading.spec.ts:15:1 › a renamed user can be put back the way they were (9.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › reading.spec.ts:34:1 › adding a drink adds one to the cart count (5.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (28.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-08/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-08/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading values",
+   "points": [
+    "Read when you need it later: compare, restore, count from.",
+    "To check a value, assert. A read is a photo.",
+    "A read doesn't wait. Wait for the screen first, then read."
+   ],
+   "audio": "08-08-code/audio/remember-f9fbf5a53b61.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.9  Multi-touch and coordinates: the last resort",
+   "audio": "08-08-code/audio/outro-7f922622863b.wav",
+   "duration": 10.867
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

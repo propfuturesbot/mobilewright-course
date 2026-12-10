@@ -1,0 +1,90 @@
+{
+ "lecture": "32-03b",
+ "file": "diagnosis.md",
+ "language": "markdown",
+ "code_from": "course/lessons/32-03-the-triage-failure-skill/diagnosis.md",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "This is the diagnosis it wrote, diagnosis dot M D, exactly as it wrote it.",
+   "showLines": 0
+  },
+  {
+   "id": "t_summary",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "say": "First line: one failed, one distinct problem, most likely a test bug. That's the summary line the skill asked for."
+  },
+  {
+   "id": "t_what",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 1,
+   "say": "Then the problem. The test, the phone, and what failed: the tap on item size short. And expected and actual, in the report's own words."
+  },
+  {
+   "id": "t_class",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 8,
+   "say": "Then the verdict. Test bug, high confidence. With the evidence: the view tree has small, medium and large, and no short. And the next step, for the test owner: use item size small."
+  },
+  {
+   "id": "why_evidence",
+   "kind": "explain",
+   "say": "This is what a useful diagnosis looks like. It doesn't just say test bug. It says why, and the why is something I can check in ten seconds: open the view tree and look. If that line said 'probably a timing issue', I'd know it was guessing.",
+   "showLines": 13,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "test bug, high",
+     "note": "a verdict"
+    },
+    {
+     "line": 10,
+     "text": "the failure has",
+     "note": "and its evidence"
+    }
+   ]
+  },
+  {
+   "id": "t_unknown",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "say": "And the last part, the one I like most. What it couldn't determine: whether the ID was changed on purpose. With no pull request, there was no diff to compare."
+  },
+  {
+   "id": "grade",
+   "kind": "explain",
+   "say": "Is it right? Yes, and I know, because I broke it myself. Right class, right evidence, right fix, and honest about what it couldn't see. That's the easy case, though. A missing test ID is about as clear as failures get. In lecture 32.5, we'll make it harder.",
+   "showLines": 16
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The triage-failure skill",
+   "points": [
+    "Collect the evidence, classify, write it up.",
+    "Four classes: app, test, flaky, environment.",
+    "Every verdict needs evidence and a confidence.",
+    "It works locally. No CI needed."
+   ],
+   "say": "So, to remember. The skill has three steps: collect the evidence, classify each failure, and write it up in a fixed shape. There are four classes: app bug, test bug, flaky, and environment. Every verdict comes with its evidence and a confidence. And it works on your laptop, with no CI at all."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "32.4  Running Claude Code in GitHub Actions",
+   "say": "Now that it works on my machine, the next step is to run it where failures actually happen: in CI, on a pull request. That's the next lecture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "recordings": {}
+}

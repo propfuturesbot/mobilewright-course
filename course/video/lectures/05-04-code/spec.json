@@ -1,0 +1,291 @@
+{
+ "lecture": "05-04",
+ "file": "objects.ts",
+ "code_from": "course/lessons/05-04-objects-and-arrays/objects.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-04-objects-and-arrays",
+  "        objects.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: objects dot T S. We'll write one Brew Stop drink as an object, the menu's filter buttons as an array, and then we'll take things apart with curly braces, exactly the way a test does."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "Here's our order slip. A latte, as one object: ID five, name Latte, price four. And then we read two boxes from it, with a dot: latte dot name, and latte dot price."
+  },
+  {
+   "id": "l3_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "name: 'Latte'",
+     "note": "a label and a value"
+    },
+    {
+     "line": 3,
+     "text": "latte.price",
+     "note": "read one value"
+    }
+   ],
+   "say": "Each box in an object is a pair: a name, a colon, and a value. And the dot is how we read one box back out. Here's why this matters. Five is the real ID of the latte in Brew Stop, the one in the test ID menu item five. Later, the course keeps every drink like this in one file, so tests never type prices by hand."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "say": "Here's another object you'll meet again, in section thirteen. A place on the map: London, with a latitude and a longitude. We'll send the phone there to test the store finder."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "say": "Now an array: the three filter buttons on the Brew Stop menu. Coffee, Tea and Bakery, in square brackets. Then we print the first one, and how many there are."
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "filters[0]",
+     "note": "the FIRST item"
+    },
+    {
+     "line": 10,
+     "text": "filters.length",
+     "note": "how many"
+    }
+   ],
+   "say": "Square brackets with a number read one slot from the list. And notice it's zero, not one. Zero is the first item. It feels odd for about a week, and then you stop noticing. Length tells us how many items there are, which is three."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "Then something you'll use a lot. Map takes every item in the list, runs a little arrow function on it, and gives you a new list with the answers."
+  },
+  {
+   "id": "l13_method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    12,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "filters.map",
+     "note": "one answer per item"
+    },
+    {
+     "line": 12,
+     "text": "f.toLowerCase()",
+     "note": "Coffee becomes coffee"
+    }
+   ],
+   "method": {
+    "signature": "array.map(fn: (item) => result): result[]",
+    "text": "Runs the function on every item and returns a new array of the results, in the same order."
+   },
+   "say": "For each filter, f, we build a template string: menu filter, and the name in lower case. So we get the three real test IDs of those buttons. And here's a nice detail. The Brew Stop app builds its test IDs with exactly this line of code. So our test and the app agree on the names."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "say": "Now, destructuring. We put curly braces on the left, with the names we want, and London on the right. That pulls latitude and longitude out into two new constants."
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "{ latitude, longitude }",
+     "note": "names must match"
+    }
+   ],
+   "say": "It's just a shorter way of writing const latitude equals london dot latitude, and the same again for longitude. One rule matters here: the names in the curly braces must match the names in the object exactly. Keep that in mind, because we'll break it in a moment."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 17,
+   "say": "And here's the payoff. We make an object of fixtures, with a screen and a device, a bit like the one the runner builds. Then a function whose parameter is curly braces around screen. And we hand it the whole fixtures object."
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    22,
+    25
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "{ screen }",
+     "note": "take only screen"
+    },
+    {
+     "line": 25,
+     "text": "body(fixtures)",
+     "note": "the whole object goes in"
+    }
+   ],
+   "say": "So this is what's really going on in every test. The runner calls your function with one big object, full of things like screen and device. And curly braces around screen say: of all that, I only want screen. The device is still in there, we just didn't ask for it. The bit after the colon only says that screen is a string here. On the real phone, it's Mobilewright's screen."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 25,
+   "run": "pass",
+   "say": "Let's run it with npx tsx objects dot T S. Latte and four. The London object, printed whole. Coffee, and three. The three real filter test IDs. The latitude and longitude, pulled out. And finally: got the phone screen. Our function reached into the object and took just the screen."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "const { latitude, longitude } = london;\nconsole.log(latitude,",
+    "const { lat, longitude } = london;\nconsole.log(lat,"
+   ],
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "lat,",
+     "note": "not a name in london"
+    }
+   ],
+   "say": "Now let's break the rule. I'll shorten latitude to lat. It's a perfectly reasonable thing to type. But London doesn't have a box called lat."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And look, it doesn't crash. It just prints undefined where the latitude should be. That's sneakier than a crash, because the run looks fine. The good news is that your editor would have underlined lat in red before you even ran it. That red squiggle is lecture five point seven."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Objects and arrays",
+   "points": [
+    "An object keeps values that belong together: latte.price.",
+    "An array is a list in order, counted from zero.",
+    "map turns every item into a new item.",
+    "{ screen } pulls one named value out of an object."
+   ],
+   "say": "So let's remember this. An object keeps values that belong together, and you read them with a dot. An array is a list in order, and it counts from zero. Map turns every item into something new. And curly braces around screen pull one named value out of an object. That's all it is."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.5  async and await",
+   "say": "There's one word in every test line we still haven't explained, and it's the most important one: await. In the next lecture, we'll see why phone commands take time, and what goes wrong when you forget to wait for them. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx tsx objects.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "Latte 4"
+   },
+   {
+    "text": "{ latitude: 51.5117, longitude: -0.124 }"
+   },
+   {
+    "text": "Coffee 3"
+   },
+   {
+    "text": "[ 'menu-filter-coffee', 'menu-filter-tea', 'menu-filter-bakery' ]"
+   },
+   {
+    "text": "51.5117 -0.124"
+   },
+   {
+    "text": "got the phone screen"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx tsx objects.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "Latte 4"
+   },
+   {
+    "text": "{ latitude: 51.5117, longitude: -0.124 }"
+   },
+   {
+    "text": "Coffee 3"
+   },
+   {
+    "text": "[ 'menu-filter-coffee', 'menu-filter-tea', 'menu-filter-bakery' ]"
+   },
+   {
+    "text": "undefined -0.124"
+   },
+   {
+    "text": "got the phone screen"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "edit": [
+    "const { latitude, longitude } = london;\nconsole.log(latitude,",
+    "const { lat, longitude } = london;\nconsole.log(lat,"
+   ],
+   "expect": "pass"
+  }
+ }
+}

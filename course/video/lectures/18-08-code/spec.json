@@ -1,0 +1,272 @@
+{
+ "lecture": "18-08",
+ "file": "suite.sh",
+ "language": "bash",
+ "code_from": "course/lessons/18-08-running-the-suite-on-both-phones-and-reading-the-report/suite.sh",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 18-08-running-the-suite-on-both-phones-and-reading-the-report",
+  "        suite.sh",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-08/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "We've walked through all seven folders. Now let's run them together, the way you would before a release, and then talk about the day something goes red. I'm keeping the commands in a small file, suite dot S H, so you can copy them later. There's nothing new to code today. Just running, and reading."
+  },
+  {
+   "id": "smoke_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "First, the fast checks. N P M run test colon smoke runs every test tagged smoke, on both phones. And the two dashes pass workers two through to Mobilewright, so the phones run side by side."
+  },
+  {
+   "id": "smoke_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "test:smoke",
+     "note": "every @smoke test"
+    }
+   ],
+   "say": "That's six smoke tests per phone. Sign in, the whole menu, an order, a link that fills the cart, who's signed in, and the Tokyo store. These are what a pull request runs. If any one of them is red, the app is broken for everyone, and nothing gets merged."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 2,
+   "run": "smoke",
+   "say": "Let's run it. Both phones, going through the six things that must never break. And in the terminal: eleven passed, and one skipped. The skipped one is the Tokyo store on Android, our fixme from lecture 18.5."
+  },
+  {
+   "id": "full_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "say": "Next, everything. N P M test runs the whole tests folder: thirty-one tests on each phone."
+  },
+  {
+   "id": "run_full",
+   "kind": "run",
+   "showLines": 5,
+   "run": "full",
+   "say": "This one takes a few minutes, so I'll skip to the end. Fifty-six passed, and six skipped. The six skipped are the Android fixmes: four store tests and two help tests. Everything else, green on both phones."
+  },
+  {
+   "id": "one_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 5,
+   "say": "Then, one phone at a time: test colon iOS, and test colon Android. They're handy when you're fixing something that only breaks on one of them."
+  },
+  {
+   "id": "report_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "say": "And the report. N P M run report opens the HTML report from the last run."
+  },
+  {
+   "id": "report_show",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    12,
+    12
+   ],
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "18-08/report.png"
+    }
+   ],
+   "say": "Here it is. Every test, on both phones, with how long each one took. You can filter by passed or skipped, by phone, or search by name or by tag, like at smoke. Click into a test, and you see its steps. This is where the flows pay off: the steps have names, like start signed in, deep link. When a test fails, you can read what it was doing in plain English."
+  },
+  {
+   "id": "report_steps",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    12,
+    12
+   ],
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "18-08/report-steps.png"
+    }
+   ],
+   "say": "And when a test does fail, the same page holds the evidence: the error, a screenshot of the phone at that moment, and the view tree, because our config saves it on every failure. That's where we go next."
+  },
+  {
+   "id": "fail_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "say": "So, the day something goes red. Say it's the two-sizes test on the iPhone, the one that failed once while scrolling. The first move is not to change any code. It's to run that one test, alone, on that phone, five times in a row, with retries off."
+  },
+  {
+   "id": "fail_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "--grep \"two sizes\"",
+     "note": "just that test"
+    },
+    {
+     "line": 17,
+     "text": "--retries=0",
+     "note": "see every failure"
+    }
+   ],
+   "say": "Grep picks the test by its name. Project picks the phone. Repeat each runs it five times, and retries zero makes sure a second attempt can't hide the first failure. Now you know which kind of red you've got. Red every time: something is really broken. Red only sometimes: it's flaky. And flaky is a bug too."
+  },
+  {
+   "id": "triage",
+   "kind": "explain",
+   "showLines": 17,
+   "say": "Then decide whose problem it is. Read the whole error. Look at the screenshot and the view tree. If the app is wrong, report a bug, with the step, what you expected, and what happened, and don't bend the assertion to match it. If the test is wrong, fix the cause: no sleeps, no bigger timeouts. And if it was the machine, a stuck simulator or two runs at once, fix the machine. Then write it down. That's what docs slash verified dot M D is for."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Running the suite",
+   "points": [
+    "Smoke on every pull request. Everything, nightly.",
+    "--workers=2 runs both phones side by side.",
+    "Skipped is not passed: every fixme has a reason.",
+    "A red test: run it alone, five times, retries off."
+   ],
+   "say": "So, four things. Smoke runs on every pull request, and everything runs at night. Workers two runs both phones side by side. Skipped is not the same as passed, so every fixme carries a reason. And when a test goes red, run it alone, five times, with retries off, before you change anything."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.1  Rules that are not checked are not rules",
+   "say": "We've got a real suite now: thirty-one tests, on two phones. The next section is about keeping it that way, because the rules we've followed so carefully only hold if a machine checks them. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "smoke": [
+   {
+    "text": "$ npm run test:smoke -- --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  ✓ [ios] › stores/nearest-store.spec.ts › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 skipped",
+    "tone": "ok"
+   },
+   {
+    "text": "  11 passed",
+    "tone": "ok"
+   }
+  ],
+  "full": [
+   {
+    "text": "$ npm test -- --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 skipped",
+    "tone": "ok"
+   },
+   {
+    "text": "  56 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "smoke": [
+   {
+    "label": "iPHONE",
+    "video": "18-08/smoke-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "18-08/smoke-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "smoke": {
+   "cmd": "npx mobilewright test tests --grep @smoke --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass",
+   "show": "npm run test:smoke -- --workers=2"
+  },
+  "full": {
+   "cmd": "npx mobilewright test tests --workers=2",
+   "platforms": [],
+   "expect": "pass",
+   "show": "npm test -- --workers=2"
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "After the full run: `npm run report`. Screenshot 1 (18-08/report.png): the report's test list with both projects, durations, and the tag chips; the search box showing @smoke is a bonus. Screenshot 2 (18-08/report-steps.png): one test opened (e.g. cart › changing the quantity changes the total) with its steps expanded, showing the named flow step 'Start with Espresso, Butter Croissant in the cart'."
+  }
+ }
+}

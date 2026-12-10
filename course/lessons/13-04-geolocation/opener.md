@@ -1,0 +1,12 @@
+# 13.4 Geolocation: test "near me" without leaving your desk (opener)
+
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, board_labeled_diagram, board_steps_timeline]
+
+1 (whiteboard story: a world map with six coffee-cup pins, San Francisco, New York, London, Bengaluru, Tokyo, Sydney; a tester sits at a desk in one city with a phone; a big "Find my nearest store" button on the phone; a question mark over Tokyo): "Last lecture ended with a promise: the permission prompt. Here's where it shows up. Brew Stop has a button, find my nearest store, and stores in six cities, from San Francisco to Sydney. So how do you test that someone standing in Tokyo gets sent to the Tokyo store? You're not flying to Tokyo. And if you test from your desk, you only ever test one city."
+
+2 (board metaphor: a flight simulator cockpit on the ground in a hangar; the screens outside the cockpit windows show Tokyo's skyline and the instruments read "RJTT Tokyo"; the pilot is clearly on the ground): "Pilots have the same problem. They have to practise landing in Tokyo without going to Tokyo. So they sit in a simulator, and the instruments say Tokyo. That's exactly what we'll do to the phone. It stays on your desk, we tell it it's in Tokyo, and the app believes it."
+
+3 (labeled diagram: a phone with two separate dials: "location: set by setGeolocation" and "permission: answered by the dialog handler"; between them a big "not the same thing" label; the app in the middle asks both: "where am I?" and "am I allowed to ask?"): "There are two separate things here, and mixing them up is the classic mistake. Set geolocation moves the phone. It does not give the app permission to ask where it is. That's the system's permission prompt, a dialog, and we answer it with what we learned last lecture: screen dot on dialog."
+
+4 (steps timeline: "afterEach: clear the fake location" written first in a different colour, then "set Tokyo" -> "answer the permission prompt" -> "open Stores" -> "tap Find" -> "expect Shibuya" -> "set London" -> "expect Covent Garden"): "And because a fake location is set on the phone, not in our app, it can outlive our test. So the clean-up comes first, in an after each. One honest note before we start: on this course's Android emulator, the fake location never reaches the app. So today, you'll see it work on the iPhone, and I'll show you exactly how the Android half is marked, and why. Let me show you this in code."

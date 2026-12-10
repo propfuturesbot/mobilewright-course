@@ -1,0 +1,173 @@
+{
+ "lecture": "28-04",
+ "file": "BRANCH-PROTECTION.md",
+ "language": "markdown",
+ "code_from": "course/lessons/28-04-required-checks-and-branch-protection/BRANCH-PROTECTION.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .github/workflows",
+  "  ▾ course/lessons",
+  "    ▾ 28-04-required-checks-and-branch-protection",
+  "        BRANCH-PROTECTION.md",
+  "  ▸ docs",
+  "  CONTRIBUTING.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Branch protection is a GitHub setting, so there's no file in the repo for it. That's exactly why I keep the exact settings in a small checklist, branch protection dot M D, next to the code. Then the next person can check them, and so can you, six months from now."
+  },
+  {
+   "id": "t_where",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Where it lives: Settings, Branches, add a branch protection rule, for the branch called main. Newer repos may also offer rulesets, which do the same job."
+  },
+  {
+   "id": "t_before",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "say": "And one thing to do first. Run the pull request workflow once, on any pull request. GitHub only lets you pick checks it has actually seen run recently. Until then, the search box for checks is empty, and that confuses everyone the first time."
+  },
+  {
+   "id": "t_pr",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 9,
+   "say": "Now the rule. First: require a pull request before merging. Nobody pushes straight to main, not even the team lead. Require one approval. And dismiss old approvals when new commits are pushed."
+  },
+  {
+   "id": "why_stale",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "Dismiss stale pull request approvals",
+     "note": "a new commit, a new review"
+    }
+   ],
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-04/github-branch-rule.png"
+    }
+   ],
+   "say": "That last one matters more than it looks. Without it, someone approves your pull request, you push one more commit, and the approval still counts. For a change nobody's looked at. With it, a new commit means a new review."
+  },
+  {
+   "id": "t_checks",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 16,
+   "say": "Then: require status checks to pass, and the branch to be up to date with main. And the three checks themselves: rules, android smoke and iOS smoke. Those are the job names from pr dot yml."
+  },
+  {
+   "id": "why_checks",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "rules, android-smoke, ios-smoke",
+     "note": "job names from pr.yml"
+    }
+   ],
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-04/github-required-checks.png"
+    }
+   ],
+   "say": "This is the line that puts the arms back on our turnstile. Each name is a job in pr dot yml. When any of the three is red, or hasn't run, the merge button is greyed out. And up to date with main means your checks ran against the latest main, not last week's."
+  },
+  {
+   "id": "t_bypass",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 19,
+   "say": "And the last box: do not allow bypassing the above settings. That includes admins."
+  },
+  {
+   "id": "why_bypass",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "Do not allow bypassing",
+     "note": "admins too"
+    }
+   ],
+   "say": "Without this box, admins can merge past every check. And the person most tempted to do that is the one in a hurry, on a Friday, with admin rights. A turnstile with a side gate for managers isn't much of a turnstile."
+  },
+  {
+   "id": "t_not",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 20,
+   "say": "And finally, the jobs I've deliberately not made required, with the reason for each. Datadog is optional, and does nothing without its key. And AI triage only runs after a failure, so it can never be a gate."
+  },
+  {
+   "id": "blocked",
+   "kind": "explain",
+   "showLines": 25,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-04/github-merge-blocked.png"
+    }
+   ],
+   "say": "And here's the result. A pull request with a red rules check. The merge box says the required checks haven't passed, and the merge button can't be clicked. Not by you, not by an admin, and not by an agent with a token."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Required checks and branch protection",
+   "points": [
+    "Checks only report until GitHub requires them.",
+    "Require rules, android-smoke and ios-smoke.",
+    "Require an approval, and dismiss stale ones.",
+    "No bypassing, admins included."
+   ],
+   "say": "So, branch protection. A check only reports until GitHub is told it's required. Require the rules job and both smoke jobs. Require an approval, and dismiss it when new commits arrive. And don't allow bypassing, not even for admins. Keep the settings in a checklist in the repo, because GitHub won't."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "28.5  Rules for agent-written pull requests",
+   "say": "Our turnstile has its arms back. In the next lecture, we look at who walks up to it: in particular, what's different when the pull request was written by an agent. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "recordings": {
+  "github_rule": {
+   "cmd": "MANUAL",
+   "what": "Screenshot: GitHub > Settings > Branches > the branch protection rule for main, with the boxes in BRANCH-PROTECTION.md ticked. Saved as public/28-04/github-branch-rule.png."
+  },
+  "github_checks": {
+   "cmd": "MANUAL",
+   "what": "Screenshot: the same rule page, the required status checks search box with rules, android-smoke and ios-smoke added. Saved as public/28-04/github-required-checks.png."
+  },
+  "github_blocked": {
+   "cmd": "MANUAL",
+   "what": "Screenshot: a pull request whose rules check failed: the merge box says required checks have not passed and the merge button is disabled. Saved as public/28-04/github-merge-blocked.png."
+  }
+ }
+}

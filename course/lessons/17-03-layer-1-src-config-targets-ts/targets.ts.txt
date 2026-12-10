@@ -1,0 +1,100 @@
+/**
+ * LAYER 1: CONFIG. Turns "where are the phones?" (env.target) into
+ * a driver and a list of projects. Tests never know which one is in
+ * use. Changing the target is like changing the SIM card: same
+ * phone, same tests, different network.
+ *
+ *   MW_TARGET=local        simulators and emulators on this machine
+ *                          (default)
+ *   MW_TARGET=testingbot   TestingBot: emulators, simulators and
+ *                          real devices
+ *   MW_TARGET=saucelabs    Sauce Labs real devices
+ *                          (Enterprise plan)
+ *   MW_TARGET=mobilenext   Mobile Next Cloud real devices
+ *   MW_TARGET=browserstack BrowserStack App Automate real devices
+ *   MW_TARGET=testmu       TestMu AI real devices
+ */
+import { env } from './env';
+
+// (excerpt: the Use and Project types are left out here)
+
+export type ResolvedTarget = {
+  /** Undefined means Mobilewright's default local driver. */
+  driver?: unknown;
+  projects: Project[];
+  /** Cloud devices are slower to answer than a local simulator. */
+  actionTimeout: number;
+  expectTimeout: number;
+  workers: number;
+};
+
+// (excerpt: load(pkg) and realDeviceProjects() are left out here)
+
+function need(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`MW_TARGET=${env.target} needs the ${
+    name} environment variable. See .env.example.`);
+  return value;
+}
+
+export function resolveTarget(): ResolvedTarget {
+  const cloud = {
+    actionTimeout: 30_000,
+    expectTimeout: 30_000,
+    workers: Number(process.env.MW_WORKERS ?? 2),
+  };
+
+  switch (env.target) {
+    case 'local':
+      return {
+        projects: [
+          { name: 'ios', use: {
+            platform: 'ios', deviceType: 'simulator',
+            deviceName: /iPhone/,
+            installApps: env.apps.iosSimulator,
+          } },
+          { name: 'android', use: {
+            platform: 'android', deviceType: 'emulator',
+            installApps: env.apps.android,
+          } },
+        ],
+        actionTimeout: 5_000,
+        expectTimeout: 5_000,
+        // One worker per phone: with one worker the second platform
+        // never gets a device (docs/VERIFIED.md, issue 10).
+        workers: Number(process.env.MW_WORKERS ?? 2),
+      };
+
+    case 'testingbot': {
+      need('TESTINGBOT_KEY');
+      need('TESTINGBOT_SECRET');
+      const { TestingBotDriver } = load<
+        typeof import('@testingbot/mobilewright-driver')
+      >('@testingbot/mobilewright-driver');
+      return {
+        ...cloud,
+        driver: new TestingBotDriver({
+          apps: {
+            android: env.apps.android,
+            'ios-simulator': env.apps.iosSimulator,
+            ...(env.apps.iosReal
+              ? { 'ios-real': env.apps.iosReal } : {}),
+          },
+          build: env.buildName,
+        }),
+        // TestingBot has simulators, so the iOS half needs no
+        // signed .ipa.
+        projects: [
+          { name: 'android',
+            use: { platform: 'android', deviceType: 'emulator' } },
+          { name: 'ios',
+            use: { platform: 'ios', deviceType: 'simulator' } },
+        ],
+      };
+    }
+
+    // (excerpt: 'saucelabs', 'mobilenext', 'browserstack' and
+    // 'testmu' follow the same shape: need() the keys, load() the
+    // driver, return the cloud timeouts and the projects.)
+  }
+}

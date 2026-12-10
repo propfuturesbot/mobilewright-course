@@ -1,0 +1,190 @@
+{
+ "lecture": "03-02",
+ "file": "setup.sh",
+ "code_from": "course/lessons/03-02-node-and-the-course-repo/setup.sh",
+ "language": "bash",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's the editor, with a small script file called setup dot S H. I've put every command from this lecture into it, so you can see them all in one place, and copy them from the course files later. There are no phones on screen this time. Today it's just us and the terminal, and we'll run the checks as we go."
+  },
+  {
+   "id": "node_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "Step one is Node. If you don't have Homebrew yet, the link in the comment installs it, and it's the easiest way to get developer tools onto a Mac. Then: brew install node at twenty-two."
+  },
+  {
+   "id": "node_link",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "node@22",
+     "note": "the version we chose"
+    },
+    {
+     "line": 3,
+     "text": "--force",
+     "note": "puts node on PATH"
+    }
+   ],
+   "say": "Here's the line people miss. Homebrew keeps versioned packages, like node at twenty-two, off to one side, so they don't clash with other versions. Brew link dash dash force puts it on your PATH. Skip it, and when you type node, the terminal says: command not found."
+  },
+  {
+   "id": "run_versions",
+   "kind": "run",
+   "showLines": 5,
+   "run": "versions",
+   "say": "Now the checks. Node dash V prints the version, and it has to be twenty-two point twelve or newer. Here it's twenty-two point twenty-three, so we're good. And npm dash V proves that npm came along with it."
+  },
+  {
+   "id": "repo_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 5,
+   "say": "Step two is the course project. Git clone makes your own copy of the repository. Then we step into its folder."
+  },
+  {
+   "id": "repo_ci",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "npm ci",
+     "note": "installs the lock file"
+    }
+   ],
+   "say": "And then: npm C-I. You might know npm install. Here's the difference. npm C-I installs exactly what the lock file says, nothing newer, and it starts from a clean folder every time. That's the recipe from a minute ago. Same versions, on every machine."
+  },
+  {
+   "id": "run_ci",
+   "kind": "run",
+   "showLines": 10,
+   "run": "ci",
+   "say": "It takes a minute or two the first time. When it's done, there's a node modules folder in the project, and Mobilewright is inside it."
+  },
+  {
+   "id": "mw_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "Step three. One last check: N P X mobilewright, dash dash version."
+  },
+  {
+   "id": "mw_npx",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "npx"
+    }
+   ],
+   "method": {
+    "signature": "npx <command>",
+    "text": "Runs the command from this project's node_modules, so you get the project's version."
+   },
+   "say": "N P X is the important part. It runs the copy of Mobilewright inside this project, not some copy you might have installed on your computer months ago. Remember that one: an old global copy is the first thing that goes wrong, especially on Windows."
+  },
+  {
+   "id": "run_mw",
+   "kind": "run",
+   "showLines": 13,
+   "run": "mw",
+   "say": "One point oh point one. That's the version this whole course was checked against, and now it's the one on your Mac."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Node and the course repo",
+   "points": [
+    "Node 22.12 or newer: check with node -v.",
+    "npm ci installs exactly what the lock file says.",
+    "npx runs the Mobilewright inside the project."
+   ],
+   "say": "So, three things to keep. Node twenty-two point twelve or newer, and node dash V tells you. npm C-I installs exactly what the lock file says. And N P X runs the Mobilewright that lives inside the project."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.3  Xcode and your first iPhone simulator",
+   "say": "With Node in place, it's time for the first phone. In the next lecture, we install Xcode and boot an iPhone simulator. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "versions": [
+   {
+    "text": "$ node -v",
+    "tone": "plain"
+   },
+   {
+    "text": "v22.23.5",
+    "tone": "ok"
+   },
+   {
+    "text": "$ npm -v",
+    "tone": "plain"
+   },
+   {
+    "text": "10.9.9",
+    "tone": "ok"
+   }
+  ],
+  "ci": [
+   {
+    "text": "$ npm ci",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify): real npm ci output from a fresh clone"
+   }
+  ],
+  "mw": [
+   {
+    "text": "$ npx mobilewright --version",
+    "tone": "plain"
+   },
+   {
+    "text": "1.0.1",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "versions": {
+   "cmd": "node -v; npm -v",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "ci": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "In a fresh clone of the repo in a temporary folder (not this working tree), run `npm ci` and capture the last lines of its terminal output (the added/audited package summary) for terminal.ci, at most 8 lines. No phones. Delete the temporary clone afterwards."
+  },
+  "mw": {
+   "cmd": "npx mobilewright --version",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "lecture": "30-04",
+ "file": "targets.ts",
+ "code_from": "course/lessons/30-04-testingbot/testingbot.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the plan for this one. First we read the TestingBot case in targets dot T S, so you know exactly what happens when you choose it. Then we put our keys in dot env, and run the smoke tests on TestingBot's phones. No phones on the right this time, because the phones are in TestingBot's data centre."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "First, what goes in dot env. Three lines: M W underscore target equals testing bot, and the key and the secret from your TestingBot account page."
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    1,
+    4
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": ".env (git-ignored)",
+     "note": "never committed"
+    },
+    {
+     "line": 3,
+     "text": "TESTINGBOT_KEY",
+     "note": "from your account page"
+    }
+   ],
+   "say": "And the reason this is a comment, and not real values in a file you can see: dot env is git-ignored. Your key is a password for a paid account. It must never land in a commit, and with this setup it can't."
+  },
+  {
+   "id": "t_case",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 5,
+   "say": "Now the case itself. It asks for both keys with need, like we saw last time. Then it loads TestingBot's driver package."
+  },
+  {
+   "id": "m_load",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "load<"
+    }
+   ],
+   "method": {
+    "signature": "load<T>(pkg: string): T",
+    "text": "Requires the provider's package only when that target is chosen. If it's missing, the error says how to install it."
+   },
+   "say": "Why load, and not a normal import at the top of the file? Because then every run would need every provider's package, even a local one. Load only requires the package when you actually pick that provider. And if it isn't installed, you get a message that tells you the npm command to fix it."
+  },
+  {
+   "id": "t_driver",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 12,
+   "say": "Then we create the driver. Its apps option tells TestingBot which app to install: the Android A P K, the iPhone simulator build, and a signed iPhone app only if you've given us one."
+  },
+  {
+   "id": "why_apps",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    16,
+    23
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "android: env.apps.android",
+     "note": "apps/BrewStop.apk"
+    },
+    {
+     "line": 18,
+     "text": "'ios-simulator': env.apps.iosSimulator",
+     "note": "apps/BrewStop-sim.zip"
+    },
+    {
+     "line": 23,
+     "text": "build: env.buildName",
+     "note": "groups the dashboard"
+    }
+   ],
+   "say": "This is the important part. TestingBot sessions start with the app already installed, so the driver uploads these files from our apps folder when the run starts. And the line that makes this whole lecture possible is I O S dash simulator: the simulator build that's already in the repo. And build names the run, so all its sessions are grouped together on the dashboard."
+  },
+  {
+   "id": "t_projects",
+   "kind": "type",
+   "showLines": 38,
+   "typeFrom": 24,
+   "say": "And last, the projects. Android on an emulator, and iOS on a simulator."
+  },
+  {
+   "id": "why_projects",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    27,
+    36
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "deviceType: 'emulator'",
+     "note": "a cloud emulator"
+    },
+    {
+     "line": 34,
+     "text": "deviceType: 'simulator'",
+     "note": "no signed app needed"
+    }
+   ],
+   "say": "Notice there's no device name and no OS version here. TestingBot picks a matching emulator and simulator for us, the newest by default. And because the iPhone is a simulator, there's no signed app needed. Every TestingBot setting not written here, like videos, is the driver's default."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 38,
+   "say": "That's the code. Now the fun part. I've put my keys in dot env, so let's run the smoke tests, exactly the same command as on my laptop, with one setting in front of it."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "run": "smoke",
+   "showLines": 38,
+   "say": "M W underscore target equals testing bot, npm run test colon smoke. It takes longer to start than locally, because TestingBot has to upload the two apps and start two phones for us. Then the same smoke tests run, on a cloud Android emulator and a cloud iPhone simulator, and the result comes back here, in our own terminal, just like on the desk."
+  },
+  {
+   "id": "dashboard",
+   "kind": "explain",
+   "showLines": 38,
+   "phones": [
+    {
+     "label": "TESTINGBOT",
+     "src": "30-04/testingbot-dashboard.png"
+    }
+   ],
+   "say": "And here's TestingBot's dashboard. Our run is grouped under its build name, and each session has the device it ran on, whether it passed, and a video of the whole thing. So when a cloud test fails, this is where you go to watch what the phone actually did."
+  },
+  {
+   "id": "report_link",
+   "kind": "explain",
+   "showLines": 38,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "30-04/report-testingbot-link.png"
+    }
+   ],
+   "say": "And you don't even have to go looking. In our own H T M L report, each test gets a TestingBot link that opens the session it ran on, video and all."
+  },
+  {
+   "id": "caution",
+   "kind": "explain",
+   "showLines": 38,
+   "say": "Now, one honest warning from TestingBot's own docs. When one run asks for both an Android and an iPhone, and there are no more workers than projects, the iPhone tests can end up waiting for a phone that never comes. We have two projects and two workers, which is right on that line. So if your iOS half sits waiting, set M W underscore workers to three, or run dash dash project equals android, and then dash dash project equals ios, as two separate runs."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "TestingBot",
+   "points": [
+    "Put TESTINGBOT_KEY and TESTINGBOT_SECRET in .env.",
+    "MW_TARGET=testingbot: same tests, cloud phones.",
+    "Simulators mean the iOS half needs no signed app.",
+    "Watch failures in the dashboard video."
+   ],
+   "say": "So, TestingBot. The key and secret go in dot env, never in the code. M W underscore target equals testing bot runs the same tests on cloud phones. Because it has simulators, the iOS half runs with the build that's already in the repo. And when something fails, the dashboard video shows you what the phone did."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.5  Mobile Next Cloud",
+   "say": "Next, the cloud made by the people who make Mobilewright, and the driver that's already in the box. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "smoke": [
+   {
+    "text": "$ MW_TARGET=testingbot npm run test:smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "> mobilewright test tests --grep @smoke"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 12 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees …",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 skipped",
+    "tone": "plain"
+   },
+   {
+    "text": "  11 passed (3.4m)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "smoke": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs a TestingBot account (trial is fine). Put MW_TARGET=testingbot, TESTINGBOT_KEY and TESTINGBOT_SECRET in .env (do not show the file). Run `MW_TARGET=testingbot npm run test:smoke` from the repo root and capture the full terminal output for terminal.smoke (replace the placeholder). If the iOS tests wait for a device, re-run with MW_WORKERS=3 and tell the writer (narration step `caution` covers it). Then capture: public/30-04/testingbot-dashboard.png = TestingBot dashboard, the build named after this run, sessions listed with device, pass/fail and a video thumbnail; public/30-04/report-testingbot-link.png = `npm run report`, one test open, showing its TestingBot annotation link. Blur account name and email."
+  },
+  "stills": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Covered by `smoke`: testingbot-dashboard.png and report-testingbot-link.png."
+  }
+ }
+}

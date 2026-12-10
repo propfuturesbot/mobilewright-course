@@ -1,0 +1,35 @@
+// .env: MW_TARGET=mobilenext and MOBILENEXT_API_KEY=...
+
+// src/config/targets.ts
+/** Real iPhones need a signed .ipa.
+ *  Without one, real-device clouds run Android only. */
+function realDeviceProjects(android: Use, ios: Use): Project[] {
+  const projects: Project[] = [
+    {
+      name: 'android',
+      use: { ...android, installApps: env.apps.android },
+    },
+  ];
+  if (env.apps.iosReal) {
+    projects.push({
+      name: 'ios',
+      use: { ...ios, installApps: env.apps.iosReal },
+    });
+  }
+  return projects;
+}
+
+case 'mobilenext': {
+  need('MOBILENEXT_API_KEY');
+  const { MobileNextDriver } = load<
+    typeof import('@mobilewright/driver-mobilenext')
+  >('@mobilewright/driver-mobilenext');
+  return {
+    ...cloud,
+    driver: new MobileNextDriver(),
+    projects: realDeviceProjects(
+      { platform: 'android', deviceType: 'real' },
+      { platform: 'ios', deviceType: 'real', osVersion: '>=17' },
+    ),
+  };
+}

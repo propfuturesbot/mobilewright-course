@@ -1,0 +1,165 @@
+{
+ "lecture": "28-03",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/28-03-the-smoke-jobs-as-a-gate/config-ci.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "It starts in env dot T S. C I is true whenever the C I environment variable is set. GitHub Actions sets it on every run, so in CI this is always true, and on your laptop it's normally false."
+  },
+  {
+   "id": "t_retries",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 5,
+   "say": "Then the config. Retries: one in CI, zero locally. The comment says why."
+  },
+  {
+   "id": "why_retries",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "env.ci ? 1 : 0",
+     "note": "1 retry in CI only"
+    }
+   ],
+   "say": "A test that fails, and then passes on the retry, is reported as flaky, not as failed. Broken and flaky look different in the report, and that's useful. But here's the honest part from lecture 28.1: a flaky test doesn't turn the job red. The run passes. So the retry shows you flakiness, it doesn't stop it. Locally there's no retry at all, because on your own machine you want to see the very first failure."
+  },
+  {
+   "id": "t_forbid",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 11,
+   "say": "And forbid only, also on in CI. A stray test dot only must never reach the main branch."
+  },
+  {
+   "id": "why_forbid",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "forbidOnly",
+     "note": "fails the run on .only"
+    }
+   ],
+   "method": {
+    "signature": "forbidOnly: boolean",
+    "text": "When true, any test.only or describe.only makes the whole run fail before a single test starts."
+   },
+   "say": "This is the second guard against test dot only. The first is rule T5, in the checker. So why have two? Because the checker reads text, a line at a time. And text can be written in ways a pattern doesn't expect."
+  },
+  {
+   "id": "t_close",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 13,
+   "say": "And then the config closes. Those two lines are all the CI-only behaviour there is."
+  },
+  {
+   "id": "sneaky_setup",
+   "kind": "explain",
+   "showLines": 15,
+   "say": "Let me prove it. Here's a test with test on one line, and dot only on the next. Odd, but perfectly valid TypeScript. I'll put it in tests slash cart, in a throwaway copy of the repo, and run the framework rules on it."
+  },
+  {
+   "id": "run_sneaky_rules",
+   "kind": "run",
+   "run": "sneaky_rules",
+   "showLines": 15,
+   "say": "Green. Thirty files follow the framework rules. The checker looked for test dot only on one line, and it wasn't there. So the rules job would let this through."
+  },
+  {
+   "id": "run_sneaky_ci",
+   "kind": "run",
+   "run": "sneaky_ci",
+   "showLines": 15,
+   "say": "Now the same copy, with C I set to one. And I only ask for the list of tests, so no phone is needed. Red, straight away: a focused test isn't allowed, because of forbid only. It names the file and the test. The runner doesn't read text. It knows which tests are focused, however they were written."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The smoke jobs as a gate",
+   "points": [
+    "android-smoke and ios-smoke need rules, then run in parallel.",
+    "They run --grep @smoke: six tests per phone.",
+    "In CI, one retry labels flaky tests, but does not block them.",
+    "forbidOnly catches a test.only the checker misses."
+   ],
+   "say": "So, the smoke jobs. They need the rules job, and then run side by side, one per phone. Each runs grep at smoke: six tests, five on Android today. In CI, one retry labels a flaky test as flaky, but doesn't block it. And forbid only catches a test dot only, even one the checker misses."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "28.4  Required checks and branch protection",
+   "say": "We've got three jobs that can go red. But right now, nothing stops someone merging anyway. In the next lecture, we make the checks compulsory, in GitHub's settings. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "sneaky_rules": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 30 files follow the framework rules",
+    "tone": "ok"
+   }
+  ],
+  "sneaky_ci": [
+   {
+    "text": "$ CI=1 npx mobilewright test tests --list",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Error: item focused with '.only' is not allowed due to",
+    "tone": "bad"
+   },
+   {
+    "text": "the '--forbid-only' CLI flag: \"tests/cart/sneaky.spec.ts:4:3",
+    "tone": "bad"
+   },
+   {
+    "text": "› Ordering › clearing the cart empties it after confirmation\"",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "sneaky_rules": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh course/lessons/28-03-the-smoke-jobs-as-a-gate/sneaky.spec.ts.txt tests/cart/sneaky.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "sneaky_ci": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh course/lessons/28-03-the-smoke-jobs-as-a-gate/sneaky.spec.ts.txt tests/cart/sneaky.spec.ts env CI=1 npx mobilewright test tests --list",
+   "show": "CI=1 npx mobilewright test tests --list",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

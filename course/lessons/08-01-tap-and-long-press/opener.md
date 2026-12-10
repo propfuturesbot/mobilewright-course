@@ -1,0 +1,12 @@
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, diagram_moves]
+
+1 (title-style whiteboard: a steering wheel, two pedals and a motorway sign sketched in a row, labelled "tap", "type", "swipe", with a big "Section 8" above them): "Welcome to section 8. In the last section we learned how to find things on the screen. Now we learn what to do with them: tap, type, swipe, scroll, and the rest. Think of it like driving lessons. Pedals and the wheel first, then parking, then the motorway. And we start with the pedals: the different ways to press."
+
+2 (whiteboard story: two phones side by side, the same coffee list on each; on the left phone a star appears on Espresso and a green tick; on the right phone the Espresso page opens instead and a red cross appears): "Here's a bug I've seen on real teams. Someone writes a test for favourites. You hold your finger on a drink, and a star appears. The test passes on the iPhone. On Android it opens the drink instead. Every single time. Nobody changed the app. The test did hold the button. It just didn't hold it long enough."
+
+3 (board metaphor: a front door with a doorbell; a quick press makes one small 'ding', a long press makes a big speech bubble 'it's me, open up'; a third tiny press shows a stopwatch reading 0.2 s and only a small 'ding'): "So think of a doorbell. A quick press rings it. Holding it down means something else, like, it's me, open up. But if you only hold it for a split second, the person inside just hears a normal ring. A phone works exactly the same way."
+
+4 (diagram that builds: a timeline from 0 to 1000 ms; a short bar labelled 'tap', a pair of short bars labelled 'doubleTap', a long bar labelled 'longPress'; a vertical dashed line at 500 ms labelled 'React Native: long starts here'; the long bar ends at 1000 ms with a tick): "There are three kinds of press. A tap is short. A double tap is two quick taps. And a long press is a hold. Here's the thing, though: the app decides where a tap ends and a long press begins. Brew Stop is built with React Native, and React Native only counts a press as long after half a second. So we'll hold for a full second, and that works on both phones."
+
+5 (spotlight on a single line of code on a card: longPress({ duration: 1000 }), with the number circled): "And that's the one number that fixes the bug from the start. Let me show you this in code."

@@ -1,0 +1,140 @@
+{
+ "lecture": "22-04",
+ "file": "check.sh",
+ "language": "bash",
+ "code_from": "course/lessons/22-04-assertions-from-the-command-line/check.sh",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "22-04/android-menu.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the Android emulator, already signed in and on the menu. I used a deep link to get here, so we don't sign in by hand yet again. And on the left, a small shell file with two questions for the phone."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "Question one. mobilewright dash CLI, expect visible, dash dash text, and the greeting we expect: Hi Demo, what would you like? Then a line that prints the exit code of that command. In a shell, dollar sign question mark is the exit code of whatever ran last."
+  },
+  {
+   "id": "l6_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    4,
+    6
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "expect visible",
+     "note": "a yes or no question"
+    },
+    {
+     "line": 6,
+     "text": "$?",
+     "note": "0 means yes"
+    }
+   ],
+   "say": "Here's the thing to notice. This reads almost exactly like the assertions in our tests. In a test we'd write expect, get by text, to be visible. On the command line, it's expect visible, dash dash text. Same idea, and the answer comes back as a number an agent can't misread."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 6,
+   "say": "Question two, the same shape, but a greeting that isn't on the screen: Hi Tejasvi. Because just like with tests, a check you've never seen fail isn't worth much."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "run": "check",
+   "showLines": 11,
+   "say": "Let's run the file. The first check: the greeting is there, and the exit code is zero. The second: it looks for Hi Tejasvi, doesn't find it, says so, and the exit code is not zero. That's all an agent needs. It doesn't have to re-read the whole screen and reason about it. It asks one question and gets one number."
+  },
+  {
+   "id": "agent_use",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "Hi Tejasvi",
+     "note": "fails on purpose"
+    }
+   ],
+   "say": "So where does this fit? While an agent explores with the CLI, it uses expect to prove each step really happened, instead of telling you it thinks it worked. That's the 'show me, don't tell me' habit from lecture 21.8, built into the tool. What it doesn't replace is the test. The test runs on both phones, in CI, with no agent at all. These checks are for the exploring."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Assertions from the command line",
+   "points": [
+    "expect visible --text asks one yes or no question.",
+    "Exit code 0 means yes. Anything else means no.",
+    "Agents use it to prove a step happened.",
+    "Watch it fail once, like any check."
+   ],
+   "say": "So, to remember. Expect visible, dash dash text, asks the phone one yes or no question. Exit code zero means yes, and anything else means no. Agents use it to prove a step really happened. And like any check, watch it fail once."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.5  CLI or MCP: which and when",
+   "say": "We now have two ways for an agent to drive a phone: Mobile MCP and the Agent CLI. In the next lecture, we put them side by side, and decide which one to use for which job. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "check": [
+   {
+    "text": "$ bash check.sh",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ visible: text \"Hi Demo, what would you like?\"",
+    "tone": "ok"
+   },
+   {
+    "text": "exit code: 0",
+    "tone": "ok"
+   },
+   {
+    "text": "✘ not visible: text \"Hi Tejasvi, what would you like?\"",
+    "tone": "bad"
+   },
+   {
+    "text": "exit code: 1",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "check": {
+   "cmd": "adb shell am start -W -a android.intent.action.VIEW -d 'brewstop://login?as=demo' com.mwcourse.brewstop > /dev/null && sleep 3 && bash {spec}",
+   "show": "bash check.sh",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  }
+ },
+ "videos": {
+  "check": [
+   {
+    "label": "ANDROID",
+    "video": "22-04/check-android-t.mp4"
+   }
+  ]
+ }
+}

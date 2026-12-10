@@ -1,0 +1,91 @@
+{
+ "title": "05-06",
+ "file": "menu.ts",
+ "code": "// menu.ts: the drinks, written down in one place\nexport const latte = { id: 5, name: 'Latte', price: 4 };\nexport const espresso = { id: 1, name: 'Espresso', price: 3 };\n\nexport const money = (amount: number) => `$${amount.toFixed(2)}`;\n\n// No export: only this file can use it\nconst recipe = 'two shots and steamed milk';\nconsole.log(`menu.ts loaded (${recipe})`);",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "05-06-code/audio/open-d4f920b2f621.wav",
+   "duration": 7.616
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "05-06-code/audio/l3_type-e1216365314c.wav",
+   "duration": 10.124
+  },
+  {
+   "id": "l3_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "export",
+     "note": "other files may use it"
+    }
+   ],
+   "audio": "05-06-code/audio/l3_why-c6c9079ff9d5.wav",
+   "duration": 11.471
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 3,
+   "audio": "05-06-code/audio/l5_type-f7e6626d62e7.wav",
+   "duration": 9.009
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 5,
+   "audio": "05-06-code/audio/l9_type-7907eabd8844.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "l9_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "const recipe",
+     "note": "no export: private"
+    },
+    {
+     "line": 9,
+     "text": "console.log",
+     "note": "runs when loaded"
+    }
+   ],
+   "audio": "05-06-code/audio/l9_why-45636f848825.wav",
+   "duration": 21.362
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-06-imports-exports-files",
+  "        menu.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

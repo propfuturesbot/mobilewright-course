@@ -1,0 +1,230 @@
+{
+ "lecture": "25-04",
+ "file": "order.spec.ts",
+ "code_from": "course/lessons/25-04-three-green-runs-on-both-phones/order.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 47,
+   "say": "Here's the prompt. Finish write test for the two tests that git diff shows in the ordering spec: O R D zero zero seven and zero fourteen. Run each one three times in a row on each phone. Fix the cause of anything that fails. Run npm run check, update both scenarios in the catalog, and report how many runs passed on each phone."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 47,
+   "say": "This one takes a while, so I've sped it up. It runs the clear-cart test with repeat each three on Android, and you can watch the cart fill and empty, three times over. Then the same on the iPhone. Then the order test, the same way. [TODO(verify): if a run failed, say which test, on which phone, why, and what it changed. If nothing failed, say so plainly.]"
+  },
+  {
+   "id": "after",
+   "kind": "explain",
+   "showLines": 47,
+   "focus": [
+    12,
+    46
+   ],
+   "say": "Here are the two tests as they stand after the runs. [TODO(verify): what changed, if anything.] And notice what a fix is allowed to look like. A wrong test ID gets corrected. A missing wait for a screen becomes an expect loaded, or an assertion that waits. What never appears is a sleep, or a timeout raised until the red goes away."
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 47,
+   "say": "And its report, in numbers. Three runs of each test on each phone: twelve runs, twelve passed. npm run check: green. And both scenarios now say automated, in all three places in the catalog, because we told it so. [TODO(verify): the real numbers from the session.]"
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 47,
+   "say": "But I don't take a report's word for it. My own check, outside the agent's session: npx mobilewright test, just those two tests, on both phones at once. The cart clears, the order goes through. Four passed."
+  },
+  {
+   "id": "why3",
+   "kind": "explain",
+   "showLines": 47,
+   "say": "So why three, and not one? Because one green run might be luck. A test that depends on timing can pass most of the time and still fail in CI on a busy Tuesday. Three in a row on each phone isn't proof, but it catches most of those before they ever reach a pull request."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Three green runs on both phones",
+   "points": [
+    "A test isn't done until it has run on a phone.",
+    "Three green runs in a row, on each phone.",
+    "A failure means: find the cause. Never a sleep.",
+    "Check the report's numbers yourself."
+   ],
+   "say": "So, four things to remember. A test isn't done until it has run on a real phone. The bar is three green runs in a row, on each phone. A failure means find the cause, and never a sleep. And check the report's numbers yourself."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.5  Reviewing agent-written tests",
+   "say": "Twelve green runs tell us the tests pass. They don't tell us the tests are any good. In the next lecture, we review them properly. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Finish /write-test for the two tests that git diff shows"
+   },
+   {
+    "text": "  in tests/cart/order.spec.ts (ORD-007 and ORD-014): run"
+   },
+   {
+    "text": "  each one three times in a row on each phone, fix the"
+   },
+   {
+    "text": "  cause of anything that fails, run npm run check, and"
+   },
+   {
+    "text": "  update both scenarios in docs/scenarios/ordering.md."
+   },
+   {
+    "text": "  Report how many runs passed on each phone."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Skill write-test"
+   },
+   {
+    "text": "● Bash git diff tests/cart/order.spec.ts"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... -g \"empties it\" --repeat-each=3 --project=android"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... -g \"empties it\" --repeat-each=3 --project=ios"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... -g \"confirmation screen\" --repeat-each=3 ..."
+   },
+   {
+    "text": "● Bash npm run check"
+   },
+   {
+    "text": "● Edit ordering.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ],
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"empties it after confirmation|shows the confirmation screen\"",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › clearing the cart empties it after confirmation",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › clearing the cart empties it after confirmation",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › placing an order shows the confirmation screen",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › placing an order shows the confirmation screen",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "25-04/agent-android-t.mp4"
+   }
+  ],
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "25-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "25-04/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Finish /write-test for the two tests that git diff shows in tests/cart/order.spec.ts (ORD-007 and ORD-014): run each one three times in a row on each phone, fix the cause of anything that fails, run npm run check, and update both scenarios in docs/scenarios/ordering.md. Report how many runs passed on each phone.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(npx mobilewright *)",
+    "Bash(git diff *)"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/25"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test tests/cart/order.spec.ts -g \"empties it after confirmation|shows the confirmation screen\"",
+   "cwd": "../mw-scratch/25",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

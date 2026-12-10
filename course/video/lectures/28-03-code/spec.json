@@ -1,0 +1,214 @@
+{
+ "lecture": "28-03",
+ "file": "pr.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/28-03-the-smoke-jobs-as-a-gate/pr-smoke.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▾ workflows",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "28-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Same file, pr dot yml, a bit further down: the two smoke jobs. I've left out two setup steps that we'll walk through in section 29, and marked where they go."
+  },
+  {
+   "id": "t_android",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "Android smoke. The first thing under its name: needs rules. Then Ubuntu, a thirty-minute limit, check out, and the same setup action as before."
+  },
+  {
+   "id": "why_needs",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "needs: rules",
+     "note": "waits for the rules job"
+    }
+   ],
+   "say": "Needs rules is the whole gate in two words. This job won't even start until the rules job is green. So if your test has no tag, no emulator boots at all."
+  },
+  {
+   "id": "t_emu",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 9,
+   "say": "Then the step that does the work. The Android emulator runner action starts an emulator: API level thirty-five, a Pixel eight, animations off. And when it's up, it runs the script."
+  },
+  {
+   "id": "why_script",
+   "kind": "method",
+   "showLines": 20,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "--grep @smoke",
+     "note": "smoke tests only"
+    },
+    {
+     "line": 19,
+     "text": "--project=android",
+     "note": "one phone per job"
+    }
+   ],
+   "method": {
+    "signature": "npx mobilewright test tests --project=android --grep @smoke",
+    "text": "Runs every test whose name or tags match @smoke, on the android project only."
+   },
+   "say": "And the script is the line that matters: npx mobilewright test, the tests folder, the Android project, grep at smoke. Only the smoke tests. I've wrapped it onto two lines so it fits; the greater-than dash at the end of script joins them back into one command."
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 20,
+   "say": "Then upload the report and the test results, and keep them for fourteen days."
+  },
+  {
+   "id": "why_upload",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    22,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "!cancelled()",
+     "note": "even when tests fail"
+    }
+   ],
+   "say": "Look at the if: not cancelled. Uploads normally stop when an earlier step fails. But a failed run is exactly when you want the report. So this step runs whether the tests passed or failed, unless someone cancelled the whole run."
+  },
+  {
+   "id": "t_ios",
+   "kind": "type",
+   "showLines": 41,
+   "typeFrom": 28,
+   "say": "And iOS smoke. Also needs rules, but it runs on macOS, because iPhone simulators only exist on Macs. Same command, with the iOS project."
+  },
+  {
+   "id": "why_parallel",
+   "kind": "explain",
+   "showLines": 41,
+   "focus": [
+    31,
+    41
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "runs-on: macos-latest",
+     "note": "simulators need macOS"
+    }
+   ],
+   "say": "Both jobs need rules, and nothing else. So the moment rules is green, they start side by side, on two different machines. You wait for the slower phone, not for both added together."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "run": "smoke_android",
+   "showLines": 41,
+   "say": "Here's that same command on my Android emulator, with C I set to one, the way GitHub sets it. Sign in, the menu, ordering, the deep link, settings. Five passed, one skipped."
+  },
+  {
+   "id": "skipped",
+   "kind": "explain",
+   "showLines": 41,
+   "say": "And that skipped one deserves a moment. It's the store finder, marked fix me on Android, because of the emulator's location problem. So on every pull request, the Android smoke job never checks the store finder at all. The gate is real, but it has a hole, and it's written down. That's far better than a hole nobody knows about."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 41,
+   "say": "Now, I set C I to one. Why? Because two settings in our config only switch on in CI. Let's look at them."
+  }
+ ],
+ "terminal": {
+  "smoke_android": [
+   {
+    "text": "$ CI=1 npx mobilewright test tests --project=android \\",
+    "tone": "plain"
+   },
+   {
+    "text": "    --grep @smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo …",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 skipped",
+    "tone": "plain"
+   },
+   {
+    "text": "  5 passed (52.0s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "smoke_android": [
+   {
+    "label": "ANDROID",
+    "video": "28-03/smoke-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "smoke_android": {
+   "cmd": "CI=1 npx mobilewright test tests --project=android --grep @smoke",
+   "show": "CI=1 npx mobilewright test tests --project=android --grep @smoke",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

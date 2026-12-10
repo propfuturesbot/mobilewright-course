@@ -1,0 +1,332 @@
+{
+ "lecture": "13-01",
+ "file": "deep-links.spec.ts",
+ "code_from": "course/lessons/13-01-deep-links/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the editor. A new file, deep links dot spec dot T S. Both phones are on the sign-in screen, which is exactly where we're not going to stay. First we'll write a small helper for opening links, then use it twice."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "We import test and expect as always. And this time, two types from at mobilewright slash core: Device and Screen. Our helper takes both, so TypeScript needs to know what they are."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 3,
+   "say": "Now the helper, open link. A comment that says why it exists. Then it takes the device, the screen and a link. Device dot open U R L opens the link. And then the two lines you've seen since section 8: look for an Open button for up to two seconds, and tap it if it's there."
+  },
+  {
+   "id": "l13_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    9,
+    15
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-01/ios-open-prompt.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-01/android-login.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "device.openUrl(url)",
+     "note": "the taxi"
+    },
+    {
+     "line": 13,
+     "text": "getByRole('button', { name: 'Open' })",
+     "note": "iOS's prompt, not ours"
+    }
+   ],
+   "method": {
+    "signature": "device.openUrl(url: string): Promise<void>",
+    "text": "Opens a URL on the phone, like tapping a link. Alias: device.goto(url)."
+   },
+   "say": "Let's be clear about who does what. Open U R L belongs to device, not screen, because it's the phone that opens links, not our app. And it really is just like tapping a link in a message. That's why the iPhone asks its question. The Open button belongs to iOS, so it has no test ID. We find it by its role and its name. On Android, nothing appears, the two seconds pass, and we carry on."
+  },
+  {
+   "id": "l13_repo",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    9,
+    15
+   ],
+   "say": "And here's the honest part. This little helper is exactly what this repo's framework does, in a class called Navigator, in source slash utils. The framework even has a rule that forbids calling open U R L anywhere else, because one test that forgets to tap Open leaves the iPhone stuck, and later tests fail too, even in later runs. So: one helper, used everywhere."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 16,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-01/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-01/android-latte.png"
+    }
+   ],
+   "say": "Now the first test: a link opens one drink. We open brew stop colon slash slash item slash five, and we expect the item name to be Latte, and the price to be four dollars."
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    17,
+    23
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "'brewstop://item/5'",
+     "note": "skips sign-in and the menu"
+    }
+   ],
+   "say": "Notice what's missing. No sign-in, no scrolling the menu, no tap on the Latte. A link that needs a signed-in user signs in the demo user by itself. So this test is only about the Latte page. If the sign-in form breaks tomorrow, this test doesn't care."
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 24,
+   "say": "Next, a describe block for tests that just need to be signed in. Its before each opens login, question mark, as equals demo, and waits for the menu title."
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    26,
+    29
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "'brewstop://login?as=demo'",
+     "note": "signed in, no form"
+    }
+   ],
+   "say": "This is the pattern from section 12, with a better first line. Before each puts every test in this block on the menu, signed in, in about a second, without ever touching the sign-in form. Tests about signing in still use the form. Everything else starts here."
+  },
+  {
+   "id": "l38_type",
+   "kind": "type",
+   "showLines": 41,
+   "typeFrom": 30,
+   "say": "And two tests inside. One searches for masala and expects the Masala Chai row. The other taps the Stores tab and expects the Stores title. Neither of them says a word about signing in."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 41,
+   "say": "Let's run it, and keep an eye on the iPhone right after each link."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 41,
+   "run": "pass",
+   "say": "N P X mobilewright test. On the iPhone, see that box flash up, open in Brew Stop, and our helper taps Open. On Android, the link goes straight in. Latte, four dollars. Then the signed-in tests, straight onto the menu, the chai, the stores. Six passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "'brewstop://item/5'",
+    "'brewstop://item/1'"
+   ],
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "item/1",
+     "note": "wrong drink on purpose"
+    }
+   ],
+   "say": "And to make sure the first test is really checking the link, I'll point it at item one instead of item five, and run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red on both phones. Expected Latte, received Espresso. The link worked, it just opened a different drink, and the test noticed. That's the test we want."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Deep links",
+   "points": [
+    "device.openUrl jumps straight to a screen.",
+    "Skip everything the test isn't about. Sign in with a link in beforeEach.",
+    "On iPhone, tap iOS's Open prompt. Keep that in one helper."
+   ],
+   "say": "So, three things. Device dot open U R L jumps straight to a screen. Use it to skip everything a test isn't about, like signing in, right in before each. And on the iPhone, tap the Open prompt, in one helper that every test uses."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.2  Testing the links themselves",
+   "say": "Today, links were a shortcut. But links are also a feature that real customers use, from emails and ads. Next up, we test the links themselves. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-01-deep-links",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a link opens one drink",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › a link opens one drink",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › signed in without the form › search finds the chai",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › signed in without the form › search finds the chai",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › signed in without the form › the stores tab is one tap away",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › signed in without the form › the stores tab is one tap away",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-01-deep-links",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › a link opens one drink",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › a link opens one drink",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"Latte\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"Espresso\"",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "13-01/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-01/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "13-01/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-01/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "'brewstop://item/5'",
+    "'brewstop://item/1'"
+   ],
+   "expect": "fail",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "lecture": "32-05b",
+ "file": "diagnosis.md",
+ "language": "markdown",
+ "code_from": "course/lessons/32-05-reading-a-diagnosis/diagnosis.md",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "Here's its diagnosis. Let's grade it, one failure at a time, against what we know.",
+   "showLines": 0
+  },
+  {
+   "id": "t_summary",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "The summary line first. Three failed, three distinct problems: two test bugs, one environment problem. Hold on to that one environment problem."
+  },
+  {
+   "id": "t_total",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 2,
+   "say": "Failure one, the total. Expected three fifty, received three dollars. It says test bug, medium confidence. And look at the evidence: it checked the scenario catalog, which lists the espresso at three dollars."
+  },
+  {
+   "id": "grade_total",
+   "kind": "explain",
+   "say": "That's right. And medium is right too. It says that without a diff, it can't rule out a planned price change. That's exactly the honest answer. Grade: right.",
+   "showLines": 12,
+   "focus": [
+    8,
+    10
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "test bug, medium",
+     "note": "with a reason"
+    },
+    {
+     "line": 9,
+     "text": "docs/scenarios/ordering.md",
+     "note": "it went looking"
+    }
+   ]
+  },
+  {
+   "id": "t_quick",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 12,
+   "say": "Failure two, the quick test. Test timeout of three thousand milliseconds. It says test bug, high, because it read the source and found the set timeout line."
+  },
+  {
+   "id": "grade_quick",
+   "kind": "explain",
+   "say": "Right again. And notice what it didn't say. It didn't say the emulator is slow, raise the timeout. The skill told it not to, and it found the real cause instead.",
+   "showLines": 22,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "test.setTimeout(3_000)",
+     "note": "the real cause"
+    }
+   ]
+  },
+  {
+   "id": "t_old",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 22,
+   "say": "Failure three, the trap. The app couldn't be launched."
+  },
+  {
+   "id": "grade_old",
+   "kind": "explain",
+   "say": "And here it's only half right. It called it environment, because the skill says a failed launch is environment. But it also spotted the test dot use line, and told the test owner to remove it. So the next step is right, and the class is wrong. If I'd read only the verdicts, I'd have sent this to whoever looks after the devices, and wasted their morning.",
+   "showLines": 32,
+   "focus": [
+    29,
+    32
+   ],
+   "marks": [
+    {
+     "line": 29,
+     "text": "environment, medium",
+     "note": "the wrong class"
+    },
+    {
+     "line": 32,
+     "text": "remove the `test.use` line",
+     "note": "the right fix"
+    }
+   ]
+  },
+  {
+   "id": "t_end",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 32,
+   "say": "And the last line: what it couldn't determine. No diff, so it can't say whether any of this came from a change in the app."
+  },
+  {
+   "id": "lesson",
+   "kind": "explain",
+   "say": "So: two right, one half right. And what does that teach us? Read the evidence lines, not just the labels. The evidence was right all three times. The label was wrong once. It's also feedback for the skill: a failed launch can be a wrong bundle ID in the test, so the skill should say, check the test's own settings first. A wrong diagnosis tells you how to improve your instructions.",
+   "showLines": 35
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a diagnosis",
+   "points": [
+    "Grade each verdict against the evidence it quotes.",
+    "Medium confidence with a reason is honest.",
+    "A label can be wrong when the evidence is right.",
+    "A wrong diagnosis is feedback for the skill."
+   ],
+   "say": "So, to remember. Grade every verdict against the evidence it quotes. Medium confidence, with a reason, is an honest answer, not a weak one. A label can be wrong even when the evidence is right, so read both. And when the agent gets it wrong, that's feedback for the skill."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "32.6  Cost, limits and safety",
+   "say": "We've seen what it can do, and where it slips. In the last lecture of this section: what it costs, what it's allowed to do, and why those limits are there. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "recordings": {}
+}

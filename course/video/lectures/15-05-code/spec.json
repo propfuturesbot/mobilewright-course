@@ -1,0 +1,224 @@
+{
+ "lecture": "15-05",
+ "file": "flaky.sh",
+ "language": "bash",
+ "code_from": "course/lessons/15-05-finding-flaky-tests/flaky.sh",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "15-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "In this lesson's folder there's one test, and you know it well: the sign-in test from lecture 1.1. It passed on both phones back then. But for this recording, I've done something on the iPhone simulator: I've switched AutoFill Passwords back on. That's how it was when I first built this course. So let's find out whether this test can really be trusted. I'll keep the commands in a small file called flaky dot S H."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 3,
+     "text": "--repeat-each=20",
+     "note": "twenty runs per phone"
+    },
+    {
+     "line": 3,
+     "text": "--retries=0",
+     "note": "no second chances"
+    }
+   ],
+   "say": "The first command. N P X mobilewright test, on this lesson's folder, with two options. Repeat each equals twenty. And retries equals zero."
+  },
+  {
+   "id": "l3_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    2,
+    3
+   ],
+   "say": "Here's why both matter. Repeat each runs every test twenty times, on each phone. One green run proves very little. A test that fails one time in five will pass a single run eighty percent of the time. Twenty runs gives it nowhere to hide. And retries zero is just as important. With retries on, a failure gets a second go, and a lucky pass can cover it up. Right now, we want to see every failure."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 3,
+   "say": "This takes a few minutes, so I'll speed it up. Watch the iPhone."
+  },
+  {
+   "id": "run_repeat",
+   "kind": "run",
+   "showLines": 3,
+   "run": "repeat",
+   "say": "Sign in, menu. Sign in, menu. And there. On the iPhone, right after Sign in, a grey sheet slides up: Save Password? And that run goes red. The next one is fine. Then another sheet. Now let's read the result at the bottom. Android: twenty out of twenty. The iPhone: some passed, some failed. Same test, same code, same app. And the last time we ran it once, it was green."
+  },
+  {
+   "id": "run_repeat_why",
+   "kind": "explain",
+   "showLines": 3,
+   "say": "So, reading the result. If all forty pass, you can start to trust the test. If every run fails, it isn't flaky, it's just broken, and the last lecture covers that. But a mix, like we got on the iPhone, is the signature of a flaky test. And notice it's only on one phone. That's a big clue already: whatever it is, it's something about the iPhone."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "marks": [
+    {
+     "line": 7,
+     "text": "--retries=1",
+     "note": "like CI"
+    }
+   ],
+   "say": "Now the second command. Five runs each, but this time with one retry. That's how the course's CI is set up: one retry, so we can tell broken from flaky."
+  },
+  {
+   "id": "run_retry",
+   "kind": "run",
+   "showLines": 7,
+   "run": "retry",
+   "say": "And look at the summary now. Some runs that failed the first time passed on their retry. Playwright doesn't count those as passed. It puts them in their own line: flaky. That's the runner telling you, out loud, that this test can't make up its mind."
+  },
+  {
+   "id": "retry_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "say": "And here's the trap. In CI, a flaky test still lets the build go green. It's so tempting to shrug and move on. Don't. A test that passes on retry is not fixed. It's a test that will fail at the worst possible moment, and teach everyone to ignore red. That's why the framework only allows one retry, and only in CI, and why the docs say: fix it, don't raise the count."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Finding flaky tests",
+   "points": [
+    "--repeat-each=20 --retries=0 before you trust a new test.",
+    "All pass: trust it. All fail: broken. A mix: flaky.",
+    "A test that passes on retry is not fixed."
+   ],
+   "say": "So, three things from this one. Before you trust a new test, run it twenty times with no retries. All pass, you can trust it. All fail, it's broken. A mix means flaky. And a test that passes on retry is not fixed."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.6  Fixing flakiness at the cause",
+   "say": "We've caught our flaky test, red-handed, on the iPhone. In the next lecture, we'll use our debugging method to find the cause, fix it properly, and prove the fix with another twenty runs. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "repeat": [
+   {
+    "text": "$ npx mobilewright test course/lessons/15-05-finding-flaky-tests --repeat-each=20 --retries=0",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 40 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › signs in and sees the menu (4.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts › signs in and sees the menu (11.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  13 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  27 passed",
+    "tone": "ok"
+   }
+  ],
+  "retry": [
+   {
+    "text": "$ npx mobilewright test course/lessons/15-05-finding-flaky-tests --repeat-each=5 --retries=1",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 10 tests using 2 workers"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  3 flaky",
+    "tone": "bad"
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "repeat": [
+   {
+    "label": "iPHONE",
+    "video": "15-05/repeat-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "15-05/repeat-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "repeat": {
+   "cmd": "npx mobilewright test course/lessons/15-05-finding-flaky-tests --repeat-each=20 --retries=0",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  },
+  "retry": {
+   "cmd": "npx mobilewright test course/lessons/15-05-finding-flaky-tests --repeat-each=5 --retries=1",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

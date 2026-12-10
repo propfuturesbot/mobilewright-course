@@ -1,0 +1,193 @@
+{
+ "lecture": "24-05",
+ "file": "menu.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-03-from-exploration-to-scenarios/menu.md.txt",
+ "tree": [
+  "▾ 24-02-the-explore-app-skill",
+  "    menu.md",
+  "    report.md"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "24-05/ios-menu.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "24-05/android-menu.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    1,
+    28
+   ],
+   "say": "Here's the agent's menu catalog again, and today we're the reviewer. On the right, both phones, signed in and on the menu. Everything in this file sounds sure of itself. So let's check it."
+  },
+  {
+   "id": "check1",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    30,
+    41
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "`tests/menu/menu.spec.ts` › shows the whole menu",
+     "note": "does it exist?"
+    }
+   ],
+   "say": "First check, and the cheapest one. Six scenarios claim they're automated. Does each automated by point at a test that really exists, with that exact name?"
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "run": "list",
+   "showLines": 195,
+   "focus": [
+    30,
+    41
+   ],
+   "say": "npx mobilewright test, tests slash menu, dash dash list. It doesn't touch a phone. It only lists the tests. Six tests, each on two projects, and every name matches the catalog exactly. Six claims, six confirmed."
+  },
+  {
+   "id": "check2",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    142,
+    153
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "24-05/ios-tea-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "24-05/android-tea-latte.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 151,
+     "text": "\"2 items\" is shown: Matcha Latte and Turmeric Latte.",
+     "note": "check it on the phone"
+    }
+   ],
+   "say": "Second check: does the app really do what the expected result says? I start with the scenarios that have exact numbers. Latte, plus the Tea filter: two items. And there it is, on both phones: two items, Matcha Latte and Turmeric Latte. Confirmed."
+  },
+  {
+   "id": "check2b",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    116,
+    127
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "24-05/ios-caps.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "24-05/android-caps.png"
+    }
+   ],
+   "say": "And the capitals. LATTE, in capitals: six items, the same as in lower case. Confirmed too. It takes ten seconds a scenario, and it's the only way to know."
+  },
+  {
+   "id": "invented",
+   "kind": "explain",
+   "showLines": 195,
+   "say": "Third: anything the app doesn't actually do. This is where agents invent. Say it had written 'favourites move to the top of the list'. It sounds likely. Lots of apps do it. Brew Stop doesn't. If you can't make a scenario happen on the phone, it doesn't go in the catalog. [TODO(verify): name a real invention from the agent's file, or say plainly that we found none.]"
+  },
+  {
+   "id": "choice",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    168,
+    181
+   ],
+   "marks": [
+    {
+     "line": 178,
+     "text": "The search box is empty",
+     "note": "bug, or a choice?"
+    }
+   ],
+   "say": "Then there's MENU eleven, where the agent described the app correctly, but nobody knows if the app is right. Back from a drink, and the search is gone. That's not for the tester or the agent to decide. It goes to the product owner. And until they answer, the scenario stays, with a status that says why: blocked, waiting for a product decision."
+  },
+  {
+   "id": "missing",
+   "kind": "explain",
+   "showLines": 195,
+   "say": "And last, what's missing. The agent walked the menu, but it never signed out. So it can't know what happens to your favourites when you sign out and back in. I can tell you, because I've read the app's code: they're cleared. Whether that's right is another question for the product owner. But notice that no amount of tapping around the menu would have found it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reviewing the agent's scenarios",
+   "points": [
+    "Agents miss and invent, in the same confident tone.",
+    "Check each one: the test list, the phone, the source.",
+    "Bug or choice? The product owner decides.",
+    "Only checked scenarios go into docs/scenarios."
+   ],
+   "say": "So, four things to remember. Agents miss things and invent things, in exactly the same confident tone. Check every scenario against something real: the test list, the phone, or the source. When it's a bug or a choice, the product owner decides. And only checked scenarios go into docs slash scenarios."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.6  Finding gaps: scenarios with no test",
+   "say": "Every scenario now has an honest status. In the next lecture, we use those statuses to find the gaps across the whole app, and we'll find out whether the statuses themselves can be trusted. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "list": [
+   {
+    "text": "$ npx mobilewright test tests/menu --list",
+    "tone": "plain"
+   },
+   {
+    "text": "Listing tests:"
+   },
+   {
+    "text": "  [android] › menu/menu.spec.ts › Menu › shows the whole menu"
+   },
+   {
+    "text": "  [android] › menu/menu.spec.ts › Menu › search narrows the list"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  [ios] › menu/menu.spec.ts › Menu › a long press marks a favourite"
+   },
+   {
+    "text": "Total: 12 tests in 1 file",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "list": {
+   "cmd": "npx mobilewright test tests/menu --list",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "stills": {
+   "cmd": "MANUAL",
+   "what": "Stills on both phones, signed in (brewstop://menu): 24-05/<ios|android>-menu.png = the menu after loading; 24-05/<ios|android>-tea-latte.png = 'latte' typed in the search and the Tea filter tapped (2 items); 24-05/<ios|android>-caps.png = 'LATTE' typed, All selected (6 items)."
+  }
+ }
+}

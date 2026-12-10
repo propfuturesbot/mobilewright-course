@@ -1,0 +1,230 @@
+{
+ "lecture": "04-04",
+ "file": "accel.ps1",
+ "code_from": "course/lessons/04-04-emulator-hardware-acceleration/accel.ps1",
+ "language": "powershell",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "04-04/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "This is an administrator PowerShell. I right-clicked PowerShell in the Start menu and chose Run as administrator, because changing Windows features needs it. On the right is where we're heading: a Pixel eight emulator, running smoothly on its home screen."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "Step one: look before we change anything. Get Windows optional feature, online, for the feature called Hypervisor Platform."
+  },
+  {
+   "id": "backtick",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "`",
+     "note": "the line continues"
+    }
+   ],
+   "say": "And that little backtick at the end of the line? That's how PowerShell carries a command on to the next line, like a backslash on a Mac. It has to be the very last character on the line."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 5,
+   "run": "check",
+   "say": "Look at the State line. If it says Enabled, skip ahead to step three. If it says Disabled, read on."
+  },
+  {
+   "id": "enable_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 5,
+   "say": "Step two. Enable Windows optional feature, the same name, and dash All, which also switches on anything it depends on. Then restart. A Windows feature only takes effect after a restart, so save your work first."
+  },
+  {
+   "id": "run_enable",
+   "kind": "run",
+   "showLines": 10,
+   "run": "enable",
+   "say": "Windows turns the feature on, and tells us a restart is needed. So we restart."
+  },
+  {
+   "id": "accel_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "After the restart, step three. Emulator dash accel dash check asks the emulator itself: can you use hardware acceleration on this computer?"
+  },
+  {
+   "id": "run_accel",
+   "kind": "run",
+   "showLines": 13,
+   "run": "accel",
+   "say": "And this is the answer we want: W-H-P-X is installed and usable. W-H-P-X is short for Windows Hypervisor Platform. If it says anything else, check that virtualization is turned on in your BIOS. It's usually called Intel V-T-x, or S-V-M on AMD, and every computer maker hides it in a different menu."
+  },
+  {
+   "id": "slow",
+   "kind": "explain",
+   "showLines": 13,
+   "say": "And if the emulator is still slow, three more things. Don't run it inside another virtual machine, because acceleration doesn't work there. On an Intel or AMD PC, use an x86 underscore 64 system image. And you may read about an older driver called A-E-H-D. Google is retiring it at the end of twenty twenty-six, so on Windows, the Hypervisor Platform is the one to use."
+  },
+  {
+   "id": "avd_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "say": "Step four: create the phone, and on Windows that's easiest in Android Studio. Then A-D-B devices, to check it's there."
+  },
+  {
+   "id": "avd",
+   "kind": "explain",
+   "showLines": 16,
+   "phones": [
+    {
+     "label": "ANDROID STUDIO",
+     "src": "04-04/device-manager.png"
+    }
+   ],
+   "say": "On Android Studio's welcome screen: More Actions, Virtual Device Manager, then Create Device. Pick Pixel eight, then the API thirty-six system image, and finish. Then press the play button to start it, and leave it running."
+  },
+  {
+   "id": "run_start",
+   "kind": "run",
+   "showLines": 16,
+   "run": "start",
+   "say": "And here it boots. With acceleration on, it reaches the home screen in a reasonable time, not ten minutes."
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 16,
+   "run": "devices",
+   "say": "A-D-B devices lists one emulator, with the state device. That means it's ready for tests."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Hardware acceleration",
+   "points": [
+    "Turn on Windows Hypervisor Platform, then restart.",
+    "emulator -accel-check should say WHPX is usable.",
+    "Still slow? Check the BIOS, and never nest VMs."
+   ],
+   "say": "So, three things. Turn on the Windows Hypervisor Platform, then restart. Emulator dash accel check should say W-H-P-X is usable. And if it's still slow, check virtualization in your BIOS, and don't run the emulator inside another virtual machine."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.5  First Android test on Windows",
+   "say": "The emulator is up, and it's quick. In the next lecture, it runs its first real test. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "check": [
+   {
+    "text": "PS> Get-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "enable": [
+   {
+    "text": "PS> Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "accel": [
+   {
+    "text": "PS> emulator -accel-check",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "start": [
+   {
+    "text": "PS> (Device Manager: Pixel 8, API 36, play)",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "devices": [
+   {
+    "text": "PS> adb devices",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ]
+ },
+ "videos": {
+  "start": [
+   {
+    "label": "ANDROID",
+    "video": "04-04/start-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "check": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Administrator PowerShell: `Get-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform`. Capture the real output (8 lines max, keep FeatureName and State). Note whether State was Enabled or Disabled before you started."
+  },
+  "enable": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Only if it was Disabled: `Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All`. Capture the output (it should mention a restart; check it). Then restart (`Restart-Computer`); no need to film the restart."
+  },
+  "accel": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. After the restart, normal PowerShell: `emulator -accel-check`. Capture the real output (Android docs show 'accel:', '0', 'WHPX(<version>) is installed and usable.', 'accel'). If it is not WHPX, rewrite the narration."
+  },
+  "device_manager": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Not a run step (still for step 'avd'): Android Studio > More Actions > Virtual Device Manager > Create Device > Pixel 8 > API 36 image (note which image ABI is offered, x86_64 expected) > Finish. Capture 04-04/device-manager.png showing the Pixel 8 in the list."
+  },
+  "start": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Press play on the Pixel 8 in Device Manager; record the Android screen from launch to the settled home screen; save the home screen as 04-04/android-home.png. Note the rough boot time for the narration ('a reasonable time')."
+  },
+  "devices": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. `adb devices` in PowerShell; capture the real output."
+  }
+ }
+}

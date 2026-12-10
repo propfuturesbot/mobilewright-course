@@ -1,0 +1,218 @@
+{
+ "lecture": "11-06",
+ "file": "links-and-back.spec.ts",
+ "code_from": "course/lessons/11-06-when-a-test-must-differ-by-platform/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, links and back dot spec dot T S. Two things in it. A link that opens the Latte, which should work on both phones. And the Back button, which only Android has. So this is the lecture where the two phones are honestly different, and we decide where that difference lives."
+  },
+  {
+   "id": "imports_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "The usual import. And a second one, just types, from at mobilewright slash core: Device and Screen. We need them because we're going to pass the phone into a function of our own."
+  },
+  {
+   "id": "phone_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 2,
+   "say": "Then a small type called Phone: the device, the screen, and the platform. That's everything our helper needs to know."
+  },
+  {
+   "id": "helper_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 4,
+   "say": "And the helper, open link. It opens the URL on the device. If we're not on i O S, it's done. On i O S, it looks for the Open button for up to two seconds, and taps it if it's there."
+  },
+  {
+   "id": "helper_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    14
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "phone.platform !== 'ios'",
+     "note": "the only platform check"
+    }
+   ],
+   "say": "You've seen these lines in every link test since section eight. What's new is where they are. Before, every test carried its own copy. Now there's one function, with one comment saying why it exists, and one place that knows the iPhone asks before a link opens. If Apple changes that prompt next year, we fix one function, not forty tests. Our framework does exactly this, in a file called navigator dot T S, and we'll build it properly in section seventeen."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 14,
+   "say": "Now the first test. A link opens the Latte. Look at the brackets: we ask for device, screen, and platform. We hand all three to open link, with the item five link, and expect the item name to say Latte."
+  },
+  {
+   "id": "platform_method",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "platform",
+     "note": "which phone am I on?"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) platform: 'ios' | 'android' | undefined",
+    "text": "The platform of the project this test is running in, from the project's use.platform."
+   },
+   "say": "Platform is a fixture, like screen and device. It's simply the platform from the project this test is running in. In the i O S project, it's i O S. In the android project, it's android. The test itself reads the same on both phones. Only the helper looks at it."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 21,
+   "say": "Second test. Back closes the drink. First line: test dot skip, if the platform is i O S, with a reason. Then we open the Latte, press Back, and expect the menu."
+  },
+  {
+   "id": "skip_method",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    25,
+    25
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "'iPhones have no Back button'",
+     "note": "shown in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.skip(condition: boolean, description?: string)",
+    "text": "Skips this test when the condition is true. The description is shown in the report."
+   },
+   "say": "Why skip, and not just wrap the Back press in an if? Because an if would make the test pass on the iPhone without testing anything. A green result that checked nothing is a lie in your report. A skip is honest: the report says skipped, and it says why. iPhones have no Back button. And if you need to skip a whole group, there's a form that goes in a describe block and takes the fixtures, like our first launch tests do for real iPhones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 29,
+   "run": "pass",
+   "say": "Let's run both phones. The iPhone opens the link, answers the prompt, Latte. Android opens it straight away, Latte. Then Back: Android goes back to the menu, and the iPhone doesn't even try. Three passed, one skipped. And that skipped line is exactly what we wanted."
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    16,
+    29
+   ],
+   "say": "So from this we learn the rule for platform differences. Keep the tests the same. Push the difference into one helper. And if a test truly can't run on a phone, skip it with a reason. Never hide it inside an if. If you find yourself writing if platform is i O S in the middle of a test, that's your sign it wants to be a helper."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Platform differences",
+   "points": [
+    "The platform fixture says which phone the test is on.",
+    "Keep differences in one helper, not in every test.",
+    "test.skip(condition, reason) when a test can't apply.",
+    "An if that hides a check is a lie in the report."
+   ],
+   "say": "To remember. The platform fixture tells a test which phone it's on. Keep the difference in one helper, not scattered through your tests. Use test dot skip, with a reason, when a test simply doesn't apply to a phone. And never hide a check behind an if: a green test that checked nothing is a lie in your report."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.7  Both phones at the same time",
+   "say": "One thing has been quietly true all section: every time both phones ran, the course config gave us two workers. In the last lecture of this section, we find out why that two isn't optional. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 11-06",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 4 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › a link opens the Latte (6.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  - [ios] › Back closes the drink",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✓ [android] › a link opens the Latte (3.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › Back closes the drink (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 skipped",
+    "tone": "plain"
+   },
+   {
+    "text": "  3 passed (15.4s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "11-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "11-06/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec} --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass (iOS: 1 passed, 1 skipped)"
+  }
+ }
+}

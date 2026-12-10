@@ -1,0 +1,305 @@
+{
+ "title": "02-04",
+ "file": "accessibility-tree.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\n// The Sign in button, as each phone describes it:\n// iOS      button  label \"Sign in\"  identifier  \"login-submit\"\n// Android  button  label \"Sign in\"  resource-id \"login-submit\"\n\ntest('one button, found through the tree', async ({ screen }) => {\n  const byId = screen.getByTestId('login-submit');\n  const byRole = screen.getByRole('button', { name: 'Sign in' });\n\n  await expect(byId).toBeVisible();\n  await expect(byRole).toBeDisabled();\n\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n\n  await expect(byId).toBeEnabled();\n  await expect(byRole).toBeEnabled();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "02-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "02-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "02-04-code/audio/open-fe3abee1b502.wav",
+   "duration": 17.554
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "02-04-code/audio/l1_type-c72a5ce42013.wav",
+   "duration": 6.409
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "audio": "02-04-code/audio/l5_type-95b455d76d8f.wav",
+   "duration": 10.564
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    3,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "identifier",
+     "note": "iOS calls it this"
+    },
+    {
+     "line": 5,
+     "text": "resource-id",
+     "note": "Android calls it this"
+    }
+   ],
+   "audio": "02-04-code/audio/l5_why-b8f9c94ee02d.wav",
+   "duration": 20.991
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "audio": "02-04-code/audio/l9_type-6e470d89057d.wav",
+   "duration": 10.836
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "getByTestId('login-submit')",
+     "note": "reads the ID"
+    },
+    {
+     "line": 9,
+     "text": "'button'",
+     "note": "reads the role"
+    },
+    {
+     "line": 9,
+     "text": "'Sign in'",
+     "note": "reads the label"
+    }
+   ],
+   "method": {
+    "signature": "getByRole(role: Role, opts?: { name?: string | RegExp })",
+    "text": "Finds an element by what it is, like button or textfield, and the name a screen reader would say."
+   },
+   "audio": "02-04-code/audio/l9_method-7dbeadc83f65.wav",
+   "duration": 18.715
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "02-04-code/audio/l12_type-f77be015ecca.wav",
+   "duration": 6.455
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "toBeDisabled()",
+     "note": "state lives in the tree"
+    }
+   ],
+   "audio": "02-04-code/audio/l12_why-59bf24c58440.wav",
+   "duration": 14.814
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "audio": "02-04-code/audio/l16_type-2b8cce43d621.wav",
+   "duration": 9.2
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 17,
+   "audio": "02-04-code/audio/l20_type-0d9ca1b53710.wav",
+   "duration": 5.0
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    18,
+    19
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "02-04/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "02-04/android-filled.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "byId",
+     "note": "same element"
+    },
+    {
+     "line": 19,
+     "text": "byRole",
+     "note": "same element"
+    }
+   ],
+   "audio": "02-04-code/audio/l20_why-a912d581fff6.wav",
+   "duration": 19.273
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 20,
+   "audio": "02-04-code/audio/run_pass-ef3ea7e89710.wav",
+   "duration": 17.415,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (3.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (6.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (20.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "02-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "02-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Sign In'",
+     "note": "capital I on purpose"
+    }
+   ],
+   "audio": "02-04-code/audio/break-99be993575af.wav",
+   "duration": 10.913,
+   "code": "import { test, expect } from '@mobilewright/test';\n\n// The Sign in button, as each phone describes it:\n// iOS      button  label \"Sign in\"  identifier  \"login-submit\"\n// Android  button  label \"Sign in\"  resource-id \"login-submit\"\n\ntest('one button, found through the tree', async ({ screen }) => {\n  const byId = screen.getByTestId('login-submit');\n  const byRole = screen.getByRole('button', { name: 'Sign In' });\n\n  await expect(byId).toBeVisible();\n  await expect(byRole).toBeDisabled();\n\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n\n  await expect(byId).toBeEnabled();\n  await expect(byRole).toBeEnabled();\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "02-04-code/audio/run_fail-3d89ab0c4618.wav",
+   "duration": 17.74,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (5.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › accessibility-tree.spec.ts:7:1 › one button, found through the tree (5.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to be disabled, but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to be disabled, but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "02-04/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "02-04/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The accessibility tree",
+   "points": [
+    "Every screen is a tree of elements: role, label, ID.",
+    "Tests find elements through the tree, not through pixels.",
+    "iOS and Android name the properties differently. Mobilewright hides that.",
+    "The tree holds state too, like enabled and disabled."
+   ],
+   "audio": "02-04-code/audio/remember-c7b7275c2910.wav",
+   "duration": 21.734
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "2.5  Native, React Native, Flutter, WebView: what Mobilewright supports",
+   "audio": "02-04-code/audio/outro-0994b69b18db.wav",
+   "duration": 14.721
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

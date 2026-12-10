@@ -1,0 +1,277 @@
+{
+ "title": "08-09",
+ "file": "coordinates.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('taps the Cart tab by its position',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const cartTab = screen.getByTestId('tab-cart');\n  await expect(cartTab).toBeVisible();\n  const box = await cartTab.boundingBox();\n\n  await screen.tap(box.x + box.width / 2, box.y + box.height / 2);\n  await expect(screen.getByTestId('cart-title'))\n    .toHaveText('Your cart');\n});\n\ntest('drags the menu list with a custom gesture',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const row = screen.getByTestId('menu-item-4');\n  await expect(row).toBeVisible();\n  const before = await row.boundingBox();\n  const x = before.x + before.width / 2;\n  const y = before.y + before.height / 2;\n\n  await screen.gesture({\n    pointers: [[{ x, y, time: 0 }, { x, y: y - 150, time: 800 }]],\n  });\n\n  const after = await row.boundingBox();\n  expect(after.y).toBeLessThan(before.y);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-09/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-09/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-09-code/audio/open-62456e9f354e.wav",
+   "duration": 9.938
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-09/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-09/android-menu.png"
+    }
+   ],
+   "audio": "08-09-code/audio/l7_type-46352e2ca209.wav",
+   "duration": 17.982
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "audio": "08-09-code/audio/l11_type-3ae293960a2c.wav",
+   "duration": 9.706
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "toBeVisible()",
+     "note": "the waiting screen.tap won't do"
+    },
+    {
+     "line": 11,
+     "text": "boundingBox()",
+     "note": "where it is on this phone"
+    }
+   ],
+   "audio": "08-09-code/audio/l11_why-6568127c65cc.wav",
+   "duration": 11.889
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-09/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-09/android-cart.png"
+    }
+   ],
+   "audio": "08-09-code/audio/l15_type-864eb66f432c.wav",
+   "duration": 9.52
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "screen.tap(",
+     "note": "touches the glass, no waiting"
+    }
+   ],
+   "method": {
+    "signature": "tap(x: number, y: number): Promise<void>",
+    "text": "Taps a point on the screen, in points from the top-left corner. It does not wait."
+   },
+   "audio": "08-09-code/audio/l15_method-4e18b2c3c10f.wav",
+   "duration": 21.316
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 17,
+   "audio": "08-09-code/audio/l22_type-50b0412bb408.wav",
+   "duration": 15.582
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 23,
+   "audio": "08-09-code/audio/l28_type-5b1bdb7d62dc.wav",
+   "duration": 12.585
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 29,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-09/ios-dragged.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-09/android-dragged.png"
+    }
+   ],
+   "audio": "08-09-code/audio/l32_type-0868f1181d6e.wav",
+   "duration": 9.009
+  },
+  {
+   "id": "l32_method",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    30,
+    32
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "time: 0",
+     "note": "finger down here"
+    },
+    {
+     "line": 31,
+     "text": "y: y - 150, time: 800",
+     "note": "150 up, over 800 ms"
+    }
+   ],
+   "method": {
+    "signature": "gesture(sequence: { pointers: { x; y; time }[][] }): Promise<void>",
+    "text": "Finger down on the first point, through each point at its time, lift at the last. It does not wait."
+   },
+   "audio": "08-09-code/audio/l32_method-d7e79ab643de.wav",
+   "duration": 26.703
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 33,
+   "audio": "08-09-code/audio/l36_type-fdc8b823de6e.wav",
+   "duration": 5.491
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    34,
+    35
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "toBeLessThan(before.y)",
+     "note": "proves it did something"
+    }
+   ],
+   "audio": "08-09-code/audio/l36_why-8256cc776506.wav",
+   "duration": 17.554
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 36,
+   "audio": "08-09-code/audio/bridge-e11525a86e44.wav",
+   "duration": 2.461
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 36,
+   "audio": "08-09-code/audio/run_pass-674559726cea.wav",
+   "duration": 11.749,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › coordinates.spec.ts:3:1 › taps the Cart tab by its position (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › coordinates.spec.ts:3:1 › taps the Cart tab by its position (3.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › coordinates.spec.ts:18:1 › drags the menu list with a custom gesture (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › coordinates.spec.ts:18:1 › drags the menu list with a custom gesture (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (14.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-09/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-09/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Coordinates: the last resort",
+   "points": [
+    "screen.tap(x, y) and screen.gesture don't wait.",
+    "Never guess coordinates. Use a locator's boundingBox.",
+    "After a coordinate action, check what it should have done.",
+    "If a locator action can do it, use the locator action."
+   ],
+   "audio": "08-09-code/audio/remember-86a56a743eda.wav",
+   "duration": 17.369
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.1  What an assertion is",
+   "audio": "08-09-code/audio/outro-30e2649015da.wav",
+   "duration": 13.932
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,280 @@
+{
+ "lecture": "09-05",
+ "file": "nothing.spec.ts",
+ "code_from": "course/lessons/09-05-not-and-missing-elements/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: nothing dot spec dot T S. We stay on the sign-in form, because it has exactly what we need. An error message that isn't there at first, and then is."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The test is called: the error shows only after a wrong password. Just the screen fixture, starting on the empty form."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 4,
+   "say": "We store the error message's locator, test ID login error. Then we check that the sign-in title is visible. And then we check that the error is hidden."
+  },
+  {
+   "id": "l7_method",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "'login-title'",
+     "note": "the right house"
+    },
+    {
+     "line": 7,
+     "text": "toBeHidden()",
+     "note": "passes: nothing drawn yet"
+    }
+   ],
+   "method": {
+    "signature": "toBeHidden(): Promise<void>",
+    "text": "Passes when the element is not visible, or when no element matches at all."
+   },
+   "say": "Right now the app hasn't drawn any error at all, so that last line passes because the element doesn't exist. And that's why the line before it matters. It proves we're on the right screen before we say no error here. Without it, if the app had opened on some other screen, no error would pass there too. So pair every nothing is there check with a something is there check."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-05/ios-error.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-05/android-error.png"
+    }
+   ],
+   "say": "Now we sign in with the wrong password. Not my password, masked of course. After the spinner, the app draws the error, and we expect it to say Wrong email or password."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "error",
+     "note": "same locator, finds text"
+    }
+   ],
+   "say": "And this step does a second job. It proves our locator is right. The same error locator that found nothing a moment ago now finds real text. If the test ID had a typo, this line would fail, and we'd learn that the first check was looking in the wrong house. So a hidden check is only trustworthy once you've seen the same locator find something."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-05/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-05/android-menu.png"
+    }
+   ],
+   "say": "Now the right password, and Sign in again. We expect the menu title to be visible. And we expect the error to be not visible. The word not flips the assertion."
+  },
+  {
+   "id": "l19_method",
+   "kind": "method",
+   "showLines": 20,
+   "focus": [
+    18,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "not.toBeVisible()",
+     "note": "same as toBeHidden"
+    }
+   ],
+   "method": {
+    "signature": "expect(locator).not.<matcher>",
+    "text": "not flips any matcher, and it still waits until the flipped check is true."
+   },
+   "say": "Again, the positive check comes first. We prove the menu's on screen, then we say the error's gone. Not to be visible means the same as to be hidden, and it also passes when the element doesn't exist. Which is the case here, because the whole sign-in screen is gone. Use whichever reads better. And not still waits. It keeps checking until the error has gone."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 20,
+   "say": "Good. Now let's run it on both phones and see what happens."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 20,
+   "run": "pass",
+   "say": "No error at first. Then the wrong password, the spinner, and the red error line appears. Then the right password, and the menu. Two passed."
+  },
+  {
+   "id": "typo",
+   "kind": "edit",
+   "edit": [
+    "  await expect(error).toBeHidden();",
+    "  await expect(screen.getByTestId('login-eror')).toBeHidden();"
+   ],
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "'login-eror'",
+     "note": "typo: one r"
+    }
+   ],
+   "say": "Now let's see the trap for ourselves. On the first hidden check only, I'll replace the locator with a typo. Login eror, with one r. An element that doesn't exist. And run it again."
+  },
+  {
+   "id": "run_typo",
+   "kind": "run",
+   "run": "typo",
+   "say": "Still green, on both phones. That line looked for something that doesn't exist, and nothing there was true. That's the year-long green test from the start. The only thing that would save us is the text check further down, which uses the real ID. Because every other assertion, to have text, to be enabled, even not to have text, fails loudly when it can't find the element. It says no matching element was found."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "not, and nothing there",
+   "points": [
+    "not flips any assertion, and it still waits.",
+    "toBeHidden and not.toBeVisible pass when the element is missing.",
+    "Pair every 'nothing there' with a 'something there' first.",
+    "See a locator find something before trusting it to find nothing."
+   ],
+   "say": "So. Not flips any assertion, and it still waits. To be hidden and not to be visible pass when the element is missing, and no other assertion does. Pair every nothing is there with a something is there, first. And see a locator find something before you trust it to find nothing."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.6  Counting: toHaveCount",
+   "say": "Next, instead of one element, we count many. How many rows does a search leave on the menu? Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › nothing.spec.ts:3:1 › the error shows only after a wrong password (8.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › nothing.spec.ts:3:1 › the error shows only after a wrong password (12.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (16.3s)",
+    "tone": "ok"
+   }
+  ],
+  "typo": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › nothing.spec.ts:3:1 › the error shows only after a wrong password (8.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › nothing.spec.ts:3:1 › the error shows only after a wrong password (12.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (16.7s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-05/pass-android-t.mp4"
+   }
+  ],
+  "typo": [
+   {
+    "label": "iPHONE",
+    "video": "09-05/typo-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-05/typo-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "typo": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "  await expect(error).toBeHidden();",
+    "  await expect(screen.getByTestId('login-eror')).toBeHidden();"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

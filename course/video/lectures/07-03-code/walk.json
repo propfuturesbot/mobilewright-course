@@ -1,0 +1,348 @@
+{
+ "title": "07-03",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and opens a tea using roles and names',\n  async ({ screen }) => {\n    await screen.getByRole('textfield', { name: 'Email' })\n      .fill('demo@brewstop.app');\n    await screen.getByRole('textfield', { name: 'Password' })\n      .fill('coffee123', { mask: true });\n    await screen.getByRole('button', { name: 'Sign in' }).tap();\n\n    await screen.getByRole('button', { name: 'Show Tea' }).tap();\n    await expect(screen.getByTestId('menu-count'))\n      .toHaveText('12 items');\n\n    await screen.getByRole('button', { name: /^Earl Grey,/ }).tap();\n    await expect(screen.getByTestId('item-name'))\n      .toHaveText('Earl Grey');\n  });\n\ntest('finds the remember-me switch by role', async ({ screen }) => {\n  const rememberMe =\n    screen.getByRole('switch', { name: 'Remember me' });\n  await expect(rememberMe).not.toBeChecked();\n\n  await rememberMe.check();\n  await expect(rememberMe).toBeChecked();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "07-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "07-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "07-03-code/audio/open-ffb02fee4c21.wav",
+   "duration": 8.034
+  },
+  {
+   "id": "fields_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "audio": "07-03-code/audio/fields_type-5c12d916eb83.wav",
+   "duration": 18.745
+  },
+  {
+   "id": "fields_why",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'textfield'",
+     "note": "the kind of thing"
+    },
+    {
+     "line": 5,
+     "text": "name: 'Email'",
+     "note": "what it's called"
+    }
+   ],
+   "method": {
+    "signature": "getByRole(role: string, options?: { name?: string | RegExp })",
+    "text": "Maps each element's native type to a role (EditText and TextField both become textfield), then matches the name."
+   },
+   "audio": "07-03-code/audio/fields_why-cb1b3ab8ca8c.wav",
+   "duration": 28.096
+  },
+  {
+   "id": "button_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 8,
+   "audio": "07-03-code/audio/button_type-8cd54afe0dd4.wav",
+   "duration": 4.291
+  },
+  {
+   "id": "button_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "name: 'Sign in'",
+     "note": "reads like a sentence"
+    }
+   ],
+   "audio": "07-03-code/audio/button_why-672dc343bb0e.wav",
+   "duration": 25.031
+  },
+  {
+   "id": "exact_lower",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'sign in'",
+     "note": "no match: capitals"
+    }
+   ],
+   "showLines": 9,
+   "audio": "07-03-code/audio/exact_lower-c52599f5047e.wav",
+   "duration": 9.706,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and opens a tea using roles and names',\n  async ({ screen }) => {\n    await screen.getByRole('textfield', { name: 'Email' })\n      .fill('demo@brewstop.app');\n    await screen.getByRole('textfield', { name: 'Password' })\n      .fill('coffee123', { mask: true });\n    await screen.getByRole('button', { name: 'sign in' }).tap();\n\n    await screen.getByRole('button', { name: 'Show Tea' }).tap();\n    await expect(screen.getByTestId('menu-count'))\n      .toHaveText('12 items');\n\n    await screen.getByRole('button', { name: /^Earl Grey,/ }).tap();\n    await expect(screen.getByTestId('item-name'))\n      .toHaveText('Earl Grey');\n  });\n\ntest('finds the remember-me switch by role', async ({ screen }) => {\n  const rememberMe =\n    screen.getByRole('switch', { name: 'Remember me' });\n  await expect(rememberMe).not.toBeChecked();\n\n  await rememberMe.check();\n  await expect(rememberMe).toBeChecked();\n});"
+  },
+  {
+   "id": "exact_part",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Sign'",
+     "note": "no match: only part"
+    }
+   ],
+   "showLines": 9,
+   "audio": "07-03-code/audio/exact_part-ea9983160ac7.wav",
+   "duration": 10.82,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and opens a tea using roles and names',\n  async ({ screen }) => {\n    await screen.getByRole('textfield', { name: 'Email' })\n      .fill('demo@brewstop.app');\n    await screen.getByRole('textfield', { name: 'Password' })\n      .fill('coffee123', { mask: true });\n    await screen.getByRole('button', { name: 'Sign' }).tap();\n\n    await screen.getByRole('button', { name: 'Show Tea' }).tap();\n    await expect(screen.getByTestId('menu-count'))\n      .toHaveText('12 items');\n\n    await screen.getByRole('button', { name: /^Earl Grey,/ }).tap();\n    await expect(screen.getByTestId('item-name'))\n      .toHaveText('Earl Grey');\n  });\n\ntest('finds the remember-me switch by role', async ({ screen }) => {\n  const rememberMe =\n    screen.getByRole('switch', { name: 'Remember me' });\n  await expect(rememberMe).not.toBeChecked();\n\n  await rememberMe.check();\n  await expect(rememberMe).toBeChecked();\n});"
+  },
+  {
+   "id": "exact_back",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "showLines": 9,
+   "audio": "07-03-code/audio/exact_back-a5ca7482134e.wav",
+   "duration": 6.78,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and opens a tea using roles and names',\n  async ({ screen }) => {\n    await screen.getByRole('textfield', { name: 'Email' })\n      .fill('demo@brewstop.app');\n    await screen.getByRole('textfield', { name: 'Password' })\n      .fill('coffee123', { mask: true });\n    await screen.getByRole('button', { name: 'Sign in' }).tap();\n\n    await screen.getByRole('button', { name: 'Show Tea' }).tap();\n    await expect(screen.getByTestId('menu-count'))\n      .toHaveText('12 items');\n\n    await screen.getByRole('button', { name: /^Earl Grey,/ }).tap();\n    await expect(screen.getByTestId('item-name'))\n      .toHaveText('Earl Grey');\n  });\n\ntest('finds the remember-me switch by role', async ({ screen }) => {\n  const rememberMe =\n    screen.getByRole('switch', { name: 'Remember me' });\n  await expect(rememberMe).not.toBeChecked();\n\n  await rememberMe.check();\n  await expect(rememberMe).toBeChecked();\n});"
+  },
+  {
+   "id": "filter_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-03/ios-menu-tea.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-03/android-menu-tea.png"
+    }
+   ],
+   "audio": "07-03-code/audio/filter_type-174ab24caa2c.wav",
+   "duration": 8.873
+  },
+  {
+   "id": "filter_trap",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "'Show Tea'",
+     "note": "not what you see"
+    }
+   ],
+   "audio": "07-03-code/audio/filter_trap-45c09d09ee3a.wav",
+   "duration": 23.406
+  },
+  {
+   "id": "pattern_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 13,
+   "audio": "07-03-code/audio/pattern_type-56d95ba94953.wav",
+   "duration": 18.251
+  },
+  {
+   "id": "pattern_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "/^Earl Grey,/",
+     "note": "starts with"
+    }
+   ],
+   "method": {
+    "signature": "name: string | RegExp",
+    "text": "A string must match the whole name exactly. A RegExp only has to match somewhere: anchor it with ^. Add i to ignore case."
+   },
+   "audio": "07-03-code/audio/pattern_method-ff54c42ac372.wav",
+   "duration": 22.941
+  },
+  {
+   "id": "switch_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 18,
+   "audio": "07-03-code/audio/switch_type-5c19ee5cc984.wav",
+   "duration": 11.327
+  },
+  {
+   "id": "switch_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    21,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "'switch'",
+     "note": "switches have a role"
+    },
+    {
+     "line": 23,
+     "text": ".not",
+     "note": "turns it around"
+    }
+   ],
+   "audio": "07-03-code/audio/switch_why-a80aa8bcc638.wav",
+   "duration": 14.629
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 23,
+   "audio": "07-03-code/audio/check_type-d730e45b183c.wav",
+   "duration": 4.836
+  },
+  {
+   "id": "check_method",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    25,
+    26
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "check()",
+     "note": "make sure it's on"
+    }
+   ],
+   "method": {
+    "signature": "check(): Promise<void>",
+    "text": "Turns a switch, checkbox or radio on. Does nothing if it is already on. uncheck() does the opposite."
+   },
+   "audio": "07-03-code/audio/check_method-2f78fa8e7637.wav",
+   "duration": 16.672
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 27,
+   "audio": "07-03-code/audio/run_pass-9d33f49ccf3f.wav",
+   "duration": 12.214,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and opens a tea using roles and names (8.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and opens a tea using roles and names (9.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:20:1 › finds the remember-me switch by role (2.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:20:1 › finds the remember-me switch by role (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (19.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "07-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "07-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "header_note",
+   "kind": "explain",
+   "showLines": 27,
+   "audio": "07-03-code/audio/header_note-bac3e9308b4a.wav",
+   "duration": 12.028
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "getByRole with a name",
+   "points": [
+    "getByRole finds by what it is, then by its name.",
+    "The name is usually the label, not always the visible text.",
+    "A string name is exact. Use /^Earl Grey,/ for part of it.",
+    "Use check() on switches, not tap()."
+   ],
+   "audio": "07-03-code/audio/remember-6ec8887c6e6a.wav",
+   "duration": 18.065
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.4  getByText, getByLabel, getByPlaceholder",
+   "audio": "07-03-code/audio/outro-adeba8175976.wav",
+   "duration": 12.91
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 07-03-get-by-role",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

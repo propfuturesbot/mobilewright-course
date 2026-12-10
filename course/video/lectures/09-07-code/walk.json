@@ -1,0 +1,309 @@
+{
+ "title": "09-07",
+ "file": "prices.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\nconst toNumber = (price: string) => Number(price.replace('$', ''));\n\ntest('a large latte costs one dollar more than a small one',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await screen.getByTestId('menu-item-5').tap();\n\n  const price = screen.getByTestId('item-price');\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n  const small = await price.getText();\n  expect(small).toMatch(/^\\$\\d+\\.\\d{2}$/);\n\n  await screen.getByTestId('item-size-large').tap();\n  await expect(price).not.toHaveText(small);\n  const large = await price.getText();\n\n  expect(toNumber(large) - toNumber(small)).toBeCloseTo(1);\n  expect([small, large]).toEqual(['$4.00', '$5.00']);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "09-07-code/audio/open-0ac1cf38f4d0.wav",
+   "duration": 10.31
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "09-07-code/audio/l3_type-fc350f8a55b6.wav",
+   "duration": 9.195
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 4,
+   "audio": "09-07-code/audio/l6_type-5380c422294a.wav",
+   "duration": 5.851
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 6,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-07/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-07/android-latte.png"
+    }
+   ],
+   "audio": "09-07-code/audio/l11_type-f9420bd8fd05.wav",
+   "duration": 14.6
+  },
+  {
+   "id": "trap",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    10,
+    11
+   ],
+   "audio": "09-07-code/audio/trap-310439171678.wav",
+   "duration": 27.353
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "audio": "09-07-code/audio/l16_type-a146b433a82b.wav",
+   "duration": 12.817
+  },
+  {
+   "id": "l16_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await expect",
+     "note": "watch the kettle first"
+    },
+    {
+     "line": 16,
+     "text": "expect(small)",
+     "note": "no await: checks once"
+    }
+   ],
+   "method": {
+    "signature": "expect(value).toMatch(pattern: RegExp | string): void",
+    "text": "A plain value check. Runs once, instantly. Never retries."
+   },
+   "audio": "09-07-code/audio/l16_method-b806f2d8e6c5.wav",
+   "duration": 24.706
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 17,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-07/ios-large.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-07/android-large.png"
+    }
+   ],
+   "audio": "09-07-code/audio/l20_type-945cdd03928e.wav",
+   "duration": 8.273
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "not.toHaveText(small)",
+     "note": "wait until it changed"
+    }
+   ],
+   "audio": "09-07-code/audio/l20_why-47f8a93b8c0a.wav",
+   "duration": 19.319
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 21,
+   "audio": "09-07-code/audio/l23_type-3702128500d4.wav",
+   "duration": 9.567
+  },
+  {
+   "id": "l23_method",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeCloseTo(1)",
+     "note": "money is a decimal"
+    },
+    {
+     "line": 23,
+     "text": "toEqual",
+     "note": "same values, not same thing"
+    }
+   ],
+   "method": {
+    "signature": "toBeCloseTo(expected: number, precision = 2): void",
+    "text": "Passes when the numbers match to 2 decimal places by default. Instant."
+   },
+   "audio": "09-07-code/audio/l23_method-ee0fdd6ea2eb.wav",
+   "duration": 27.167
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "audio": "09-07-code/audio/bridge-84c448322547.wav",
+   "duration": 1.44
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "09-07-code/audio/run_pass-94ddc4ace234.wav",
+   "duration": 8.359,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (7.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (10.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (14.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    22,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeCloseTo(0.5)",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "09-07-code/audio/break-70975e8dff98.wav",
+   "duration": 4.272,
+   "code": "import { test, expect } from '@mobilewright/test';\n\nconst toNumber = (price: string) => Number(price.replace('$', ''));\n\ntest('a large latte costs one dollar more than a small one',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await screen.getByTestId('menu-item-5').tap();\n\n  const price = screen.getByTestId('item-price');\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n  const small = await price.getText();\n  expect(small).toMatch(/^\\$\\d+\\.\\d{2}$/);\n\n  await screen.getByTestId('item-size-large').tap();\n  await expect(price).not.toHaveText(small);\n  const large = await price.getText();\n\n  expect(toNumber(large) - toNumber(small)).toBeCloseTo(0.5);\n  expect([small, large]).toEqual(['$4.00', '$5.00']);\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "09-07-code/audio/run_fail-e5c7e7df74df.wav",
+   "duration": 13.235,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (7.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › prices.spec.ts:5:1 › a large latte costs one dollar more than a small one (10.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected 1 to be close to 0.5 (precision 2)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected 1 to be close to 0.5 (precision 2)",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-07/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-07/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Plain values don't wait",
+   "points": [
+    "Plain value assertions check once. They have no await.",
+    "Wait with a screen assertion, then read, then check.",
+    "After an action, wait for the change before you read again.",
+    "toEqual for lists, toBeCloseTo for money."
+   ],
+   "audio": "09-07-code/audio/remember-6b5a37705b4d.wav",
+   "duration": 17.322
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.8  expect.poll for anything else",
+   "audio": "09-07-code/audio/outro-602a76ebe994.wav",
+   "duration": 8.87
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

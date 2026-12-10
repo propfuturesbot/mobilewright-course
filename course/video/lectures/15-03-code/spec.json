@@ -1,0 +1,244 @@
+{
+ "lecture": "15-03",
+ "file": "debug.sh",
+ "language": "bash",
+ "code_from": "course/lessons/15-03-debug-logs/debug.sh",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "15-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "This time the file isn't a test. It's a small notes file of commands, called debug dot S H, that you can keep in your project. The test we'll run is the menu greeting test from the last lecture, copied into this lesson's folder. And we'll use just the Android phone, because logs from two phones at once get mixed together and are hard to read."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "DEBUG='mw:*'",
+     "note": "turn on every log"
+    }
+   ],
+   "say": "The first command. In front of the usual N P X mobilewright test, we set an environment variable called DEBUG, to mw colon star. And we run only the Android project."
+  },
+  {
+   "id": "l3_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "mw:*",
+     "note": "every Mobilewright part"
+    }
+   ],
+   "say": "Here's how that works. Every part of Mobilewright writes debug messages under a name that starts with m w. The device, the web locator, the test fixtures, the driver. Normally they're all silent. DEBUG says which ones to switch on, and star means all of them. And I put it in quotes, so your shell never tries to treat the star as a file pattern."
+  },
+  {
+   "id": "bridge_all",
+   "kind": "explain",
+   "showLines": 3,
+   "say": "Let's run it and see what comes out."
+  },
+  {
+   "id": "run_all",
+   "kind": "run",
+   "showLines": 3,
+   "run": "all",
+   "say": "The test runs on the emulator, same as always. But look at the terminal. Every line starts with the name of the part that wrote it. Here's the fixture getting a device. Here's the driver connecting to the phone and launching the app. Here's the deep link. And here are the calls asking the phone for its elements, again and again, while the assertion waits. That's auto-waiting, made visible."
+  },
+  {
+   "id": "run_all_why",
+   "kind": "explain",
+   "showLines": 3,
+   "say": "So when is this useful? When a test hangs, or fails before your first line even runs. The view tree tells you what the screen looked like at the end. The logs tell you which step it was stuck on, and what it was waiting for."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "marks": [
+    {
+     "line": 6,
+     "text": "mw:driver-mobilecli",
+     "note": "just the driver"
+    }
+   ],
+   "say": "But all of it at once is a lot. So the second command narrows it down to one part: mw colon driver dash mobile C L I. That's the driver, the piece that actually talks to the phone."
+  },
+  {
+   "id": "run_driver",
+   "kind": "run",
+   "showLines": 7,
+   "run": "driver",
+   "say": "And now it's only the driver's lines. Which device it picked, launching the app, and each request to the phone. If you suspect the problem is between Mobilewright and the device, not in your test, this is the view you want."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "marks": [
+    {
+     "line": 10,
+     "text": "-mw:device-pool",
+     "note": "minus: leave this out"
+    }
+   ],
+   "say": "Third, the opposite. Everything, except one noisy part. A comma separates the names, and a minus in front means leave this one out. Here we hide the device pool."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "marks": [
+    {
+     "line": 16,
+     "text": "2> debug.log",
+     "note": "logs go to stderr"
+    }
+   ],
+   "say": "And last, a habit worth having. The debug lines go to the error stream, not the normal output. So two, greater than, debug dot log, sends them all into a file, and your terminal stays readable. You can search the file afterwards, or attach it to a bug report."
+  },
+  {
+   "id": "names",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    1,
+    16
+   ],
+   "say": "And which names can you use? The ones I found in Mobilewright's own code are: device, web locator, test fixtures, device pool, and one for each driver, like driver mobile C L I. All starting with m w colon. Start with star, and narrow down once you know where to look."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Debug logs",
+   "points": [
+    "DEBUG='mw:*' shows every step Mobilewright takes.",
+    "Narrow to one part, e.g. mw:driver-mobilecli.",
+    "Logs go to stderr: 2> debug.log keeps them."
+   ],
+   "say": "So, three things to keep. DEBUG equals mw star shows every step Mobilewright takes. Narrow it down to one part, like the driver, once you know where to look. And the logs go to the error stream, so two greater than debug dot log keeps them in a file."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.4  The five most common errors",
+   "say": "We now have three tools: the error, the view tree, and the logs. In the next lecture, we'll use them on the five errors you'll meet most often, and fix each one. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "all": [
+   {
+    "text": "$ DEBUG='mw:*' npx mobilewright test course/lessons/15-03-debug-logs --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  mw:test:fixtures connecting to device ...",
+    "tone": "plain"
+   },
+   {
+    "text": "  mw:driver-mobilecli launching app com.mwcourse.brewstop ...",
+    "tone": "plain"
+   },
+   {
+    "text": "  mw:device openUrl brewstop://login?as=demo",
+    "tone": "plain"
+   },
+   {
+    "text": "  mw:driver-mobilecli dump ui ...",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › the menu greets the demo user (4.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (6.0s)",
+    "tone": "ok"
+   }
+  ],
+  "driver": [
+   {
+    "text": "$ DEBUG=mw:driver-mobilecli npx mobilewright test course/lessons/15-03-debug-logs --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  mw:driver-mobilecli selected device emulator-5554 ...",
+    "tone": "plain"
+   },
+   {
+    "text": "  mw:driver-mobilecli launching app com.mwcourse.brewstop ...",
+    "tone": "plain"
+   },
+   {
+    "text": "  mw:driver-mobilecli dump ui ...",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › the menu greets the demo user (4.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (5.8s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "all": [
+   {
+    "label": "ANDROID",
+    "video": "15-03/all-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "all": {
+   "cmd": "DEBUG='mw:*' npx mobilewright test course/lessons/15-03-debug-logs --project=android",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "driver": {
+   "cmd": "DEBUG=mw:driver-mobilecli npx mobilewright test course/lessons/15-03-debug-logs --project=android",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

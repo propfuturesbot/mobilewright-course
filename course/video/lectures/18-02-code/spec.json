@@ -1,0 +1,259 @@
+{
+ "lecture": "18-02",
+ "file": "login.spec.ts",
+ "code_from": "course/lessons/18-02-sign-in-tests/login.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "We start where every customer starts: the front door. Here's the tests folder, and inside it, auth, with two files. We'll open login dot spec dot T S first. It's already in the repo, so instead of reading it top to bottom, I'll build it back up one test at a time, and tell you why each line looks the way it does. On the right, both phones are on the sign-in screen."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "Line one is the import, and look where it comes from: src slash fixtures, not at mobilewright slash test. That one line hands us test, expect, and our test data. Then a describe block called Sign in, so the report groups these tests together."
+  },
+  {
+   "id": "l1_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    1,
+    1
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "users",
+     "note": "accounts by role"
+    }
+   ],
+   "say": "Notice users in that import. We never type an email address into a test. We ask for a user by role: the standard customer, or the locked one. The real values live in the config layer, so CI can swap them without touching a single test."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 3,
+   "say": "First test, and it's the smoke test for this feature: a customer signs in and sees the menu. It carries the smoke tag, because if this one breaks, nobody can order anything at all. The body is just two lines. Sign in through the form, as the standard user. Then expect the menu title to greet them by name."
+  },
+  {
+   "id": "t1_method",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "auth.signInThroughForm"
+    }
+   ],
+   "method": {
+    "signature": "signInThroughForm(user?: User): Promise<void>",
+    "text": "Waits for the form, signs in, taps Not Now if iOS offers to save the password, and waits for the menu. One named step in the report."
+   },
+   "say": "Sign in through the form is a flow from section 17. It waits for the form, fills it in, gets rid of the iPhone's Save Password sheet if it shows up, and waits for the menu. And here's the thing: this file is the only place in the suite where we sign in through the form. Every other test starts signed in with a deep link. The form gets tested here, properly, once."
+  },
+  {
+   "id": "t1_expect",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "${users.standard.name}",
+     "note": "name from test data"
+    }
+   ],
+   "say": "And the check builds the greeting from users dot standard dot name. So if the test account ever changes, the expected text changes with it. Nobody types Demo in by hand."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 14,
+   "say": "Second test: a wrong password shows an error and stays on the form. This one's tagged regression. It matters, but a wrong error message doesn't stop anyone ordering. We sign in as the standard user, except for the password, which we swap for one that's wrong. Then we check what the customer sees."
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    20,
+    28
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "...users.standard",
+     "note": "everything else is right"
+    },
+    {
+     "line": 28,
+     "text": "toBeVisible()",
+     "note": "still on the form"
+    }
+   ],
+   "say": "Two things worth slowing down for. The three dots copy the standard user, and then we replace just the password. So the only thing wrong is the one thing this test is about. And there are two expects, but they check one behaviour, exactly as the name says: the error shows, and the Sign in button is still there, so we never left the form."
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 42,
+   "typeFrom": 30,
+   "say": "Third: a locked account cannot sign in. Same shape as the one before, only shorter. Sign in as users dot locked, the account the app refuses, and expect the error to say: This account is locked."
+  },
+  {
+   "id": "t3_why",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "users.locked",
+     "note": "a role, not an email"
+    }
+   ],
+   "say": "And again, the account is a role. Nobody reading this test needs to know the locked account's email address. They need to know it's locked."
+  },
+  {
+   "id": "t4_type",
+   "kind": "type",
+   "showLines": 59,
+   "typeFrom": 42,
+   "say": "Last one in this file: the button stays off until both fields are filled. On an empty form, Sign in should be disabled. Fill in the email, and it's still disabled. Fill in the password, with mask true, and now, finally, it's enabled. Three checks, one after another, following exactly what a customer does with the form."
+  },
+  {
+   "id": "t4_why",
+   "kind": "explain",
+   "showLines": 59,
+   "focus": [
+    48,
+    56
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "toBeDisabled()",
+     "note": "waits, then checks"
+    },
+    {
+     "line": 54,
+     "text": "mask: true",
+     "note": "hidden in the report"
+    }
+   ],
+   "say": "Why is this worth a test? Because a button that switches on too early lets people send half a form. And notice we fill the fields straight from the screen object's getters, email and password. The test doesn't locate anything itself. The password still goes in with mask true, so it never shows up in the report."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 59,
+   "run": "pass",
+   "say": "Four tests. Let's run this one file, with workers two. Two workers is now the framework's default anyway, and it matters: with one worker, Mobilewright never hands the second phone a device, and that test just hangs. Two workers gives each phone its own. And there they go: the sign-in and the menu, the wrong password, the locked account, and the button. In the terminal, eight passed. Four tests, on two phones."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 59,
+   "say": "So that's the form. But there's a fifth sign-in test, and it lives in a file of its own. Because it does something no other test in the suite is allowed to do. It wipes the app's data."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/auth/login.spec.ts --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › Sign in › the button stays off until both fields are filled",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  8 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "18-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "18-02/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test tests/auth/login.spec.ts --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

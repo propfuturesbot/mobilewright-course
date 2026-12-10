@@ -1,0 +1,8 @@
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, diagram_moves]
+
+1 (intro: the title over two phones): "Welcome to the course. In this first lecture, I want to show you the one idea this whole course is built on. Here's a situation a lot of testers know. Your team ships one app, but it really lives on two phones: an iPhone and an Android phone."
+2 (whiteboard story: a tester with an iPhone in one hand and an Android phone in the other, two stacks of test scripts): "So who tests it? Usually someone does it by hand, twice. Or the team writes two separate test suites, one for each platform, and then spends every sprint keeping the two in step."
+3 (whiteboard metaphor: a universal remote pointing at a TV and a speaker): "Now think of a universal remote. You don't learn one remote for the TV and another for the speakers. You press Play, and the remote speaks each device's language for you. Mobilewright is that remote. Your test says 'tap Sign in', and Mobilewright works out how to do that on iOS, and how to do it on Android."
+4 (MotionCraft diagram that builds: sign-in.spec.ts -> Mobilewright -> iOS and Android phones -> two green results): "So here's the picture to keep in your head. On the left, one test file. In the middle, Mobilewright. On the right, two phones. The same steps go out to both, and two results come back: one for iOS, and one for Android."
+5 (whiteboard: a film strip, a trailer): "This first section works like a film trailer. You'll see the best scenes first, and later in the course we go back and learn exactly how each one was made. So don't worry about understanding every line today. Just watch it work. Enough talk. Let me show you this in code."

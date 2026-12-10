@@ -1,0 +1,72 @@
+# The same tests on cloud devices. Nothing in the tests
+# changes: only MW_TARGET. A provider is skipped when its
+# secrets are not set, so this file is safe to keep even
+# if you use only one provider.
+name: Cloud devices
+
+on:
+  workflow_dispatch:
+    inputs:
+      grep:
+        description: >-
+          Which tests to run (a tag or part of a test name)
+        default: '@smoke'
+  schedule:
+    - cron: '0 4 * * 1' # Mondays
+
+permissions:
+  contents: read
+
+jobs:
+  cloud:
+    # no phone here: the phones are in the provider's
+    # data centre
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: testingbot
+            key: TESTINGBOT_KEY
+          - target: mobilenext
+            key: MOBILENEXT_API_KEY
+          - target: saucelabs
+            key: SAUCE_ACCESS_KEY
+    env:
+      MW_TARGET: ${{ matrix.target }}
+      MW_WORKERS: '2'
+      ALLURE: '1'
+      PROVIDER_KEY: ${{ secrets[matrix.key] }}
+      TESTINGBOT_KEY: ${{ secrets.TESTINGBOT_KEY }}
+      TESTINGBOT_SECRET: ${{ secrets.TESTINGBOT_SECRET }}
+      MOBILENEXT_API_KEY: ${{ secrets.MOBILENEXT_API_KEY }}
+      SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
+      SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}
+    steps:
+      - name: Skip when this provider has no secrets
+        if: env.PROVIDER_KEY == ''
+        run: echo "No secrets for ${{ matrix.target }}; skipping."
+      - uses: actions/checkout@v4
+        if: env.PROVIDER_KEY != ''
+      - uses: ./.github/actions/setup
+        if: env.PROVIDER_KEY != ''
+      - name: Run on ${{ matrix.target }}
+        if: env.PROVIDER_KEY != ''
+        run: >-
+          npx mobilewright test tests
+          --grep "${{ inputs.grep || '@smoke' }}"
+      - name: Build the Allure report
+        if: ${{ !cancelled() && env.PROVIDER_KEY != '' }}
+        run: >-
+          npx --yes allure-commandline generate allure-results
+          --clean -o allure-report
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && env.PROVIDER_KEY != '' }}
+        with:
+          name: cloud-report-${{ matrix.target }}
+          path: |
+            mobilewright-report/
+            allure-report/
+            test-results/
+          retention-days: 14

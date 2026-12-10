@@ -1,0 +1,278 @@
+{
+ "lecture": "11-03",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/11-02-choosing-a-device/mobilewright.config.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ apps",
+  "      BrewStop-sim.zip",
+  "      BrewStop.apk",
+  "  ▸ course",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-03/ios-home-no-app.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 12,
+   "say": "Here's our config from last lecture. And on the left, the iPhone, but look at it: it's a brand new simulator, and there's no Brew Stop on it. If I run the tests now, Mobilewright finds the right iPhone, tries to start the app, and there's no app to start. So the config needs to know one more thing: where the app comes from."
+  },
+  {
+   "id": "files",
+   "kind": "explain",
+   "showLines": 12,
+   "say": "In the explorer, look at the apps folder. Two files. Brew Stop dot A P K, the Android app. And Brew Stop sim dot zip, the iPhone simulator app, zipped up. These are the built apps, the same files your developers would hand you."
+  },
+  {
+   "id": "add",
+   "kind": "edit",
+   "edit": [
+    "  osVersion: '27',\n",
+    "  osVersion: '27',\n  installApps: 'apps/BrewStop-sim.zip',\n"
+   ],
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "'apps/BrewStop-sim.zip'",
+     "note": "the file to install"
+    }
+   ],
+   "say": "So I add one line. Install apps, and the path to the simulator zip."
+  },
+  {
+   "id": "method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "installApps"
+    }
+   ],
+   "method": {
+    "signature": "installApps?: string | string[]",
+    "text": "App paths (APK/IPA) to install on the device before launching."
+   },
+   "say": "Install apps takes a path, or a list of paths if your test needs more than one app. Before your tests touch the phone, Mobilewright installs each file, and only then launches the app by its bundle ID. So the order in a run is: find the phone, install the app, launch it, and then your first line runs."
+  },
+  {
+   "id": "kinds",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    10,
+    10
+   ],
+   "say": "And which file goes here depends on the phone. For an Android phone or emulator, the dot A P K. For an iPhone simulator, the app zipped up, like ours. And for a real iPhone, a dot I P A, which has to be signed for that device. Here's the reason the simulator app is zipped. Mobilewright checks that the file exists, and that it's a zip file. An A P K and an I P A are zip files on the inside already. A simulator app is a folder, so you zip it first."
+  },
+  {
+   "id": "path",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "apps/",
+     "note": "from the config's folder"
+    }
+   ],
+   "say": "One more detail about the path. It's relative to the folder of the config file, not to wherever you happen to type the command. So apps slash means the apps folder next to this config, and the same line works on every machine that has the repo."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 13,
+   "run": "pass",
+   "say": "Let's run it. npx mobilewright test, eleven oh three. Watch the iPhone. First nothing happens on screen while it installs, then Brew Stop appears on the home screen, it launches, and there's the sign-in screen. One passed, on a phone that didn't have our app a minute ago."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "'apps/BrewStop-sim.zip'",
+    "'apps/BrewStop.app'"
+   ],
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "'apps/BrewStop.app'",
+     "note": "no such file"
+    }
+   ],
+   "say": "Now let's see the most common mistake. Someone points the path at the app folder, Brew Stop dot app, which isn't in our apps folder at all. Run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "It stops before it even talks to the phone. App file not found, and then the full path it looked for. That full path is the useful part: you can see exactly which folder it resolved apps slash from. If the file did exist but wasn't a zip, you'd get a different message: that it is not a valid zip file."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "'apps/BrewStop.app'",
+    "'apps/BrewStop-sim.zip'"
+   ],
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "'apps/BrewStop-sim.zip'",
+     "note": "back to the zip"
+    }
+   ],
+   "say": "So I put the zip back. And notice the problem we've walked into. The zip only works on the iPhone. For Android, platform, device type and install apps all have to change together. Switching one by one, by hand, is exactly how mistakes get in."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Installing the app",
+   "points": [
+    "installApps installs the app before it's launched.",
+    ".apk for Android, a zipped .app for a simulator, .ipa for a real iPhone.",
+    "Paths are relative to the config file's folder.",
+    "The file must exist, and must be a zip."
+   ],
+   "say": "So. Install apps puts the app on the phone before it's launched. An A P K for Android, a zipped app for the iPhone simulator, a signed I P A for a real iPhone. Paths are relative to the config file's folder. And the file must exist and be a zip, or the run stops right away and tells you why."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.4  Projects: iOS and Android in one config",
+   "say": "Next lecture fixes that switching problem for good. We'll keep both sets of settings in the same config, as two projects, one per phone, and run them with one command. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 11-03",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (21.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (23.9s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test 11-03",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ test.spec.ts › the app opens on the sign-in screen (12ms)",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "    Error: App file not found:",
+    "tone": "bad"
+   },
+   {
+    "text": "    /Users/you/mobilewright-course/apps/BrewStop.app",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "11-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "src": "11-03/android-login.png"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "src": "11-03/ios-login.png"
+   },
+   {
+    "label": "ANDROID",
+    "src": "11-03/android-login.png"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "cp course/lessons/11-03-installing-the-app-installapps/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-03; rm lesson.config.ts",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass",
+   "app": "keep"
+  },
+  "fail": {
+   "cmd": "sed \"s#apps/BrewStop-sim.zip#apps/BrewStop.app#\" course/lessons/11-03-installing-the-app-installapps/mobilewright.config.ts > lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-03; rm lesson.config.ts",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

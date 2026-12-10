@@ -1,0 +1,105 @@
+{
+ "lecture": "24-02",
+ "file": "report.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-02-the-explore-app-skill/report.md.txt",
+ "tree": [
+  "▾ 24-02-the-explore-app-skill",
+  "    menu.md",
+  "    report.md"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "24-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "report",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 0,
+   "say": "When it's done, it writes two files: the scenarios, which we'll read properly in the next lecture, and the report. Here's the report. It's short, and every line is something you can act on."
+  },
+  {
+   "id": "counts",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "12 (MENU-001 to MENU-012)",
+     "note": "the size of the job"
+    }
+   ],
+   "say": "First, the numbers. Twelve scenarios. One P1, and it already has a test. Six with no test yet. Those numbers tell you how big the next job is, before you've read a single scenario."
+  },
+  {
+   "id": "bug",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "Looks like a bug, or a choice",
+     "note": "a person decides"
+    }
+   ],
+   "say": "Then, something that looks like a bug. Or a choice. Search for latte, pick Tea, open a drink, go back, and the search and the filter are gone. The menu starts over. Notice it's written exactly the way the skill asked: the steps, what it expected, what actually happened. Whether that's a bug isn't the agent's call. It's a question for the product owner."
+  },
+  {
+   "id": "ids",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "Elements without a test ID",
+     "note": "for the app team"
+    }
+   ],
+   "say": "Next, elements without a test ID. The price and the category on each row don't have their own. This list goes straight to the app developers, before anyone needs those elements in a test."
+  },
+  {
+   "id": "first",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    12,
+    14
+   ],
+   "say": "And what to automate first, with a reason. A search and a filter together, and Android Back. Things customers do every day, with no test yet. That's a recommendation, not a decision. In this section, the decisions stay with you."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The explore-app skill",
+   "points": [
+    "explore-app walks a feature and writes scenarios, not code.",
+    "It reads screens as text and goes past the obvious path.",
+    "Its report: bugs, missing test IDs, what to automate first.",
+    "The agent drafts. You decide."
+   ],
+   "say": "So, four things to remember. Explore app walks a feature on a real phone and writes scenarios, not code. It reads every screen as text, and goes past the obvious path. Its report gives you possible bugs, missing test IDs, and what to automate first. And the agent drafts, but you decide."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.3  From exploration to scenarios",
+   "say": "We've read the report. In the next lecture, we open the scenarios themselves, and sort them into happy paths, errors, edges, and platform differences. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "lecture": "29-04",
+ "file": "pr.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/29-04-android-smoke-tests-on-a-linux-runner/android-smoke.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Back in pr dot Y M L, and this time the whole Android smoke job, with nothing left out except the upload at the end, which gets its own lecture. I've wrapped two long lines so they fit on screen, and they mean exactly the same thing to GitHub and to the shell."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "The start, you've seen in section 28. Needs rules, so it waits for the rules job. Ubuntu latest, the cheapest machine. Thirty minutes at most. Then check out, and our setup action."
+  },
+  {
+   "id": "t_kvm",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 9,
+   "say": "Now the step I skipped last time. Its name says what it's for: let the emulator use hardware acceleration. Three shell commands."
+  },
+  {
+   "id": "why_kvm",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    10,
+    16
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "MODE=\"0666\"",
+     "note": "anyone may use it"
+    },
+    {
+     "line": 14,
+     "text": "99-kvm4all.rules",
+     "note": "a rule for /dev/kvm"
+    },
+    {
+     "line": 16,
+     "text": "udevadm trigger",
+     "note": "apply it now"
+    }
+   ],
+   "method": {
+    "signature": "/dev/kvm",
+    "text": "Linux's door to the processor's virtualisation support. An emulator that can open it runs at close to full speed."
+   },
+   "say": "Here's what it does. On Linux, K V M is a special file, slash dev slash K V M. An emulator that can open it gets the processor's help, and runs at close to full speed. Without it, the emulator crawls. The first command writes a small rule that says: anyone on this machine may use K V M. That's the mode zero six six six. The next two tell Linux to reload its rules and apply them right now. Three lines, and the difference between a run that works and one that times out."
+  },
+  {
+   "id": "t_emu",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 16,
+   "say": "Next, the step that brings the phone. It uses the Android emulator runner action, and we tell it what phone we want."
+  },
+  {
+   "id": "why_emu",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    19,
+    24
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "api-level: 35",
+     "note": "Android 15"
+    },
+    {
+     "line": 22,
+     "text": "arch: x86_64",
+     "note": "matches the runner"
+    },
+    {
+     "line": 23,
+     "text": "profile: pixel_8",
+     "note": "a Pixel 8 screen"
+    },
+    {
+     "line": 24,
+     "text": "disable-animations: true",
+     "note": "nothing mid-slide"
+    }
+   ],
+   "say": "API level thirty-five, that's Android fifteen. Google A P I s, an image without the Play Store. x eighty-six sixty-four, because GitHub's Linux machines are Intel-style processors. A Pixel eight profile, so the screen size matches a real Pixel. And animations off, so nothing is still sliding when a test looks at the screen. Notice that on my Mac we've been using Android sixteen. C I uses fifteen. Same tests, slightly different phone, and that's fine."
+  },
+  {
+   "id": "t_script",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 24,
+   "say": "And finally, the script: the command to run once the emulator is up."
+  },
+  {
+   "id": "why_script",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    25,
+    27
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "script: >-",
+     "note": "folded into one line"
+    },
+    {
+     "line": 26,
+     "text": "--project=android",
+     "note": "this machine's only phone"
+    }
+   ],
+   "method": {
+    "signature": "script (android-emulator-runner input)",
+    "text": "Shell commands run after the emulator has booted. The emulator is shut down when they finish."
+   },
+   "say": "Same command as our test colon smoke script, but with dash dash project android. And that matters. This machine only has an Android phone. Without the project flag, the iOS tests would ask for an iPhone that can never exist on Linux, and they'd fail, or worse, sit waiting for one. One phone per job, one project per job. And the greater-than dash just folds my two lines back into one command."
+  },
+  {
+   "id": "why_order",
+   "kind": "explain",
+   "showLines": 28,
+   "say": "So the whole job, top to bottom: wait for rules, get a fresh Linux machine, check out, set up Node and Java, allow K V M, start an Android fifteen Pixel, run the smoke tests, shut the phone down. And then, upload the report, which we'll do next lecture."
+  },
+  {
+   "id": "gh_android",
+   "kind": "run",
+   "run": "gh_android",
+   "showLines": 28,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-04/github-android-smoke.png"
+    }
+   ],
+   "say": "And here it is on GitHub. Open the Android smoke job and expand the emulator step. First the emulator boots, which takes a minute or two. Then the same output you see on your laptop: the smoke tests, one by one, and the summary at the end."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Android smoke tests on Linux",
+   "points": [
+    "Android emulators run on cheap Linux runners.",
+    "Turn on KVM first, or the emulator crawls.",
+    "The emulator runner action boots, runs, shuts down.",
+    "--project=android: one phone, one project per job."
+   ],
+   "say": "So, Android in C I. Emulators run on the cheap Linux runners. Turn on K V M first, or the emulator crawls. The emulator runner action boots the phone, runs your script, and shuts it down. And use dash dash project android, so the job only asks for the phone it actually has."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.5  iOS smoke tests on a macOS runner",
+   "say": "That's the Android half. In the next lecture, the iPhone half, which needs a very different, and much more expensive, machine. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "gh_android": [
+   {
+    "text": "$ npx mobilewright test tests --project=android --grep @smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo …"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 skipped"
+   },
+   {
+    "text": "  5 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "gh_android": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs the repo pushed to GitHub. Open a pr.yml run, job 'android-smoke', expand 'Run @smoke on an Android emulator' scrolled so the end of the emulator boot AND the test list + summary are visible. Screenshot to public/29-04/github-android-smoke.png. Copy the real test output lines (from 'Running N tests' to the summary) into terminal.gh_android, replacing the placeholder."
+  }
+ }
+}

@@ -1,0 +1,24 @@
+# 33.7 Interview questions: framework and AI
+
+motioncraft_preset: isometric-diorama
+guaranteed_scenes: [isometric_scene, info_cards, board_comparison, board_steps_timeline]
+
+1 (whiteboard: the interview room again; the interviewer turns the laptop round to show a folder tree): "In the last lecture, the fundamentals. These are the questions for a more senior role. They're less about what a method does, and more about decisions. Why it's built this way, what you'd do differently, and where the agent fits in. Same format: question, model answer, and why."
+
+2 (isometric scene: seven stacked layers, bottom to top: config, utils, data, screens, flows, fixtures, tests; arrows pointing only downwards): "Question one. How is your framework structured, and why? Model answer: seven layers, and each one only imports from the layers below it. Config, utils, data, screen objects, flows, fixtures, and the tests on top. Screens hold the locators, flows hold tasks that cross screens, and tests hold the behaviour and the assertions. The why: when a button's test ID changes, I fix one getter in one screen object, not forty tests."
+
+3 (board comparison: left 'a rule in a wiki' fading away; right 'a rule in a script that fails the build' in bold): "Question two. How do you keep a team, and its agents, following those rules? Model answer: a rule that isn't checked isn't a rule. So the rules are a script. npm run check runs the typecheck, a rule checker for the framework, and the lesson format, and the first job in CI runs exactly the same command. Some things a script can't judge, like whether the test checks the right thing. That's what code review, and a review skill, are for."
+
+4 (board steps timeline: 'pull request: rules, then @smoke on two phones' -> 'nightly: everything, sharded' -> 'weekly: cloud devices'): "Question three. Design CI for a mobile suite. Model answer: cheap checks first. On every pull request, the rules job, which needs no phone and fails in about a minute, then the smoke tests on an Android emulator and an iPhone simulator. The whole regression suite every night, split over several machines with sharding. And real devices in the cloud on a schedule, because they cost more. Then the why: macOS minutes cost about ten times Linux minutes, so only the smoke set runs on the iPhone for every pull request."
+
+5 (question card: 'How do you handle flaky tests in CI?'; a retry arrow labelled 'reveals', not 'fixes'): "Question four. How do you handle flaky tests in CI? Model answer: one retry in CI, so a test that fails and then passes is reported as flaky instead of hiding as a pass. Then I treat flaky as a bug with an owner. I find the cause with repeated runs, fix the cause, and watch the flaky rate over time. What I don't do is raise timeouts until it goes quiet."
+
+6 (isometric scene: a person and a small robot at the same desk; the robot holds a draft, the person holds a red pen; a framed 'CLAUDE.md' and a shelf of 'skills' behind them): "Question five, now often asked: how do you work with AI agents? Model answer: the agent drafts and I review. It gets the project's rules in a handbook file, and repeatable jobs as skills, like exploring a feature or writing a test. It explores the app through Mobile MCP, reading the element tree as text. It has to prove its test with three green runs and the same checks as everyone else. And I read every line before it counts."
+
+7 (info cards, three cards: 'invented a test ID', 'weakened an assertion', 'tested the wrong thing'): "Expect the follow-up: tell me about a time the agent got it wrong. Have a real example ready. A guessed test ID. An assertion it loosened to make a test pass when the app was wrong. Or a test that passed while checking the wrong thing. Then say what caught it: the rules, a failing run, or your own review."
+
+8 (board comparison: left 'agent in every CI run: tokens on every run'; right 'agent only when a run failed: reads and comments'): "Question six. Would you put an agent in your CI pipeline? A good answer has two sides. Not on every run: Mobilewright's own docs keep agents out of the CI loop, because a session costs tokens every time. But only when a run has failed, with read and comment tools, a time limit, and no way to change code, as a first diagnosis for a person: yes. And a person decides."
+
+9 (sticky notes titled 'Remember', three notes): "So, to remember. Senior questions are about trade-offs, so give the choice, the reason, and what it cost. The agent writes, you review, and the checks apply to both of you. And have one honest story about the agent being wrong, and how you caught it."
+
+10 (whiteboard: a road sign 'what's next' at a fork): "That's the interview prep. In the next lecture, we look ahead: what's on Mobilewright's own roadmap, and how this course will keep up with it."

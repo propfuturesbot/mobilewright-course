@@ -1,0 +1,198 @@
+{
+ "lecture": "29-06",
+ "file": "pr.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/29-06-reports-as-artifacts/upload.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github/workflows",
+  "      pr.yml",
+  "  ▸ mobilewright-report",
+  "  ▸ test-results",
+  "  ▸ tests"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the last step of the Android smoke job in pr dot Y M L. The iOS job ends with the very same step, with one word changed. It's only ten lines, so let's type it in."
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "say": "Upload artifact, version four. If not cancelled. A name, two paths, and fourteen retention days."
+  },
+  {
+   "id": "why_if",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "!cancelled()",
+     "note": "even after a failure"
+    }
+   ],
+   "say": "You've seen this if in section 28, but it's worth one more look, because it's the whole point of this step. Normally, once a step fails, every later step is skipped. But a failed run is exactly when we need the report. So: run this step whether the tests passed or failed. Only skip it if someone cancelled the whole run."
+  },
+  {
+   "id": "why_paths",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "mobilewright-report/",
+     "note": "the HTML report"
+    },
+    {
+     "line": 9,
+     "text": "test-results/",
+     "note": "screenshots and junit.xml"
+    }
+   ],
+   "method": {
+    "signature": "actions/upload-artifact@v4",
+    "text": "Zips the listed paths and stores the zip on the workflow run, under name, for retention-days."
+   },
+   "say": "The paths are two folders. Mobilewright report is the HTML report, the one from section 6. And test results is where a failed test leaves its screenshot and its element tree, and where our JUnit file lives. The pipe means one path per line. GitHub zips both folders into one artifact, and keeps it on the run's page."
+  },
+  {
+   "id": "why_name",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "name: report-android-smoke",
+     "note": "unique in the run"
+    }
+   ],
+   "say": "The name has to be different in every job of the same run. Two jobs can't upload an artifact with the same name. So Android uploads report Android smoke, and iOS uploads report I O S smoke. When you see the list of artifacts on a run, those names tell you which phone each one came from."
+  },
+  {
+   "id": "why_retention",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "retention-days: 14",
+     "note": "deleted after two weeks"
+    }
+   ],
+   "say": "And retention days fourteen. After two weeks, GitHub deletes it. If a pull request is still failing two weeks later, there'll be a newer run with a newer report anyway."
+  },
+  {
+   "id": "gh_artifacts",
+   "kind": "run",
+   "run": "gh_artifacts",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-06/github-artifacts.png"
+    }
+   ],
+   "say": "So here's a run on GitHub. Scroll to the bottom of the run's summary page, and there's the artifacts list: report Android smoke and report I O S smoke, each a zip you can download with one click."
+  },
+  {
+   "id": "download",
+   "kind": "run",
+   "run": "download",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "29-06/report-from-ci.png"
+    }
+   ],
+   "say": "Or from the terminal. G H run download, the run's number, dash N with the artifact's name, and dash capital D for the folder to put it in. Then npx mobilewright show report, pointed at the mobilewright report folder inside it. And there it is in the browser, the report from a machine that doesn't exist anymore: every step, and for a failed test, the screenshot and the element tree."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reports as artifacts",
+   "points": [
+    "The runner is deleted when the job ends.",
+    "Upload the report with if: !cancelled().",
+    "One artifact name per job, kept 14 days.",
+    "Download it, then npx mobilewright show-report."
+   ],
+   "say": "So, reports as artifacts. The runner is deleted the moment the job ends, so anything you want must be uploaded. Use if not cancelled, so a failing run still uploads. Give each job's artifact its own name. And to read it, download it, and open it with npx mobilewright show report."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.7  Nightly regression",
+   "say": "Our pull requests are covered now, with smoke tests and their reports. In the next lecture, we run everything else, every night. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "gh_artifacts": [
+   {
+    "text": "$ (GitHub: run summary page, Artifacts)",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "report-android-smoke   … MB"
+   },
+   {
+    "text": "report-ios-smoke       … MB"
+   }
+  ],
+  "download": [
+   {
+    "text": "$ gh run download <run-id> -n report-android-smoke -D report-android-smoke",
+    "tone": "plain"
+   },
+   {
+    "text": "$ npx mobilewright show-report report-android-smoke/mobilewright-report",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit."
+   }
+  ]
+ },
+ "recordings": {
+  "gh_artifacts": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs the repo pushed to GitHub. A pr.yml run's summary page scrolled to the Artifacts section showing report-android-smoke and report-ios-smoke with their sizes. Screenshot to public/29-06/github-artifacts.png; put the real names and sizes into terminal.gh_artifacts."
+  },
+  "download": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "In a scratch folder (not the repo root): `gh run download <run-id> -n report-android-smoke -D report-android-smoke` for a real pr.yml run, then `ls report-android-smoke` (check the zip holds mobilewright-report/ and test-results/), then `npx mobilewright show-report report-android-smoke/mobilewright-report` run FROM THE REPO (path adjusted). Capture both commands' real terminal text into terminal.download (keep <run-id> as a placeholder or use the real id). Screenshot the report in the browser, ideally a run with one failed test opened to its screenshot, to public/29-06/report-from-ci.png. Ctrl+C the server."
+  }
+ }
+}

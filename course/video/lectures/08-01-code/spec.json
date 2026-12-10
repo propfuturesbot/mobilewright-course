@@ -1,0 +1,350 @@
+{
+ "lecture": "08-01",
+ "file": "favourite.spec.ts",
+ "code_from": "course/lessons/08-01-tap-and-long-press/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Alright, here's the editor. I'm creating one new file in the tests folder, called favourite dot spec dot T S. And on the right, the same two phones as always, iPhone on the left, Android on the right, both sitting on Brew Stop's sign-in screen."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 4,
+     "text": "device",
+     "note": "the phone itself"
+    }
+   ],
+   "say": "We start the way every test starts. We import test and expect, and we name the test in plain English: a long press marks a favourite, a tap opens the drink. And this time we ask for two fixtures. Screen, which you know already, and device, which is the phone itself."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Now, this lecture is about pressing, not about signing in. So we skip the form. Device dot open U R L opens a deep link, which is a web address for our app. This one signs in the demo user and lands on the menu."
+  },
+  {
+   "id": "l7_method",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "isVisible({ timeout: 2_000 })",
+     "note": "yes or no, never fails"
+    }
+   ],
+   "method": {
+    "signature": "isVisible(opts?: { timeout?: number }): Promise<boolean>",
+    "text": "Answers yes or no. With a timeout it keeps looking for that long first. It never fails the test."
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-open-prompt.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-menu.png"
+    }
+   ],
+   "say": "And these two lines deal with an iPhone quirk. When a link comes from outside the app, iOS can ask, open in Brew Stop? And until someone taps Open, our app stays in the background. Android doesn't ask. So we use is visible, which just answers yes or no. With a two second timeout, it looks for the Open button for up to two seconds. On the iPhone it finds it and we tap it. On Android it answers no, and we carry on. Same lines, both phones. You'll see this little block at the top of every test in this section."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-menu.png"
+    }
+   ],
+   "say": "Now the press. We find the Espresso row by its test ID, menu item one, and keep it in a variable called espresso. Then we long-press it, with a duration of one thousand milliseconds."
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "duration: 1000",
+     "note": "one full second"
+    }
+   ],
+   "method": {
+    "signature": "longPress(opts?: { timeout?: number; duration?: number }): Promise<void>",
+    "text": "Waits like tap: exists, visible, enabled, still. Then presses the centre and holds for duration ms."
+   },
+   "say": "Let me slow down here, because this is the whole lecture. Long press waits exactly like tap does. The row has to exist, be visible, be enabled, and stop moving. Then it presses the centre and holds. Now, most people's first version has no duration at all. And on our Android emulator, that came out as a plain tap. It opened the drink. React Native wants at least half a second, so we give it a full second. Always pass a duration. The app decides what counts as long, not Mobilewright."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-favorite.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-favorite.png"
+    }
+   ],
+   "say": "Then we check the result. We expect a row with the label Espresso, three dollars, favorite, to be visible."
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "getByLabel",
+     "note": "what a screen reader says"
+    }
+   ],
+   "say": "And notice how we check the star. The star is drawn as a symbol, but the app also puts the word favorite into the row's accessibility label. That's the text a screen reader speaks out loud. So checking the label is steadier than hunting for a star character. And as a bonus, it proves the app tells blind users about the favourite too."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "say": "Next, we long-press the same row again, for one second. That should take the favourite away, so now we expect the plain label, Espresso, three dollars, with nothing on the end."
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "'Espresso, $3.00'",
+     "note": "whole label, exact match"
+    }
+   ],
+   "say": "Why bother undoing it? Two reasons. A test should leave the app the way it found it, so the next test doesn't start with a surprise star. And it proves the long press is a toggle, not just always add. Get by label matches the whole label, so the old one with favorite on the end doesn't count. And the assertion keeps retrying until the row is redrawn."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 16,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-item.png"
+    }
+   ],
+   "say": "And finally, a normal tap on the very same row. The Espresso page should open, so we expect the item name to say Espresso."
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    9,
+    19
+   ],
+   "say": "So step back and look at the whole test. Same row, two gestures, two different results. A short press opens, a long press marks. If the app ever mixed them up, this test would catch it. And the third press, double tap, isn't here, because Brew Stop has no double-tap gesture to test. It's two quick taps, for things like zooming a photo. Just don't use it to mean tap twice to be safe. That only hides a bug."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 20,
+   "say": "That's the test. Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 20,
+   "run": "pass",
+   "say": "N P X mobilewright test. Watch the Espresso row on both phones. The finger holds, and a star appears. It holds again, and the star goes. Then a quick tap, and the drink page opens. Down in the terminal, two passed. One for each phone."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "await espresso.longPress({ duration: 1000 });\n  await expect(screen.getByLabel('Espresso, $3.00, favorite'))",
+    "await espresso.longPress();\n  await expect(screen.getByLabel('Espresso, $3.00, favorite'))"
+   ],
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "longPress()",
+     "note": "no duration, on purpose"
+    }
+   ],
+   "say": "Now let's bring back the bug from the start. I'll delete the duration from the first long press, and run it again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And look at Android. It went red. The default press was too short for React Native, so the app heard a tap and opened the drink, and the favourite label never showed up. Whatever the iPhone does here, it doesn't save you. A press that only works on one phone is a broken test. So put the duration back, and keep it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Tap, double tap, long press",
+   "points": [
+    "tap is short, doubleTap is two quick taps, longPress is a hold.",
+    "Always give longPress a duration. 1000 ms is safe on both phones.",
+    "Check what the app shows, not just that the press happened."
+   ],
+   "say": "So, three things to keep from this one. Tap is a short press, double tap is two quick taps, and long press is a hold. Always give long press a duration, and one second is safe on both phones. And check what the app shows afterwards, like the favorite in the label, not just that the press happened."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.2  Fill, clear and masked text",
+   "say": "Next up, we move from pressing to typing. We'll see why fill always wipes a field first, and how to keep a password out of your test report. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (6.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (7.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (11.3s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (6.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [android] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (8.6s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to be visible, but it was not",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 passed (11.1s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-01/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-01/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "08-01/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-01/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "await espresso.longPress({ duration: 1000 });\n  await expect(screen.getByLabel('Espresso, $3.00, favorite'))",
+    "await espresso.longPress();\n  await expect(screen.getByLabel('Espresso, $3.00, favorite'))"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

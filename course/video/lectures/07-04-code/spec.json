@@ -1,0 +1,304 @@
+{
+ "lecture": "07-04",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/07-04-text-label-placeholder/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 07-04-text-label-placeholder",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "07-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "07-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file, and both phones are on the sign-in screen. Two tests today. The first signs in using labels and checks some text. The second searches the menu."
+  },
+  {
+   "id": "title_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "We start by looking, not touching. We expect the text, Sign in to Brew Stop, to be visible. That's the big title at the top."
+  },
+  {
+   "id": "title_method",
+   "kind": "method",
+   "showLines": 5,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByText('Sign in to Brew Stop')",
+     "note": "exact by default"
+    }
+   ],
+   "method": {
+    "signature": "getByText(text: string | RegExp, options?: { exact?: boolean })",
+    "text": "Finds an element by the text it shows. A string must match the whole text exactly, capitals included."
+   },
+   "say": "Here, the words are the point. If someone changes that title, we want to know, because the user sees it. And by default, get by text has to match the whole text, exactly, capitals included. So Sign in to Brew, on its own, wouldn't match. That strictness stops you finding a different, longer text by accident."
+  },
+  {
+   "id": "hint_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 5,
+   "say": "At the bottom of the screen, there's a long hint: Demo account, then an email and a password. We only care that the hint is there. So we pass exact false, and just two words, demo account, in lowercase."
+  },
+  {
+   "id": "hint_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "exact: false",
+     "note": "contains, any case"
+    }
+   ],
+   "say": "With exact false, the text only has to contain our words, and capitals are ignored. That's handy for long text where the rest might change, like the demo password in this hint. But it's looser, so it can match more than one element. Keep the words specific enough that only one thing on the screen contains them."
+  },
+  {
+   "id": "label_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "say": "Now the fields. We find them by their label, Email and Password, and fill them."
+  },
+  {
+   "id": "label_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "getByLabel('Email')",
+     "note": "what a screen reader says"
+    }
+   ],
+   "method": {
+    "signature": "getByLabel(label: string, options?: { exact?: boolean })",
+    "text": "Finds by accessibility label: content description on Android, accessibility label on iOS. Exact by default."
+   },
+   "say": "Why not get by text here? Because an empty field has no text of its own until you type. The label is what a screen reader says when the user touches the field, and it's the same whether the field's empty or full. On Android that's the content description, and on the iPhone it's the accessibility label. Labels are great for icon buttons too, like a heart or a bin, which have no words on screen at all."
+  },
+  {
+   "id": "submit_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 11,
+   "say": "And for the Sign in button, we go back to its test ID."
+  },
+  {
+   "id": "submit_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    12,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "getByTestId('login-submit')",
+     "note": "just a step"
+    }
+   ],
+   "say": "We could have written get by text, Sign in. But this button isn't what this test is checking. It's just a step on the way. And steps should use the most stable locator we have, which is the test ID. Save the words for the things you're actually checking."
+  },
+  {
+   "id": "greet_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 12,
+   "say": "After sign-in, the menu says, Hi Demo, what would you like? We check it with a pattern: text that starts with Hi Demo."
+  },
+  {
+   "id": "greet_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "/^Hi Demo/",
+     "note": "starts with"
+    }
+   ],
+   "say": "Why only the start? The rest of the greeting might get reworded one day. The name's what proves we signed in as the right person, and a pattern lets us check just that part. One thing to remember: a pattern is case-sensitive, unless you add an i after the last slash."
+  },
+  {
+   "id": "search_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 15,
+   "say": "That's text and labels. Now for the third one. The second test signs in, the way you know, by test ID."
+  },
+  {
+   "id": "placeholder_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-04/ios-search-empty.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-04/android-search-empty.png"
+    }
+   ],
+   "say": "Then it finds the search box by its placeholder, the grey hint: Search drinks and bakes. It types pizza. And we expect the text: Nothing matches your search."
+  },
+  {
+   "id": "placeholder_method",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    23,
+    26
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "getByPlaceholder('Search drinks and bakes')",
+     "note": "weakest of the three"
+    },
+    {
+     "line": 25,
+     "text": "'Nothing matches your search'",
+     "note": "the words are the point"
+    }
+   ],
+   "method": {
+    "signature": "getByPlaceholder(text: string, options?: { exact?: boolean })",
+    "text": "Finds a text field by its hint text. Exact by default; exact: false for part of it."
+   },
+   "say": "The placeholder is the weakest of the three. It's often reworded, it's often translated, and some fields don't have one at all. So use it when a field has no label and no test ID. And now look at the last line. That's get by text at its best: the exact words the user reads, checked exactly."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 27,
+   "run": "pass",
+   "say": "Let's run both tests on both phones. In the first, the fields fill by label, and the greeting appears. In the second, pizza goes into the search box, and the empty message shows up on both phones. All green."
+  },
+  {
+   "id": "trap",
+   "kind": "explain",
+   "showLines": 27,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-04/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-04/android-menu.png"
+    }
+   ],
+   "say": "But before we finish, a puzzle. On the menu, the word Espresso is printed on the first row. On Android, get by text Espresso finds it. On the iPhone, it finds nothing. Same app, same word on the glass. Keep that in mind, because the next lecture explains exactly why."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Text, label, placeholder",
+   "points": [
+    "getByText: the words shown. Use it when the words are the check.",
+    "getByLabel: what a screen reader says. Fields and icon buttons.",
+    "getByPlaceholder: the hint. Only when nothing better exists.",
+    "All exact by default; exact: false means contains."
+   ],
+   "say": "So, four things. Get by text reads the words shown, so use it when the words are what you're checking. Get by label reads what a screen reader says, which is great for fields and icon buttons. Get by placeholder reads the hint in an empty field, and it's for when nothing better exists. And all three are exact by default. Exact false means contains, ignoring capitals."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.5  What each locator reads on iOS and Android",
+   "say": "And that Espresso puzzle? In the next lecture, we open the hood and see what each locator actually reads on each phone. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in with labels and checks text (5.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in with labels and checks text (7.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:1 › searches the menu by placeholder (6.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:17:1 › searches the menu by placeholder (9.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (24.6s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "07-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "07-04/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

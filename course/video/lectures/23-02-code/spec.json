@@ -1,0 +1,199 @@
+{
+ "lecture": "23-02",
+ "file": "CLAUDE.md",
+ "language": "markdown",
+ "code_from": "course/lessons/23-02-claude-md-the-projects-handbook/CLAUDE.md.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ demo-app",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  .mcp.json",
+  "  AGENTS.md",
+  "  CLAUDE.md",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's the repo, and right at the top, next to package dot json, is CLAUDE dot M D. I'm going to build it up section by section, the way you'd write one for your own team, and tell you why each part earns its place."
+  },
+  {
+   "id": "what_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 11,
+     "text": "leave it alone unless asked",
+     "note": "keeps it out"
+    }
+   ],
+   "say": "It opens with who it's for: Claude Code, and Codex through AGENTS dot M D. Then what this is. A Mobilewright framework, one suite for both phones, and the app under test, Brew Stop. And look at the last line: the course folder, leave it alone unless asked. One sentence, and the agent stays out of folders that aren't its business."
+  },
+  {
+   "id": "cmd_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 12,
+   "say": "Next, the commands. An agent that doesn't know your commands will guess them, and it'll guess wrong. So we list them. Check, smoke, each platform, one file on one phone, the devices, and the report."
+  },
+  {
+   "id": "cmd_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    13,
+    29
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "npm run check",
+     "note": "the finish line"
+    },
+    {
+     "line": 17,
+     "text": "ALWAYS",
+     "note": "in capitals"
+    },
+    {
+     "line": 28,
+     "text": "A phone must already be running",
+     "note": "saves a detour"
+    }
+   ],
+   "say": "Two lines here matter more than the rest. npm run check, with always in capitals: before you say you're done. And the line under the block: a phone must already be running, because Mobilewright doesn't start simulators or emulators. Without that sentence, an agent may try to boot one itself."
+  },
+  {
+   "id": "layers_type",
+   "kind": "type",
+   "showLines": 52,
+   "typeFrom": 30,
+   "say": "Then the layers. Seven of them, from config at the bottom to tests at the top, and the rule is right there in the heading: import only downwards. In the real file this is one table. I've let the long rows wrap so they fit on screen."
+  },
+  {
+   "id": "layers_why",
+   "kind": "explain",
+   "showLines": 52,
+   "focus": [
+    31,
+    51
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "Must not",
+     "note": "the useful column"
+    },
+    {
+     "line": 43,
+     "text": "assert, or use text locators",
+     "note": "layer 4, screens"
+    },
+    {
+     "line": 48,
+     "text": "locate elements or build objects",
+     "note": "layer 7, tests"
+    }
+   ],
+   "say": "And the most useful column is the last one: what each layer must not do. Screens must not assert, or use text locators. Tests must not locate elements or build objects. People tend to write down what things are for. Agents get more out of what they must never do."
+  },
+  {
+   "id": "rules_type",
+   "kind": "type",
+   "showLines": 74,
+   "typeFrom": 52,
+   "say": "Now the rules, and read the heading: the checker enforces these, do not work around it. They're the same rules our checker from section nineteen looks for. Imports only from the fixtures. No get by in tests. No sleeps. No expect in screens or flows. Every test has a tag. No literals for accounts or prices."
+  },
+  {
+   "id": "rules_stop",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    58,
+    60
+   ],
+   "marks": [
+    {
+     "line": 59,
+     "text": "stop and tell the user",
+     "note": "instead of a workaround"
+    }
+   ],
+   "say": "And here's my favourite line in the whole file. If an element has no test ID, stop and tell the user which element needs one. Don't fall back to text or coordinates. Without it, an agent that's keen to finish will find some other way to tap that button. With it, it stops and asks. Which is exactly what you'd want from a new colleague."
+  },
+  {
+   "id": "how_type",
+   "kind": "type",
+   "showLines": 92,
+   "typeFrom": 74,
+   "say": "Rules say what. How to work says how. Read the screen as text, because screenshots cost far more. Start tests in the state they need with a deep link. Pass three times in a row before you call it done. And if the app is wrong, don't bend the assertion. Report a probable bug."
+  },
+  {
+   "id": "how_commit",
+   "kind": "explain",
+   "showLines": 92,
+   "focus": [
+    88,
+    89
+   ],
+   "marks": [
+    {
+     "line": 88,
+     "text": "Never commit, push, or change CI secrets",
+     "note": "you stay in control"
+    }
+   ],
+   "say": "And one line that keeps you in charge: never commit, push, or change CI secrets. The changes stay in the working tree, so a person reads them first."
+  },
+  {
+   "id": "skills_type",
+   "kind": "type",
+   "showLines": 108,
+   "typeFrom": 92,
+   "say": "Then the skills. Six of them, with one line each saying when to use it. We'll open them properly later in this section. Here, the agent only needs to know they exist, and when each one fits."
+  },
+  {
+   "id": "facts_type",
+   "kind": "type",
+   "showLines": 123,
+   "typeFrom": 108,
+   "say": "And last, facts that are easy to get wrong. This is where an agent's general knowledge would lead it astray. Go back is Android only. Clear data throws on a real iPhone. On iOS, get by text matches the label. Most of these, we learned the hard way, on a real phone."
+  },
+  {
+   "id": "size",
+   "kind": "explain",
+   "showLines": 123,
+   "say": "And that's the whole handbook. Eighty-four lines in the real file. Notice what's not in it: no step-by-step recipes, and no explanations of why. The why lives in docs slash best practices, and the recipes live in skills. This file only says what's always true."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "CLAUDE.md, the project's handbook",
+   "points": [
+    "Claude Code loads CLAUDE.md at the start of every session.",
+    "Commands, layers, rules, how to work, skills, facts.",
+    "Say what to do when stuck: stop and tell the user.",
+    "Keep it short: every line is read, every session."
+   ],
+   "say": "So, four things to remember. Claude Code loads CLAUDE dot M D at the start of every session. Ours has commands, layers, rules, how to work, skills, and the facts that are easy to get wrong. Tell the agent what to do when it's stuck: stop, and tell the user. And keep it short, because every line gets read, every single session."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.3  AGENTS.md: the same handbook for other agents",
+   "say": "Not everyone on your team uses Claude Code. In the next lecture, we make sure Codex and other agents read the very same rules, without copying a single line. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

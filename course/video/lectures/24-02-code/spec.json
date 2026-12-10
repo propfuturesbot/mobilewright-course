@@ -1,0 +1,252 @@
+{
+ "lecture": "24-02",
+ "file": "SKILL.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-02-the-explore-app-skill/SKILL.md.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▸ add-screen",
+  "      ▾ explore-app",
+  "          SKILL.md",
+  "      ▸ write-test",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "        README.md",
+  "        sign-in.md",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "24-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    1,
+    12
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "\"what should we test here?\"",
+     "note": "the trigger"
+    },
+    {
+     "line": 10,
+     "text": "not test code",
+     "note": "the outcome"
+    }
+   ],
+   "say": "Here's the explore app skill. The description says use it before automating a feature, or when someone asks: what should we test here? And then, before any step, it says what we get back. A scenario file, not test code. Automating comes later, after a person has read the scenarios."
+  },
+  {
+   "id": "step12",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    14,
+    25
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "Do not try to start one",
+     "note": "a phone is your job"
+    },
+    {
+     "line": 23,
+     "text": "for what is already automated",
+     "note": "no duplicates"
+    }
+   ],
+   "say": "Step one: check there's a phone, and if there isn't, stop and ask. Don't try to start one. Step two: read what already exists. The scenarios, the tests for this feature, the screen objects, and the deep links. That's how it avoids writing scenarios we already have, and how it knows which ones already have a test."
+  },
+  {
+   "id": "step3",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    27,
+    34
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "Read screens as",
+     "note": "text, not pictures"
+    },
+    {
+     "line": 34,
+     "text": "which elements have no test ID",
+     "note": "for the app team"
+    }
+   ],
+   "say": "Step three: walk the feature. Mobile MCP or the CLI, and read every screen as text. A screenshot only when the layout itself is the question. For each screen: what can the user do, what changes when they do it, and which elements have no test ID."
+  },
+  {
+   "id": "step3_past",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    36,
+    45
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "go past the obvious path",
+     "note": "where bugs live"
+    },
+    {
+     "line": 39,
+     "text": "spaces only, emoji"
+    },
+    {
+     "line": 45,
+     "text": "the hardware Back button"
+    }
+   ],
+   "say": "And this is the part I like best. Go past the obvious path. Empty input, very long input, spaces only, emoji. The wrong thing. Cancel every dialog. Leave and come back. Do it twice, quickly. And on Android, the hardware Back button on every screen. That's the list a good manual tester carries in their head. Now it's written down."
+  },
+  {
+   "id": "step45",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    47,
+    66
+   ],
+   "marks": [
+    {
+     "line": 62,
+     "text": "anything that looks like a bug",
+     "note": "step, expected, actual"
+    },
+    {
+     "line": 66,
+     "text": "Do not write test code in this skill."
+    }
+   ],
+   "say": "Step four writes the scenarios in our catalog's format. Step five is the report: how many scenarios, anything that looks like a bug, every element that needs a test ID, and what to automate first. And the last line says it once more: no test code in this skill."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 66,
+   "say": "So here's my prompt. Slash explore app: explore the Menu feature on the Android emulator. The list, search, the category filters and favourites. Write the scenarios into this lecture's folder instead of docs slash scenarios, in the catalog's format, with ids MENU zero zero one and up. And write the report to a file, so we can read it together."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 66,
+   "say": "And this is the real session. Watch the phone. It checks the devices, reads the existing menu tests and the screen object, and opens the menu with a deep link. Then it reads the screen as text, and starts trying things. A search for latte. Capitals. Only spaces. An emoji. A filter on top of a search. A long press, and another one. It opens a drink and presses Back. Every step is a tool call you can see on the left."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /explore-app Explore the Menu feature of Brew Stop on"
+   },
+   {
+    "text": "  the Android emulator: the list, search, the category"
+   },
+   {
+    "text": "  filters and favourites. Write the scenarios to"
+   },
+   {
+    "text": "  course/lessons/24-02-the-explore-app-skill/menu.md"
+   },
+   {
+    "text": "  instead of docs/scenarios/, in the format of"
+   },
+   {
+    "text": "  docs/scenarios/README.md, with ids MENU-001 and up."
+   },
+   {
+    "text": "  …"
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Skill explore-app"
+   },
+   {
+    "text": "● Bash npx mobilewright devices"
+   },
+   {
+    "text": "● Read tests/menu/menu.spec.ts"
+   },
+   {
+    "text": "● Read src/screens/menu.screen.ts"
+   },
+   {
+    "text": "● mobile_open_url brewstop://login?as=demo"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen"
+   },
+   {
+    "text": "● mobile_type_keys latte · LATTE · '   ' · ☕"
+   },
+   {
+    "text": "● Write menu.md",
+    "tone": "ok"
+   },
+   {
+    "text": "● Write report.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "24-02/agent-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "/explore-app Explore the Menu feature of Brew Stop on the Android emulator: the list, search, the category filters and favourites. Write the scenarios to course/lessons/24-02-the-explore-app-skill/menu.md instead of docs/scenarios/, in the format of docs/scenarios/README.md, with ids MENU-001 and up. Write your step 5 report to course/lessons/24-02-the-explore-app-skill/report.md.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__*",
+    "Read",
+    "Write",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npx mobilewright devices)"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/24-02-the-explore-app-skill/menu.md"
+  }
+ }
+}

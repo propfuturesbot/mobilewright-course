@@ -1,0 +1,201 @@
+{
+ "lecture": "18-06b",
+ "file": "help-webview.spec.ts",
+ "code_from": "course/lessons/18-06-settings-and-help-tests/help-webview.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▾ help",
+  "        help-webview.spec.ts",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-06b/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here it is: help webview dot spec dot T S. The help screen shows a real web page inside the app, with a feedback form on it. And inside that page, the rules are a little different."
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "In the import, next to expect, there's web expect. Expect is for the app's own elements. Web expect is for elements inside a web page."
+  },
+  {
+   "id": "fixme_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 6,
+   "say": "And again, an honest fixme for Android, with a long comment, because this one's subtle. The first web page session in a run works. A second one, in the same run, hangs, and it can even freeze the emulator. Each test passes on its own, just not together. So on Android they're marked fixme, until it's fixed upstream, and the comment says exactly when to remove that line."
+  },
+  {
+   "id": "before_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 19,
+   "say": "Before each test, open the help screen with a deep link, and wait for it to load."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 24,
+   "say": "First test: the page loads inside the app. Ask the help screen for its page, then check the page's heading. It should say: Help and feedback."
+  },
+  {
+   "id": "page_method",
+   "kind": "method",
+   "showLines": 36,
+   "focus": [
+    30,
+    34
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "helpScreen.page()"
+    },
+    {
+     "line": 32,
+     "text": "page.locator('#help-heading')",
+     "note": "a CSS selector"
+    }
+   ],
+   "method": {
+    "signature": "page(): Promise<Page>",
+    "text": "The web page inside the help screen, as a Playwright-style Page."
+   },
+   "say": "Help screen dot page hands us the web page, as a Playwright-style page. From there we're in web land: page dot locator with a CSS selector, hash help heading, and web expect to check it. If you've used Playwright for websites, this part will feel like home."
+  },
+  {
+   "id": "t2a_type",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 36,
+   "say": "Second test: sending feedback reaches the app. Send feedback as Asha, with a short message. The screen object fills the web form and taps send."
+  },
+  {
+   "id": "t2b_type",
+   "kind": "type",
+   "showLines": 58,
+   "typeFrom": 45,
+   "say": "Then check both sides. Inside the web page, the thanks message, with web expect: Thanks, Asha! We got your feedback. And outside it, in the native app, the line that says the feedback was received, with our usual expect."
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 58,
+   "focus": [
+    47,
+    55
+   ],
+   "marks": [
+    {
+     "line": 49,
+     "text": "webExpect(page.locator('#thanks'))",
+     "note": "inside the page"
+    },
+    {
+     "line": 53,
+     "text": "expect(helpScreen.receivedMessage)",
+     "note": "outside: native"
+    }
+   ],
+   "say": "This is the whole point of the test. The page saying thanks only proves the web page works. The native app saying it got the feedback proves the message crossed over, from the web page into the app. Web expect inside, expect outside, in one test."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 58,
+   "run": "pass",
+   "say": "Let's run it. On the iPhone, the help page loads, and the heading's there. Then the form: Asha, the message, send. Thanks inside the page, and received outside it. Two passed on iOS, and two skipped on Android."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Settings and help tests",
+   "points": [
+    "Follow a change to where the customer sees it.",
+    "One dialog, two answers: two tests.",
+    "Inside a web page: page.locator and webExpect.",
+    "Outside it: native locators and expect."
+   ],
+   "say": "So, from settings and help. Follow a change to where the customer actually sees it. One dialog with two answers means two tests. Inside a web page, use page dot locator and web expect. And outside it, our usual locators and expect."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.7  Deep link tests",
+   "say": "We've used deep links all section long, to get our tests started. In the next lecture, the links themselves become the thing we test. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/help --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › help/help-webview.spec.ts › Help page (a web page inside the app) › the page loads inside the app",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › help/help-webview.spec.ts › Help page (a web page inside the app) › sending feedback reaches the app",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 skipped",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "18-06b/pass-ios-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test tests/help --workers=2",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass"
+  }
+ }
+}

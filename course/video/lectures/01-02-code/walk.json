@@ -1,0 +1,246 @@
+{
+ "title": "01-02",
+ "file": "cart.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('adds a small Espresso to the cart', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  await screen.getByTestId('menu-item-1').tap();\n  await screen.getByTestId('item-size-small').tap();\n  await screen.getByTestId('item-add').tap();\n\n  await screen.getByTestId('tab-cart').tap();\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$3.00');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "01-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "01-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "01-02-code/audio/prompt-b536f0b85d6d.wav",
+   "duration": 18.808,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Explore Brew Stop on the Android emulator. Sign in"
+     },
+     {
+      "text": "  with the demo account, add a small Espresso to the"
+     },
+     {
+      "text": "  cart and open the Cart tab. Use the element list, not"
+     },
+     {
+      "text": "  screenshots, to learn the test IDs. Then write ONE"
+     },
+     {
+      "text": "  Mobilewright test to cart.spec.ts. Don't run it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "01-02-code/audio/agent-2e1a9c618f94.wav",
+   "duration": 22.848,
+   "run": {
+    "terminal": [
+     {
+      "text": "● mobile_list_available_devices  → Pixel 8 API 36",
+      "tone": "ok"
+     },
+     {
+      "text": "● mobile_list_elements_on_screen"
+     },
+     {
+      "text": "● mobile_launch_app  com.mwcourse.brewstop"
+     },
+     {
+      "text": "● tap login-email · type demo@brewstop.app"
+     },
+     {
+      "text": "● tap login-password · type ••••••••• · tap login-submit"
+     },
+     {
+      "text": "● tap menu-item-1 (Espresso)"
+     },
+     {
+      "text": "● tap item-size-small · tap item-add · tap tab-cart"
+     },
+     {
+      "text": "● Write cart.spec.ts",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "01-02/agent-android.mp4"
+    }
+   ]
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "01-02-code/audio/l3_type-7d9396a071d5.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "audio": "01-02-code/audio/l7_type-bad9f7800ff7.wav",
+   "duration": 11.873
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "audio": "01-02-code/audio/l11_type-28f58a9c259f.wav",
+   "duration": 8.873
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'menu-item-1'",
+     "note": "read from the element list"
+    },
+    {
+     "line": 10,
+     "text": "'item-size-small'"
+    }
+   ],
+   "audio": "01-02-code/audio/l11_why-c12cb832c3d6.wav",
+   "duration": 9.334
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "audio": "01-02-code/audio/l16_type-e1ef971ced0b.wav",
+   "duration": 7.618
+  },
+  {
+   "id": "l16_why",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "'$3.00'",
+     "note": "the total it actually saw"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp)",
+    "text": "Keeps checking until the text matches. Here it's the total the agent read on the real cart screen."
+   },
+   "audio": "01-02-code/audio/l16_why-6779119c0922.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    11,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "getByTestId('tab-cart').tap()",
+     "note": "right after Add"
+    }
+   ],
+   "audio": "01-02-code/audio/review-5deed19cf4d1.wav",
+   "duration": 19.876
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 16,
+   "audio": "01-02-code/audio/run_pass-6f30de9547c5.wav",
+   "duration": 13.7,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › cart.spec.ts:3:1 › adds a small Espresso to the cart (8.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › cart.spec.ts:3:1 › adds a small Espresso to the cart (11.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (17.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "01-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "01-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "An AI agent writes the next test",
+   "points": [
+    "An agent can explore the app and write a test from what it sees.",
+    "Mobile MCP gives it eyes and hands on a real phone.",
+    "Element lists give it real test IDs, not guesses.",
+    "The agent writes. You review."
+   ],
+   "audio": "01-02-code/audio/remember-ff3be43f09af.wav",
+   "duration": 15.047
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "1.3  What you will build",
+   "audio": "01-02-code/audio/outro-d172e6eb7a40.wav",
+   "duration": 8.777
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

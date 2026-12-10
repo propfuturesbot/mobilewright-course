@@ -1,0 +1,271 @@
+{
+ "lecture": "17-03",
+ "file": "targets.ts",
+ "code_from": "course/lessons/17-03-layer-1-src-config-targets-ts/targets.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▾ src",
+  "    ▾ config",
+  "        env.ts",
+  "        targets.ts",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    17
+   ],
+   "say": "Here's src config targets dot T S. The real file is a hundred and sixty lines, because it knows six places your phones can be. So this is an excerpt: the parts that teach the idea, with a comment wherever I've left something out. And it's re-wrapped to fit the screen. At the top, the SIM card line, and the list of targets: local, then five cloud providers."
+  },
+  {
+   "id": "import",
+   "kind": "explain",
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "from './env'",
+     "note": "the floor below"
+    }
+   ],
+   "say": "One import: env, from the file we read last time. Both files are on the ground floor, and targets just reads the panel. It doesn't import anything from screens, flows or tests. Nothing above it."
+  },
+  {
+   "id": "resolved",
+   "kind": "explain",
+   "focus": [
+    21,
+    29
+   ],
+   "say": "This type is the answer that comes back. A driver, the projects, two timeouts and the number of workers. The comment on the driver says it all: undefined means Mobilewright's default local driver. And the comment on the timeouts tells you why they're here at all: cloud devices are slower to answer than a local simulator."
+  },
+  {
+   "id": "need",
+   "kind": "method",
+   "focus": [
+    33,
+    38
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "function need",
+     "note": "fail fast, say what"
+    }
+   ],
+   "method": {
+    "signature": "need(name: string): string",
+    "text": "Returns the variable's value, or stops the run with a message naming the variable and pointing to .env.example."
+   },
+   "say": "Need is a tiny helper, and it's worth copying into your own projects. A cloud provider needs keys. If one's missing, need stops the run immediately, and the message names the exact variable and tells you where the list is: dot env dot example. No vague authentication error ten seconds into the first test."
+  },
+  {
+   "id": "local",
+   "kind": "explain",
+   "focus": [
+    40,
+    64
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "case 'local'",
+     "note": "the default"
+    },
+    {
+     "line": 54,
+     "text": "env.apps.iosSimulator",
+     "note": "install the app"
+    }
+   ],
+   "say": "Now resolve target itself. A switch on env dot target. The local case returns two projects. One called iOS: any iPhone simulator, with the simulator app installed. One called Android: an emulator, with the Android app installed. Five-second timeouts, because a local simulator answers fast. And two workers, one per phone. With only one, this version of Mobilewright never gets a device for the second phone, so we always run them side by side."
+  },
+  {
+   "id": "projects",
+   "kind": "explain",
+   "focus": [
+    50,
+    60
+   ],
+   "marks": [
+    {
+     "line": 51,
+     "text": "name: 'ios'",
+     "note": "[ios] in the output"
+    },
+    {
+     "line": 56,
+     "text": "name: 'android'",
+     "note": "[android] in the output"
+    }
+   ],
+   "say": "And those two project names are the iOS and Android you've seen in square brackets in every test run since lecture 1.1. They come from right here. That's why every test runs once on each phone, without a single line in the test about it."
+  },
+  {
+   "id": "cloud",
+   "kind": "explain",
+   "focus": [
+    66,
+    92
+   ],
+   "marks": [
+    {
+     "line": 67,
+     "text": "need('TESTINGBOT_KEY')",
+     "note": "keys first"
+    },
+    {
+     "line": 69,
+     "text": "load<",
+     "note": "package only if chosen"
+    },
+    {
+     "line": 73,
+     "text": "...cloud",
+     "note": "slower timeouts"
+    }
+   ],
+   "say": "And here's one cloud case, TestingBot. First, need the key and the secret. Then load its driver package. Load only pulls a provider's package in when you pick that provider, so nobody has to install five cloud drivers to run tests on a laptop. Then the cloud timeouts, the driver with our apps, and the same two project names. Same names, so the tests can't tell the difference."
+  },
+  {
+   "id": "others",
+   "kind": "explain",
+   "focus": [
+    94,
+    96
+   ],
+   "say": "The other four providers follow the same shape: need the keys, load the driver, return the projects. We'll use them for real in section 30."
+  },
+  {
+   "id": "config",
+   "kind": "explain",
+   "focus": [
+    40,
+    40
+   ],
+   "say": "So who calls resolve target? Exactly one file: mobilewright dot config dot T S, at the root. It calls it once, and passes the driver, the projects, the timeouts and the workers to define config. Not a test, not a screen, not a flow."
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "run": "list",
+   "say": "Let's see the projects it made. I'll list the sign-in tests without running them. Every test appears twice, once with iOS in brackets and once with Android. Eight tests in one file: four tests, times two phones."
+  },
+  {
+   "id": "run_cloud",
+   "kind": "run",
+   "run": "cloud",
+   "say": "And now let's pretend we want TestingBot, but we haven't set the key. M W target equals testingbot, with an empty key. The run stops before any phone is touched, and the message names the exact variable that's missing. That's need, doing its job."
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "focus": [
+    33,
+    38
+   ],
+   "say": "Which rule protects this file? C1 again. Need reads process dot env, and that's allowed, because it's inside src config. And here's the bigger protection: tests can't even see this file. They import only from the fixtures, which is rule T1. So no test can ever branch on where the phones are."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 1: targets.ts",
+   "points": [
+    "MW_TARGET picks where the phones are.",
+    "resolveTarget() returns driver, projects, timeouts, workers.",
+    "Missing keys fail at start-up, naming the variable.",
+    "Tests never know which target is in use."
+   ],
+   "say": "So, targets. M W target picks where the phones are. Resolve target turns it into a driver, the projects, the timeouts and the workers. A missing key fails at start-up, and names the variable. And the tests never know which target is in use."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.4  Layer 2: src/utils",
+   "say": "That's the foundations done. In the next lecture we go up one floor, to the utils. Small helpers for deep links, dialogs and the differences between iPhone and Android, that know nothing about Brew Stop's screens. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "list": [
+   {
+    "text": "$ npx mobilewright test tests/auth/login.spec.ts --list",
+    "tone": "plain"
+   },
+   {
+    "text": "Listing tests:"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error ..."
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both ..."
+   },
+   {
+    "text": "  [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu"
+   },
+   {
+    "text": "  [android] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error ..."
+   },
+   {
+    "text": "  [android] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in"
+   },
+   {
+    "text": "  [android] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both ..."
+   },
+   {
+    "text": "Total: 8 tests in 1 file",
+    "tone": "ok"
+   }
+  ],
+  "cloud": [
+   {
+    "text": "$ MW_TARGET=testingbot TESTINGBOT_KEY= npx mobilewright test --list",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY environment",
+    "tone": "bad"
+   },
+   {
+    "text": "variable. See .env.example.",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "list": {
+   "cmd": "npx mobilewright test tests/auth/login.spec.ts --list",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "cloud": {
+   "cmd": "MW_TARGET=testingbot TESTINGBOT_KEY= npx mobilewright test --list",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

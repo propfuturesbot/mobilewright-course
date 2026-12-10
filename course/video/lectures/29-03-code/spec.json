@@ -1,0 +1,141 @@
+{
+ "lecture": "29-03",
+ "file": "env.ts",
+ "code_from": "course/lessons/29-03-where-the-app-comes-from/apps.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ apps",
+  "      BrewStop-sim.zip",
+  "      BrewStop.apk",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  ▸ tools",
+  "  .env.example"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the editor. On the left, look at the folder called apps. Two files: BrewStop dot A P K for Android, and BrewStop dash sim dot zip, the iPhone simulator build. In the tab, I've put the few lines of env dot T S and targets dot T S that decide which app file a test installs."
+  },
+  {
+   "id": "t_apps",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "say": "First, env dot T S, the one file that reads environment variables. Under apps, the bundle ID, and then one path per kind of phone: Android, the iPhone simulator, and a real iPhone."
+  },
+  {
+   "id": "why_paths",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    3,
+    9
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "process.env.ANDROID_APP",
+     "note": "a variable wins"
+    },
+    {
+     "line": 5,
+     "text": "'apps/BrewStop.apk'",
+     "note": "else the committed file"
+    }
+   ],
+   "say": "And here's the important pattern. Each path reads an environment variable first. Android app. If it's set, that's the file. If it isn't, it falls back to the file in the apps folder. So on your laptop and in this repo's C I, nobody sets anything, and the committed files are used. Anywhere else, you just point the variable at a different file."
+  },
+  {
+   "id": "why_ipa",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "process.env.IOS_IPA",
+     "note": "no default: signed app"
+    }
+   ],
+   "say": "And the last one, I O S real, has no fallback at all. A real iPhone needs a signed app, and we can't ship one. That one comes back in section 30."
+  },
+  {
+   "id": "t_targets",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 10,
+   "say": "Now, who uses those paths? The local target in targets dot T S. Each project, iOS and Android, says which platform, which kind of device, and which app to install."
+  },
+  {
+   "id": "why_install",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    17
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "installApps: env.apps.iosSimulator",
+     "note": "install before the test"
+    },
+    {
+     "line": 17,
+     "text": "installApps: env.apps.android",
+     "note": "same for Android"
+    }
+   ],
+   "method": {
+    "signature": "use.installApps: string | string[]",
+    "text": "App files to install on the device before the test runs, unless that app is already installed there."
+   },
+   "say": "Install apps. Before a test gets the phone, Mobilewright installs this file on it, unless it's already installed. So a fresh emulator on a C I machine gets Brew Stop automatically. No install step in the workflow, no A D B commands. The workflow doesn't even know there's an app."
+  },
+  {
+   "id": "run_ls",
+   "kind": "run",
+   "run": "ls",
+   "showLines": 17,
+   "say": "Here are the two files. Both are committed to git. That's a deliberate shortcut for a course: you clone the repo, and you can test straight away, with no Xcode build and no Android build."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 17,
+   "say": "But in your company, you'll want the opposite. The app is built from the code in the pull request, so it changes every time, and it doesn't belong in git. So let's look at how that's normally done: one build job, and the test jobs pick up its file."
+  }
+ ],
+ "terminal": {
+  "ls": [
+   {
+    "text": "$ ls -lh apps",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "-rw-r--r--  1 you  staff  17M  BrewStop-sim.zip"
+   },
+   {
+    "text": "-rw-r--r--  1 you  staff  66M  BrewStop.apk"
+   }
+  ]
+ },
+ "recordings": {
+  "ls": {
+   "cmd": "ls -lh apps",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

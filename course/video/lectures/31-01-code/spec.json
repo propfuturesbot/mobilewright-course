@@ -1,0 +1,280 @@
+{
+ "lecture": "31-01",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/31-01-the-built-in-reporters/mobilewright.config.ts.txt",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "31-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "31-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "Now let's see it in the config. This is the part of mobilewright dot config dot T S that decides the reporters. I've copied just that part out, so we can read it at a size you can actually see. The rest of the config is what we built in section 11.",
+   "showLines": 0
+  },
+  {
+   "id": "t_list",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "say": "First, a list called reporters. And it's built with a choice right at the top. If the blob switch is on, we get one reporter, blob. Otherwise we get three: list, HTML, and JUnit."
+  },
+  {
+   "id": "why_three",
+   "kind": "explain",
+   "say": "Let's take the three. List is what you've watched in the terminal all course: one line per test, as it finishes. HTML is the report folder, mobilewright report, and open never means it doesn't pop up a browser after a failed run. That matters in CI, where there's nobody to close it. And JUnit writes one XML file, test results slash junit dot xml. Nobody reads that one by eye. It's for machines: CI dashboards, Datadog, and the AI triage in the next section.",
+   "showLines": 10,
+   "focus": [
+    6,
+    9
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "['list']",
+     "note": "the terminal"
+    },
+    {
+     "line": 7,
+     "text": "open: 'never'",
+     "note": "no browser pops up"
+    },
+    {
+     "line": 9,
+     "text": "test-results/junit.xml",
+     "note": "for machines"
+    }
+   ]
+  },
+  {
+   "id": "why_blob",
+   "kind": "explain",
+   "say": "Now the blob line. When MW BLOB is one, all three are replaced by blob. You met it in section 29. Each shard of the nightly run writes a blob, and a later job merges them into one HTML report. So blob is only for sharded CI jobs. You'll never switch it on at your desk.",
+   "showLines": 10,
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "[['blob']]",
+     "note": "replaces the other three"
+    }
+   ]
+  },
+  {
+   "id": "t_allure",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 10,
+   "say": "Next, Allure. If the Allure switch is on, we push one more reporter onto the list: allure playwright, writing into a folder called allure results."
+  },
+  {
+   "id": "why_allure",
+   "kind": "explain",
+   "say": "Notice it's pushed, not swapped. With ALLURE equals one, you still get list, HTML and JUnit, and Allure on top. And environment info writes two facts onto the Allure report: where the phones were, local or a cloud, and the build name. We'll set Allure up properly in the next lecture.",
+   "showLines": 16,
+   "focus": [
+    11,
+    15
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "env.reporting.allure",
+     "note": "ALLURE=1"
+    },
+    {
+     "line": 14,
+     "text": "environmentInfo",
+     "note": "shown on the report"
+    }
+   ]
+  },
+  {
+   "id": "t_reporter",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "say": "And at the bottom, the config hands the whole list to Mobilewright, under the key reporter."
+  },
+  {
+   "id": "why_cli",
+   "kind": "method",
+   "say": "Here's a trap worth knowing about. You can also pass dash dash reporter on the command line. But that doesn't add a reporter. It replaces this whole list. Run with dash dash reporter equals HTML, and your JUnit file is gone. That's why this repo switches reports on with environment variables instead.",
+   "showLines": 21,
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "reporter: reporters",
+     "note": "every run, every reporter"
+    }
+   ],
+   "method": {
+    "signature": "reporter: ReporterDescription[]",
+    "text": "Every reporter in this list runs on every test run. --reporter on the command line replaces the whole list."
+   }
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "say": "So, three reports by default, from one run. Let's run a test, and then look at what's on disk afterwards.",
+   "showLines": 21,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "31-01/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "31-01/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "say": "I'll run the very first test of the course, on both phones. What you're watching in the terminal is the list reporter, printing a line as each phone finishes. Two passed. That's the first report. The other two were written quietly, to disk.",
+   "showLines": 21
+  },
+  {
+   "id": "run_files",
+   "kind": "run",
+   "run": "files",
+   "say": "So here's the disk. The mobilewright report folder, with its index dot html: that's the HTML report you met in section 6. And test results, with junit dot xml inside. Then just the test case lines from that file: one per test, per phone, with a name and a time. That small file is what every dashboard in this section reads.",
+   "showLines": 21
+  },
+  {
+   "id": "run_blob",
+   "kind": "run",
+   "run": "blob",
+   "say": "And one more run, this time with MW BLOB equals one, on Android. Notice the terminal is almost silent. The list reporter is gone, because blob replaced all three. What's left is one zip file in the blob report folder, waiting to be merged. That's exactly what each nightly shard uploads.",
+   "showLines": 21
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The built-in reporters",
+   "points": [
+    "Every run writes list, html and junit.",
+    "JUnit XML is the file machines read.",
+    "MW_BLOB=1 swaps all three for blob.",
+    "--reporter replaces the list. Use env vars."
+   ],
+   "say": "So, four things. Every run writes three reports: list, HTML and JUnit. The JUnit file is the one machines read, and it's what the rest of this section builds on. MW BLOB equals one swaps all three for blob, for sharded CI jobs. And dash dash reporter replaces the whole list, so switch reports with environment variables instead."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.2  Allure: setup",
+   "say": "Those reports are made for us, the people who write the tests. In the next lecture, we set up Allure, a report you can hand to someone who has never opened the repo. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/01-01-one-test-two-phones",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › signs in and sees the menu (4.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (13.5s)",
+    "tone": "ok"
+   }
+  ],
+  "files": [
+   {
+    "text": "$ ls mobilewright-report test-results && grep -o ...",
+    "tone": "plain"
+   },
+   {
+    "text": "mobilewright-report:"
+   },
+   {
+    "text": "data  index.html"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "test-results:"
+   },
+   {
+    "text": "junit.xml"
+   },
+   {
+    "text": "<testcase name=\"signs in and sees the menu\""
+   },
+   {
+    "text": "<testcase name=\"signs in and sees the menu\""
+   }
+  ],
+  "blob": [
+   {
+    "text": "$ MW_BLOB=1 npx mobilewright test ... --project=android; ls blob-report",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "report-1.zip",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test course/lessons/01-01-one-test-two-phones",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass",
+   "show": "npx mobilewright test course/lessons/01-01-one-test-two-phones"
+  },
+  "files": {
+   "cmd": "ls mobilewright-report test-results && grep -o '<testcase name=\"[^\"]*\"' test-results/junit.xml",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "blob": {
+   "cmd": "MW_BLOB=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android; ls blob-report",
+   "platforms": [],
+   "expect": "pass",
+   "show": "MW_BLOB=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android; ls blob-report"
+  }
+ }
+}

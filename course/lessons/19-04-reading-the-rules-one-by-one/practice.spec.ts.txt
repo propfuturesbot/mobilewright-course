@@ -1,0 +1,13 @@
+import { test, expect, users } from '../../src/fixtures';
+
+test(
+  'a locked account sees why it cannot sign in',
+  { tag: ['@regression'] },
+  async ({ loginScreen }) => {
+    await loginScreen.signIn(users.locked);
+
+    await expect(loginScreen.error).toHaveText(
+      'This account is locked',
+    );
+  },
+);

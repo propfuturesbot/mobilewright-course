@@ -1,0 +1,364 @@
+{
+ "lecture": "09-03",
+ "file": "states.spec.ts",
+ "code_from": "course/lessons/09-03-state-assertions/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: states dot spec dot T S. One test today, and it walks from the empty sign-in form, through the menu, to the Settings switches. Checking a light at every step."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The test is called: the sign-in button and the switches are in the right state. Just the screen fixture. We start on the empty sign-in form."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 4,
+   "say": "We keep the Sign in button's locator in a constant called sign in, because we'll use it five times. Then two assertions. The button is visible. And the button is disabled, because both fields are still empty."
+  },
+  {
+   "id": "l7_method",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "toBeVisible()",
+     "note": "is it there at all?"
+    },
+    {
+     "line": 7,
+     "text": "toBeDisabled()",
+     "note": "there, but switched off"
+    }
+   ],
+   "method": {
+    "signature": "toBeDisabled(): Promise<void>",
+    "text": "Passes when the element is there but switched off. Fails if it is missing."
+   },
+   "say": "Why check visible first? To be disabled alone would also fail if the button were missing. But then the error would say not found, and leave you guessing. Two small assertions give two clear errors. And keeping the locator in a constant is safe. A locator is a description, so it's looked up fresh every time we use it."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-email.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-email.png"
+    }
+   ],
+   "say": "Now we fill the email, and check the button is still disabled. Then we fill the password, and check it's now enabled. That's the rule of the form, as four lines. One field isn't enough. Two fields switch the button on."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    9,
+    13
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "toBeDisabled()",
+     "note": "catches the bug"
+    },
+    {
+     "line": 13,
+     "text": "toBeEnabled()",
+     "note": "waits for the redraw"
+    }
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-filled.png"
+    }
+   ],
+   "say": "And that middle check is the one that catches the bug from the start. Without it, we'd only know the button ends up on, not that it waited for both fields. Notice to be enabled comes right after the fill. The app needs a moment to redraw the button, and we don't wait for that ourselves. The assertion keeps looking until the button turns on."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-menu.png"
+    }
+   ],
+   "say": "Next, we tap Sign in. And we expect the menu title to be visible, and the whole login screen to be hidden. One thing arrives, the other one leaves."
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "toBeHidden()",
+     "note": "passes when it's gone"
+    }
+   ],
+   "say": "Checking the login screen has gone catches a different bug. An app that draws the menu on top of the form, or leaves it underneath. And to be hidden passes when the element isn't visible, and also when it isn't there at all. Here the app removes the login screen completely, so that second case is the one that makes it pass. Lecture nine five is all about that difference."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-settings.png"
+    }
+   ],
+   "say": "Now the Settings tab. The Order updates switch should be on by default, so we expect it to be checked."
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    20,
+    21
+   ],
+   "method": {
+    "signature": "toBeChecked(): Promise<void>",
+    "text": "Passes when a switch, checkbox or radio button is on. Works on iPhone and Android switches."
+   },
+   "say": "Defaults matter. If a release turns order updates off by default, customers stop hearing when their coffee's ready, and nobody notices until the complaints arrive. This one line guards that."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-marketing.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-marketing.png"
+    }
+   ],
+   "say": "Last, Marketing emails, which starts off. We tap the switch, the way a user would, and expect it to be checked."
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    23,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "tap()",
+     "note": "like a real finger"
+    }
+   ],
+   "say": "Wait, didn't we say never tap a switch? We did, in the switches lecture, when we wanted a state. Here, the switch reacting to a tap is the thing we're testing. Check would make sure it's on by itself, and the assertion would have nothing left to prove. And again, no wait. Switches animate, and the assertion waits for the animation to finish."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 26,
+   "say": "Let's run it on both phones, and watch the button."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 26,
+   "run": "pass",
+   "say": "The Sign in button stays pale while only the email is filled, and turns dark the moment the password goes in. Then the menu. Then Settings, and the Marketing switch slides on. Two passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "getByTestId('settings-order-updates'))",
+    "getByTestId('settings-marketing'))"
+   ],
+   "focus": [
+    20,
+    21
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "'settings-marketing'",
+     "note": "wrong switch on purpose"
+    }
+   ],
+   "say": "Now let's break it. In the Order updates check, I'll swap in the Marketing switch's test ID. As if we expected marketing emails to be on by default. And run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red, on that line. The message says the element was expected to be checked, but it wasn't. A light came on, and it told us exactly which one. And everything before that line passed, so we know the sign-in form is fine. Put the right ID back."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "State assertions",
+   "points": [
+    "toBeVisible / toBeHidden: can the user see it?",
+    "toBeEnabled / toBeDisabled: can they press it? Fail if missing.",
+    "toBeChecked: is the switch on?",
+    "Check the state in between, not only at the end."
+   ],
+   "say": "So. To be visible and to be hidden: can the user see it? To be enabled and to be disabled: can they press it? And those two fail if the element is missing. To be checked: is the switch on? And check the state in between, not only at the end. That's where form bugs hide."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.4  Text and value assertions",
+   "say": "Next, we go from yes or no to words. Checking text exactly, in part, by pattern, and without caring about capitals. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (7.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (10.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (14.2s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (11.4s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (14.4s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to be checked, but it was not",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to be checked, but it was not",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-03/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "09-03/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-03/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "getByTestId('settings-order-updates'))",
+    "getByTestId('settings-marketing'))"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

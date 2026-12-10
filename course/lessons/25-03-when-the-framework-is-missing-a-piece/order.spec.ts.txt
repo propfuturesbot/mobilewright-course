@@ -1,0 +1,26 @@
+import {
+  test,
+  expect,
+  menu,
+  money,
+  priceOf,
+} from '../../src/fixtures';
+
+test.describe('Ordering', () => {
+  // ... the existing tests, and ORD-007 from lecture 25.2 ...
+
+  // ORD-014
+  test(
+    'placing an order shows the confirmation screen',
+    { tag: ['@regression'] },
+    async ({ order, cartScreen }) => {
+      await order.startWithCart([menu.espresso]);
+
+      await cartScreen.placeOrderAnd('accept');
+
+      await expect(cartScreen.orderTitle)
+        .toHaveText('Order placed');
+      await expect(cartScreen.orderNumber).toContainText('Order #');
+    },
+  );
+});

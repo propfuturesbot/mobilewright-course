@@ -1,0 +1,271 @@
+{
+ "lecture": "11-02",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/11-01-the-config-file/mobilewright.config.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "platform: 'ios'",
+     "note": "any iPhone at all"
+    }
+   ],
+   "say": "Here's the config from last lecture. Platform i O S. And that's all we told it. So which iPhone did it use? Whichever one it found. On my machine there's one simulator, so that's fine. But on a team, someone has three simulators, an old one, a new one, and a real iPhone plugged in by cable. Platform alone isn't enough any more."
+  },
+  {
+   "id": "devices_run",
+   "kind": "run",
+   "showLines": 9,
+   "run": "devices",
+   "say": "So first, let's see what Mobilewright can see. In the terminal, npx mobilewright devices, the command from section three. Every phone it can reach, with its name, its platform, whether it's a simulator, emulator or a real device, its OS version, and a long ID. Those columns are exactly what we can filter on in the config."
+  },
+  {
+   "id": "type_add",
+   "kind": "edit",
+   "edit": [
+    "  platform: 'ios',\n",
+    "  platform: 'ios',\n  deviceType: 'simulator',\n"
+   ],
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "'simulator'",
+     "note": "not a real iPhone"
+    }
+   ],
+   "say": "First filter: device type, simulator. The choices are simulator, emulator, or real. Simulator is the iPhone kind, emulator is the Android kind, and real is a phone in your hand. This one line keeps a plugged-in iPhone from being picked by accident."
+  },
+  {
+   "id": "name_add",
+   "kind": "edit",
+   "edit": [
+    "  deviceType: 'simulator',\n",
+    "  deviceType: 'simulator',\n  deviceName: /iPhone/,\n"
+   ],
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "/iPhone/",
+     "note": "a pattern, not a string"
+    }
+   ],
+   "say": "Second: device name. And look closely, it isn't in quotes. It's between two slashes. That's a regular expression, a pattern. This one means: any name that contains iPhone. So it matches iPhone 18 Pro, and it doesn't match an iPad."
+  },
+  {
+   "id": "name_why",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "/iPhone/"
+    }
+   ],
+   "method": {
+    "signature": "deviceName?: RegExp",
+    "text": "Regex to match device name (e.g. /iPhone 17/)."
+   },
+   "say": "Why a pattern, and not the exact name? Because device names change. Next year's Xcode brings a new iPhone, and an exact name would stop matching on half the team's machines. A pattern says what you care about. If you do need one model, you can write it, iPhone 18 Pro, between the slashes."
+  },
+  {
+   "id": "os_add",
+   "kind": "edit",
+   "edit": [
+    "  deviceName: /iPhone/,\n",
+    "  deviceName: /iPhone/,\n  osVersion: '27',\n"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'27'",
+     "note": "any 27.x"
+    }
+   ],
+   "say": "Third: OS version, twenty seven. This one is a string, and it's smarter than it looks."
+  },
+  {
+   "id": "os_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "osVersion: '27'"
+    }
+   ],
+   "method": {
+    "signature": "osVersion?: string",
+    "text": "OS version constraint, e.g. \"17\" (any 17.x), \"26.0\" (exactly 26.0) or \">=17 <19\"."
+   },
+   "say": "Twenty seven on its own means any twenty seven point something. Twenty six point zero means exactly that version. And you can write a range, like greater or equal seventeen, less than nineteen. Teams use the range to say: we support these versions, test on any of them."
+  },
+  {
+   "id": "id_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    6,
+    9
+   ],
+   "method": {
+    "signature": "deviceId?: string",
+    "text": "Specific device identifier (local drivers only)."
+   },
+   "say": "And there's one more option, which I'm not adding: device ID. That's the long ID from the devices list. It picks exactly one phone, no matching at all. It's handy on your own machine, when you want that one simulator. But IDs are different on every computer, so in a shared config, prefer the filters we just wrote. And it only works with phones on your own machine, not in a cloud."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    6,
+    9
+   ],
+   "say": "So now, four lines together describe the phone we want: an iOS simulator, with iPhone in its name, on version twenty seven. Let's run it."
+  },
+  {
+   "id": "run_ios",
+   "kind": "run",
+   "showLines": 12,
+   "run": "ios",
+   "say": "npx mobilewright test, eleven oh two. Same iPhone as before, because it's the only one that matches all four. One passed. The difference is that now, on anybody's machine, it either finds the right kind of phone, or it doesn't run on the wrong one."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Choosing a device",
+   "points": [
+    "npx mobilewright devices shows what you can pick from.",
+    "deviceType, deviceName and osVersion filter the list.",
+    "deviceName is a pattern: /iPhone/, not 'iPhone'.",
+    "deviceId picks one exact phone, on your machine only."
+   ],
+   "say": "To remember. npx mobilewright devices shows what you can pick from. Device type, device name and OS version filter that list. Device name is a pattern, between slashes, not a string in quotes. And device ID picks one exact phone, but only on your own machine."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.3  Installing the app: installApps",
+   "say": "So far we've assumed Brew Stop is already on the phone. Next lecture, we make the config install it for us, from a file, on any fresh simulator or emulator. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "devices": [
+   {
+    "text": "$ npx mobilewright devices",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  NAME             PLATFORM  TYPE       OS      ID"
+   },
+   {
+    "text": "  iPhone 18 Pro    ios       simulator  27.2    3F2A…"
+   },
+   {
+    "text": "  sdk_gphone64     android   emulator   16      emulator-5554"
+   }
+  ],
+  "ios": [
+   {
+    "text": "$ npx mobilewright test 11-02",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (3.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (5.0s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "ios": [
+   {
+    "label": "iPHONE",
+    "video": "11-02/ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "src": "11-02/android-login.png"
+   }
+  ]
+ },
+ "recordings": {
+  "devices": {
+   "cmd": "npx mobilewright devices",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "ios": {
+   "cmd": "cp course/lessons/11-02-choosing-a-device/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-02; rm lesson.config.ts",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass"
+  }
+ }
+}

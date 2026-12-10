@@ -1,0 +1,240 @@
+{
+ "lecture": "32-05",
+ "file": "make-failures.sh",
+ "language": "bash",
+ "code_from": "course/lessons/32-05-reading-a-diagnosis/make-failures.sh",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "Here's make failures dot S H. It makes three broken copies of tests that pass today, in this lesson's folder. I'll go through each break first, because I want you to know the truth before the agent tells us its version.",
+   "showLines": 0
+  },
+  {
+   "id": "t_paths",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "The top just names some paths: this folder, and the two tests we copy. The espresso cart test from lecture 1.2, and the sign-in test from lecture 1.1."
+  },
+  {
+   "id": "t_one",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "say": "Break one. In the cart test, change the expected total from three dollars to three fifty."
+  },
+  {
+   "id": "why_one",
+   "kind": "explain",
+   "say": "The truth: the app is right, and the test is wrong. An espresso costs three dollars, and our scenario catalog says so. But from the failure alone, you only see expected three fifty, got three dollars. That could just as easily be an app bug. Remember that.",
+   "showLines": 9,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "total.spec.ts",
+     "note": "expects $3.50"
+    }
+   ]
+  },
+  {
+   "id": "t_two",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "say": "Break two. In the sign-in test, add one line: test dot set timeout, three thousand. Three seconds for the whole test."
+  },
+  {
+   "id": "why_two",
+   "kind": "explain",
+   "say": "The truth: a test bug. Somebody set an impossible time limit. But what the report shows is a timeout. And a timeout looks like a slow device, which looks like the environment.",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "test.setTimeout(3_000)",
+     "note": "far too short"
+    }
+   ]
+  },
+  {
+   "id": "t_three",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 13,
+   "say": "Break three. The same sign-in test, plus a test dot use line that points it at an app called brew stop dot old, which isn't installed."
+  },
+  {
+   "id": "why_three",
+   "kind": "explain",
+   "say": "The truth: a test bug again. A wrong setting in the test file. But what you'll see is the app failing to launch. And the skill lists 'app failed to launch' under environment. So this one's a trap, and I'm curious whether the agent walks into it.",
+   "showLines": 19,
+   "focus": [
+    16,
+    19
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "com.mwcourse.brewstop.old",
+     "note": "not installed"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "say": "Three breaks, three truths, written down before we ask. Now let's make the copies and run them.",
+   "showLines": 19,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "32-05/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Make the copies, and run the folder on Android. Watch the phone. The total test signs in and orders an espresso. The quick test barely gets going. And the old app test never gets an app at all. Three failed.",
+   "showLines": 19
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "say": "Same prompt as in lecture 32.3, with one addition. Follow the skill. The reports are in test results and in the HTML report. There's no pull request. And the rest of the repo is there to read, like the scenario catalog. Write the diagnosis into this folder.",
+   "showLines": 19
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "say": "And off it goes. The skill, the JUnit file with three failures, and the three error contexts. Then it goes looking around the repo, and that's exactly what we want it to do. Let's see what it concluded.",
+   "showLines": 19
+  }
+ ],
+ "terminal": {
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/32-05-reading-a-diagnosis --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › old-app.spec.ts › signs in and sees the menu",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › quick.spec.ts › signs in and sees the menu",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › total.spec.ts › adds a small Espresso to the cart",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  3 failed",
+    "tone": "bad"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow the skill in .claude/skills/triage-failure/"
+   },
+   {
+    "text": "  SKILL.md. Three tests just failed on Android."
+   },
+   {
+    "text": "  Reports: test-results/ and mobilewright-report/."
+   },
+   {
+    "text": "  No pull request. The rest of the repo is readable."
+   },
+   {
+    "text": "  Write diagnosis.md here. Change nothing else."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read SKILL.md",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read test-results/junit.xml"
+   },
+   {
+    "text": "● Glob test-results/**/error-context.md"
+   },
+   {
+    "text": "● Read error-context.md (x3)"
+   },
+   {
+    "text": "● Grep Espresso docs/scenarios"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Write diagnosis.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  14 turns · 74 s · $0.38",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "fail": {
+   "cmd": "bash course/lessons/32-05-reading-a-diagnosis/make-failures.sh && npx mobilewright test course/lessons/32-05-reading-a-diagnosis --project=android",
+   "platforms": [
+    "android"
+   ],
+   "expect": "fail",
+   "show": "npx mobilewright test course/lessons/32-05-reading-a-diagnosis --project=android"
+  },
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Nothing to record. record.py writes terminal['agent-prompt'] from the agent prompt only if that key is missing: see notes.md.",
+   "platforms": []
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Follow the skill in .claude/skills/triage-failure/SKILL.md. A Mobilewright test run on this machine just failed on the Android emulator: the tests in course/lessons/32-05-reading-a-diagnosis/ (total.spec.ts, quick.spec.ts, old-app.spec.ts). Its reports are on disk: test-results/ (junit.xml, and one folder per failed test with error-context.md) and mobilewright-report/ (the HTML report; screenshots and view-tree-on-failure attachments are in its data folder). There is no pull request and no diff. The rest of the repository (docs/scenarios, src/, the other lessons) is there to read. Write your diagnosis to course/lessons/32-05-reading-a-diagnosis/diagnosis.md in the shape the skill describes, every line 68 characters or fewer. Do not change any other file, and do not run any tests or commands.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/32-05-reading-a-diagnosis/diagnosis.md"
+  },
+  "cleanup": {
+   "cmd": "rm -f course/lessons/32-05-reading-a-diagnosis/total.spec.ts course/lessons/32-05-reading-a-diagnosis/quick.spec.ts course/lessons/32-05-reading-a-diagnosis/old-app.spec.ts",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

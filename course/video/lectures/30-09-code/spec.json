@@ -1,0 +1,200 @@
+{
+ "lecture": "30-09",
+ "file": "targets.ts",
+ "code_from": "course/lessons/30-09-timeouts-parallel-runs-and-test-data-on-cloud/cloud-settings.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Three short pieces of the framework today, one for each of the three things that change on a cloud. The cloud settings in targets dot T S, the lines of the config that use them, and where our test accounts come from."
+  },
+  {
+   "id": "t_cloud",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "say": "First, the settings every cloud case starts from. Thirty seconds for actions, thirty for checks, and the workers. Locally, both timeouts are five seconds."
+  },
+  {
+   "id": "why_timeouts",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    2,
+    8
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "actionTimeout: 30_000",
+     "note": "each tap may wait 30 s"
+    },
+    {
+     "line": 4,
+     "text": "expectTimeout: 30_000",
+     "note": "each check too"
+    }
+   ],
+   "say": "So every tap, every fill and every expect can wait up to thirty seconds on a cloud before it gives up. And here's the thing: it's only a limit. A check that passes in one second still takes one second. A higher limit only costs you time when something's really broken."
+  },
+  {
+   "id": "not_in_tests",
+   "kind": "explain",
+   "showLines": 8,
+   "say": "And notice where this lives. Not in the tests. If you start writing timeout thirty thousand inside a test because the cloud is slow, that test is now slow everywhere, and it hides real slowness on your desk. Raise it for the cloud, in one place, and leave the tests alone."
+  },
+  {
+   "id": "t_config",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 8,
+   "say": "Now the config. The whole test gets sixty seconds. Then the two timeouts and the workers from the target, and one retry in CI."
+  },
+  {
+   "id": "why_workers",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    12,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "workers: target.workers",
+     "note": "MW_WORKERS, default 2"
+    },
+    {
+     "line": 16,
+     "text": "fullyParallel: target.workers > 1",
+     "note": "spread over phones"
+    }
+   ],
+   "say": "Workers is how many phones run at once, and on a cloud you set it with M W underscore workers. Two by default. And fully parallel switches on when there's more than one worker, so the tests spread across all the phones you've got, instead of one file per phone."
+  },
+  {
+   "id": "plan_limit",
+   "kind": "explain",
+   "showLines": 20,
+   "say": "So how high should it go? Up to the number of phones your plan lets you use at once, and no higher. Ask for more, and the extra workers just wait in the provider's queue, using up your test timeout while they wait."
+  },
+  {
+   "id": "both_platforms",
+   "kind": "explain",
+   "showLines": 20,
+   "say": "And one rule that catches everyone, locally and in the cloud. When one run has both an Android project and an iPhone project, you need more than one worker, or the second platform never gets a phone. That's a known behaviour of Mobilewright 1.0.1 on the desk, with one worker. And TestingBot and Sauce Labs both warn about the cloud version of it: run each platform on its own, or give it more workers than projects."
+  },
+  {
+   "id": "run_parallel",
+   "kind": "run",
+   "run": "parallel",
+   "showLines": 20,
+   "say": "Here's a run with three workers on TestingBot, Android only, the whole suite. Three cloud emulators start, and the tests are shared out between them. Check the first line: three workers."
+  },
+  {
+   "id": "t_users",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 20,
+   "say": "And the third thing: test data. Our accounts come from env dot T S, and every one can be overridden from the environment."
+  },
+  {
+   "id": "why_users",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    22,
+    28
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "process.env.TEST_USER_EMAIL",
+     "note": "from the environment"
+    }
+   ],
+   "say": "Now, with Brew Stop, two phones signing in as the demo user at the same time is fine, because the app keeps everything on the phone. There's no server. But think about your app at work. Two phones, one account, one shared cart on the server. One test adds a latte, the other checks the cart is empty, and both fail at random."
+  },
+  {
+   "id": "one_account",
+   "kind": "explain",
+   "showLines": 29,
+   "say": "So the rule is: one account per test that runs at the same time. Give each worker its own test user, for example a numbered list of accounts, and pass them in through the environment, like this. Never two parallel tests sharing a user that lives on a server."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Timeouts, parallel runs and test data",
+   "points": [
+    "Cloud timeouts are 30 s, in targets.ts, never in tests.",
+    "MW_WORKERS: up to your plan's limit.",
+    "Both platforms in one run need more workers than one.",
+    "One account per parallel test when data lives on a server."
+   ],
+   "say": "So, from this one. Cloud timeouts are thirty seconds, set in targets dot T S, never in the tests. M W underscore workers sets how many phones at once, up to what your plan allows. Both platforms in one run need more than one worker. And when your data lives on a server, one account per test that runs at the same time."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.10  Testing an app that talks to your laptop: tunnels",
+   "say": "Next, what to do when the app on a cloud phone needs to reach a server on your own machine. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "parallel": [
+   {
+    "text": "$ MW_TARGET=testingbot MW_WORKERS=3 npx mobilewright test tests --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 31 tests using 3 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › auth/first-launch.spec.ts › the welcome banner …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 skipped",
+    "tone": "plain"
+   },
+   {
+    "text": "  25 passed (9.8m)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "parallel": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs a TestingBot account whose plan allows 3 parallel sessions (if it allows fewer, use that number and tell the writer to change the narration). Keys in .env. Run `MW_TARGET=testingbot MW_WORKERS=3 npx mobilewright test tests --project=android` and capture the full terminal for terminal.parallel (replace the placeholder: test counts, skips and time). Optional still: the TestingBot dashboard showing three sessions at once -> public/30-09/testingbot-parallel.png."
+  }
+ }
+}

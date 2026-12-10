@@ -1,0 +1,117 @@
+{
+ "lecture": "22-06b",
+ "file": "greeting.spec.ts",
+ "code_from": "course/lessons/22-06-the-write-tests-skill/greeting.spec.ts",
+ "phones": [
+  {"label": "iPHONE", "src": "22-06b/ios-login.png"},
+  {"label": "ANDROID", "src": "22-06b/android-login.png"}
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the file the agent wrote, greeting dot spec dot T S, and I've put both phones back up. Let's read it the way a reviewer would, and hold it up against the skill's rules as we go."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The import, from at mobilewright slash test, just like the other lesson files. So it adapted to the project, which is step four. And then two lines that read the account from environment variables: BREWSTOP email, and BREWSTOP password."
+  },
+  {
+   "id": "l4_why",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [3, 4],
+   "marks": [
+    {"line": 3, "text": "process.env.BREWSTOP_EMAIL", "note": "step 7: no secrets in code"},
+    {"line": 4, "text": "process.env.BREWSTOP_PASSWORD", "note": "set outside the repo"}
+   ],
+   "say": "That's step seven, followed to the letter. While exploring, it used the demo account printed on the screen. But in the test, there's no email and no password anywhere in the file. They come from the environment, so the same test can run with a different account in CI, and nothing secret ever gets committed."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 4,
+   "say": "Then the test itself. Its name says what the user does and sees. Fill the email by test ID, fill the password by test ID, and tap Sign in."
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [7, 10],
+   "marks": [
+    {"line": 7, "text": "getByTestId('login-email')", "note": "read from the element list"},
+    {"line": 9, "text": "{ mask: true }", "note": "hidden in the report"}
+   ],
+   "say": "Every locator is a test ID, the first choice in the skill's own table, and each one came from the element list it read while exploring. No coordinates, and no refs from the session. And the password is filled with mask true. That's the skill's common-mistakes table, avoided."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 10,
+   "say": "And the check. Expect the menu title to have the text, Hi Demo, what would you like. It checks what the user sees, which is exactly what the skill asks for."
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [12, 13],
+   "marks": [
+    {"line": 13, "text": "'Hi Demo, what would you like?'", "note": "tied to the demo account"}
+   ],
+   "say": "Now, one thing I'd raise in review. The greeting has the name Demo in it. If CI uses a different test account, this check fails, even though the app is fine. I'd either keep the demo account for this test, or check something that doesn't depend on the name. That's not the agent breaking a rule. It's a judgement call, and judgement calls are what the reviewer is for."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 14,
+   "say": "The agent verified it on Android only, because that's the phone it explored on, and the skill says so. So the iPhone is my job. npx mobilewright test, both phones. Sign in, the menu, and two passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The write-tests skill",
+   "points": [
+    "It ships in the mobilewright package, or as a plugin.",
+    "Detect, adapt, explore, then write.",
+    "Secrets from process.env, filled with mask: true.",
+    "Done means three passing runs in a row."
+   ],
+   "say": "So, to remember. The write tests skill ships inside the mobilewright package, or as a Claude Code plugin. It makes the agent detect the project, adapt to it, explore, and only then write. Secrets come from the environment and are filled with mask true. And a test is done when it has passed three times in a row."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.7  An agent writes a first suite",
+   "say": "One test is a good start. In the next lecture, we give the agent a bigger job: an empty folder, three scenarios, and the same skill. We'll see whether it gets all three to pass, three times each. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {"text": "$ npx mobilewright test", "tone": "plain"},
+   {"text": ""},
+   {"text": "  ✓ [android] › greeting.spec.ts:6:1 › signs in and sees the menu greeting", "tone": "ok"},
+   {"text": "  ✓ [ios] › greeting.spec.ts:6:1 › signs in and sees the menu greeting", "tone": "ok"},
+   {"text": "  2 passed", "tone": "ok"}
+  ]
+ },
+ "videos": {
+  "pass": [
+   {"label": "iPHONE", "video": "22-06b/pass-ios-t.mp4"},
+   {"label": "ANDROID", "video": "22-06b/pass-android-t.mp4"}
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": ["ios", "android"],
+   "expect": "pass"
+  }
+ }
+}

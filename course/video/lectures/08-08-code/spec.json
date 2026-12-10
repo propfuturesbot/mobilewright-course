@@ -1,0 +1,345 @@
+{
+ "lecture": "08-08",
+ "file": "reading.spec.ts",
+ "code_from": "course/lessons/08-08-reading-values/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-08/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: reading dot spec dot T S. Three short tests, one for each reason to read. And in each one, watch how the read and the assertion work together."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-latte.png"
+    }
+   ],
+   "say": "First test: a bigger size changes the price. The deep link brewstop colon slash slash item slash five opens the Latte page directly, so we don't have to sign in and tap through the menu. And as always, we answer the iPhone's Open prompt."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-large.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-large.png"
+    }
+   ],
+   "say": "We read the price with get text, and keep it as small price. Then we tap Large. And then we expect the price to no longer have that text."
+  },
+  {
+   "id": "l12_method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    9,
+    12
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "getText()",
+     "note": "one photo, right now"
+    },
+    {
+     "line": 12,
+     "text": "not.toHaveText(smallPrice)",
+     "note": "waits for the change"
+    }
+   ],
+   "method": {
+    "signature": "getText(opts?: { timeout?: number }): Promise<string>",
+    "text": "Waits until the element is visible, then returns its text once. It does not keep checking."
+   },
+   "say": "This is the meter reading. We don't hard-code four dollars, because this test isn't about the price list. It's about the size changing the price. If the café raises its prices, this test still passes, and it should. And look at the last line. It's an assertion, not a read. So it waits for the price to update."
+  },
+  {
+   "id": "trap",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    12
+   ],
+   "say": "Now here's the trap, so you recognise it. Imagine reading the menu count with get text, and comparing it to forty items. The menu says Loading menu for a moment first. So get text reads once, gets Loading menu, and the test fails, but only sometimes. When you only want to check text, always use the assertion. To have text keeps looking until the text is right."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-settings.png"
+    }
+   ],
+   "say": "Second test: a renamed user can be put back the way they were. This one opens the Settings tab with brewstop colon slash slash settings, and answers the Open prompt, the same way as the first."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 20,
+   "say": "Now we read the Display name field with get value, and keep what it says as original name."
+  },
+  {
+   "id": "l22_method",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    21,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "getValue()",
+     "note": "what's typed in a field"
+    }
+   ],
+   "method": {
+    "signature": "getValue(opts?: { timeout?: number }): Promise<string>",
+    "text": "Returns what is typed in a field. getText returns the words an element shows."
+   },
+   "say": "Get value returns what's typed in a field, like a text input. Get text returns the words an element shows. For text fields, use get value. And why read at all? Because we're about to rename the user, and a good test cleans up after itself. To put the name back, we need to know what it was. That's a perfect reason to read."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 23,
+   "say": "First we rename the user to Asha. Fill the field, tap Save name, and check that the app says Name saved."
+  },
+  {
+   "id": "l31_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 28,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-saved.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-saved.png"
+    }
+   ],
+   "say": "Then we undo it. We fill the field with the original name, save again, and expect the field to hold the original name."
+  },
+  {
+   "id": "l31_why",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    29,
+    31
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "toHaveValue(originalName)",
+     "note": "read to remember, assert"
+    }
+   ],
+   "say": "So the read gave us the value, and the check is still an assertion, to have value, which retries. Read to remember, assert to check. That pairing is the habit to build."
+  },
+  {
+   "id": "l41_type",
+   "kind": "type",
+   "showLines": 41,
+   "typeFrom": 33,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-cart.png"
+    }
+   ],
+   "say": "Third test: adding a drink adds one to the cart count. This deep link opens the cart with two items already in it, a coffee and a pastry. Then we take the Cart tab at the bottom, and we wait until its text is Cart, then a number in brackets."
+  },
+  {
+   "id": "l44_type",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 41,
+   "say": "Once that pattern matches, we read the tab's text, pull the number out of it, and keep it as items before."
+  },
+  {
+   "id": "l44_why",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    40,
+    44
+   ],
+   "marks": [
+    {
+     "line": 41,
+     "text": "/^Cart \\(\\d+\\)$/",
+     "note": "wait for a number"
+    }
+   ],
+   "say": "We wait first, with an assertion and a pattern, because a read doesn't wait. If we read too early, we might get plain Cart, from before the items arrived. And you might think of counting the cart's lines instead. Try that on an iPhone, and every line gets counted twice. On iOS, each piece of React Native text is reported two times. The tab's number is the same on both phones, so we read that."
+  },
+  {
+   "id": "l51_type",
+   "kind": "type",
+   "showLines": 51,
+   "typeFrom": 45,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-08/ios-cart3.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-08/android-cart3.png"
+    }
+   ],
+   "say": "Then we open the Latte page with a second deep link, answer the Open prompt again with the same open locator, and tap Add to cart. And last, we expect the Cart tab to show one more than before."
+  },
+  {
+   "id": "l51_why",
+   "kind": "explain",
+   "showLines": 51,
+   "focus": [
+    50,
+    50
+   ],
+   "marks": [
+    {
+     "line": 50,
+     "text": "itemsBefore + 1",
+     "note": "the number came from a read"
+    }
+   ],
+   "say": "And that last line puts it all together. The number came from a read. The check is to have text, which keeps looking until the tab shows the new count."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 51,
+   "say": "Three tests, two phones. Let's run them."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 51,
+   "run": "pass",
+   "say": "Watch the Latte price change when Large is tapped. Then the name switches to Asha, and back. Then the Cart tab goes from two to three. Six passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading values",
+   "points": [
+    "Read when you need it later: compare, restore, count from.",
+    "To check a value, assert. A read is a photo.",
+    "A read doesn't wait. Wait for the screen first, then read."
+   ],
+   "say": "So. Read a value when you need it later, to compare, to restore, or to count from. To check a value, use an assertion. A read is a photo, an assertion is a video. And a read doesn't wait for the value you want, so wait for the screen first, then read."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.9  Multi-touch and coordinates: the last resort",
+   "say": "Next is the last lecture of this section, and it's about the tools you should reach for last: tapping by coordinates, and drawing your own finger paths. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › reading.spec.ts:3:1 › a bigger size changes the price (3.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › reading.spec.ts:3:1 › a bigger size changes the price (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › reading.spec.ts:15:1 › a renamed user can be put back the way they were (6.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › reading.spec.ts:34:1 › adding a drink adds one to the cart count (5.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › reading.spec.ts:15:1 › a renamed user can be put back the way they were (9.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › reading.spec.ts:34:1 › adding a drink adds one to the cart count (5.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (28.6s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-08/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-08/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "lecture": "21-02",
+ "file": "mcp-clients.md",
+ "language": "markdown",
+ "code_from": "course/lessons/21-02-the-same-server-in-codex-and-cursor/mcp-clients.md",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Okay, here's a small notes file I'm writing as we go: one server, three clients. Claude Code is already done, so let's write that down first, and then add Codex and Cursor underneath."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Claude Code: already done. It's the dot MCP dot JSON file in the repo, from the last lecture. Anyone who opens this project in Claude Code gets the server."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Now Codex. Codex has its own command for this: codex mcp add, the name mobile MCP, and then the same command that starts the server. Look closely at that last part. It's the exact same package we gave Claude Code."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 7,
+   "say": "If you prefer to write it by hand, Codex keeps its servers in a file called config dot toml, in a dot codex folder in your home directory. It's a different format, TOML instead of JSON, but read it out loud: a server called mobile MCP, the command is npx, and the argument is the package. Same information, different shape."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [7, 13],
+   "marks": [
+    {"line": 7, "text": "@mobilenext/mobile-mcp@latest", "note": "same server"},
+    {"line": 13, "text": "@mobilenext/mobile-mcp@latest", "note": "same server"}
+   ],
+   "say": "And here's the thing I want you to notice. Nothing about the phone tools changed. Not one line of Mobile MCP is different for Codex. Only the client's config file is. Codex also reads our AGENTS dot M D file, which sends it straight to CLAUDE dot M D, so it gets the same rules too."
+  },
+  {
+   "id": "codex",
+   "kind": "run",
+   "run": "codex",
+   "showLines": 13,
+   "say": "Let's prove it. Same first question as last time, in Codex this time: list the available mobile devices. And there they are, the same Android emulator and the same iPhone simulator, through the same server."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 13,
+   "say": "Now Cursor. Cursor reads a file called mcp dot JSON, inside a dot cursor folder in your project. And look at it. It's the same shape as our dot MCP dot JSON, line for line: MCP servers, mobile MCP, the command and the arguments."
+  },
+  {
+   "id": "cursor",
+   "kind": "run",
+   "run": "cursor",
+   "showLines": 25,
+   "phones": [
+    {"label": "CURSOR", "src": "21-02/cursor-mcp.png"}
+   ],
+   "say": "And here's Cursor's settings page, with the server switched on and its tools listed underneath. Same tool names as Claude Code saw: list available devices, list elements on screen, and the rest."
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 25,
+   "say": "And one last shortcut. Mobile MCP has an install command of its own. It looks for the AI clients on your machine, Claude Code, Codex, Cursor and others, and asks which ones you want to set up. Handy on a new laptop."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One server, many clients",
+   "points": [
+    "Mobile MCP works in any MCP client.",
+    "Only the client's config file changes.",
+    "The command inside is always the same.",
+    "Nothing here ties you to one vendor."
+   ],
+   "say": "So, to remember. Mobile MCP works in any client that speaks MCP. From client to client, only the config file changes, and the command inside it is always the same. Which means nothing in this part of the course ties you to one vendor."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.3  The tools, by group",
+   "say": "We've now seen the tool names go past a few times. In the next lecture, we go through all of them, group by group, so you know what the agent can actually do with a phone. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "codex": [
+   {"text": "$ codex exec \"List the available mobile devices\"", "tone": "plain"},
+   {"text": "tool mobile-mcp.mobile_list_available_devices({})", "tone": "ok"},
+   {"text": "  Pixel 8 API 36 (android, emulator, online)"},
+   {"text": "  iPhone 18 Pro (ios, simulator, online)"}
+  ],
+  "cursor": [
+   {"text": "Cursor › Settings › MCP › mobile-mcp: enabled", "tone": "ok"}
+  ]
+ },
+ "recordings": {
+  "codex": {
+   "cmd": "MANUAL",
+   "what": "With mobile-mcp added to Codex (codex mcp add ... as in the file), run: codex exec \"List the available mobile devices\" from the repo root, both phones online. Capture the real terminal text. Terminal only."
+  },
+  "cursor": {
+   "cmd": "MANUAL",
+   "what": "Open the repo in Cursor with .cursor/mcp.json as in the file (scratch copy, do not commit it). Screenshot Cursor's MCP settings page showing mobile-mcp enabled and its tool list. Save as public/21-02/cursor-mcp.png."
+  }
+ }
+}

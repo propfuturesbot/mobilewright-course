@@ -1,0 +1,55 @@
+# Scenarios: ordering
+
+Feature folder: `tests/cart/`. Format: see [README.md](README.md).
+
+Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50,
+Butter Croissant $2.00. Medium adds $0.50 and Large adds $1.00.
+
+| ID | Title | Priority | Status |
+| --- | --- | --- | --- |
+| ORD-001 | A customer orders a drink from the menu | P1
+  | Automated |
+| ORD-002 | Changing the quantity changes the total | P2
+  | Automated |
+| ORD-003 | Taking the last one out removes the line | P2
+  | Automated |
+| ORD-004 | Cancelling the confirmation keeps the cart | P2
+  | Automated |
+| ORD-005 | The cart tab shows how many items are in it | P2
+  | Automated |
+| ORD-006 | A link fills the cart | P1 | Automated |
+| ORD-007 | Clearing the cart empties it after confirmation | P2
+  | Not automated |
+| ORD-008
+  | Keeping items when asked to clear leaves the cart unchanged
+  | P3 | Not automated |
+| ORD-009 | The same drink in two sizes makes two lines | P2
+  | Automated |
+| ORD-010
+  | Adding the same drink and size twice raises the quantity | P2
+  | Not automated |
+| ORD-011 | An empty cart says so and offers no order button | P3
+  | Not automated |
+| ORD-012 | "Done" after an order returns to an empty cart | P3
+  | Not automated |
+| ORD-013 | Signing out empties the cart | P2 | Not automated |
+
+---
+
+<!-- ORD-001 to ORD-006: same format -->
+
+### ORD-007 Clearing the cart empties it after confirmation
+
+| Field | Value |
+| --- | --- |
+| Feature | Ordering |
+| Priority | P2 |
+| Type | Functional |
+| Preconditions | Signed in. Two different items in the cart. |
+| Steps | 1. Tap "Clear cart". 2. Tap "Clear". |
+| Expected
+  | The confirmation is titled "Clear cart?". Afterwards "Your cart
+    is empty" is shown. |
+| Automated by | — |
+| Status
+  | Not automated. `CartScreen.clearAnd('accept')` already exists. |

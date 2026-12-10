@@ -1,0 +1,29 @@
+// src/config/targets.ts: every cloud case starts from this
+const cloud = {
+  actionTimeout: 30_000,
+  expectTimeout: 30_000,
+  workers: Number(process.env.MW_WORKERS ?? 2),
+};
+// ...while 'local' keeps actionTimeout and expectTimeout
+// at 5_000.
+
+// mobilewright.config.ts
+export default defineConfig({
+  timeout: 60_000,
+  expect: { timeout: target.expectTimeout },
+  retries: env.ci ? 1 : 0,
+  workers: target.workers,
+  fullyParallel: target.workers > 1,
+  use: {
+    actionTimeout: target.actionTimeout,
+  },
+});
+
+// src/config/env.ts: test accounts come from the environment
+users: {
+  standard: {
+    email: process.env.TEST_USER_EMAIL ?? 'demo@brewstop.app',
+    password: process.env.TEST_USER_PASSWORD ?? 'coffee123',
+    name: 'Demo',
+  },
+},

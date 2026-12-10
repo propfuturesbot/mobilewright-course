@@ -1,0 +1,222 @@
+{
+ "lecture": "13-07",
+ "file": "foldable.spec.ts",
+ "code_from": "course/lessons/13-07-foldable-devices/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-07/android-fold-open.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, foldable dot spec dot T S. On the right, the Android side is a different phone today: a foldable emulator, open flat. The iPhone just watches this one."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "After the import, two settings that decide where this test runs. Test dot skip, unless an environment variable called FOLDABLE is set, and always on iOS. And test dot use, device name matching Fold."
+  },
+  {
+   "id": "l6_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    3,
+    8
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "!process.env.FOLDABLE",
+     "note": "off unless asked"
+    },
+    {
+     "line": 8,
+     "text": "deviceName: /Fold/",
+     "note": "pick the foldable"
+    }
+   ],
+   "say": "Why both? Test dot use with device name, from section 11, asks for a phone whose name matches Fold. But if no such phone is booted, a worker would sit waiting for one. So the skip keeps the test off by default, with a reason in the report. When you've booted a foldable, you turn it on with FOLDABLE equals one, and only for the Android project, exactly like the comment says."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "say": "Then the clean-up, the same shape as rotation. An after each that unfolds the phone again with set fold state, open."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 14,
+   "say": "Now the test: the menu works folded and unfolded. First, sign in with the demo link and wait for the menu. It's Android only, so there's no Open prompt to tap."
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-07/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-07/android-fold-folded.png"
+    }
+   ],
+   "say": "Then we fold it. Set fold state, folded. We read the screen size, and check the menu title is still there."
+  },
+  {
+   "id": "l20_method",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    20,
+    21
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "setFoldState('folded')",
+     "note": "close the hinge"
+    },
+    {
+     "line": 21,
+     "text": "device.screenSize()",
+     "note": "width, height, scale"
+    }
+   ],
+   "method": {
+    "signature": "device.setFoldState(state: 'folded' | 'half-open' | 'open' | number): Promise<void>",
+    "text": "Moves the hinge of a foldable: 0 to 180 degrees. Supported on foldable Android emulators and iOS simulators."
+   },
+   "say": "Set fold state moves the hinge, and you can pass a word or an angle. Screen size gives us the width, height and scale of the screen we're now using. We keep the folded size, so we can compare it in a moment."
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 23,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-07/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-07/android-fold-open.png"
+    }
+   ],
+   "say": "And then we open it again. Read the size again, expect the open screen to be wider than the folded one, and the search box to still be there."
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    24,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "toBeGreaterThan(folded.width)",
+     "note": "proves the fold happened"
+    }
+   ],
+   "say": "Why compare the widths? Because without it, a fold that silently did nothing would still pass, and we'd think we'd tested two shapes when we'd tested one. That's the same idea as testing two cities in geolocation. Prove the change happened, then check the app survived it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 28,
+   "say": "Let's run it on the foldable."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 28,
+   "run": "pass",
+   "say": "FOLDABLE equals one, N P X mobilewright test, project android. The menu loads, the phone folds down to the small outer screen, and the menu's still there. It opens up again, wider, and the search box is there too. One passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Foldables",
+   "points": [
+    "device.setFoldState: 'folded', 'half-open', 'open' or an angle.",
+    "Prove the change happened (compare screenSize), then test the app.",
+    "Unfold it again in afterEach."
+   ],
+   "say": "So. Device dot set fold state takes folded, half open, open, or an angle. Prove the change really happened, for example by comparing screen sizes, and then test the app. And unfold it again in an after each."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.8  Platform differences, in one table",
+   "say": "We've hit a few things in this section that behave differently on iPhone and Android. Next up, the last lecture of the section puts them all in one table, with how to write around each one. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ FOLDABLE=1 npx mobilewright test course/lessons/13-07-foldable-devices --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › the menu works folded and unfolded",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "src": "13-07/ios-login.png"
+   },
+   {
+    "label": "ANDROID",
+    "video": "13-07/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "FOLDABLE=1 npx mobilewright test {spec} --project=android",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

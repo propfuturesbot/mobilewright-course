@@ -1,0 +1,74 @@
+{
+ "lecture": "33-02b",
+ "file": "settings.screen.ts",
+ "code_from": "course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.screen.ts.txt",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "This is the settings screen object, the top of it. Every element the agent touched on Settings, with its test ID.",
+   "showLines": 0
+  },
+  {
+   "id": "t_class",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "The imports, the class, and the marker that tells us the screen has loaded: settings title."
+  },
+  {
+   "id": "t_getters",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 6,
+   "say": "And the getters. One per element: who's signed in, the name field, the save button, the saved message, the two switches, help, sign out, and the version."
+  },
+  {
+   "id": "reuse",
+   "kind": "explain",
+   "say": "And here's the answer to our question. Save name: already there. Display name: already there. So SET-003 needs no framework change at all. That's the reuse first rule paying off. This screen object was built properly back in section 18, and the capstone test gets it for free.",
+   "showLines": 16,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "displayName",
+     "note": "already there"
+    },
+    {
+     "line": 10,
+     "text": "saveName",
+     "note": "already there"
+    }
+   ]
+  },
+  {
+   "id": "if_missing",
+   "kind": "explain",
+   "say": "And if the agent had found an element with no test ID? That's where the framework work would start. Ask for a test ID in the app, add a getter here, and never a text locator in a test. This time there's nothing to add, and that's a perfectly good outcome for part one.",
+   "showLines": 16
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Part 1: scenarios and the framework",
+   "points": [
+    "The agent explores and writes the catalog.",
+    "Check every 'Automated' against a real test.",
+    "Reuse first: the screen object already had it."
+   ],
+   "say": "So, from part one. The agent explores the feature and writes the catalog. You check every line that says automated against a real test. And before adding anything to the framework, look for what's already there. This time, everything we need already was."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "33.3  Walkthrough part 2: tests on both phones",
+   "say": "We've got a scenario and everything it needs. In part two, the agent drafts the test, I review it, and it has to pass three times on both phones. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "recordings": {}
+}

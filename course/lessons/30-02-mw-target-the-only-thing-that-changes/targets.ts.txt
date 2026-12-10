@@ -1,0 +1,57 @@
+// src/config/env.ts
+const target = (process.env.MW_TARGET ?? 'local') as Target;
+if (!TARGETS.includes(target)) {
+  throw new Error(
+    `MW_TARGET="${target}" is not valid. ` +
+      `Use one of: ${TARGETS.join(', ')}`,
+  );
+}
+
+// src/config/targets.ts
+export function resolveTarget(): ResolvedTarget {
+  const cloud = {
+    actionTimeout: 30_000,
+    expectTimeout: 30_000,
+    workers: Number(process.env.MW_WORKERS ?? 2),
+  };
+
+  switch (env.target) {
+    case 'local':
+      return {
+        projects: [
+          { name: 'ios', use: { platform: 'ios', /* ... */ } },
+          { name: 'android', use: { platform: 'android' } },
+        ],
+        actionTimeout: 5_000,
+        expectTimeout: 5_000,
+        workers: Number(process.env.MW_WORKERS ?? 2),
+      };
+
+    case 'testingbot': {
+      need('TESTINGBOT_KEY');
+      need('TESTINGBOT_SECRET');
+      // ... one case per provider
+    }
+  }
+}
+
+function need(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(
+      `MW_TARGET=${env.target} needs the ${name} ` +
+        `environment variable. See .env.example.`,
+    );
+  }
+  return value;
+}
+
+// mobilewright.config.ts
+const target = resolveTarget();
+export default defineConfig({
+  ...(target.driver ? { driver: target.driver as never } : {}),
+  expect: { timeout: target.expectTimeout },
+  workers: target.workers,
+  use: { actionTimeout: target.actionTimeout },
+  projects: target.projects,
+});

@@ -1,0 +1,325 @@
+{
+ "title": "01-01",
+ "file": "sign-in.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "01-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "01-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "01-01-code/audio/open-8800a595e5a5.wav",
+   "duration": 22.848
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test",
+     "note": "writes a test"
+    },
+    {
+     "line": 1,
+     "text": "expect",
+     "note": "checks a result"
+    }
+   ],
+   "audio": "01-01-code/audio/l1_type-af4aa70e9b64.wav",
+   "duration": 8.916
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 1,
+   "audio": "01-01-code/audio/l3_type-b12699bf8700.wav",
+   "duration": 14.025
+  },
+  {
+   "id": "l3_screen",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "screen"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) screen: Screen",
+    "text": "Your handle on the phone. The runner connects the phone and opens the app before your first line runs."
+   },
+   "audio": "01-01-code/audio/l3_screen-f4b0a36b3ce5.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "audio": "01-01-code/audio/l6_type-dfeeb87424e9.wav",
+   "duration": 9.145
+  },
+  {
+   "id": "l6_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    4,
+    6
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "01-01/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "01-01/android-filled.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId('login-email')",
+     "note": "same ID on iOS and Android"
+    },
+    {
+     "line": 6,
+     "text": "mask: true",
+     "note": "hidden in the report"
+    }
+   ],
+   "audio": "01-01-code/audio/l6_why-a2d0a36bc9b9.wav",
+   "duration": 18.576
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 6,
+   "audio": "01-01-code/audio/l7_type-bb09f84b4ff5.wav",
+   "duration": 3.473
+  },
+  {
+   "id": "l7_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": ".tap()",
+     "note": "waits until the button is ready"
+    }
+   ],
+   "audio": "01-01-code/audio/l7_why-ac296ec10c56.wav",
+   "duration": 13.607
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "audio": "01-01-code/audio/l9_type-2b931532ffbc.wav",
+   "duration": 6.364
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "01-01/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "01-01/android-menu.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Hi Demo, what would you like?'"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp)",
+    "text": "Keeps checking until the text matches, then reports exactly what it saw if it never does."
+   },
+   "audio": "01-01-code/audio/l9_method-7d5547ef3dc3.wav",
+   "duration": 12.817
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 10,
+   "audio": "01-01-code/audio/bridge-f351dea962af.wav",
+   "duration": 5.201
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "01-01-code/audio/run_pass-b9f0b7d86013.wav",
+   "duration": 15.557,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Running 2 tests using 2 workers"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › sign-in.spec.ts › signs in and sees the menu (4.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › sign-in.spec.ts › signs in and sees the menu (7.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  2 passed (13.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "01-01/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "01-01/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "Tejasvi",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "01-01-code/audio/break-22a0fae88ac5.wav",
+   "duration": 9.056,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Tejasvi, what would you like?');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "01-01-code/audio/run_fail-bfd1fe9d09d0.wav",
+   "duration": 14.489,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu (8.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu (11.7s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Expected: \"Hi Tejasvi, what would you like?\"",
+      "tone": "bad"
+     },
+     {
+      "text": "    Received: \"Hi Demo, what would you like?\"",
+      "tone": "ok"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "01-01/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "01-01/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One test, two phones",
+   "points": [
+    "One test file runs on both iPhone and Android.",
+    "Find elements by test ID: the same ID works on both.",
+    "Mobilewright waits for you. We never write sleeps.",
+    "Watch every new test fail once, so you know it can."
+   ],
+   "audio": "01-01-code/audio/remember-c959a42cc576.wav",
+   "duration": 17.369
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "1.2  An AI agent writes the next test",
+   "audio": "01-01-code/audio/outro-20be9e836fad.wav",
+   "duration": 11.285
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

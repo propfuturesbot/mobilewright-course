@@ -1,0 +1,203 @@
+{
+ "lecture": "05-07",
+ "file": "types.ts",
+ "code_from": "course/lessons/05-07-types/types.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-07-types",
+  "        types.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: types dot T S. We're going to describe Brew Stop's sizes and drinks as types, use them in a price function, and then make a mistake to see who catches it, and when."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Our first type. We use the word type, give it a name, Size, and list the allowed values: Small, Medium or Large. Those vertical bars mean or."
+  },
+  {
+   "id": "l2_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "'Small' | 'Medium' | 'Large'",
+     "note": "only these three"
+    }
+   ],
+   "say": "This is the order form with three tick boxes. A size is one of these three words, and nothing else. Not small with a lower-case s, and definitely not Huge. And notice, a type doesn't create any value. It's only a description, for the editor to check against."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 2,
+   "say": "Next, the shape of a drink: an ID that's a number, a name that's a string, and a price that's a number."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 4,
+   "say": "Then the extra charge for each size. These are the real Brew Stop numbers: nothing extra for Small, fifty cents for Medium, and a dollar for Large."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "say": "And now our price function again, but this time with types on everything. It takes a drink, which must be a Drink, and a size, which must be a Size. And after the brackets, colon number: it promises to return a number."
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "drink: Drink",
+     "note": "must look like a Drink"
+    },
+    {
+     "line": 7,
+     "text": "size: Size",
+     "note": "one of three words"
+    },
+    {
+     "line": 7,
+     "text": "): number",
+     "note": "returns a number"
+    }
+   ],
+   "method": {
+    "signature": "priceOf(drink: Drink, size: Size): number",
+    "text": "size: \"Small\" | \"Medium\" | \"Large\". The editor shows this when you hover, and lists the three sizes as you type."
+   },
+   "say": "This line is where types pay off. Because the editor knows a size can only be one of three words, it can suggest them as you type, and it can underline anything else. And this is exactly what you'll see when you hover over a Mobilewright method in your tests: a line like this, saying what goes in and what comes out."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "Finally, a latte, marked as a Drink, and we print the price of a Large one."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 13,
+   "run": "pass",
+   "say": "This time, I'll run two commands. First, npx tsc, the TypeScript checker. It reads the file without running it, and it prints nothing, which is good news: no type errors. Then npx tsx, to actually run it. Five. Four for the latte, plus one for Large."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "priceOf(latte, 'Large')",
+    "priceOf(latte, 'Huge')"
+   ],
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "'Huge'",
+     "note": "red squiggle here"
+    }
+   ],
+   "say": "Now the mistake. I'll ask for a Huge latte. In a real editor, the moment I finish typing, Huge gets a red squiggly line under it. If I hover over it, the editor tells me why. So let's see exactly what it says, and then what happens if we ignore it and run it anyway."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "The checker says: argument of type Huge is not assignable to parameter of type Size. Let's read that slowly, in plain words. You gave me Huge, but this spot needs a Size, and Huge isn't one. And look what happens if we run it anyway with tsx. It prints NaN, not a number. tsx doesn't check types; it just runs the code. So the checker found the bug before we ran anything, and running without checking gave us a wrong answer, silently."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Types",
+   "points": [
+    "A type describes what a value may look like.",
+    "'Small' | 'Medium' | 'Large' allows only those values.",
+    "A red squiggle is a bug found before you ran anything.",
+    "Read the error slowly: you gave me X, this spot needs Y."
+   ],
+   "say": "So let's remember four things. A type describes what a value is allowed to look like. A list with bars, like Small or Medium or Large, allows only those values. A red squiggle is a bug found before you ran anything, so never ignore one. And when you read a type error, read it slowly: you gave me this, but this spot needs that."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.8  Classes in ten minutes",
+   "say": "There's one last piece of TypeScript we need, and we'll need it in part four, when we build the framework: classes. That's the next lecture, and it's the last one in this section. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx tsc --noEmit types.ts && npx tsx types.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "5"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx tsc --noEmit types.ts; npx tsx types.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "types.ts(13,28): error TS2345: Argument of type '\"Huge\"' is not assignable to",
+    "tone": "bad"
+   },
+   {
+    "text": "  parameter of type 'Size'.",
+    "tone": "bad"
+   },
+   {
+    "text": "NaN"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx tsc --noEmit --ignoreConfig --strict --skipLibCheck --module nodenext --target es2022 {spec} && npx tsx {spec}",
+   "platforms": [],
+   "expect": "pass",
+   "show": "npx tsc --noEmit {spec} && npx tsx {spec}"
+  },
+  "fail": {
+   "cmd": "npx tsc --noEmit --ignoreConfig --strict --skipLibCheck --module nodenext --target es2022 {spec}; npx tsx {spec}",
+   "platforms": [],
+   "edit": [
+    "priceOf(latte, 'Large')",
+    "priceOf(latte, 'Huge')"
+   ],
+   "expect": "pass",
+   "show": "npx tsc --noEmit {spec}; npx tsx {spec}"
+  }
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "lecture": "26-05",
+ "file": "COVERAGE.md",
+ "language": "markdown",
+ "code_from": "course/lessons/26-05-the-coverage-map/maps/COVERAGE.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-05-the-coverage-map",
+  "      ▾ maps",
+  "          COVERAGE.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "prompt",
+   "showLines": 0,
+   "say": "The prompt for the coverage map. And the important line is this one: get the test list from npx mobilewright test dash dash list, not by reading files. Then a table per feature, what's skipped on which phone, and the gaps against the scenario catalog."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "First it runs the list command. That doesn't start a phone or run a test. It just asks the runner what it would run. Sixty-two tests: thirty-one, once for each phone. Then it searches for the smoke tag and for fixme, and reads the two scenario files to find the gaps."
+  },
+  {
+   "id": "t_table",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 0,
+   "say": "The top half is the table. One row per feature: the spec file, how many tests, and how many of them are smoke. Thirty-one tests in all, and six smoke tests."
+  },
+  {
+   "id": "why_table",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    8,
+    16
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "| 31    | 6     |",
+     "note": "six in all"
+    },
+    {
+     "line": 9,
+     "text": "| First launch | auth/first-launch.spec.ts | 1     | 0",
+     "note": "no smoke test"
+    }
+   ],
+   "say": "Notice one smoke test per feature, roughly. That's on purpose: smoke is what runs on every pull request, so it's one quick check per feature, not everything. And two features have none at all: first launch and the help page. Hold on to that, it's coming back in a second."
+  },
+  {
+   "id": "t_platforms",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 16,
+   "say": "Then the platforms. Every test runs on both phones, with one exception: six tests are marked fix me on Android. Four store tests and two help tests, each with a known issue written down in the verified doc."
+  },
+  {
+   "id": "why_platforms",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    22,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "test.fixme",
+     "note": "skipped, with a reason"
+    }
+   ],
+   "say": "This is the line you'd never spot from the table alone. On Android, six of the thirty-one tests don't run today. And one of them is the stores smoke test. So on an Android pull request, the store finder isn't checked at all. That's not a bug in the map. It's a true, slightly uncomfortable fact, and now you know it."
+  },
+  {
+   "id": "t_gaps",
+   "kind": "type",
+   "showLines": 38,
+   "typeFrom": 25,
+   "say": "And the bottom half: the gaps. Scenarios with no test, sorted by priority. Features with no scenario file. Features with no smoke test. And one small inconsistency in the catalog itself."
+  },
+  {
+   "id": "why_gaps",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    27,
+    30
+   ],
+   "marks": [
+    {
+     "line": 29,
+     "text": "ORD-007",
+     "note": "your first test, in 27.3"
+    }
+   ],
+   "say": "This is the list your lead was really asking about. Five P2 scenarios aren't automated yet, and the first one is O R D zero zero seven: clearing the cart. So when your lead asked, is clearing the cart tested? The honest answer is no. And remember that one. It's going to be your first test, in section 27."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The coverage map",
+   "points": [
+    "Ask the runner for the test list: --list runs nothing.",
+    "A coverage map is really a map of the gaps.",
+    "Check what is skipped on each platform.",
+    "Compare tests with the scenario catalog."
+   ],
+   "say": "So, the coverage map. Ask the runner for the list: dash dash list runs nothing and guesses nothing. A coverage map is really a map of the gaps. Check what's skipped on each platform, not just what exists. And compare the tests with the scenario catalog, because that's where the missing ones are written down."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.6  A glossary and the unwritten rules",
+   "say": "We know what's tested. In the next lecture, we learn the language: the words this team uses, and the rules everyone follows but nobody wrote down. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow map 2 in .claude/skills/map-framework/SKILL.md,"
+   },
+   {
+    "text": "  the coverage map. Get the test list from \"npx"
+   },
+   {
+    "text": "  mobilewright test tests --list\", not by reading files."
+   },
+   {
+    "text": "  Give a table of feature, spec file, number of tests"
+   },
+   {
+    "text": "  and number of @smoke tests, then which tests are"
+   },
+   {
+    "text": "  skipped or fixme on a platform. Then the gaps:"
+   },
+   {
+    "text": "  scenarios in docs/scenarios/ that are not automated,"
+   },
+   {
+    "text": "  by priority, features with no scenario file, and"
+   },
+   {
+    "text": "  features with no @smoke test. Write it to"
+   },
+   {
+    "text": "  course/lessons/26-05-the-coverage-"
+   },
+   {
+    "text": "  map/maps/COVERAGE.md. Keep lines under 68 characters."
+   },
+   {
+    "text": "  Do not change any other file."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Bash npx mobilewright test tests --list",
+    "tone": "ok"
+   },
+   {
+    "text": "  Total: 62 tests in 8 files"
+   },
+   {
+    "text": "● Grep \"@smoke\" tests"
+   },
+   {
+    "text": "● Grep \"fixme\" tests"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Read docs/scenarios/sign-in.md"
+   },
+   {
+    "text": "● Write maps/COVERAGE.md",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "prompt": {
+   "cmd": "MANUAL",
+   "what": "The prompt given to claude -p (terminal text only), exactly as in recordings.agent.prompt."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Follow map 2 in .claude/skills/map-framework/SKILL.md, the coverage map. Get the test list from \"npx mobilewright test tests --list\", not by reading files. Give a table of feature, spec file, number of tests and number of @smoke tests, then which tests are skipped or fixme on a platform. Then the gaps: scenarios in docs/scenarios/ that are not automated, by priority, features with no scenario file, and features with no @smoke test. Write it to course/lessons/26-05-the-coverage-map/maps/COVERAGE.md. Keep lines under 68 characters. Do not change any other file.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Bash(npx mobilewright test tests --list)"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/26-05-the-coverage-map/maps/COVERAGE.md"
+  }
+ }
+}

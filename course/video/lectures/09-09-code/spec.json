@@ -1,0 +1,282 @@
+{
+ "lecture": "09-09",
+ "file": "soft.spec.ts",
+ "code_from": "course/lessons/09-09-soft-assertions/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-09/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-09/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Last file of the section: soft dot spec dot T S. One test, on the Settings screen, checking four of its defaults at once."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The test is called: the settings screen shows the right defaults. Just the screen fixture, starting on the sign-in form."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "say": "We sign in, the same way as every test in this section. Email, masked password, and tap Sign in. That puts us on the menu."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-09/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-09/android-settings.png"
+    }
+   ],
+   "say": "Then we tap the Settings tab, and check the title says Settings. And notice, this is a normal expect. Not a soft one."
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "await expect(",
+     "note": "hard: stops the test"
+    }
+   ],
+   "say": "Here's why. If this fails, we're not on the Settings screen at all, and every check after it would fail for the same reason. Ten failures that all mean wrong screen just hide the real problem. So the check the rest depends on stays hard. It stops the test at once. That's the rule. Hard for the things later steps need. Soft for the things that are independent of each other."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "say": "Now the first item on the clipboard. We write expect dot soft, instead of expect. The rest is the same: the email line should say Signed in as demo at brewstop dot app."
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "expect.soft",
+     "note": "write it down, keep going"
+    }
+   ],
+   "method": {
+    "signature": "expect.soft(actual, message?)",
+    "text": "Same assertions as expect. On failure, marks the test failed and records the error, but keeps running."
+   },
+   "say": "If this check fails, the test is marked as failed, and the failure is written down. But the test doesn't stop. It carries on to the next line. That's the whole idea. Everything else about the assertion is unchanged. It still waits, up to five seconds, and it still needs an await."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 16,
+   "say": "Then the next soft check. The Save button should be disabled, because nothing's been changed yet. And this time there's a second argument, right after the locator: a short message, Save is off until the name changes."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 19,
+   "say": "Two more, written the same way, each with its own message. Order updates start on, so that switch should be checked. And marketing emails start off, so that one should not be checked."
+  },
+  {
+   "id": "l27_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    16,
+    27
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "'Save is off until the name changes'",
+     "note": "the rule, in words"
+    }
+   ],
+   "say": "When several checks can fail together, the report becomes a list. And a list that says expected element to be checked, three times, is hard to read. With a message, each line in the list says what the rule was, in plain words. The message becomes the step's title in the report, and it's added to the front of the error when the check fails. So whoever reads it knows which setting broke, without opening the code."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 28,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 28,
+   "run": "pass",
+   "say": "Settings opens, and all four soft checks pass. Two passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "Signed in as demo@brewstop.app",
+    "Signed in as someone@brewstop.app"
+   ],
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "someone",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now let's break it. I'll change the email we expect to someone at brewstop dot app. That's the first soft check, so three more come after it. Run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red. But look at the steps in the report. The email check failed, and the three checks after it still ran, and passed. If two settings had broken, you'd see both failures, in this one run. One cost to know about, though. A failing soft check still waits its full five seconds before it gives up. That's fine for four checks. For forty, keep soft checks to one screen at a time, for the things you really want to see together."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Soft assertions",
+   "points": [
+    "expect.soft writes the failure down and keeps going. Still red.",
+    "Keep a check hard when later steps depend on it.",
+    "Give soft checks a message, so failures read like rules."
+   ],
+   "say": "So. Expect dot soft writes the failure down and keeps going, and the test is still red at the end. Keep a check hard when later steps depend on it, like being on the right screen. And give soft checks a message, so the list of failures reads like a list of rules."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "10.1  Recording a test with Codegen",
+   "say": "And that's section 9. You can now check anything on the screen, and never write a sleep. In section 10, we let the tools do some of the typing: we'll record a test with Codegen, and watch the code appear as we tap. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › soft.spec.ts:3:1 › the settings screen shows the right defaults (6.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › soft.spec.ts:3:1 › the settings screen shows the right defaults (8.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (12.8s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › soft.spec.ts:3:1 › the settings screen shows the right defaults (11.5s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › soft.spec.ts:3:1 › the settings screen shows the right defaults (13.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Signed in as someone@brewstop.app\", but got \"Signed in as demo@brewstop.app\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Signed in as someone@brewstop.app\", but got \"Signed in as demo@brewstop.app\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "09-09/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-09/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "09-09/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "09-09/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "Signed in as demo@brewstop.app",
+    "Signed in as someone@brewstop.app"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

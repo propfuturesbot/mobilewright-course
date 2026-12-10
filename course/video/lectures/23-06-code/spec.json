@@ -1,0 +1,345 @@
+{
+ "lecture": "23-06",
+ "file": "SKILL.md",
+ "language": "markdown",
+ "code_from": "course/lessons/23-06-reading-a-skill-write-test/SKILL.md.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▸ add-screen",
+  "      ▸ explore-app",
+  "      ▸ map-framework",
+  "      ▸ review-test",
+  "      ▸ triage-failure",
+  "      ▾ write-test",
+  "          SKILL.md",
+  "  ▸ src",
+  "  ▸ tests",
+  "  AGENTS.md",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    1,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "asked to automate a scenario, add a test, or cover a feature",
+     "note": "the trigger"
+    }
+   ],
+   "say": "Here's write test's SKILL dot M D, in the same folder as add screen. About a hundred lines, in six numbered steps. And up top, the trigger: use when asked to automate a scenario, add a test, or cover a feature."
+  },
+  {
+   "id": "step1",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    10,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "run `/explore-app` first",
+     "note": "don't guess"
+    },
+    {
+     "line": 15,
+     "text": "use its id",
+     "note": "traces back to it"
+    }
+   ],
+   "say": "Step one: know the scenario. A starting state, the steps, and the expected result. If the request is vague, like 'test the cart', it doesn't guess. It explores first, or it asks which scenario. And if the scenario's in our catalog, its id goes into the test, so anyone can trace the test back to it."
+  },
+  {
+   "id": "step2",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    17,
+    22
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "Two existing specs",
+     "note": "not the whole repo"
+    },
+    {
+     "line": 22,
+     "text": "Reuse before adding."
+    }
+   ],
+   "say": "Step two: read before writing. The rules, two existing specs in the same feature folder, and the screens and flows it's going to use. Reuse before adding. Two specs is a deliberate number. One could be the odd one out. The whole repo would burn tokens for nothing."
+  },
+  {
+   "id": "step3",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    24,
+    35
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "lowest layer first",
+     "note": "the clever bit"
+    },
+    {
+     "line": 35,
+     "text": "use `/add-screen`",
+     "note": "hands over"
+    }
+   ],
+   "say": "Step three is the clever one: decide what's missing, lowest layer first. A missing element is a getter in a screen object. One action on one screen is a method there. A task across screens is a flow. A new account or item goes in the data folder. A whole new screen? That's add screen, from the last lecture. So a missing piece never gets stuffed into the test."
+  },
+  {
+   "id": "step3_ids",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    37,
+    41
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "stop and tell the user",
+     "note": "same as the handbook"
+    },
+    {
+     "line": 40,
+     "text": "MCP `ref`",
+     "note": "dies with the session"
+    }
+   ],
+   "say": "And here's the handbook's rule again, said where it matters. Find test IDs by reading the screen as text, or the app's source. If there's no test ID, stop and tell the user. And no MCP refs. Those little e seven, e nine references from an exploring session stop meaning anything the moment the session ends."
+  },
+  {
+   "id": "step4",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    43,
+    61
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "// arrange: a deep link, not taps",
+     "note": "start with a link"
+    },
+    {
+     "line": 55,
+     "text": "// act: one behaviour",
+     "note": "one thing happens"
+    },
+    {
+     "line": 58,
+     "text": "// assert",
+     "note": "assert last"
+    }
+   ],
+   "say": "Step four shows the shape of a good test, using one of our own: changing the quantity changes the total. Arrange with a deep link, not taps. Act: one behaviour. Assert. Three little blocks, and you can read the test out loud."
+  },
+  {
+   "id": "step4_rules",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    63,
+    73
+   ],
+   "marks": [
+    {
+     "line": 63,
+     "text": "in the customer's words",
+     "note": "how names read"
+    },
+    {
+     "line": 69,
+     "text": "keep the",
+     "note": "smoke stays small"
+    }
+   ],
+   "say": "Then the rules for the test itself. The name says the behaviour, in the customer's words. One behaviour per test. At smoke only if the app is unusable without it, and keep that set under ten. And platform differences go in the screen object, never in the test."
+  },
+  {
+   "id": "step5",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    75,
+    89
+   ],
+   "marks": [
+    {
+     "line": 83,
+     "text": "3 times in a row",
+     "note": "the bar"
+    },
+    {
+     "line": 85,
+     "text": "do not claim the other",
+     "note": "honest reports"
+    },
+    {
+     "line": 88,
+     "text": "do not change the assertion",
+     "note": "never bend it"
+    }
+   ],
+   "say": "Step five: prove it. npm run check, then the test on each phone, three times in a row. And two honest lines. If only one phone is running, say so, and don't claim the other platform. And if it fails because the app is wrong, don't change the assertion. Report the bug. We'll watch exactly that happen in section twenty-five."
+  },
+  {
+   "id": "run_three",
+   "kind": "run",
+   "run": "three",
+   "showLines": 96,
+   "focus": [
+    83,
+    84
+   ],
+   "say": "Here's what three in a row looks like, on the very test from the example. Repeat each, three, on both phones. Six runs: three on the iPhone, three on Android. Six passed. That's the bar for every new test, whoever writes it."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "run": "check",
+   "showLines": 96,
+   "focus": [
+    78,
+    78
+   ],
+   "say": "And the other half of the finish line: npm run check. The typecheck, then the framework rules, then the lesson format. All green."
+  },
+  {
+   "id": "step6",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    91,
+    96
+   ],
+   "marks": [
+    {
+     "line": 93,
+     "text": "Update `automated-by` in the scenario file.",
+     "note": "remember this line"
+    },
+    {
+     "line": 96,
+     "text": "Do not commit."
+    }
+   ],
+   "say": "Step six: finish. Update the scenario's automated by. Report the files, the phones, and how many runs passed, plus anything that wasn't verified. And don't commit. Hold on to that first bullet, by the way. In lecture twenty-three point eight, we'll find out whether it's worded as well as it looks."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a skill: write-test",
+   "points": [
+    "Vague request? Explore or ask. Never guess.",
+    "Missing pieces go in the lowest layer, never in the test.",
+    "Done = npm run check + 3 green runs per phone.",
+    "App wrong? Report the bug. Never bend the assertion."
+   ],
+   "say": "So, four things to remember. A vague request means explore or ask, never guess. Missing pieces go in the lowest layer, never in the test. Done means npm run check, plus three green runs on each phone. And if the app is wrong, report the bug. Never bend the assertion."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.7  Connecting Mobile MCP for the whole team",
+   "say": "Both skills keep saying: read the screen as text. For that, the agent needs a connection to the phone, and everyone on the team should get the same one. That's the next lecture, and it's one small file. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "three": [
+   {
+    "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"changing the quantity\" --repeat-each=3",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › changing the quantity changes the total",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › changing the quantity changes the total",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ],
+  "check": [
+   {
+    "text": "$ npm run check",
+    "tone": "plain"
+   },
+   {
+    "text": "> tsc --noEmit -p ."
+   },
+   {
+    "text": "✓ 29 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "✓ [TODO(verify)] lesson(s) follow the format",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "three": [
+   {
+    "label": "iPHONE",
+    "video": "23-06/three-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "23-06/three-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "three": {
+   "cmd": "npx mobilewright test tests/cart/order.spec.ts -g \"changing the quantity\" --repeat-each=3",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "check": {
+   "cmd": "npm run check",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

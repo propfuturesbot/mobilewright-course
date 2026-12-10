@@ -1,0 +1,279 @@
+{
+ "lecture": "11-05",
+ "file": "sign-in-options.spec.ts",
+ "code_from": "course/lessons/11-05-overriding-settings-with-test-use/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "We're back in a test file: sign in options dot spec dot T S. The config sets things for every test. But say this one file needs something different, like a screenshot after every test, even the passing ones, because a designer wants pictures of the sign-in screen. You shouldn't change the whole suite for that. You change this file."
+  },
+  {
+   "id": "use_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "So under the import, at the very top of the file, I write test dot use, with screenshot, on."
+  },
+  {
+   "id": "use_method",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "screenshot: 'on'",
+     "note": "for this file only"
+    }
+   ],
+   "method": {
+    "signature": "test.use(options: Fixtures)",
+    "text": "Overrides options for every test in this file, or in this describe block."
+   },
+   "say": "Test dot use takes the same kind of settings you'd put in a config's use block, and overrides them for every test below it in this file. The config still says only on failure. This file says on. The file wins, and only here."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "say": "Then a simple test: it shows the sign-in screen, and checks the title."
+  },
+  {
+   "id": "describe_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "say": "Now a describe block for the sign-in button. And inside it, another test dot use: view tree, on failure."
+  },
+  {
+   "id": "describe_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "viewTree: 'on-failure'",
+     "note": "only inside this block"
+    }
+   ],
+   "say": "A test dot use inside a describe only reaches the tests inside that describe. View tree on failure attaches the whole element tree to the report when a test fails, which is a great help with a button that misbehaves. So that's how you change a setting for one test: give the test its own describe block, and put the test dot use there."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "say": "And the test itself: the sign-in button starts switched off, because both fields are empty."
+  },
+  {
+   "id": "what_can",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    3,
+    11
+   ],
+   "say": "So what can you put in test dot use? The phone settings: platform, device name, device type, OS version, bundle ID, install apps. And the report settings: view tree, and screenshot. But not everything. Animations, from section ten, isn't a test option at all. It only exists in the config. Same for the action timeout: Mobilewright reads it from the config's use."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "run": "pass",
+   "say": "Let's run it on both phones. Two tests, two phones, four passed."
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 15,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "11-05/report-screenshot-on-pass.png"
+    }
+   ],
+   "say": "And here's the report. Open any of the four, even a green one, and there's a screenshot attached. That's our test dot use at work, for this file, and nowhere else. Every other file in the suite still only gets pictures when it fails."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "  test.use({ viewTree: 'on-failure' });",
+    "  test.use({ screenshot: 'off' });"
+   ],
+   "focus": [
+    11,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "screenshot: 'off'",
+     "note": "inside a describe"
+    }
+   ],
+   "say": "Now here's the catch, and it's worth seeing once. Say we don't want screenshots for the button test. So inside the describe, I set screenshot to off. That looks perfectly reasonable. Let's run it."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And it doesn't even start. Cannot use screenshot in a describe group, because it forces a new worker. Make it top level in the test file, or put it in the configuration file. Here's why. Screenshot is a worker setting: it's decided once, for the worker process that runs the tests, not test by test. So it can be set at the top of a file, or in the config, but never inside a describe."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "test.use",
+   "points": [
+    "test.use at the top of a file changes that file.",
+    "Inside a describe, it changes only that block.",
+    "screenshot must be top-level or in the config.",
+    "animations exists only in the config."
+   ],
+   "say": "So. Test dot use at the top of a file changes every test in that file. Inside a describe, it changes only that block, and that's how you change one test. Screenshot is a worker setting, so it goes at the top of a file, or in the config. And animations doesn't exist in test dot use at all: it's config only."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.6  When a test must differ by platform",
+   "say": "We've been careful to write tests that are the same on both phones. But some things really are different. Next lecture: how a test can know which phone it's on, how to skip a test on one platform, and where that difference should live. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 11-05",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 4 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › shows the sign-in screen (2.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › the sign-in button › starts switched off (2.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › shows the sign-in screen (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › the sign-in button › starts switched off (3.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  4 passed (9.8s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test 11-05",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Error: Cannot use({ screenshot }) in a describe group,",
+    "tone": "bad"
+   },
+   {
+    "text": "because it forces a new worker.",
+    "tone": "bad"
+   },
+   {
+    "text": "Make it top-level in the test file or put in the",
+    "tone": "bad"
+   },
+   {
+    "text": "configuration file.",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  sign-in-options.spec.ts:11",
+    "tone": "plain"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "11-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "11-05/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "src": "11-05/ios-login.png"
+   },
+   {
+    "label": "ANDROID",
+    "src": "11-05/android-login.png"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "what": "After the pass run: npx mobilewright show-report, open a PASSING test, scroll to Attachments, capture the screenshot attached to it -> 11-05/report-screenshot-on-pass.png"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "  test.use({ viewTree: 'on-failure' });",
+    "  test.use({ screenshot: 'off' });"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

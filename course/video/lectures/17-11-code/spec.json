@@ -1,0 +1,49 @@
+{
+ "lecture": "17-11",
+ "file": ".env.example",
+ "language": "bash",
+ "code_from": "course/lessons/17-11-secrets/env.example.txt",
+ "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▸ .github", "  ▸ apps", "  ▾ src", "    ▸ config", "    ▸ screens", "  ▸ tests", "  .env", "  .env.example", "  .gitignore", "  mobilewright.config.ts"],
+ "phones": [],
+ "steps": [
+  {"id": "open", "kind": "explain", "focus": [1, 2],
+   "say": "This lecture walks through the whole framework looking for one thing: secrets. And we start with the file at the root, dot env dot example, re-wrapped to fit. The first line says how it's used: copy it to dot env, which git ignores. And in CI, set these as secrets instead."},
+  {"id": "names", "kind": "explain", "focus": [4, 15],
+   "marks": [{"line": 6, "text": "MW_TARGET=local", "note": "a safe default"}, {"line": 11, "text": "# APP_BUNDLE_ID", "note": "commented: optional"}],
+   "say": "It's a list of names. Every setting env dot T S understands is here, grouped, with a comment saying what it's for. Only one line is actually set: M W target equals local, which isn't a secret. Everything else is commented out, because it either has a default or it's only needed for one provider."},
+  {"id": "accounts", "kind": "explain", "focus": [17, 19],
+   "marks": [{"line": 18, "text": "# TEST_USER_EMAIL=", "note": "no value here"}, {"line": 19, "text": "# TEST_USER_PASSWORD=", "note": "no value here"}],
+   "say": "The test accounts: the name of each variable, and no value. On your laptop, you can leave them unset, and the demo app's built-in test users are used. Those aren't real secrets: they're baked into Brew Stop for the course. A real company sets its own test account here, in dot env, or in CI."},
+  {"id": "cloud_keys", "kind": "explain", "focus": [21, 33],
+   "marks": [{"line": 22, "text": "# TESTINGBOT_KEY=", "note": "a real secret"}],
+   "say": "The cloud keys. These are real secrets: whoever has them can run devices on your account. So again, just names. Fill in only the provider you use. And if you forget one, need from lecture 17.3 tells you its exact name and points you back to this file."},
+  {"id": "gitignore", "kind": "run", "run": "ignored",
+   "say": "So where do the values go? Into dot env. Let's prove git will never pick it up. Git check ignore, dash v, dot env. And git answers: it's ignored, by line eight of dot gitignore. So you can't commit it by accident, even with git add dot."},
+  {"id": "ci", "kind": "explain", "focus": [22, 25],
+   "say": "In CI, there's no dot env file at all. The workflow files in dot github read the same names from GitHub's encrypted secrets, like secrets dot TESTINGBOT key, and pass them in as environment variables. Same names, same env dot T S, no file anywhere."},
+  {"id": "one_reader", "kind": "explain", "focus": [17, 19],
+   "say": "From there, the path is short, and you've seen every step of it. Env dot T S is the only file that reads them: rule C1. It puts the account into env dot users. The data layer turns that into users dot standard. And tests ask for users dot standard, never an address: rule T6. So the password is never typed in a test, a screen or a flow."},
+  {"id": "run_mask", "kind": "run", "run": "mask",
+   "say": "And the last step is typing it. Let's find every place a password is typed with mask true. Two. The login screen's sign in action, and one sign-in test that fills the form field by field. Mask true keeps the value out of the report's step titles, so the report shows dots instead of the password."},
+  {"id": "mask_limit", "kind": "explain", "focus": [17, 19],
+   "say": "But be honest about what mask does. It hides the value in step titles. It does not hide what's on the phone's screen. A password field shows dots anyway, but a screenshot shows whatever the field shows. So use dedicated test accounts, never a real person's, and treat a report like something that could be shared."},
+  {"id": "agents", "kind": "explain", "focus": [1, 2],
+   "say": "And one more reader to think about: AI agents. The repo's CLAUDE dot md tells an agent never to commit, and never to change CI secrets. And because tests only ever say users dot standard, an agent writing a test never needs to see a password at all."},
+  {"id": "remember", "kind": "remember", "heading": "Secrets",
+   "points": [".env.example lists names; values never enter git.", ".env is git-ignored; CI uses encrypted secrets.", "Only env.ts reads them (C1); tests use users.<role> (T6).", "Type passwords with mask: true, and use test accounts."],
+   "say": "So, secrets. Dot env dot example lists the names, and values never enter git. Dot env is git-ignored, and CI uses encrypted secrets. Only env dot T S reads them, and tests use users dot role. And passwords are typed with mask true, using dedicated test accounts."},
+  {"id": "outro", "kind": "outro", "next": "17.12  What goes where: the decision table",
+   "say": "We've now walked every floor of the building. In the last lecture of this section, we turn it all into one table: you've got a new piece of code, so which layer does it go in? Thanks for watching, and I'll see you in the next one."}
+ ],
+ "terminal": {
+  "ignored": [{"text": "$ git check-ignore -v .env", "tone": "plain"},
+              {"text": ".gitignore:8:.env\t.env", "tone": "ok"}],
+  "mask": [{"text": "$ grep -rn \"mask: true\" src tests | cut -d: -f1,2", "tone": "plain"},
+           {"text": "src/screens/login.screen.ts:20", "tone": "ok"},
+           {"text": "tests/auth/login.spec.ts:29", "tone": "ok"}]
+ },
+ "recordings": {
+  "ignored": {"cmd": "git check-ignore -v .env", "platforms": [], "expect": "pass"},
+  "mask": {"cmd": "grep -rn \"mask: true\" src tests | cut -d: -f1,2", "platforms": [], "expect": "pass"}
+ }
+}

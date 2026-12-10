@@ -1,0 +1,208 @@
+{
+ "lecture": "26-07",
+ "file": "CHECKS.md",
+ "language": "markdown",
+ "code_from": "course/lessons/26-07-checking-the-maps/CHECKS.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 26-07-checking-the-maps",
+  "        CHECKS.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's a small file I'm writing for myself: checks dot M D. Three claims, and for each one, where it came from, the command that checks it, and what I found. No agent this time. This part is yours."
+  },
+  {
+   "id": "t_c1",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "Claim one. env dot T S is the only file that reads process dot env. That's from the architecture doc, and the layer map leaned on it. The check is one grep: which files mention process dot env, in source or tests."
+  },
+  {
+   "id": "run_env",
+   "kind": "run",
+   "run": "env",
+   "showLines": 6,
+   "say": "Two files, not one. env dot T S, and targets dot T S. So the sentence in the doc is too strict."
+  },
+  {
+   "id": "t_r1",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "say": "So I write down what I found. The actual rule, C1 in the checker, is about the folder: only source slash config may read the environment. The checker was right all along. The sentence in the doc wasn't."
+  },
+  {
+   "id": "t_c2",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "say": "Claim two comes from our own coverage map: six smoke tests, one per feature file. The check: count the smoke tags in each test file."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "run": "smoke",
+   "showLines": 13,
+   "say": "One in six files, zero in two. First launch and the help page. That matches the map exactly."
+  },
+  {
+   "id": "t_r2",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "say": "Confirmed. But I add one detail the map glossed over: in the stores file, the tag is a little if-else. Only the Tokyo test is smoke. A grep counts lines, not tests. Good to know when you count things this way."
+  },
+  {
+   "id": "t_c3",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 16,
+   "say": "Claim three, from the architecture doc's worked example: start signed in opens the link with device dot open U R L. If that's true, the flow calls it directly. Let's search for open U R L."
+  },
+  {
+   "id": "run_openurl",
+   "kind": "run",
+   "run": "openurl",
+   "showLines": 20,
+   "say": "Only one file calls it: the navigator. And the comment right there says: always use this instead of device dot open U R L."
+  },
+  {
+   "id": "t_r3",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 20,
+   "say": "So the doc is out of date. The flows call navigator dot open, which also answers the iPhone's open in Brew Stop prompt. The code moved on, and the doc stayed behind."
+  },
+  {
+   "id": "lesson",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    3,
+    22
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "The sentence is too strict.",
+     "note": "doc wrong"
+    },
+    {
+     "line": 14,
+     "text": "Confirmed.",
+     "note": "map right"
+    },
+    {
+     "line": 22,
+     "text": "The doc is out of date.",
+     "note": "doc wrong"
+    }
+   ],
+   "say": "So, from three checks, one was confirmed and two found a doc that was wrong. And if an agent had copied those sentences into a map, the map would be wrong too. That's why we check. Not every line, just enough to know where the ground is solid. Three greps, two minutes, and now I know which doc to read with care."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Checking the maps",
+   "points": [
+    "Pick a claim, open its file, run one command.",
+    "Docs drift too. Code is the tie-breaker.",
+    "A grep counts lines, not tests.",
+    "Write down what you found, and where."
+   ],
+   "say": "So, checking the maps. Pick a claim, open the file it names, and run one command that proves it or breaks it. Docs drift, and the code is always the tie-breaker. Watch out for what your command really counts: a grep counts lines, not tests. And write down what you found, so the next person doesn't have to check again."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.8  Keeping the maps in the repo",
+   "say": "We've found two doc bugs and confirmed a map. In the last lecture of this section, we decide where the maps live, so they help the next new joiner too. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "env": [
+   {
+    "text": "$ grep -rl \"process.env\" src tests",
+    "tone": "plain"
+   },
+   {
+    "text": "src/config/targets.ts"
+   },
+   {
+    "text": "src/config/env.ts"
+   }
+  ],
+  "smoke": [
+   {
+    "text": "$ grep -rc \"@smoke\" tests",
+    "tone": "plain"
+   },
+   {
+    "text": "tests/settings/settings.spec.ts:1"
+   },
+   {
+    "text": "tests/navigation/deep-links.spec.ts:1"
+   },
+   {
+    "text": "tests/auth/first-launch.spec.ts:0"
+   },
+   {
+    "text": "tests/stores/nearest-store.spec.ts:1"
+   },
+   {
+    "text": "tests/auth/login.spec.ts:1"
+   },
+   {
+    "text": "tests/menu/menu.spec.ts:1"
+   },
+   {
+    "text": "tests/cart/order.spec.ts:1"
+   },
+   {
+    "text": "tests/help/help-webview.spec.ts:0"
+   }
+  ],
+  "openurl": [
+   {
+    "text": "$ grep -rn \"openUrl\" src tests",
+    "tone": "plain"
+   },
+   {
+    "text": "src/utils/navigator.ts:6: * Opens a deep link. Always use this"
+   },
+   {
+    "text": "  instead of `device.openUrl`."
+   },
+   {
+    "text": "src/utils/navigator.ts:21:    await this.device.openUrl(url);"
+   }
+  ]
+ },
+ "recordings": {
+  "env": {
+   "cmd": "grep -rl \"process.env\" src tests",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "smoke": {
+   "cmd": "grep -rc \"@smoke\" tests",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "openurl": {
+   "cmd": "grep -rn \"openUrl\" src tests",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

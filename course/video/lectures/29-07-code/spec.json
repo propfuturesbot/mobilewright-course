@@ -1,0 +1,243 @@
+{
+ "lecture": "29-07",
+ "file": "nightly.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/29-07-nightly-regression/nightly.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: nightly dot Y M L, next to pr dot Y M L. In this lecture we read the top, when it runs, and the iOS job. I've replaced the Android job with one comment, because it gets the next lecture to itself, and the merge job comes after that."
+  },
+  {
+   "id": "t_on",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "The name, Nightly regression. Then on: a schedule, with one cron line. And workflow dispatch."
+  },
+  {
+   "id": "why_cron",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    3,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'0 2 * * *'",
+     "note": "02:00 UTC, every day"
+    },
+    {
+     "line": 6,
+     "text": "workflow_dispatch:",
+     "note": "a Run workflow button"
+    }
+   ],
+   "method": {
+    "signature": "on.schedule[].cron",
+    "text": "Five fields: minute, hour, day of month, month, day of week. Always in UTC. Runs on the default branch."
+   },
+   "say": "A cron line has five fields: minute, hour, day of the month, month, and day of the week. Zero, two, star, star, star means minute zero of hour two, every day. And here's the catch everyone hits once: it's U T C. Not your time zone. Two in the morning U T C is the evening in California and breakfast time in India. And workflow dispatch adds a Run workflow button to the Actions page, so you can start it by hand. Very useful the day you change this file."
+  },
+  {
+   "id": "t_perm",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 6,
+   "say": "Then permissions: contents read. And under jobs, the Android job, which we'll read next time."
+  },
+  {
+   "id": "why_perm",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "contents: read",
+     "note": "read the code, nothing more"
+    }
+   ],
+   "say": "Contents read means the jobs in this workflow can read the code and nothing else. They can't push, can't comment, can't change settings. A test run doesn't need any of that, so we don't give it any of that. Same line as in pr dot Y M L."
+  },
+  {
+   "id": "t_ios",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 13,
+   "say": "And the iOS regression job. macOS. Sixty minutes this time. An environment variable called M W blob. Then the same steps as the smoke job: check out, set up, boot an iPhone. And the test command."
+  },
+  {
+   "id": "why_ios",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    16,
+    30
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "timeout-minutes: 60",
+     "note": "the whole suite"
+    },
+    {
+     "line": 18,
+     "text": "MW_BLOB: '1'",
+     "note": "merged later, 29.10"
+    },
+    {
+     "line": 30,
+     "text": "--project=ios",
+     "note": "no --grep: every test"
+    }
+   ],
+   "say": "Compare it with the smoke job. The command has no grep. Not just smoke, every test in the tests folder, on the iPhone. That's why the timeout is sixty minutes instead of thirty. And M W blob, set to one, makes the report a blob, a raw file that a later job merges with the Android results. That's lecture twenty-nine point ten."
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "run": "list_ios",
+   "showLines": 30,
+   "say": "So what does every test mean, exactly? Let's ask Mobilewright, with dash dash list. It doesn't touch a phone, it just prints what would run on the iPhone. That's the whole iOS suite, every night."
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 30,
+   "say": "And the upload. Same if, the blob report folder, and this time only three days."
+  },
+  {
+   "id": "why_three",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    31,
+    36
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "name: blob-ios",
+     "note": "picked up by the merge"
+    },
+    {
+     "line": 36,
+     "text": "retention-days: 3",
+     "note": "only until the merge"
+    }
+   ],
+   "say": "Three days, because nobody reads a blob. It only has to live until the merge job, a few minutes later, turns it into the real report. The merged report is the one we keep for longer."
+  },
+  {
+   "id": "who_told",
+   "kind": "explain",
+   "showLines": 36,
+   "say": "Now, the question from the start. The run fails at two in the morning. Who finds out? Here's what GitHub does for a scheduled workflow: it notifies the person who last changed the cron line. Not the team. One person, and only if their notification settings let it through. So if nobody acts on it, you've got a red run that nobody reads. In section 31 we put results somewhere the whole team sees them. For now, the rule: before you trust a nightly run, make sure a named person looks at it every morning."
+  },
+  {
+   "id": "gh_dispatch",
+   "kind": "run",
+   "run": "gh_dispatch",
+   "showLines": 36,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-07/github-run-workflow.png"
+    }
+   ],
+   "say": "Here's that Run workflow button. Actions, Nightly regression, Run workflow, pick the branch, and go. That's how you test a change to this file without waiting until two in the morning."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Nightly regression",
+   "points": [
+    "A schedule runs everything, every night.",
+    "Cron times are always UTC.",
+    "workflow_dispatch adds a Run workflow button.",
+    "Make sure a named person reads the result."
+   ],
+   "say": "So, the nightly run. A schedule runs the whole suite every night, on both platforms. Cron times are always U T C. Workflow dispatch gives you a button to run it by hand. And a failure is only useful if a named person reads it the next morning."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.8  Docker for Android",
+   "say": "Before we split the Android half over three machines, a short detour. In the next lecture, we look at Mobilewright's official Docker image, what it's good for, and what it can't do. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "list_ios": [
+   {
+    "text": "$ npx mobilewright test tests --project=ios --list",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Listing tests:"
+   },
+   {
+    "text": "  [ios] › auth/first-launch.spec.ts:… › the welcome banner shows once …"
+   },
+   {
+    "text": "  [ios] › auth/login.spec.ts:… › a customer signs in and sees the menu"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "Total: 31 tests in 9 files"
+   }
+  ],
+  "gh_dispatch": [
+   {
+    "text": "$ (GitHub: Actions › Nightly regression › Run workflow)",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Use workflow from: Branch: main"
+   },
+   {
+    "text": "Run workflow"
+   }
+  ]
+ },
+ "recordings": {
+  "list_ios": {
+   "cmd": "npx mobilewright test tests --project=ios --list",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "gh_dispatch": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs the repo pushed to GitHub. Actions tab > 'Nightly regression' in the left list > the 'Run workflow' dropdown open, showing 'Use workflow from Branch: main' and the green Run workflow button. Screenshot to public/29-07/github-run-workflow.png. Terminal block can stay as is (it is a caption)."
+  }
+ }
+}

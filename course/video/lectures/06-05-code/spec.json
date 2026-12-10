@@ -1,0 +1,384 @@
+{
+ "lecture": "06-05",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/06-05-reading-a-failure/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-05-reading-a-failure",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the test we're going to break. It's the wrong-password test you met in the last lecture, in its own file, and both phones are on the sign-in screen."
+  },
+  {
+   "id": "t_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "say": "We fill in the right email, then a wrong password, masked, and tap Sign in."
+  },
+  {
+   "id": "t_check",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "say": "And the check: we expect the error message to say, Wrong email or password."
+  },
+  {
+   "id": "why_pass_first",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Wrong email or password'",
+     "note": "what the app says"
+    }
+   ],
+   "say": "Now, before we break it, we run it as it is. Why? Because if we break a test we've never seen pass, and it goes red, we can't tell whether our change caused the red, or something else did. So, green first."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 10,
+   "run": "pass",
+   "say": "Two phones, wrong password, and there's the red message in the app. In the terminal, two green results. Good. Now we know the only thing that'll change is the thing we change."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "'Wrong email or password'",
+    "'Wrong password'"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Wrong password'",
+     "note": "written from memory"
+    }
+   ],
+   "say": "So here's the break. I'll change the expected text to just, Wrong password, as if someone wrote the test from memory. This really happens: someone remembers the message wrong, or the designers reword it, and the app and the test stop agreeing. And because we only touched the expect line, the steps above it still work. That keeps the failure easy to read."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Run it again. And there's the red, on both phones. So let's read it like the tracking page."
+  },
+  {
+   "id": "read_label",
+   "kind": "explain",
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'shows an error for a wrong password'",
+     "note": "the parcel label"
+    }
+   ],
+   "say": "First, the parcel label. Each red line names the phone, iOS or Android, then the file, then the test name. You'll see this failure twice, once per phone, because both phones ran the same test."
+  },
+  {
+   "id": "read_values",
+   "kind": "method",
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "toHaveText",
+     "note": "retried, then gave up"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp)",
+    "text": "Retries until the text matches or the timeout ends, then reports the last text it saw."
+   },
+   "say": "Next, expected and received, side by side. Expected: Wrong password. Received: Wrong email or password. So the app shows a sensible message, and the test asks for a shorter one. The app's fine. The test is wrong. If it were the other way round, say the app showed Something went wrong, that would be a real bug. And notice the failure took a few seconds. To have text didn't give up straight away. It kept looking, in case the text was still changing, and only then reported the last text it saw."
+  },
+  {
+   "id": "read_line",
+   "kind": "explain",
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": ".toHaveText('Wrong password')",
+     "note": "where it got stuck"
+    }
+   ],
+   "say": "Third, where it got stuck. Under the message, the runner prints a few lines of our file, with an arrow at our to have text line. That also tells you how far the test got. It typed, it tapped, and only the check failed. In most editors you can click the file and line in the terminal, and it jumps straight there."
+  },
+  {
+   "id": "read_shot",
+   "kind": "explain",
+   "focus": [
+    8,
+    9
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "06-05/ios-failure-shot.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "06-05/android-failure-shot.png"
+    }
+   ],
+   "say": "And fourth, the photo from the doorstep. Under the error, the runner lists what it saved, and one of those is a screenshot from the moment the test failed. Here they are. The sign-in screen, the email filled in, and the red message: Wrong email or password. That's what the user would have seen. If this showed a spinner, or a crash, or a different screen, you'd know at a glance that something went wrong earlier. Our project saves a screenshot only when a test fails, plus the screen's element tree, which helps a lot when an element isn't found."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "'Wrong password'",
+    "'Wrong email or password'"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "say": "So we've answered the manager's question: the test was wrong. Let's put the text back. But before we move on, there's a second kind of failure I want you to recognise."
+  },
+  {
+   "id": "break2",
+   "kind": "edit",
+   "edit": [
+    "'login-error'",
+    "'login-eror'"
+   ],
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "'login-eror'",
+     "note": "typo: one r"
+    }
+   ],
+   "say": "This time, a typo in the test ID. Login eror, with one r missing. Watch how the message changes."
+  },
+  {
+   "id": "run_missing",
+   "kind": "run",
+   "run": "missing",
+   "say": "Red again, but read it. It doesn't say what it got. It says no matching element was found. And those two messages mean different things. When it tells you what it got, the element is there and its text is wrong. When there's no matching element, the test couldn't find it at all. A typo in the ID, the wrong screen, or the element never appeared. And that sends you straight to the screenshot."
+  },
+  {
+   "id": "fix2",
+   "kind": "edit",
+   "edit": [
+    "'login-eror'",
+    "'login-error'"
+   ],
+   "focus": [
+    8,
+    8
+   ],
+   "say": "Fix the typo, and we're back to the test we know passes. Break, read, fix. That loop is most of a tester's day."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a failure",
+   "points": [
+    "Read in order: test and phone, expected and received, the line, the screenshot.",
+    "\"Received\" text: the element is there, its text is wrong.",
+    "\"No matching element\": it was never found.",
+    "Watch every new test fail once."
+   ],
+   "say": "So, from this lecture. Read a failure in order: which test and phone, expected and received, the line, and the screenshot. If it tells you what it received, the element is there with the wrong text. If it says no matching element, it was never found. And, as always, watch every new test fail once, so you know it can."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.6  The HTML report",
+   "say": "The terminal is great while you're sitting in front of it. But what about the failure from last night, that's long since scrolled away? In the next lecture, we open the HTML report. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › shows an error for a wrong password (4.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › shows an error for a wrong password (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (11.1s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › test.spec.ts:3:1 › shows an error for a wrong password (8.3s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › shows an error for a wrong password (11.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Wrong password\", but got \"Wrong email or password\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Wrong password\", but got \"Wrong email or password\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ],
+  "missing": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › test.spec.ts:3:1 › shows an error for a wrong password (7.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › shows an error for a wrong password (12.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Wrong email or password\", but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Wrong email or password\", but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "06-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-05/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "06-05/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-05/fail-android-t.mp4"
+   }
+  ],
+  "missing": [
+   {
+    "label": "iPHONE",
+    "video": "06-05/missing-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-05/missing-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail",
+   "edit": [
+    "'Wrong email or password'",
+    "'Wrong password'"
+   ]
+  },
+  "missing": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail",
+   "edit": [
+    "'login-error'",
+    "'login-eror'"
+   ]
+  }
+ }
+}

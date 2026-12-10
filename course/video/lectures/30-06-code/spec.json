@@ -1,0 +1,178 @@
+{
+ "lecture": "30-06",
+ "file": "targets.ts",
+ "code_from": "course/lessons/30-06-sauce-labs-watch-only/saucelabs.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Same file again, targets dot T S, the Sauce Labs case. If you don't have an Enterprise plan, just watch this one. If your company does, everything here works with the driver that's already in this repo."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "say": "Dot env needs M W underscore target equals sauce labs, your Sauce username, and your access key."
+  },
+  {
+   "id": "t_case",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 1,
+   "say": "Then the familiar start: need both values, and load the Sauce Labs driver package."
+  },
+  {
+   "id": "t_driver",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "say": "The driver is created with one option, the build name, so every test from this run is grouped together on Sauce's results page."
+  },
+  {
+   "id": "t_projects",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 12,
+   "say": "And the projects, with the same real device projects helper as Mobile Next. But this time we're pickier about which phones."
+  },
+  {
+   "id": "why_android",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    14,
+    19
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "(?!.*Fold)",
+     "note": "no foldables"
+    },
+    {
+     "line": 18,
+     "text": "osVersion: '>=13'",
+     "note": "the driver needs 13+"
+    }
+   ],
+   "say": "Two details on the Android side, and both come from Sauce's own driver docs. The device name is a Pixel, but that odd bit at the end means not a Fold. Foldables can open the app on the hidden screen. And Android 13 or later, because that's what this driver needs."
+  },
+  {
+   "id": "why_ios",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    20,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "deviceName: /iPhone/",
+     "note": "only with IOS_IPA"
+    }
+   ],
+   "say": "And the iPhone: any iPhone on iOS 17 or later. But remember, the helper only adds it when you've given it a signed app. So out of the box, Sauce runs our Android half."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 28,
+   "say": "Here's what a run looks like, from a team that has the plan."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "run": "smoke",
+   "showLines": 28,
+   "say": "M W underscore target equals sauce labs, npm run test colon smoke. The Android smoke tests run on a real Pixel in Sauce's data centre, and the result comes back to this terminal."
+  },
+  {
+   "id": "results",
+   "kind": "explain",
+   "showLines": 28,
+   "phones": [
+    {
+     "label": "SAUCE LABS",
+     "src": "30-06/sauce-results.png"
+    }
+   ],
+   "say": "And on Sauce's test results page, every test is its own entry, with the video, screenshots and device logs. Each test in our H T M L report links straight to its Sauce job, too. One tip from their docs: set M W underscore workers to the number of devices your account can use at once."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Sauce Labs",
+   "points": [
+    "The driver installs with Mobilewright 1.0.1.",
+    "This needs Sauce's Enterprise plan: watch only for most.",
+    "Real Pixels on Android 13+, no foldables.",
+    "iPhones need IOS_IPA, like every real-device cloud."
+   ],
+   "say": "So, Sauce Labs. The driver installs cleanly with Mobilewright 1.0.1. You need an Enterprise plan for this, so for most students it's watch only. It runs real Pixels on Android 13 and later, and no foldables. And iPhones need a signed app, like every real-device cloud."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.7  BrowserStack and TestMu AI: not installable today",
+   "say": "Next, two providers whose drivers you can't install with Mobilewright 1.0.1 yet, and how to check when that changes. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "smoke": [
+   {
+    "text": "$ MW_TARGET=saucelabs npm run test:smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "> mobilewright test tests --grep @smoke"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed (2.8m)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "smoke": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ONLY if someone with a Sauce Labs Enterprise account records it. .env: MW_TARGET=saucelabs, SAUCE_USERNAME, SAUCE_ACCESS_KEY (no IOS_IPA). Run `MW_TARGET=saucelabs npm run test:smoke`; capture the terminal for terminal.smoke (replace the placeholder). Screenshot Sauce Labs Test Results for the build -> public/30-06/sauce-results.png (blur account details). If no account is available, keep the placeholder terminal and use a generic still, and say so in notes.md."
+  }
+ }
+}

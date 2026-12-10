@@ -1,0 +1,84 @@
+{
+ "lecture": "24-07",
+ "file": "ordering-from-source.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-07-reading-the-apps-source-for-scenarios/ordering-from-source.md.txt",
+ "tree": [
+  "▾ 24-07-reading-the-apps-source-for-scenarios",
+  "    ordering-from-source.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "head",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "Now, what the agent wrote. It starts by saying what it read, and what it compared against. Only rules with no scenario yet. Good: no duplicates of what we already have."
+  },
+  {
+   "id": "o14",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 6,
+   "marks": [
+    {
+     "line": 17,
+     "text": "\"Order placed\" is shown",
+     "note": "the unchecked heading"
+    }
+   ],
+   "say": "O R D zero fourteen: placing an order shows the confirmation screen. Expected: Order placed, with the order number. And a source line pointing at the order screen and its test IDs."
+  },
+  {
+   "id": "o15",
+   "kind": "type",
+   "showLines": 40,
+   "typeFrom": 23,
+   "marks": [
+    {
+     "line": 37,
+     "text": "Every order is #1042.",
+     "note": "the evidence"
+    },
+    {
+     "line": 39,
+     "text": "Looks like a bug.",
+     "note": "a flag, not a verdict"
+    }
+   ],
+   "say": "O R D zero fifteen: each order gets its own number. Expected: the second order's number is different from the first. And the flag: in the source, every order is one zero four two. Looks like a bug. Notice it's a flag, not a verdict. Maybe the real app gets numbers from a server one day. But today, a customer with two orders gets the same number twice."
+  },
+  {
+   "id": "links",
+   "kind": "type",
+   "showLines": 86,
+   "typeFrom": 40,
+   "say": "And three about cart links, from the app's main file. A cart link adds every drink as Small. It ignores items that aren't on the menu. And it signs the demo user in first, if nobody is signed in. Each one is a line of code that no amount of tapping around would have shown us."
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 86,
+   "say": "Same review as last time, and it's quicker, because every finding points at a line of source you can open. After checking them, I added two to the real ordering catalog: zero fourteen, and the suspicious one, zero fifteen. We'll automate both in the next section, and we'll see what happens when a test meets a bug."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading the source for scenarios",
+   "points": [
+    "Source code shows rules the screen never does.",
+    "Compare with the catalog: write only what's missing.",
+    "A flag is a question for a person, not a verdict.",
+    "Every finding points at a line you can check."
+   ],
+   "say": "So, four things to remember. Source code shows rules the screen never does. Compare with the catalog, and write only what's missing. A flag is a question for a person, not a verdict. And every finding should point at a line you can open and check."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.1  The loop: scenario, draft, run, review",
+   "say": "We now have a reviewed catalog, and scenarios waiting for tests. In the next section, we turn scenarios into tests, starting with the whole loop on one page. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

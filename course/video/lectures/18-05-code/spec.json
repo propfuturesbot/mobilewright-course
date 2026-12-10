@@ -1,0 +1,231 @@
+{
+ "lecture": "18-05",
+ "file": "nearest-store.spec.ts",
+ "code_from": "course/lessons/18-05-store-finder-tests/nearest-store.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▾ stores",
+  "        nearest-store.spec.ts",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "The store finder: tap a button, and the app tells you the nearest Brew Stop. To test that, we have to move the phone. Tokyo, London, Bengaluru, and Reykjavik, which has no store at all. Here's nearest store dot spec dot T S. And before we start, an honest warning: on our Android emulator, this file doesn't run yet. I'll show you exactly how the file says so."
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "The import brings links, places, and answer permission prompts. Places is our list of cities, each with its coordinates and the store the app should find there."
+  },
+  {
+   "id": "fixme_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 9,
+   "say": "And here's the honest part, right at the top of the describe block. A comment that says what's wrong, the date we found it, where it's tracked, and when to remove the line below it. Then test dot fixme, with a condition, for Android only, and a reason."
+  },
+  {
+   "id": "fixme_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    14,
+    18
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "test.fixme("
+    },
+    {
+     "line": 15,
+     "text": "os === 'android'",
+     "note": "Android only"
+    }
+   ],
+   "method": {
+    "signature": "test.fixme(condition: (fixtures) => boolean, description?: string)",
+    "text": "Marks the tests as known to be broken: they are not run, and the report lists them with the reason."
+   },
+   "say": "Fixme works like skip, but it means something different. Skip says: this test doesn't apply here. Fixme says: this should work, and it doesn't yet. On the local Android emulator, set geolocation reports success, but the app never receives a location. So instead of a red test that everyone learns to ignore, it's marked, with the reason, until it's fixed."
+  },
+  {
+   "id": "after_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 18,
+   "say": "Then an after each hook. After every test, set the location back to null, to give the phone its real location back."
+  },
+  {
+   "id": "after_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    20,
+    24
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "setGeolocation(null)",
+     "note": "clean up for the next test"
+    }
+   ],
+   "say": "Every test must pass alone, and in any order. If the Tokyo test leaves the phone in Tokyo, the next test starts somewhere it never asked to be. So we clean up after every test, even one that fails. That's exactly what after each is for."
+  },
+  {
+   "id": "loop_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 24,
+   "say": "Now the clever bit. Instead of four copies of the same test, we loop over places. For each city, we create a test, and its name comes from the data: a customer in tokyo is sent to Brew Stop Shibuya."
+  },
+  {
+   "id": "loop_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    26,
+    30
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "Object.entries(places)",
+     "note": "one test per place"
+    },
+    {
+     "line": 29,
+     "text": "name === 'tokyo'",
+     "note": "one smoke, three regression"
+    }
+   ],
+   "say": "So four tests come out of this loop, each with its own name in the report. Add a city to places, and you get a fifth test for free. And look at the tag. Tokyo is the smoke test, the other three are regression. One city is enough to know the feature works at all."
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 49,
+   "typeFrom": 30,
+   "say": "Inside each test, set the location first, before opening the screen that reads it. Then start answering permission prompts. Then open the stores screen with a deep link, and tap find my nearest store. Finally, check the store's name and its city, both against the data for that place. Notice there's not one city name typed into this test. Everything comes from places."
+  },
+  {
+   "id": "body_why",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    31,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "answerPermissionPrompts(screen, 'accept')",
+     "note": "accepts any prompt"
+    }
+   ],
+   "say": "The order matters here. Setting a location doesn't give the app permission to read it. That's a separate prompt, and it can pop up at any moment. Answer permission prompts listens for it and accepts it, for the rest of the test. And because it starts listening before we open the screen, the prompt can't sneak past us."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 49,
+   "run": "pass",
+   "say": "Let's run the folder. On the iPhone: Tokyo, Shibuya. London, Covent Garden. Bengaluru, Indiranagar. And Reykjavik, which sends you all the way to London. In the terminal: four passed on iOS, and four skipped on Android. Skipped, not failed. That's fixme doing its job."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Store finder tests",
+   "points": [
+    "Set the location first, then open the screen.",
+    "Answer the permission prompt too.",
+    "Clean up in afterEach: setGeolocation(null).",
+    "Known to be broken? test.fixme with a reason."
+   ],
+   "say": "Four things from the store finder. Set the location first, then open the screen that reads it. Setting a location isn't permission, so answer the prompt too. Clean up in after each. And when something is known to be broken, mark it fixme, with a reason, instead of leaving it red."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.6  Settings and help tests",
+   "say": "In the next lecture: settings. Renaming, switches, signing out, and a help page that's actually a web page living inside the app. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/stores --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › stores/nearest-store.spec.ts › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  ✓ [ios] › stores/nearest-store.spec.ts › Nearest store › a customer in reykjavik is sent to Brew Stop Covent Garden",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  4 skipped",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "18-05/pass-ios-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test tests/stores --workers=2",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass"
+  }
+ }
+}

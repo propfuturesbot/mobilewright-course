@@ -1,0 +1,248 @@
+{
+ "lecture": "03-06",
+ "file": "install.sh",
+ "code_from": "course/lessons/03-06-install-brew-stop-on-both-phones/install.sh",
+ "language": "bash",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "03-06/ios-home.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "03-06/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here are both phones, on their home screens. And here's a short script: where the app comes from, how Mobilewright installs it for you, and how to do it by hand."
+  },
+  {
+   "id": "ls_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "First, where is the app? You never have to build Brew Stop yourself. The built app for each platform is already in the project, in the apps folder. Let's list it."
+  },
+  {
+   "id": "run_ls",
+   "kind": "run",
+   "showLines": 2,
+   "run": "ls",
+   "say": "Two files. Brew Stop sim dot zip, for the iPhone simulator, and Brew Stop dot A-P-K, for Android."
+  },
+  {
+   "id": "auto_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "say": "Now the automatic way. These lines are comments, because they live in the config file, not in this script. I've copied them here so we can look at them side by side."
+  },
+  {
+   "id": "auto_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "BrewStop-sim.zip",
+     "note": "iPhone simulator build"
+    },
+    {
+     "line": 6,
+     "text": "BrewStop.apk",
+     "note": "Android build"
+    }
+   ],
+   "say": "The course config has two projects, one for iOS and one for Android, and each one says install apps, and a file. Before the tests start, Mobilewright installs that file on that phone, and then launches the app. So the phone never runs yesterday's build. You'll write this setting yourself in section eleven. For now, the next test you run puts Brew Stop on both phones for you."
+  },
+  {
+   "id": "adb_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "say": "Now by hand, because one day you'll want to check exactly which build is on a phone. For Android, it's A-D-B install. Dash R means replace: if the app is already there, it's updated, not refused."
+  },
+  {
+   "id": "run_adb",
+   "kind": "run",
+   "showLines": 9,
+   "run": "adb_install",
+   "say": "A-D-B copies the file over and installs it. When it says success, Brew Stop is on the Android phone."
+  },
+  {
+   "id": "ios_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "say": "For the iPhone, it's two lines. First we unzip the file into a temporary folder. Then sim C-T-L install puts it on the simulator."
+  },
+  {
+   "id": "ios_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "unzip",
+     "note": "the .app is zipped"
+    },
+    {
+     "line": 13,
+     "text": "booted",
+     "note": "the running simulator"
+    }
+   ],
+   "say": "Why a zip? An iPhone app is really a folder that ends in dot app, and a folder is easier to ship as one zipped file. And the word booted means: the simulator that's running right now. So there's no ID to copy."
+  },
+  {
+   "id": "run_ios",
+   "kind": "run",
+   "showLines": 13,
+   "run": "ios_install",
+   "say": "And there's Brew Stop on the iPhone's home screen."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "say": "Finally, let's prove it's there. We ask each phone for its list of apps, and look for Brew Stop's ID."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 17,
+   "run": "check",
+   "say": "On Android: package, com dot mwcourse dot brewstop. And the iPhone lists the very same ID. That's the bundle ID. It's how Mobilewright knows which app to launch when a test starts, on both phones."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Brew Stop on both phones",
+   "points": [
+    "The built apps are in apps/: an .apk and a zipped .app.",
+    "installApps puts the right build on each phone first.",
+    "By hand: adb install -r, or unzip and simctl install booted."
+   ],
+   "say": "So, three things. The built apps are in the apps folder: an A-P-K for Android and a zipped app for the iPhone. Install apps puts the right build on each phone before the tests start. And by hand, it's A-D-B install dash R, or unzip and sim C-T-L install booted."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.7  Your editor",
+   "say": "The phones are ready and the app is on them. In the last lecture of this section, we set up the editor, and run a real test on both phones. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "ls": [
+   {
+    "text": "$ ls -1 apps",
+    "tone": "plain"
+   },
+   {
+    "text": "BrewStop-sim.zip"
+   },
+   {
+    "text": "BrewStop.apk"
+   }
+  ],
+  "adb_install": [
+   {
+    "text": "$ adb install -r apps/BrewStop.apk",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify): real adb install output"
+   }
+  ],
+  "ios_install": [
+   {
+    "text": "$ unzip -o apps/BrewStop-sim.zip -d /tmp/brewstop",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify): unzip output (long: show the last lines)"
+   },
+   {
+    "text": "$ xcrun simctl install booted /tmp/brewstop/BrewStop.app",
+    "tone": "plain"
+   }
+  ],
+  "check": [
+   {
+    "text": "$ adb shell pm list packages | grep brewstop",
+    "tone": "plain"
+   },
+   {
+    "text": "package:com.mwcourse.brewstop",
+    "tone": "ok"
+   },
+   {
+    "text": "$ xcrun simctl listapps booted | grep brewstop",
+    "tone": "plain"
+   },
+   {
+    "text": "    \"com.mwcourse.brewstop\" =     {",
+    "tone": "ok"
+   },
+   {
+    "text": "        CFBundleIdentifier = \"com.mwcourse.brewstop\";",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "adb_install": [
+   {
+    "label": "ANDROID",
+    "video": "03-06/adb_install-android-t.mp4"
+   }
+  ],
+  "ios_install": [
+   {
+    "label": "iPHONE",
+    "video": "03-06/ios_install-ios-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "ls": {
+   "cmd": "ls -1 apps",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "adb_install": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass",
+   "what": "So the install is visible: first `adb uninstall com.mwcourse.brewstop`, go to the home screen, capture 03-06/android-home.png. Then run `adb install -r apps/BrewStop.apk` and record the Android screen while it installs; end on the app drawer (swipe up) showing the Brew Stop icon. Put the real adb output in terminal.adb_install."
+  },
+  "ios_install": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass",
+   "what": "So the install is visible: first `xcrun simctl uninstall booted com.mwcourse.brewstop`, home screen, capture 03-06/ios-home.png. Then run `unzip -o apps/BrewStop-sim.zip -d /tmp/brewstop` and `xcrun simctl install booted /tmp/brewstop/BrewStop.app`; record the iPhone home screen until the Brew Stop icon appears. Use `unzip -oq` if the unzip listing is too long and say so in notes; put the real output in terminal.ios_install. Delete /tmp/brewstop afterwards. AutoFill setting is not affected by an uninstall."
+  },
+  "check": {
+   "cmd": "adb shell pm list packages | grep brewstop; xcrun simctl listapps booted | grep brewstop",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "lecture": "23-05",
+ "file": "SKILL.md",
+ "language": "markdown",
+ "code_from": "course/lessons/23-05-reading-a-skill-add-screen/SKILL.md.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▾ add-screen",
+  "          SKILL.md",
+  "      ▸ explore-app",
+  "      ▸ map-framework",
+  "      ▸ review-test",
+  "      ▸ triage-failure",
+  "      ▸ write-test",
+  "  ▸ src",
+  "  ▸ tests",
+  "  AGENTS.md",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 56,
+   "say": "Here it is: dot claude, slash skills, slash add screen, slash SKILL dot M D. One Markdown file, about fifty lines. Let's read it from the top, the way the agent does."
+  },
+  {
+   "id": "front",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    1,
+    6
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "name: add-screen",
+     "note": "how you call it"
+    },
+    {
+     "line": 4,
+     "text": "Use when a test needs a screen that",
+     "note": "the trigger"
+    }
+   ],
+   "say": "The top block is the only part the agent sees at the start of a session. The name, add screen. And the description: add a screen object for an app screen that has none, and wire it into the fixtures. Use when a test needs a screen that the screens folder doesn't cover. That 'use when' is the trigger. If your request matches it, the agent opens the rest of the file."
+  },
+  {
+   "id": "step1",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    10,
+    13
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "read it as text",
+     "note": "not a screenshot"
+    },
+    {
+     "line": 13,
+     "text": "go in your report, not in the code",
+     "note": "no workarounds"
+    }
+   ],
+   "say": "Step one: look at the screen. Open it on a phone, and a deep link is the fastest way there. Read it as text, and list every element a test could need, with its test ID. And then the line that keeps your framework honest: elements without a test ID go in the report, not in the code. So no clever workaround locator sneaks in."
+  },
+  {
+   "id": "step2",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    15,
+    34
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "Copy the shape of",
+     "note": "copy, don't invent"
+    },
+    {
+     "line": 21,
+     "text": "RewardsScreen extends BaseScreen",
+     "note": "the skill's own example"
+    }
+   ],
+   "say": "Step two: create the class, and copy the shape of the login screen. Brew Stop doesn't actually have a rewards screen. This is the skill's own example. It's there so the agent copies a shape that already works, instead of inventing one."
+  },
+  {
+   "id": "marker",
+   "kind": "method",
+   "showLines": 56,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "loadedMarker = 'rewards-title'"
+    }
+   ],
+   "method": {
+    "signature": "protected abstract readonly loadedMarker: string",
+    "text": "The test ID of an element that is on screen exactly when this screen is ready."
+   },
+   "say": "Every screen object names a loaded marker. One test ID that's on screen exactly when the screen is ready. The base screen uses it in expect loaded, so flows and tests can wait for a screen without a single sleep."
+  },
+  {
+   "id": "members",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    25,
+    32
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "locators: getters, no waiting, no asserting",
+     "note": "the layer's rules"
+    },
+    {
+     "line": 30,
+     "text": "actions: one user action each"
+    }
+   ],
+   "say": "Then the two kinds of member. Locators are getters that return this dot id. No waiting, no asserting. And actions do one user action each, like redeem points. Now look at the comments. They're not really for us. They teach the agent the rules of the layer, right in the code it's about to copy."
+  },
+  {
+   "id": "bullets",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    36,
+    42
+   ],
+   "marks": [
+    {
+     "line": 39,
+     "text": "No `expect`. No text locators.",
+     "note": "same as the handbook"
+    },
+    {
+     "line": 41,
+     "text": "`answerDialog`",
+     "note": "reuse what exists"
+    }
+   ],
+   "say": "Under the example, four short rules. A locator that takes a value is a method. No expect, and no text locators. Platform differences go through this dot os. And if the screen opens a dialog, use answer dialog, the way the cart screen does. Each of those points at code that already exists, so the agent reuses it instead of reinventing it."
+  },
+  {
+   "id": "step3",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    44,
+    46
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "rewardsScreen: async ({ screen, os }, use) => use(new",
+     "note": "one line of wiring"
+    }
+   ],
+   "say": "Step three is the wiring. A screen object is useless until a test can ask for it. So it gets a fixture: the type entry, and one line that builds it with the screen and the os. After that, any test can just say rewards screen in its brackets."
+  },
+  {
+   "id": "run_grep",
+   "kind": "run",
+   "run": "fixtures",
+   "showLines": 56,
+   "focus": [
+    44,
+    46
+   ],
+   "say": "Let's check that against the real fixtures file. I'll search it for new, something screen, screen comma os. Seven lines, one per screen: login, menu, item, cart, stores, settings and help. The skill's line for rewards would simply be the eighth, in exactly the same shape."
+  },
+  {
+   "id": "step45",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    48,
+    53
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "so the screen object is proven against a real",
+     "note": "proof, not coverage"
+    }
+   ],
+   "say": "Step four: a deep link, if the app has one for this screen. And step five: one test that opens the screen and checks one thing. That test isn't about coverage. It's there to prove the screen object works against a real phone, before anybody builds on top of it."
+  },
+  {
+   "id": "step6",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    55,
+    56
+   ],
+   "marks": [
+    {
+     "line": 56,
+     "text": "which elements still need test IDs",
+     "note": "for the app team"
+    }
+   ],
+   "say": "And step six is the finish line. npm run check, the test on every phone that's available, and a report: what was added, and which elements still need test IDs. That last list is the bit you forward to the app developers."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a skill: add-screen",
+   "points": [
+    "A skill is one job, written as steps, in one file.",
+    "The description's 'Use when' decides when it runs.",
+    "Examples in a skill get copied: make them right.",
+    "Missing test IDs go in the report, never in the code."
+   ],
+   "say": "So, four things to remember. A skill is one job, written as steps, in one file. The description's 'use when' decides when it runs. Whatever example you put in a skill will get copied, so make it right. And missing test IDs go in the report, never in the code."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.6  Reading a skill: write-test",
+   "say": "Adding a screen is the rarer job. The everyday one is writing a test. In the next lecture, we read the write test skill, from a scenario all the way to three green runs. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "fixtures": [
+   {
+    "text": "$ grep -n \"Screen(screen, os)\" src/fixtures/index.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "52:  loginScreen: async ({ screen, os }, use) => use(new LoginScreen(screen, os)),"
+   },
+   {
+    "text": "53:  menuScreen: async ({ screen, os }, use) => use(new MenuScreen(screen, os)),"
+   },
+   {
+    "text": "54:  itemScreen: async ({ screen, os }, use) => use(new ItemScreen(screen, os)),"
+   },
+   {
+    "text": "55:  cartScreen: async ({ screen, os }, use) => use(new CartScreen(screen, os)),"
+   },
+   {
+    "text": "56:  storesScreen: async ({ screen, os }, use) => use(new StoresScreen(screen, os)),"
+   },
+   {
+    "text": "57:  settingsScreen: async ({ screen, os }, use) => use(new SettingsScreen(screen, os)),"
+   },
+   {
+    "text": "58:  helpScreen: async ({ screen, os }, use) => use(new HelpScreen(screen, os)),"
+   }
+  ]
+ },
+ "recordings": {
+  "fixtures": {
+   "cmd": "grep -n \"Screen(screen, os)\" src/fixtures/index.ts",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

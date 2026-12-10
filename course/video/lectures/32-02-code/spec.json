@@ -1,0 +1,244 @@
+{
+ "lecture": "32-02",
+ "file": "evidence.sh",
+ "language": "bash",
+ "code_from": "course/lessons/32-02-the-evidence-an-agent-needs/evidence.sh",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "32-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "Here's evidence dot S H: a short list of commands, each one opening one piece of evidence. But first, we need a failed run. So I'm taking the espresso test from lecture 1.2 and breaking it on purpose. The size button's test ID becomes item size short, which doesn't exist in the app.",
+   "showLines": 0
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Android only. It signs in, opens the espresso, and then waits for a button that will never appear. A few seconds later: red. That's our failed run. So what did it leave behind?",
+   "showLines": 0
+  },
+  {
+   "id": "t_junit",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Piece one. The JUnit file. Which tests failed, on which phone, and with what error."
+  },
+  {
+   "id": "run_junit",
+   "kind": "run",
+   "run": "junit",
+   "say": "There it is. A test case with the test's name, and the project, android. And a failure element with the error inside: the locator it was looking for, and that it never found it. This is the first thing any triage reads, because it's the list of what needs explaining.",
+   "showLines": 4
+  },
+  {
+   "id": "t_context",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 4,
+   "say": "Piece two. Every failed test gets its own folder under test results. And inside it, a file called error context dot M D."
+  },
+  {
+   "id": "run_context",
+   "kind": "run",
+   "run": "context",
+   "say": "One folder, named after the test and the phone. And error context: the test's name, the error, and then the part I like most. The test's own source, with an arrow at the exact line that failed. So even without the repo checked out, you can see what the test was trying to do.",
+   "showLines": 8
+  },
+  {
+   "id": "t_report",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "say": "Pieces three and four: the screenshot, and the view tree. Those are attachments, and the HTML report shows them."
+  },
+  {
+   "id": "why_viewtree",
+   "kind": "method",
+   "say": "Remember view tree on failure, from section 15? When a test fails, Mobilewright saves the whole element tree of the screen as JSON, next to the screenshot. For a test ID problem, the tree is the evidence. You can search it for item size short, see that it isn't there, and see what is there instead.",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "show-report",
+     "note": "attachments live here"
+    }
+   ],
+   "method": {
+    "signature": "viewTree: 'on-failure' | 'off'",
+    "text": "On failure, attaches the screen's element tree as JSON next to the screenshot. This repo turns it on in mobilewright.config.ts."
+   }
+  },
+  {
+   "id": "report",
+   "kind": "run",
+   "run": "report",
+   "say": "Here's the failed test in the HTML report. The error at the top. The screenshot: the espresso screen, with its three size buttons. And the view tree attachment. Open it, search for item size, and there they are: small, medium and large. No short.",
+   "showLines": 11,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "32-02/report-attachments.png"
+    }
+   ]
+  },
+  {
+   "id": "t_diff",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 11,
+   "say": "And piece five, only in CI. What did the pull request change? G H P R diff prints it."
+  },
+  {
+   "id": "why_diff",
+   "kind": "explain",
+   "say": "Why does that matter? Because the same failure can mean different things. If the pull request renamed that button in the app, the test needs updating to match. If the pull request didn't touch that screen at all, the test was wrong all along. The diff often decides it. On my laptop there's no pull request, so a local triage has to say: I couldn't check this.",
+   "showLines": 14,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "gh pr diff",
+     "note": "what changed"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The evidence an agent needs",
+   "points": [
+    "junit.xml: what failed, where, with what error.",
+    "error-context.md: the error and the test's source.",
+    "Screenshot and view tree: what was really on screen.",
+    "In CI, the diff: what the pull request changed."
+   ],
+   "say": "So, five pieces of evidence. The JUnit file says what failed, on which phone, and with what error. Error context gives you the error and the test's own source. The screenshot and the view tree show what was really on the screen. And in CI, the diff shows what changed."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "32.3  The triage-failure skill",
+   "say": "That's the evidence. In the next lecture, we hand exactly this evidence to an agent, along with a checklist it has to follow. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "fail": [
+   {
+    "text": "$ npx mobilewright test cart.spec.ts --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › cart.spec.ts › adds a small Espresso to the cart (8.2s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Error: getByTestId('item-size-short'): no matching element",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   }
+  ],
+  "junit": [
+   {
+    "text": "$ cat test-results/junit.xml",
+    "tone": "plain"
+   },
+   {
+    "text": "<testsuites tests=\"1\" failures=\"1\">"
+   },
+   {
+    "text": "  <testsuite name=\"cart.spec.ts\" ...>"
+   },
+   {
+    "text": "    <testcase name=\"adds a small Espresso to the cart\" ...>"
+   },
+   {
+    "text": "      <failure message=\"... getByTestId('item-size-short') ...\"",
+    "tone": "bad"
+   }
+  ],
+  "context": [
+   {
+    "text": "$ ls test-results && cat test-results/*-android/error-context.md",
+    "tone": "plain"
+   },
+   {
+    "text": "cart-adds-a-small-Espresso-to-the-cart-android"
+   },
+   {
+    "text": "junit.xml"
+   },
+   {
+    "text": "# Error details"
+   },
+   {
+    "text": "Error: getByTestId('item-size-short') ...",
+    "tone": "bad"
+   },
+   {
+    "text": "# Test source"
+   },
+   {
+    "text": "> 10 |   await screen.getByTestId('item-size-short').tap();",
+    "tone": "bad"
+   }
+  ],
+  "report": [
+   {
+    "text": "$ npx mobilewright show-report",
+    "tone": "plain"
+   },
+   {
+    "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit.",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "fail": {
+   "cmd": "sed 's/item-size-small/item-size-short/' course/lessons/01-02-an-ai-agent-writes-the-next-test/cart.spec.ts > course/lessons/32-02-the-evidence-an-agent-needs/cart.spec.ts && npx mobilewright test course/lessons/32-02-the-evidence-an-agent-needs/cart.spec.ts --project=android; s=$?; rm -f course/lessons/32-02-the-evidence-an-agent-needs/cart.spec.ts; exit $s",
+   "platforms": [
+    "android"
+   ],
+   "expect": "fail",
+   "show": "npx mobilewright test cart.spec.ts --project=android"
+  },
+  "junit": {
+   "cmd": "cat test-results/junit.xml",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "context": {
+   "cmd": "ls test-results && cat test-results/*-android/error-context.md",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "what": "Right after `context` (the reports of the `fail` run must still be on disk), run `npx mobilewright show-report` and capture 32-02/report-attachments.png: the failed Android test 'adds a small Espresso to the cart', scrolled so the error, the screenshot (Espresso screen with the three size buttons) and the `view-tree-on-failure` attachment are visible; if possible open the attachment and show the item-size-small/-medium/-large nodes. Terminal block: the show-report output. Ctrl+C after.",
+   "platforms": []
+  }
+ }
+}

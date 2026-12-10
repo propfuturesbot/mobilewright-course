@@ -1,0 +1,290 @@
+{
+ "lecture": "31-02",
+ "file": "allure.sh",
+ "language": "bash",
+ "code_from": "course/lessons/31-02-allure-setup/allure.sh",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "31-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "Here's the whole Allure setup as a short script, allure dot S H. I'll run each part as we go. And remember the config from the last lecture: ALLURE equals one is the switch that adds the Allure reporter.",
+   "showLines": 0
+  },
+  {
+   "id": "t_once",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "First, the one-time setup. Allure's report builder is a Java program, so you need Java, version seventeen or newer, and the Allure command line itself. If you'd rather not install Allure, there's an npm package called allure commandline, and that's what our cloud workflow uses."
+  },
+  {
+   "id": "run_versions",
+   "kind": "run",
+   "run": "versions",
+   "say": "Here's my machine. Java answers with its version, and so does Allure. If either one says command not found, stop here and install it first. Everything after this needs both.",
+   "showLines": 4
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 4,
+   "say": "Step one. Run some tests with ALLURE equals one. I'm running the menu tests on the Android phone: a nice small set."
+  },
+  {
+   "id": "why_run",
+   "kind": "explain",
+   "say": "Notice ALLURE equals one goes in front of the command, just for this one run. And it adds a reporter, it doesn't replace anything. The list output, the HTML report and the JUnit file all still happen as usual.",
+   "showLines": 8,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "ALLURE=1",
+     "note": "adds a reporter"
+    }
+   ]
+  },
+  {
+   "id": "run_tests",
+   "kind": "run",
+   "run": "tests",
+   "say": "And here it goes, on the Android emulator. The menu tests: the whole list, search, a search with no match, a filter, scrolling to the last item, and the long press. All green.",
+   "showLines": 8,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "31-02/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "t_ls",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "say": "Step two. Let's look at what Allure actually wrote."
+  },
+  {
+   "id": "run_results",
+   "kind": "run",
+   "run": "results",
+   "say": "A folder full of files with long random names. Each one that ends in result dot json is one test: its steps, its status, its timings. The others are attachments. This is raw material. Nobody's meant to read these files directly.",
+   "showLines": 11
+  },
+  {
+   "id": "t_gen",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 11,
+   "say": "Step three: N P M run allure. It does two things, one after the other."
+  },
+  {
+   "id": "why_gen",
+   "kind": "method",
+   "say": "It's a script in package dot json. Allure generate turns the results into a website, in a folder called allure report, cleaning out the old one first. Then allure open starts a small web server and opens the report in your browser. That server keeps running until you press control C.",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "npm run allure",
+     "note": "generate, then open"
+    }
+   ],
+   "method": {
+    "signature": "\"allure\": \"allure generate allure-results --clean -o allure-report && allure open allure-report\"",
+    "text": "Builds the website in allure-report/ from allure-results/, then serves it in your browser until you press Ctrl+C."
+   }
+  },
+  {
+   "id": "run_generate",
+   "kind": "run",
+   "run": "generate",
+   "say": "Here's the generate half on its own. Report successfully generated, into allure report. Now let's open it.",
+   "showLines": 13
+  },
+  {
+   "id": "report_overview",
+   "kind": "run",
+   "run": "report",
+   "say": "And this is Allure. The overview first: the menu tests, all passed, as a big green ring. And the environment box shows the two facts from our config: the target, local, and the build name.",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-02/allure-overview.png"
+    }
+   ]
+  },
+  {
+   "id": "report_suites",
+   "kind": "explain",
+   "say": "Suites lists the tests by file, much like the HTML report does. Menu dot spec, and every test inside it, with how long each one took.",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-02/allure-suites.png"
+    }
+   ]
+  },
+  {
+   "id": "report_test",
+   "kind": "explain",
+   "say": "And here's one test, opened. Its steps, like start signed in with a deep link, which comes from our flows, and how long each step took. When a test fails, its screenshot is attached right here as well.",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-02/allure-test.png"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Allure: setup",
+   "points": [
+    "ALLURE=1 adds Allure. The other reports still run.",
+    "allure-results is raw. allure generate builds the site.",
+    "npm run allure builds and opens it. It needs Java."
+   ],
+   "say": "So, three things. ALLURE equals one adds the Allure reporter, and the other reports keep running. Allure results is raw material, and allure generate turns it into a website. And N P M run allure builds it and opens it, as long as Java is on your machine."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.3  Allure: steps, features and severity",
+   "say": "Right now this report is organised by file, the way we think. In the next lecture, we label our tests so the report reads the way a product owner thinks: by feature, and by how bad a failure would be. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "versions": [
+   {
+    "text": "$ java -version && allure --version",
+    "tone": "plain"
+   },
+   {
+    "text": "openjdk version \"17.0.13\" 2024-10-15"
+   },
+   {
+    "text": "2.32.0",
+    "tone": "ok"
+   }
+  ],
+  "tests": [
+   {
+    "text": "$ ALLURE=1 npx mobilewright test tests/menu --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › menu.spec.ts › shows the whole menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › menu.spec.ts › search narrows the list",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  6 passed",
+    "tone": "ok"
+   }
+  ],
+  "results": [
+   {
+    "text": "$ ls allure-results | head",
+    "tone": "plain"
+   },
+   {
+    "text": "0b6f...-attachment.json"
+   },
+   {
+    "text": "1c2d...-result.json"
+   },
+   {
+    "text": "3e4f...-result.json"
+   },
+   {
+    "text": "..."
+   }
+  ],
+  "generate": [
+   {
+    "text": "$ allure generate allure-results --clean -o allure-report",
+    "tone": "plain"
+   },
+   {
+    "text": "Report successfully generated to allure-report",
+    "tone": "ok"
+   }
+  ],
+  "report": [
+   {
+    "text": "$ allure open allure-report",
+    "tone": "plain"
+   },
+   {
+    "text": "Starting web server..."
+   },
+   {
+    "text": "Server started at <http://127.0.0.1:52134/>. Press <Ctrl+C> to exit",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "versions": {
+   "cmd": "java -version && allure --version",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "tests": {
+   "cmd": "rm -rf allure-results && ALLURE=1 npx mobilewright test tests/menu --project=android",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass",
+   "show": "ALLURE=1 npx mobilewright test tests/menu --project=android"
+  },
+  "results": {
+   "cmd": "ls allure-results | head",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "generate": {
+   "cmd": "allure generate allure-results --clean -o allure-report",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "what": "Right after `generate`, run `allure open allure-report` and capture the browser: 31-02/allure-overview.png (Overview: the green ring for the menu tests, and the Environment widget with target and build), 31-02/allure-suites.png (Suites tab, tests/menu/menu.spec.ts expanded with durations), 31-02/allure-test.png (one test opened, e.g. 'search narrows the list', showing its steps including 'Start signed in (deep link)'). Terminal block: the `allure open` output lines. Stop the server with Ctrl+C.",
+   "platforms": []
+  }
+ }
+}

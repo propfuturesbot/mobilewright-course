@@ -1,0 +1,167 @@
+{
+ "lecture": "24-03",
+ "file": "menu.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-03-from-exploration-to-scenarios/menu.md.txt",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      menu.md",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    1,
+    28
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "| ID | Title | Priority | Status |",
+     "note": "the summary at the top"
+    }
+   ],
+   "say": "Here's the menu catalog the agent wrote, in the same format as our other catalogs. At the top, a summary table: every scenario's id, title, priority and status, on one line each. Twelve of them. Six already have a test, six don't. Then one section per scenario."
+  },
+  {
+   "id": "reuse",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    30,
+    41
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "`tests/menu/menu.spec.ts` › shows the whole menu",
+     "note": "found the real test"
+    }
+   ],
+   "say": "And look at the first one. Automated by points at a real test: menu dot spec, shows the whole menu. That's step two of the skill paying off. It read the existing tests before writing anything, so the catalog knows what's covered."
+  },
+  {
+   "id": "functional",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    142,
+    153
+   ],
+   "marks": [
+    {
+     "line": 151,
+     "text": "\"2 items\" is shown: Matcha Latte and Turmeric Latte.",
+     "note": "an exact expected result"
+    }
+   ],
+   "say": "Let's sort them. Functional first: the feature doing its job. My favourite here is nine: a search and a category filter together. Type latte, tap Tea. Expected: two items, Matcha Latte and Turmeric Latte. It's a real thing customers do, and look how exact the expected result is. You could check it by hand in ten seconds."
+  },
+  {
+   "id": "negative",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    58,
+    70
+   ],
+   "marks": [
+    {
+     "line": 67,
+     "text": "\"Nothing matches your search\"",
+     "note": "exact text"
+    }
+   ],
+   "say": "Negative: the user asks for something that isn't there. A search for pizza. The app shouldn't go blank or crash. It should say: nothing matches your search. Exact text, because that's what the user reads."
+  },
+  {
+   "id": "edge",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    116,
+    140
+   ],
+   "marks": [
+    {
+     "line": 124,
+     "text": "\"LATTE\"",
+     "note": "in capitals"
+    },
+    {
+     "line": 137,
+     "text": "three spaces",
+     "note": "only spaces"
+    }
+   ],
+   "say": "Edge: odd input. Capitals: LATTE should find the same six items as latte. And only spaces should show the whole menu, not an empty list. These came straight from the skill's list: spaces only, emoji, the wrong thing. Nobody had to think of them on the day."
+  },
+  {
+   "id": "platform",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    168,
+    181
+   ],
+   "marks": [
+    {
+     "line": 174,
+     "text": "| Type | Platform |"
+    },
+    {
+     "line": 175,
+     "text": "Android only."
+    },
+    {
+     "line": 178,
+     "text": "The search box is empty",
+     "note": "not what you'd guess"
+    }
+   ],
+   "say": "And platform: Android's hardware Back button, from a drink back to the menu. The iPhone doesn't have that button, so this one only exists on one platform. And read the expected result. The search box is empty, and All is selected. The menu starts over. Is that right? That's the question from the report, and we'll come back to it."
+  },
+  {
+   "id": "priority",
+   "kind": "explain",
+   "showLines": 195,
+   "focus": [
+    8,
+    25
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "| P1 |",
+     "note": "one P1 only"
+    }
+   ],
+   "say": "Last, the priorities. Only one P1: the menu shows every item. Without that, nobody can order anything. Search and filters are P2: important. Capitals, spaces and emoji are P3: nice to have. And remember, in our catalog, P1 means at smoke. So the agent's priorities decide what runs on every pull request. That's exactly why a person reviews them."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "From exploration to scenarios",
+   "points": [
+    "Sort scenarios into functional, negative, edge and platform.",
+    "An empty box is a gap in your thinking.",
+    "Expected results are exact: what the user sees.",
+    "Priorities decide what runs on every pull request."
+   ],
+   "say": "So, four things to remember. Sort scenarios into functional, negative, edge, and platform. An empty box is a gap in your thinking. Expected results are exact: what the user actually sees. And priorities decide what runs on every pull request, so they deserve a careful look."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.4  The scenario catalog",
+   "say": "The agent followed a format without being told much about it. In the next lecture, we look at that format properly: the scenario catalog, field by field. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "lecture": "15-02",
+ "file": "menu-greeting.spec.ts",
+ "code_from": "course/lessons/15-02-the-view-tree-on-failure/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "15-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the editor. A new file in the tests folder: menu greeting dot spec dot T S. Phones on the sign-in screen. The test itself is tiny, on purpose. What we really care about in this lecture is what happens when it fails."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 4,
+     "text": "viewTree: 'on-failure'",
+     "note": "save the tree when red"
+    }
+   ],
+   "say": "We import test and expect. And then one new line: test dot use, with view tree set to on failure. The comment above it says what it does: when a test fails, attach the screen's element tree to the report."
+  },
+  {
+   "id": "l4_method",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    3,
+    4
+   ],
+   "method": {
+    "signature": "viewTree: 'on-failure' | 'off'   (default: 'off')",
+    "text": "When a test fails, Mobilewright reads the screen's element tree and attaches it to the report as view-tree-on-failure (JSON)."
+   },
+   "say": "The option has two values: on failure, or off. And off is the default, so you have to ask for it. Here, I'm asking for it in this one file. In the course's framework, it's set once in mobilewright dot config dot T S, so every test gets it. And honestly, that's what I'd recommend for any project. It costs nothing when tests pass."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 4,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-02/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-02/android-menu.png"
+    }
+   ],
+   "say": "Then the test: the menu greets the demo user. We open the deep link that signs in the demo user and lands on the menu, and answer the iPhone's Open prompt."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 10,
+   "say": "And one check. The menu title should say: Hi Demo, what would you like?"
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 14,
+   "say": "Let's run it once, green, so we know it's a good test."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 14,
+   "run": "pass",
+   "say": "N P X mobilewright test. Both phones land on the menu, and two passed. And because they passed, nothing extra was attached. The view tree only appears on failure."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "getByTestId('menu-title')",
+    "getByTestId('menu-heading')"
+   ],
+   "focus": [
+    12,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'menu-heading'",
+     "note": "a renamed test ID"
+    }
+   ],
+   "say": "Now let's act out something that really happens at work. Say a developer tells you the title's test ID is menu heading. Or you remember it wrong. I'll change menu title to menu heading, and run it."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red, on both phones. And look at the error: no matching element was found. But the phones are showing the title, plain as day. So the screenshot alone won't settle this. Let's open the report."
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "15-02/report-attachments.png"
+    }
+   ],
+   "say": "N P X mobilewright show report. I open the failed iPhone test. Under the error, there are the attachments: the screenshot, and below it, view tree on failure. That's a JSON file, and I'll open it."
+  },
+  {
+   "id": "tree",
+   "kind": "explain",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "iOS TREE",
+     "src": "15-02/view-tree-ios.png"
+    },
+    {
+     "label": "ANDROID TREE",
+     "src": "15-02/view-tree-android.png"
+    }
+   ],
+   "say": "And here's the guest list. Each element has a type, a label, its text, whether it's visible and enabled, and where it sits on the screen. I search for Hi Demo, and there's our title, visible and enabled, with the text we expected. And right next to it, its test ID: menu title. Not menu heading. So now we know. The app is fine, the screen is fine. Our locator asked for a name that doesn't exist. One look at the tree, and there's no guessing."
+  },
+  {
+   "id": "tree_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    12,
+    12
+   ],
+   "say": "And notice what the tree also tells you when the problem is different. If the element is there but is visible says false, it's hidden or off screen. If is enabled says false, the button exists but is switched off. And if your app's elements are missing completely, like with the Save Password sheet, something else is covering the app. Same file, different clue each time."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The view tree on failure",
+   "points": [
+    "viewTree: 'on-failure' attaches the element tree when a test fails.",
+    "The screenshot shows what you'd see. The tree shows what the test sees.",
+    "Search the tree for the text you expected, then read its test ID."
+   ],
+   "say": "So, three things from this one. View tree on failure attaches the whole element tree to the report whenever a test fails. The screenshot shows what a person would see, and the tree shows what the test sees. And when an element isn't found, search the tree for the text you expected, then read its real test ID."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.3  Debug logs",
+   "say": "The tree shows you the end of the story: the screen at the moment it failed. Next, we'll see the whole story, step by step, with Mobilewright's debug logs. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test menu-greeting.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › menu-greeting.spec.ts › the menu greets the demo user (4.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › menu-greeting.spec.ts › the menu greets the demo user (6.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (11.2s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test menu-greeting.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › menu-greeting.spec.ts › the menu greets the demo user (9.3s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › menu-greeting.spec.ts › the menu greets the demo user (11.0s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected element to have text \"Hi Demo, what would you like?\",",
+    "tone": "bad"
+   },
+   {
+    "text": "    but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "    attachment: screenshot-on-failure, view-tree-on-failure",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "15-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "15-02/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "15-02/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "15-02/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "getByTestId('menu-title')",
+    "getByTestId('menu-heading')"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "what": "After the fail run: npx mobilewright show-report. Screenshot the failed iOS test with its attachments (15-02/report-attachments.png), then the opened view-tree-on-failure JSON on each platform, scrolled to the node with text 'Hi Demo, what would you like?' (15-02/view-tree-ios.png, 15-02/view-tree-android.png)."
+  }
+ }
+}

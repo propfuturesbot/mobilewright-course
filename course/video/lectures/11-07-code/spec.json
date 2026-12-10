@@ -1,0 +1,252 @@
+{
+ "lecture": "11-07",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/11-04-projects-ios-and-android-in-one-config/mobilewright.config.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    13
+   ],
+   "say": "Here's our two-project config from lecture four. Notice what it doesn't say: how many workers. A worker is one runner process, and one worker drives one phone at a time. So let's do the obvious thing, and run both phones with this config as it is."
+  },
+  {
+   "id": "run_hang",
+   "kind": "run",
+   "showLines": 14,
+   "run": "fail",
+   "say": "npx mobilewright test, eleven oh seven. The iPhone runs, and passes. And then, Android. Nothing. The emulator just sits there. I've cut the wait out of the video, because it's fifteen minutes. Then: device allocation timed out. The Android test never got a phone."
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "defineConfig",
+     "note": "sets workers: 1"
+    }
+   ],
+   "say": "Here's why. Remember I said define config quietly sets a few defaults? This is the one. Leave workers out, and define config sets it to one. We checked this on real devices for the course: in this version, one worker cannot cover both phones. It runs the first project, and the second project's test waits for a device that never comes, until the fifteen-minute allocation timeout. With one project at a time, dash dash project equals i O S, one worker is fine."
+  },
+  {
+   "id": "add",
+   "kind": "edit",
+   "edit": [
+    "  bundleId: 'com.mwcourse.brewstop',\n",
+    "  bundleId: 'com.mwcourse.brewstop',\n  workers: 2,\n"
+   ],
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "workers: 2",
+     "note": "one worker per phone"
+    }
+   ],
+   "say": "So we say it out loud. Workers, two. One for each phone. It goes at the top, with the shared settings, because it's about the whole run, not one phone."
+  },
+  {
+   "id": "method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "workers"
+    }
+   ],
+   "method": {
+    "signature": "workers?: number | string",
+    "text": "Number of concurrent workers. Mobilewright's defineConfig defaults it to 1."
+   },
+   "say": "Now each worker asks for a phone that fits its test's project. One gets the iPhone, the other gets the Android emulator, and they run side by side. So the rule is simple: when a run covers both phones, you need at least as many workers as phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "run": "pass",
+   "say": "Same command again. And this time both phones restart the app at the same moment. Running two tests using two workers. Two passed, in about thirteen seconds. From fifteen minutes and a failure, to thirteen seconds and green, with one line."
+  },
+  {
+   "id": "course",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "say": "And that's exactly why the course's real config uses two workers on your machine. It reads them from an environment variable, M W underscore workers, and if you don't set it, it uses two: one per phone. You can also choose on the command line: dash dash workers equals two. But one warning from this course's known issues: one test command with two workers, never two test commands at the same time. Two separate runs on one Mac break each other's connection to the phones."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Both phones at once",
+   "points": [
+    "defineConfig defaults to one worker.",
+    "One worker can't cover both phones: it hangs.",
+    "Both projects need workers: 2, one per phone.",
+    "One command with --workers=2, never two commands."
+   ],
+   "say": "To remember. Define config defaults to one worker. One worker is fine for one phone, but a run over both phones hangs until the allocation timeout. So when both projects run, set workers to two, one per phone. And use one command with two workers, never two commands at once."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.1  beforeEach and afterEach",
+   "say": "And that's section eleven: one suite, two phones, alone or together. In the next section we control how the suite runs, starting with setup and clean-up that happens around every test: before each, and after each. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 11-07",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › the app opens on the sign-in screen (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › the app opens on the sign-in screen (3.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (13.2s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test 11-07",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › the app opens on the sign-in screen (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [android] › test.spec.ts › the app opens on the sign-in… (15.0m)",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "    Error: device allocation timed out after 900000ms",
+    "tone": "bad"
+   },
+   {
+    "text": "    (use.allocationTimeout)",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "11-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "11-07/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "11-07/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "11-07/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "fail": {
+   "cmd": "cp course/lessons/11-04-projects-ios-and-android-in-one-config/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-07; rm lesson.config.ts",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail (Android waits 15 min, then 'device allocation timed out'; trim the wait)"
+  },
+  "pass": {
+   "cmd": "cp course/lessons/11-07-both-phones-at-the-same-time/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-07; rm lesson.config.ts",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "lecture": "19-04b",
+ "file": "stores.screen.ts",
+ "code_from": "course/lessons/19-04-reading-the-rules-one-by-one/stores.screen.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▾ src",
+  "    ▾ screens",
+  "        login.screen.ts",
+  "        menu.screen.ts",
+  "        settings.screen.ts",
+  "        stores.screen.ts",
+  "        ...",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 19,
+   "say": "Here's the stores screen object from section 17, the right way. Getters that find things by test ID, and one action, find nearest store, that taps. Nothing else."
+  },
+  {
+   "id": "draft",
+   "kind": "edit",
+   "edit": [
+    "import { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() { return this.id('stores-find'); }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n  }\n}",
+    "import { expect } from '@mobilewright/test';\nimport { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() {\n    return this.screen.getByText('Find my nearest store');\n  }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n    await expect(this.nearestName).toBeVisible();\n  }\n}"
+   ],
+   "focus": [
+    7,
+    22
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "getByText('Find my nearest store')",
+     "note": "found by its text"
+    },
+    {
+     "line": 21,
+     "text": "await expect(this.nearestName)",
+     "note": "a check, in a screen"
+    }
+   ],
+   "say": "And here's what tends to creep in. Someone can't see a test ID, so they find the button by its text: Find my nearest store. And they think: after tapping find, we should make sure the store appeared. So they put an expect inside the screen object."
+  },
+  {
+   "id": "compiles",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    1,
+    1
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "expect",
+     "note": "compiles fine"
+    }
+   ],
+   "say": "And here's the sneaky part. This compiles. TypeScript is perfectly happy with it. Only our own rules say no."
+  },
+  {
+   "id": "run_screen",
+   "kind": "run",
+   "showLines": 23,
+   "run": "screen",
+   "say": "S1, line twenty-one: screen objects don't assert; return a locator, and let the test assert. S2, line eight: screens locate by test ID, because text changes with wording and with language. Translate the app into Spanish, and that button can't be found any more."
+  },
+  {
+   "id": "f1",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    20,
+    22
+   ],
+   "say": "There's one more rule just like S1, for flows. F1: flows don't call expect either. A flow gets the app into a state, and the test decides what's correct. The single exception is expect loaded in the base screen, which only waits for a screen to be ready."
+  },
+  {
+   "id": "restore",
+   "kind": "edit",
+   "edit": [
+    "import { expect } from '@mobilewright/test';\nimport { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() {\n    return this.screen.getByText('Find my nearest store');\n  }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n    await expect(this.nearestName).toBeVisible();\n  }\n}",
+    "import { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() { return this.id('stores-find'); }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n  }\n}"
+   ],
+   "focus": [
+    6,
+    18
+   ],
+   "say": "Back to the clean version. And that's all fourteen rules, every one of them broken on purpose, once."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Fourteen rules",
+   "points": [
+    "T1–T8: what a test may and may not do.",
+    "S1, S2, F1: screens and flows find and act. No asserts.",
+    "C1–C3: env in src/config, links in deeplinks.ts.",
+    "Fix what the message says. Don't dodge the rule."
+   ],
+   "say": "So, the fourteen rules. T1 to T8 say what a test may and may not do. S1, S2 and F1 keep screens and flows to finding and acting, never checking. C1 to C3 keep environment variables in config and links in deeplinks. And when a rule fires, do what the message says. Don't look for a way around it."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.5  A reviewed exception",
+   "say": "Sometimes, though, a rule is wrong for one particular line. Not often, but it happens. In the next lecture: how to make an exception the right way, out in the open. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "screen": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ src/screens/stores.screen.ts:21  [S1] Screen objects do not assert. Return a",
+    "tone": "bad"
+   },
+   {
+    "text": "  locator and let the test assert.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ src/screens/stores.screen.ts:8  [S2] Screens locate by test ID (this.id). Text",
+    "tone": "bad"
+   },
+   {
+    "text": "  changes with wording and language.",
+    "tone": "bad"
+   },
+   {
+    "text": "2 rule violation(s) in 29 files"
+   }
+  ]
+ },
+ "recordings": {
+  "screen": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} src/screens/stores.screen.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "edit": [
+    "import { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() { return this.id('stores-find'); }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n  }\n}",
+    "import { expect } from '@mobilewright/test';\nimport { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() {\n    return this.screen.getByText('Find my nearest store');\n  }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n    await expect(this.nearestName).toBeVisible();\n  }\n}"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

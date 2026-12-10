@@ -1,0 +1,17 @@
+// src/config/env.ts: where each app file comes from
+apps: {
+  bundleId:
+    process.env.APP_BUNDLE_ID ?? 'com.mwcourse.brewstop',
+  android: process.env.ANDROID_APP ?? 'apps/BrewStop.apk',
+  iosSimulator:
+    process.env.IOS_SIM_APP ?? 'apps/BrewStop-sim.zip',
+  /** A signed .ipa. Needed only for real iPhones in a cloud. */
+  iosReal: process.env.IOS_IPA,
+},
+
+// src/config/targets.ts, the local target
+{ name: 'ios', use: { platform: 'ios',
+  deviceType: 'simulator', deviceName: /iPhone/,
+  installApps: env.apps.iosSimulator } },
+{ name: 'android', use: { platform: 'android',
+  deviceType: 'emulator', installApps: env.apps.android } },

@@ -1,0 +1,275 @@
+{
+ "lecture": "06-03",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/06-03-three-fixtures/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-03-three-fixtures",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's a new file for this lecture, and both phones are on the sign-in screen again. We'll write three small tests. One for screen, one for device and app, and one that proves the app starts fresh every time."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 3,
+     "text": "{ screen }",
+     "note": "ask by name"
+    }
+   ],
+   "say": "Same import as before. And the first test asks for one fixture, screen, inside the curly braces. That's all it takes. We write its name, and the runner hands it to us."
+  },
+  {
+   "id": "t1_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "{ screen }",
+     "note": "spelled exactly"
+    }
+   ],
+   "say": "Here's the thing about fixtures. You only ask for what you need. If a test doesn't mention device, it doesn't get one, and anyone reading it knows straight away that this test only touches the screen. And the curly braces are the same trick you saw in the TypeScript section: they pull one named thing out of an object. So the name has to be spelled exactly, because the runner looks it up by name."
+  },
+  {
+   "id": "t1_body",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 3,
+   "say": "Now the body, and you know these lines already. Fill the email, fill the password, masked, tap Sign in, and check the greeting. Every one of them goes through screen."
+  },
+  {
+   "id": "t1_screen",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    4,
+    9
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "screen.getByTestId",
+     "note": "find on the screen"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) screen: Screen",
+    "text": "What the user sees and touches. Find elements with getBy methods, act on them with tap and fill."
+   },
+   "say": "So screen is what the user sees and touches. You find things on it with get by test ID, and you act on them with tap and fill. Almost every line of almost every test starts with screen. And notice, none of these lines open the app first. The runner already did. If every test had to launch the app itself, you'd copy that setup everywhere, and one typo would break them all."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "marks": [
+    {
+     "line": 13,
+     "text": "{ device, app }",
+     "note": "two fixtures"
+    }
+   ],
+   "say": "That's the plate and cutlery. Now let's meet the restaurant and the booking. The second test asks for two different fixtures, device and app, with a comma between them. And this test won't touch the screen at all."
+  },
+  {
+   "id": "t2_fixtures",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "device",
+     "note": "the phone itself"
+    },
+    {
+     "line": 13,
+     "text": "app",
+     "note": "Brew Stop, by bundle ID"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) device: Device   (fixture) app: App",
+    "text": "device: the whole phone, e.g. getForegroundApp, setOrientation, openUrl. app: knows its bundleId, can clearData."
+   },
+   "say": "Device is the phone itself, not what's drawn on it. Later in the course you'll use it to rotate the phone, fake its location, and open links. App is our app, Brew Stop, known by its bundle ID. That's the app's unique name on the phone. For Brew Stop it's com dot mwcourse dot brewstop, and it's the same on iPhone and Android."
+  },
+  {
+   "id": "t2_body",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "say": "So what can we do with them? We ask the device: which app is in front right now? Get foreground app answers with that app's details. And then we expect its bundle ID to be the same as our app's bundle ID."
+  },
+  {
+   "id": "t2_tobe",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "expect(foreground.bundleId)",
+     "note": "no await here"
+    }
+   ],
+   "method": {
+    "signature": "toBe(expected: unknown)",
+    "text": "Checks two plain values are exactly equal. Checks once: nothing to wait for."
+   },
+   "say": "This proves the runner really launched Brew Stop, and not some other app. But look closely at the expect line. There's no await in front of it. Why? Because we're comparing two values we already have in our hands. There's nothing on the phone to wait for, so to be checks once. When you check something on the screen, you use await, because the screen can still be changing."
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 16,
+   "say": "Now the third test, and this one signs nobody in. It just looks. We expect the sign-in screen to be visible, and we expect the Sign in button to be switched off. Which means both fields are empty."
+  },
+  {
+   "id": "t3_fresh",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    18,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "toBeDisabled()",
+     "note": "fields are empty"
+    }
+   ],
+   "say": "Here's why this test is interesting. Our first test signed in and left the app on the menu. If the app just carried on from there, this test would see the menu and fail. It doesn't, because before every test, the runner stops Brew Stop and launches it again. So no test depends on another, and you can run them in any order, or one on its own. One honest warning, though. A restart isn't a wipe. Anything the app saved, like a ticked Remember me, is still there. Clearing saved data is a separate step, and we'll get to it later in the course."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 22,
+   "say": "Three tests, three fixtures. Let's run the file and watch the table get reset between them."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 22,
+   "run": "pass",
+   "say": "Watch the first test: the app opens, signs in, and the menu appears. Then the app closes and opens again, on both phones, and the second test checks which app is in front. Then one more restart, and the third test finds a clean sign-in screen. Three tests, three fresh launches, six green results."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The three fixtures",
+   "points": [
+    "Ask for fixtures by name in the curly braces.",
+    "screen: what you touch. device: the phone. app: our app.",
+    "The app restarts before every test.",
+    "A restart is not a wipe: saved data stays."
+   ],
+   "say": "So from this lecture, four things. Fixtures are things the runner prepares for you, and you ask for them by name. Screen is what the user sees and touches, device is the phone, and app is our app. The app is launched again before every test, so tests don't depend on each other. And a restart is not a wipe: saved data is still there."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.4  Running tests",
+   "say": "So far we've run whole files. But real projects have hundreds of tests. In the next lecture, we learn how to run exactly the tests you want: one file, one test, one phone. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › screen: signs in by touching the app (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:12:1 › device and app: Brew Stop is the app in front (158ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:18:1 › every test starts with a freshly launched app (835ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › screen: signs in by touching the app (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:12:1 › device and app: Brew Stop is the app in front (260ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:18:1 › every test starts with a freshly launched app (476ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (19.3s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "06-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "06-03/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

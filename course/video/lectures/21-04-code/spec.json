@@ -1,0 +1,135 @@
+{
+ "lecture": "21-04",
+ "file": "menu-notes.md",
+ "language": "markdown",
+ "code_from": "course/lessons/21-04-first-exploration/menu-notes.md",
+ "phones": [
+  {"label": "ANDROID", "src": "21-04/android-login.png"}
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's the setup. On the right, the Android emulator, with Brew Stop open on the sign-in screen. On the left, an empty editor, because the agent is going to write the notes file, not me. And down in the terminal, Claude Code, with Mobile MCP connected from lecture 21.1."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Here's my prompt. Sign in to Brew Stop, and tell me what's on the menu screen: the title, the search box, the filters, the item count, and the first five items with their prices and test IDs. I add three rules. Use the element list, not screenshots. Write the findings to a notes file. And don't write any test code yet, because today is about looking, not building."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "And now I let go of the keyboard. Watch the tool calls in the terminal, and the phone on the right. First, it asks which devices are connected, so it knows which phone to use. Then it reads the sign-in screen as a list of elements. That's where it finds the email field, the password field, and the hint with the demo account. It types the email, types the password, and taps Sign in. The screen changes, so it reads the new list. And that list is the menu: the title, the search box, the four filters, the count, and the items. Finally, it writes what it found to the notes file."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "So let's read what it wrote, top to bottom. A heading, where it explored, and how it got to the menu. Notice it signed in with the demo account it read off the sign-in screen. I never typed a password into the prompt."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 6,
+   "say": "Then what's on the screen. The greeting, the search box, the four filters, the item count, and the scrolling list. And next to every one of them, in brackets, its test ID."
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [9, 14],
+   "marks": [
+    {"line": 9, "text": "(menu-title)", "note": "read, not guessed"},
+    {"line": 14, "text": "\"40 items\"", "note": "what the app showed"}
+   ],
+   "say": "Here's why I asked for the element list and not a screenshot. Every ID in brackets came straight from the list Mobile MCP returned, the same IDs our tests use. And the item count is what the app actually showed, not something it assumed."
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 15,
+   "say": "Then the first five items, as a table. Name, price and test ID. Espresso is menu item one, at three dollars, and the prices go up by a quarter, down to the Latte at four dollars."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 24,
+   "say": "And last, the part I find most useful on a real project: which elements have no test ID. On this screen, only the text labels inside the buttons, and the buttons themselves have IDs, so nothing is blocking us."
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [17, 24],
+   "marks": [
+    {"line": 24, "text": "$4.00", "note": "check it on the phone"}
+   ],
+   "say": "Now, my turn to review. I trust these notes because I watched how they were made: every fact traces back to a tool call I saw. But I still check one thing myself. I glance at the phone, and yes, the Latte says four dollars. An agent's notes are a great first draft. They're still a draft."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "First exploration",
+   "points": [
+    "One plain sentence is enough to start.",
+    "Watch the tool calls, not only the answer.",
+    "A new screen means a new element list.",
+    "Notes are a draft: check one fact yourself."
+   ],
+   "say": "So, from this first exploration. One plain sentence is enough to get an agent going. Watch the tool calls, not only the final answer. Every new screen means a fresh element list. And treat the notes as a draft, so check at least one fact yourself."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.5  Elements, not screenshots",
+   "say": "I keep telling the agent to use the element list, not screenshots. In the next lecture, we stop taking my word for it. We'll ask the same question both ways, and compare what each one costs and what it gets right. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {"text": "$ claude", "tone": "plain"},
+   {"text": "> Sign in to Brew Stop and tell me what is on the menu"},
+   {"text": "  screen: title, search, filters, item count, and the"},
+   {"text": "  first five items with prices and test IDs. Use the"},
+   {"text": "  element list, not screenshots. Write it to"},
+   {"text": "  menu-notes.md. No test code."}
+  ],
+  "agent": [
+   {"text": "● mobile_list_available_devices  → Pixel 8 API 36", "tone": "ok"},
+   {"text": "● mobile_list_elements_on_screen"},
+   {"text": "● tap login-email · type demo@brewstop.app"},
+   {"text": "● tap login-password · type ••••••••• · tap login-submit"},
+   {"text": "● mobile_list_elements_on_screen"},
+   {"text": "● Write menu-notes.md", "tone": "ok"}
+  ]
+ },
+ "videos": {
+  "agent": [
+   {"label": "ANDROID", "video": "21-04/agent-android-t.mp4"}
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Nothing to record. The lane writes terminal['agent-prompt'] from the agent prompt only if that key is missing: see notes.md."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Use Mobile MCP on the Android emulator. Brew Stop (com.mwcourse.brewstop) is open on its sign-in screen. Sign in with the demo account shown on that screen, then tell me what is on the menu screen: the title, the search box, the filters, the item count, and the first five items with their prices and test IDs. Read every screen with mobile_list_elements_on_screen, not screenshots. Also list any element on the menu screen that has no test ID. Write your findings to course/lessons/21-04-first-exploration/menu-notes.md as short Markdown, every line 68 characters or fewer. Do not write test code and do not change any other file.",
+   "platforms": ["android"],
+   "allowedTools": ["mcp__mobile-mcp__*", "Read", "Write"],
+   "expect": "pass",
+   "writes": "course/lessons/21-04-first-exploration/menu-notes.md"
+  }
+ }
+}

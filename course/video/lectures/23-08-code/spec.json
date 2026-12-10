@@ -1,0 +1,344 @@
+{
+ "lecture": "23-08",
+ "file": "SKILL.md",
+ "language": "markdown",
+ "code_from": "course/lessons/23-08-testing-your-instructions/write-test-finish.md.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▸ add-screen",
+  "      ▸ explore-app",
+  "      ▾ write-test",
+  "          SKILL.md",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        sign-in.md",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "23-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    12,
+    17
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "Update `automated-by` in the scenario file.",
+     "note": "the line under test"
+    }
+   ],
+   "say": "Here's the part of the write test skill we're testing: step six, finish. I've folded steps one to five away. And especially this first line: update automated by in the scenario file. It reads fine, doesn't it? Let's find out."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "before-prompt",
+   "showLines": 17,
+   "say": "Here's the task. Slash write test: automate S I G N zero zero nine, from docs slash scenarios slash sign in dot M D. Keep lines to sixty-eight characters. That's all. No hints about the catalog, because I want to see what the skill alone makes it do."
+  },
+  {
+   "id": "before",
+   "kind": "run",
+   "run": "before",
+   "showLines": 17,
+   "say": "This is a fresh copy of the repo, and the session is real. It reads the scenario, the login screen object and the sign-in tests, writes the test, runs npm run check, and then runs the test three times on each phone. You can see the Android runs right here. All green."
+  },
+  {
+   "id": "diff_before",
+   "kind": "run",
+   "run": "before-diff",
+   "showLines": 17,
+   "say": "So the test passed. But the rule is: read what it did, not just whether it passed. So let's see what it changed in the catalog. git diff, on the sign-in scenarios. It filled in automated by, and it updated the status down in the scenario. But look at the table at the top of the file. S I G N zero zero nine still says: not automated. The catalog now disagrees with itself."
+  },
+  {
+   "id": "gap",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "`automated-by`",
+     "note": "names one place"
+    }
+   ],
+   "say": "So whose fault is that? Not the agent's. It did exactly what the line says. Our catalog keeps that fact in three places: the row in the table at the top, the automated by field, and the status. The sentence names one of them. It was perfectly clear to me, because I wrote the catalog. It wasn't clear to someone who didn't."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "- Update `automated-by` in the scenario file.",
+    "- Update the scenario file in three places: its row in the table\n  at the top, `Automated by`, and `Status`."
+   ],
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "in three places",
+     "note": "say all of them"
+    }
+   ],
+   "say": "So we fix the sentence, not the agent. One line. Update the scenario file in three places: its row in the table at the top, automated by, and status. Specific, and nothing else in the skill changes."
+  },
+  {
+   "id": "after",
+   "kind": "run",
+   "run": "after",
+   "showLines": 18,
+   "say": "Now the second half of the experiment. Same task, same words, in a fresh copy of the repo that has the new line. Again it writes the test, checks it, and runs it three times on each phone."
+  },
+  {
+   "id": "diff_after",
+   "kind": "run",
+   "run": "after-diff",
+   "showLines": 18,
+   "say": "And the catalog. The row in the table at the top, automated by, and status. All three say the same thing now. Same agent, same task. The only thing we changed was one sentence."
+  },
+  {
+   "id": "pass",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 18,
+   "say": "And one check of my own: the test it wrote, on both phones. The email goes in with capitals and spaces around it, and we land on the menu. Two passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Testing your instructions",
+   "points": [
+    "You only know an instruction works when someone follows it.",
+    "Read what the agent did, not only whether it passed.",
+    "Fix the sentence, not the agent: one line at a time.",
+    "Same task before and after: that's the test."
+   ],
+   "say": "So, four things to remember. You only know an instruction works when someone follows it. Read what the agent did, not only whether it passed. When it drifts, fix the sentence, not the agent, one line at a time. And run the same task before and after. That's your test."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.1  Scenarios before scripts",
+   "say": "Notice how much of today hung on the scenario catalog. In the next section, we step back and ask where scenarios come from in the first place, starting with why deciding what to test is worth more than typing the test. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "before-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /write-test Automate SIGN-009 from docs/scenarios/sign-"
+   },
+   {
+    "text": "  in.md. Keep every line 68 characters or fewer."
+   }
+  ],
+  "before": [
+   {
+    "text": "● Skill write-test"
+   },
+   {
+    "text": "● Read docs/scenarios/sign-in.md"
+   },
+   {
+    "text": "● Read src/screens/login.screen.ts"
+   },
+   {
+    "text": "● Read tests/auth/login.spec.ts"
+   },
+   {
+    "text": "● Edit login.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Bash npm run check"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... --repeat-each=3 --project=android"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... --repeat-each=3 --project=ios"
+   },
+   {
+    "text": "● Edit sign-in.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ],
+  "before-diff": [
+   {
+    "text": "$ git diff -U0 docs/scenarios/sign-in.md",
+    "tone": "plain"
+   },
+   {
+    "text": "[TODO(verify)] replaced by the real diff"
+   }
+  ],
+  "after": [
+   {
+    "text": "● Skill write-test"
+   },
+   {
+    "text": "● Read docs/scenarios/sign-in.md"
+   },
+   {
+    "text": "● Edit login.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... --repeat-each=3"
+   },
+   {
+    "text": "● Edit sign-in.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ],
+  "after-diff": [
+   {
+    "text": "$ git diff -U0 docs/scenarios/sign-in.md",
+    "tone": "plain"
+   },
+   {
+    "text": "[TODO(verify)] replaced by the real diff"
+   }
+  ],
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/auth -g \"any letter case\"",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "before": [
+   {
+    "label": "ANDROID",
+    "video": "23-08/before-android-t.mp4"
+   }
+  ],
+  "after": [
+   {
+    "label": "ANDROID",
+    "video": "23-08/after-android-t.mp4"
+   }
+  ],
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "23-08/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "23-08/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "before-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'before' entry (already under terminal)."
+  },
+  "before": {
+   "cmd": "AGENT",
+   "prompt": "/write-test Automate SIGN-009 from docs/scenarios/sign-in.md. Keep every line 68 characters or fewer.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(npx mobilewright *)",
+    "Bash(git diff *)"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/23-08-before"
+  },
+  "before-diff": {
+   "cmd": "git diff -U0 docs/scenarios/sign-in.md",
+   "cwd": "../mw-scratch/23-08-before",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "after": {
+   "cmd": "AGENT",
+   "prompt": "/write-test Automate SIGN-009 from docs/scenarios/sign-in.md. Keep every line 68 characters or fewer.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(npx mobilewright *)",
+    "Bash(git diff *)"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/23-08-after",
+   "repo_edit": {
+    "file": ".claude/skills/write-test/SKILL.md",
+    "edit": [
+     "- Update `automated-by` in the scenario file.",
+     "- Update the scenario file in three places: its row in the table at the top, `Automated by`, and `Status`."
+    ]
+   }
+  },
+  "after-diff": {
+   "cmd": "git diff -U0 docs/scenarios/sign-in.md",
+   "cwd": "../mw-scratch/23-08-after",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test tests/auth -g \"any letter case\"",
+   "cwd": "../mw-scratch/23-08-after",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

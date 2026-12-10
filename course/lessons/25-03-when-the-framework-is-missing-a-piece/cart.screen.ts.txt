@@ -1,0 +1,12 @@
+export class CartScreen extends BaseScreen {
+  protected readonly loadedMarker = 'cart-title';
+
+  get emptyMessage() { return this.id('cart-empty'); }
+  get total() { return this.id('cart-total'); }
+  get placeOrder() { return this.id('cart-checkout'); }
+  get clear() { return this.id('cart-clear'); }
+  get orderTitle() { return this.id('order-title'); }
+  get orderNumber() { return this.id('order-number'); }
+  get orderDone() { return this.id('order-done'); }
+  // ... cart lines, increase, decrease, placeOrderAnd, clearAnd
+}

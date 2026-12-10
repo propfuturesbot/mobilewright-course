@@ -1,0 +1,279 @@
+{
+ "title": "06-03",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('screen: signs in by touching the app', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});\n\ntest('device and app: Brew Stop is the app in front',\n  async ({ device, app }) => {\n    const foreground = await device.getForegroundApp();\n    expect(foreground.bundleId).toBe(app.bundleId);\n  });\n\ntest('every test starts with a freshly launched app',\n  async ({ screen }) => {\n    await expect(screen.getByTestId('login-screen')).toBeVisible();\n    await expect(screen.getByTestId('login-submit')).toBeDisabled();\n  });",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "06-03-code/audio/open-4218a85dafdc.wav",
+   "duration": 11.564
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 3,
+     "text": "{ screen }",
+     "note": "ask by name"
+    }
+   ],
+   "audio": "06-03-code/audio/t1_type-83f751d11597.wav",
+   "duration": 9.334
+  },
+  {
+   "id": "t1_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "{ screen }",
+     "note": "spelled exactly"
+    }
+   ],
+   "audio": "06-03-code/audio/t1_why-6e4676fc365a.wav",
+   "duration": 22.802
+  },
+  {
+   "id": "t1_body",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 3,
+   "audio": "06-03-code/audio/t1_body-f3a06babfd45.wav",
+   "duration": 17.491
+  },
+  {
+   "id": "t1_screen",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    4,
+    9
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "screen.getByTestId",
+     "note": "find on the screen"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) screen: Screen",
+    "text": "What the user sees and touches. Find elements with getBy methods, act on them with tap and fill."
+   },
+   "audio": "06-03-code/audio/t1_screen-8b8cf7faadeb.wav",
+   "duration": 19.83
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "marks": [
+    {
+     "line": 13,
+     "text": "{ device, app }",
+     "note": "two fixtures"
+    }
+   ],
+   "audio": "06-03-code/audio/t2_type-577d7f2d5925.wav",
+   "duration": 11.424
+  },
+  {
+   "id": "t2_fixtures",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "device",
+     "note": "the phone itself"
+    },
+    {
+     "line": 13,
+     "text": "app",
+     "note": "Brew Stop, by bundle ID"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) device: Device   (fixture) app: App",
+    "text": "device: the whole phone, e.g. getForegroundApp, setOrientation, openUrl. app: knows its bundleId, can clearData."
+   },
+   "audio": "06-03-code/audio/t2_fixtures-633f5ca5dc4f.wav",
+   "duration": 19.365
+  },
+  {
+   "id": "t2_body",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "audio": "06-03-code/audio/t2_body-03577d3a30f0.wav",
+   "duration": 12.353
+  },
+  {
+   "id": "t2_tobe",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "expect(foreground.bundleId)",
+     "note": "no await here"
+    }
+   ],
+   "method": {
+    "signature": "toBe(expected: unknown)",
+    "text": "Checks two plain values are exactly equal. Checks once: nothing to wait for."
+   },
+   "audio": "06-03-code/audio/t2_tobe-3d665f35001e.wav",
+   "duration": 18.808
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 16,
+   "audio": "06-03-code/audio/t3_type-8a371de4b8d5.wav",
+   "duration": 13.421
+  },
+  {
+   "id": "t3_fresh",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    18,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "toBeDisabled()",
+     "note": "fields are empty"
+    }
+   ],
+   "audio": "06-03-code/audio/t3_fresh-062dbf1da2a6.wav",
+   "duration": 29.304
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 22,
+   "audio": "06-03-code/audio/bridge-119fbfc63646.wav",
+   "duration": 5.526
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 22,
+   "audio": "06-03-code/audio/run_pass-0dd9a40d2fc0.wav",
+   "duration": 17.09,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › screen: signs in by touching the app (5.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:12:1 › device and app: Brew Stop is the app in front (158ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:18:1 › every test starts with a freshly launched app (835ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › screen: signs in by touching the app (7.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:12:1 › device and app: Brew Stop is the app in front (260ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:18:1 › every test starts with a freshly launched app (476ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (19.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The three fixtures",
+   "points": [
+    "Ask for fixtures by name in the curly braces.",
+    "screen: what you touch. device: the phone. app: our app.",
+    "The app restarts before every test.",
+    "A restart is not a wipe: saved data stays."
+   ],
+   "audio": "06-03-code/audio/remember-221a029817ff.wav",
+   "duration": 20.016
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.4  Running tests",
+   "audio": "06-03-code/audio/outro-6d6e565d69f6.wav",
+   "duration": 13.235
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-03-three-fixtures",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

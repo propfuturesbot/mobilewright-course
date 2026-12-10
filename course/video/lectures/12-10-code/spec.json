@@ -1,0 +1,243 @@
+{
+ "lecture": "12-10",
+ "file": "commands.sh",
+ "language": "bash",
+ "code_from": "course/lessons/12-10-the-command-line-end-to-end/commands.sh",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "No phones on screen this time, just the editor and the terminal. I'm creating a file called commands dot S H. It's not something we'll run as a script. It's a cheat sheet: every flag you'll use, grouped by the question it answers."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "First question: what runs. A folder, like tests slash cart. A file. Or one single test, by the line it starts on, with a colon and the line number."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 4,
+   "say": "Second question: which phone, and which tests. Dash dash project picks the phone. Dash G picks tests by name. And from lecture seven, dash dash grep and grep invert pick by tag."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "Third: look before you run. Dash dash list prints the tests that would run, with their project, and runs nothing. It's the cheapest way to check your filters, before you wait ten minutes for the wrong tests."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "say": "Fourth: flaky hunting, from lecture five. Retries one with fail on flaky tests, when flaky must turn CI red. And repeat each twenty with retries zero, to make a flaky test fail in front of you."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 17,
+   "say": "Fifth: stopping early, time, and speed. Dash X stops at the first failure. Max failures three stops after three. Dash dash timeout sets the test timeout for this run, in milliseconds. And workers, which, remember, only helps if you have the phones."
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    19,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "-x",
+     "note": "stop at first failure"
+    }
+   ],
+   "say": "Dash X is one I use all the time locally. If the first test fails because the emulator isn't booted, I don't want to watch the next forty fail for the same reason."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 23,
+   "say": "And last, the CI ones. Forbid only, so a stray only fails the run. Shard one of three, which splits the suite across three machines, the way this repo's nightly run does on Android. Reporter html to write the report, and show report to open it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 27,
+   "say": "Now let's try the ones that tell you the most, and watch the exit code after each. I'll type echo dollar question mark after every command. That prints the number CI reads."
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "showLines": 27,
+   "run": "list",
+   "say": "First, the repo's smoke tests with dash dash list. It lists each test once per project, iOS and Android, and the total. Nothing ran, no phone moved. Exit code zero."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 27,
+   "run": "pass",
+   "say": "Now a real run, but a small one. One lesson file, only Android, only the wrong password test. It passes, and the exit code is zero. Zero means everything that ran, passed."
+  },
+  {
+   "id": "run_none",
+   "kind": "run",
+   "showLines": 27,
+   "run": "none",
+   "say": "Here's one that catches people. A grep that matches nothing: no such test. Nothing failed, but the run exits with one, because no tests were found. That's on purpose. A typo in your CI filter should never look like a green build. If an empty run really is fine, there's a flag for that: dash dash pass with no tests."
+  },
+  {
+   "id": "run_unknown",
+   "kind": "run",
+   "showLines": 27,
+   "run": "unknown",
+   "say": "And if you come from Playwright: not every Playwright flag is here. The Mobilewright test command has its own list. Try dash dash U I, and it stops with unknown option, exit one. When in doubt, npx mobilewright test dash dash help shows the real list."
+  },
+  {
+   "id": "codes",
+   "kind": "explain",
+   "showLines": 27,
+   "say": "So the exit codes are simple. Zero: everything passed. One: something failed, or a flaky test with the flaky flag, or a forbidden only, or no tests found. And one hundred and thirty if the run was interrupted, like pressing control C. Whatever you wrap around this command, in a script or a pipeline, make sure that number reaches CI."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The command line",
+   "points": [
+    "Filter first: path, :line, --project, -g, --grep.",
+    "--list checks your filters without running anything.",
+    "Exit code 0 = passed. 1 = failed, flaky (with the flag) or no tests.",
+    "Never let a script swallow the exit code."
+   ],
+   "say": "To wrap up section 12. Filter with a path, a line number, a project, or grep. Use dash dash list to check your filters before you run. Exit code zero means passed, and one means failed, flaky with the flag, or no tests found. And never let a script around your tests swallow that exit code."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.1  Deep links: jump straight to a screen",
+   "say": "That's section 12 done. You now control how the suite runs. In section 13, we test the things only a phone has, starting with deep links, and the proper way to jump straight to any screen. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "list": [
+   {
+    "text": "$ npx mobilewright test tests --grep @smoke --list",
+    "tone": "plain"
+   },
+   {
+    "text": "Listing tests:"
+   },
+   {
+    "text": "  [ios] › auth/login.spec.ts › a customer signs in and sees the menu"
+   },
+   {
+    "text": "  [android] › auth/login.spec.ts › a customer signs in and sees the menu"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "Total: 12 tests in 6 files"
+   },
+   {
+    "text": "$ echo $?",
+    "tone": "plain"
+   },
+   {
+    "text": "0",
+    "tone": "ok"
+   }
+  ],
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/06-04-running-tests --project=android -g \"wrong password\"",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✓ [android] › shows an error for a wrong password",
+    "tone": "ok"
+   },
+   {
+    "text": "  1 passed",
+    "tone": "ok"
+   },
+   {
+    "text": "$ echo $?",
+    "tone": "plain"
+   },
+   {
+    "text": "0",
+    "tone": "ok"
+   }
+  ],
+  "none": [
+   {
+    "text": "$ npx mobilewright test -g \"no such test\"",
+    "tone": "plain"
+   },
+   {
+    "text": "Error: No tests found",
+    "tone": "bad"
+   },
+   {
+    "text": "$ echo $?",
+    "tone": "plain"
+   },
+   {
+    "text": "1",
+    "tone": "bad"
+   }
+  ],
+  "unknown": [
+   {
+    "text": "$ npx mobilewright test --ui",
+    "tone": "plain"
+   },
+   {
+    "text": "error: unknown option '--ui'",
+    "tone": "bad"
+   },
+   {
+    "text": "$ echo $?",
+    "tone": "plain"
+   },
+   {
+    "text": "1",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "list": {
+   "cmd": "npx mobilewright test tests --grep @smoke --list; echo $?",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test course/lessons/06-04-running-tests --project=android -g \"wrong password\"; echo $?",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "none": {
+   "cmd": "npx mobilewright test -g \"no such test\"; echo $?",
+   "platforms": [],
+   "expect": "fail"
+  },
+  "unknown": {
+   "cmd": "npx mobilewright test --ui; echo $?",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

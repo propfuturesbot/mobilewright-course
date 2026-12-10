@@ -1,0 +1,291 @@
+{
+ "title": "05-04",
+ "file": "objects.ts",
+ "code": "// An object: named values that belong together\nconst latte = { id: 5, name: 'Latte', price: 4 };\nconsole.log(latte.name, latte.price);\n\nconst london = { latitude: 51.5117, longitude: -0.124 };\nconsole.log(london);\n\n// An array: a list in order, counted from zero\nconst filters = ['Coffee', 'Tea', 'Bakery'];\nconsole.log(filters[0], filters.length);\n\nconst ids = filters.map((f) => `menu-filter-${f.toLowerCase()}`);\nconsole.log(ids);\n\n// Pulling named values out of an object\nconst { latitude, longitude } = london;\nconsole.log(latitude, longitude);\n\n// That is exactly what ({ screen }) does in every test\nconst fixtures = { screen: 'the phone screen', device: 'a phone' };\n\nfunction body({ screen }: { screen: string }) {\n  console.log(`got ${screen}`);\n}\nbody(fixtures);",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "05-04-code/audio/open-c53e2f42a5ea.wav",
+   "duration": 11.703
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "05-04-code/audio/l3_type-9851110c298f.wav",
+   "duration": 11.331
+  },
+  {
+   "id": "l3_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "name: 'Latte'",
+     "note": "a label and a value"
+    },
+    {
+     "line": 3,
+     "text": "latte.price",
+     "note": "read one value"
+    }
+   ],
+   "audio": "05-04-code/audio/l3_why-404dfaf2b0b9.wav",
+   "duration": 20.341
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "audio": "05-04-code/audio/l6_type-9e36c68ff51b.wav",
+   "duration": 8.406
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "audio": "05-04-code/audio/l10_type-83d5c0589816.wav",
+   "duration": 8.731
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "filters[0]",
+     "note": "the FIRST item"
+    },
+    {
+     "line": 10,
+     "text": "filters.length",
+     "note": "how many"
+    }
+   ],
+   "audio": "05-04-code/audio/l10_why-59302f339654.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "05-04-code/audio/l13_type-19ac2e237705.wav",
+   "duration": 7.245
+  },
+  {
+   "id": "l13_method",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    12,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "filters.map",
+     "note": "one answer per item"
+    },
+    {
+     "line": 12,
+     "text": "f.toLowerCase()",
+     "note": "Coffee becomes coffee"
+    }
+   ],
+   "method": {
+    "signature": "array.map(fn: (item) => result): result[]",
+    "text": "Runs the function on every item and returns a new array of the results, in the same order."
+   },
+   "audio": "05-04-code/audio/l13_method-9b0d7ae4f73e.wav",
+   "duration": 18.158
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "audio": "05-04-code/audio/l17_type-92c615016aea.wav",
+   "duration": 10.96
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "{ latitude, longitude }",
+     "note": "names must match"
+    }
+   ],
+   "audio": "05-04-code/audio/l17_why-4c5f3c32f0e5.wav",
+   "duration": 15.372
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 17,
+   "audio": "05-04-code/audio/l25_type-a2a7104779fa.wav",
+   "duration": 12.964
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    22,
+    25
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "{ screen }",
+     "note": "take only screen"
+    },
+    {
+     "line": 25,
+     "text": "body(fixtures)",
+     "note": "the whole object goes in"
+    }
+   ],
+   "audio": "05-04-code/audio/l25_why-8b7c4c279962.wav",
+   "duration": 20.248
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 25,
+   "audio": "05-04-code/audio/run_pass-f3742537a87f.wav",
+   "duration": 17.322,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsx objects.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Latte 4"
+     },
+     {
+      "text": "{ latitude: 51.5117, longitude: -0.124 }"
+     },
+     {
+      "text": "Coffee 3"
+     },
+     {
+      "text": "[ 'menu-filter-coffee', 'menu-filter-tea', 'menu-filter-bakery' ]"
+     },
+     {
+      "text": "51.5117 -0.124"
+     },
+     {
+      "text": "got the phone screen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "lat,",
+     "note": "not a name in london"
+    }
+   ],
+   "audio": "05-04-code/audio/break-6363a509239e.wav",
+   "duration": 7.012,
+   "code": "// An object: named values that belong together\nconst latte = { id: 5, name: 'Latte', price: 4 };\nconsole.log(latte.name, latte.price);\n\nconst london = { latitude: 51.5117, longitude: -0.124 };\nconsole.log(london);\n\n// An array: a list in order, counted from zero\nconst filters = ['Coffee', 'Tea', 'Bakery'];\nconsole.log(filters[0], filters.length);\n\nconst ids = filters.map((f) => `menu-filter-${f.toLowerCase()}`);\nconsole.log(ids);\n\n// Pulling named values out of an object\nconst { lat, longitude } = london;\nconsole.log(lat, longitude);\n\n// That is exactly what ({ screen }) does in every test\nconst fixtures = { screen: 'the phone screen', device: 'a phone' };\n\nfunction body({ screen }: { screen: string }) {\n  console.log(`got ${screen}`);\n}\nbody(fixtures);"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "05-04-code/audio/run_fail-7e7ccea3554c.wav",
+   "duration": 14.721,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx tsx objects.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Latte 4"
+     },
+     {
+      "text": "{ latitude: 51.5117, longitude: -0.124 }"
+     },
+     {
+      "text": "Coffee 3"
+     },
+     {
+      "text": "[ 'menu-filter-coffee', 'menu-filter-tea', 'menu-filter-bakery' ]"
+     },
+     {
+      "text": "undefined -0.124"
+     },
+     {
+      "text": "got the phone screen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Objects and arrays",
+   "points": [
+    "An object keeps values that belong together: latte.price.",
+    "An array is a list in order, counted from zero.",
+    "map turns every item into a new item.",
+    "{ screen } pulls one named value out of an object."
+   ],
+   "audio": "05-04-code/audio/remember-4a836db0fa59.wav",
+   "duration": 15.929
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.5  async and await",
+   "audio": "05-04-code/audio/outro-8d11e4f4a7da.wav",
+   "duration": 13.746
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-04-objects-and-arrays",
+  "        objects.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

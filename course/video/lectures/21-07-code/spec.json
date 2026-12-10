@@ -1,0 +1,116 @@
+{
+ "lecture": "21-07",
+ "file": ".mcp.json",
+ "language": "json",
+ "code_from": "course/lessons/21-07-the-official-mobilewright-mcp-package/mcp.json",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the editor again. I'm going to write the config Mobilewright's README gives for its own MCP package, so we can put it right next to the one we've been using all section."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "It starts the same way: a list of MCP servers. This time the server's name is mobilewright. Remember, that name is just a label. It ends up in front of every tool name, nothing more."
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "say": "Then how to start it. npx, dash y, and the package: at mobilewright slash MCP, at latest. Same shape as our file, only the package name is different."
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "@mobilewright/mcp@latest",
+     "note": "Mobilewright's label"
+    }
+   ],
+   "say": "So what's actually inside this package? Rather than guess, let's ask npm. npm view shows a package's own description and what it depends on, without installing anything."
+  },
+  {
+   "id": "view",
+   "kind": "run",
+   "run": "view",
+   "showLines": 8,
+   "say": "And there's our small print. The description says: Mobilewright MCP server, wraps at mobilenext slash mobile MCP. And its one dependency is Mobile MCP itself. So it's the same server inside, with Mobilewright's name on the front. Same tools, same element list, everything you've learned this section still applies."
+  },
+  {
+   "id": "choose",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    3,
+    5
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "\"mobilewright\"",
+     "note": "pick one server"
+    }
+   ],
+   "say": "So which should you use? Either works. I'd pick one and stick with it. What I wouldn't do is configure both at once, because then the agent sees every phone tool twice, under two names, and that's just confusing, and it costs tokens for nothing. In this course, our repo uses Mobile MCP directly, and that's what you'll see from here on."
+  },
+  {
+   "id": "cloud",
+   "kind": "explain",
+   "showLines": 8,
+   "say": "Now, the cloud. Both packages bring the same four cloud tools we saw in lecture 21.3: log in to the cloud provider, list the remote devices, reserve one, and release it. The README's suggested prompt is simply: log in to Mobile Next cloud, and show me which remote devices are available. Logging in opens your browser, and you need a Mobile Next account. I'm not going to sign in to a paid account on camera, so we'll stop here. But you know where those tools live, and in section 4 you've already seen why a cloud iPhone matters if you're on Windows."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The Mobilewright MCP package",
+   "points": [
+    "@mobilewright/mcp wraps @mobilenext/mobile-mcp.",
+    "Same server, same tools, a different label.",
+    "Configure one of them, not both.",
+    "Cloud tools: log in, list, reserve, release."
+   ],
+   "say": "So, to remember. At mobilewright slash MCP wraps Mobile MCP. Same server, same tools, a different label on the box. Configure one of them, not both. And the cloud tools are four steps: log in, list, reserve, and release."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.8  Limits and honest failures",
+   "say": "We've seen what an agent on a phone does well. In the last lecture of this section, we look at the other side: where agents get lost, and how you notice before it costs you. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "view": [
+   {
+    "text": "$ npm view @mobilewright/mcp description dependencies",
+    "tone": "plain"
+   },
+   {
+    "text": "description = 'Mobilewright MCP server (wraps @mobilenext/mobile-mcp)'"
+   },
+   {
+    "text": "dependencies = { '@mobilenext/mobile-mcp': '^1.0.16' }",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "view": {
+   "cmd": "npm view @mobilewright/mcp description dependencies",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# Which Mobilewright versions does a driver support?
+npm view @browserstack/mobilewright peerDependencies
+npm view @testmuai/mobilewright peerDependencies
+
+# Compare with a driver that does install today
+npm view @testingbot/mobilewright-driver peerDependencies
+
+# What npm says if you try anyway
+npm i -D @browserstack/mobilewright
+
+# Forcing it: at your own risk, never in this course
+# npm i -D @browserstack/mobilewright --legacy-peer-deps

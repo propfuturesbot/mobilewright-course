@@ -1,0 +1,36 @@
+name: Nightly regression
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # android-regression: three shards (29.9)
+
+  ios-regression:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      MW_BLOB: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Boot the newest iPhone simulator
+        run: |
+          UDID=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices[][]
+                | select(.name | startswith("iPhone"))]
+                | last | .udid')
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      - run: npx mobilewright test tests --project=ios
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-ios
+          path: blob-report/
+          retention-days: 3

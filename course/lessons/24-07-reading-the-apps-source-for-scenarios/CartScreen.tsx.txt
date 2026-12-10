@@ -1,0 +1,45 @@
+export function CartScreen({
+  lines,
+  onChangeQuantity,
+  onClear,
+}: Props) {
+  const [orderNumber, setOrderNumber] = useState<number | null>(
+    null,
+  );
+  const total = lines.reduce((sum, l) => sum + lineTotal(l), 0);
+
+  // Native alerts: the system draws these, not the app.
+  // Mobilewright sees them as dialogs.
+  const confirmOrder = () =>
+    Alert.alert('Place order?', `Your total is ${money(total)}.`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Place order',
+        onPress: () => {
+          setOrderNumber(1042);
+          onClear();
+        },
+      },
+    ]);
+
+  const confirmClear = () =>
+    Alert.alert('Clear cart?', 'This removes every item.', [
+      { text: 'Keep items', style: 'cancel' },
+      { text: 'Clear', style: 'destructive', onPress: onClear },
+    ]);
+
+  if (orderNumber !== null && lines.length === 0) {
+    return (
+      <View style={styles.screen} testID="order-screen">
+        <Heading testID="order-title">Order placed</Heading>
+        <Text testID="order-number" style={styles.text}>
+          Order #{orderNumber} is being prepared
+        </Text>
+        <Button
+          testID="order-done"
+          title="Done"
+          onPress={() => setOrderNumber(null)}
+        />
+      </View>
+    );
+  }

@@ -1,0 +1,371 @@
+{
+ "lecture": "12-01",
+ "file": "remember-me.spec.ts",
+ "code_from": "course/lessons/12-01-beforeeach-and-aftereach/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the editor. I'm creating a new file called remember me dot spec dot T S. And on the right, our two phones, both on Brew Stop's sign-in screen. We'll write the two hooks first, and then two tests that would trip over each other without them."
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Same first line as always. Test and expect, from at mobilewright slash test."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 2,
+   "say": "Now the first hook. Test dot before each, and inside it, one check: the sign-in title is visible. That's the check-in desk from the hotel. Every test in this file should start on the sign-in form."
+  },
+  {
+   "id": "l6_why",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    3,
+    6
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "test.beforeEach",
+     "note": "runs before every test"
+    },
+    {
+     "line": 3,
+     "text": "{ screen }",
+     "note": "same fixtures as a test"
+    }
+   ],
+   "method": {
+    "signature": "test.beforeEach(fn: (fixtures, testInfo) => Promise<void>)",
+    "text": "Runs before each test in this file or describe block. Gets the same fixtures a test gets."
+   },
+   "say": "So why put an expect in a before each? Because if a test ever starts in the wrong place, I want it to fail right here, with a message that says, this test didn't start on the sign-in form. Not three steps later with some confusing locator error. And notice, a hook asks for fixtures exactly the way a test does. Here it's screen."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 7,
+   "say": "Next, the clean-up. Test dot after each. To sign out, we first need the Settings screen, so we open a deep link to it. And you know these next two lines from section 8: on the iPhone, they tap Open on iOS's open in Brew Stop prompt."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-01/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-01/android-settings.png"
+    }
+   ],
+   "say": "Then we find the Sign out button and scroll to it if we need to. Tapping it opens a Sign out question, so we start waiting for that dialog before the tap, and we accept it. Finally, we check we're back on the sign-in form."
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "waitForEvent('dialog')",
+     "note": "start waiting first"
+    },
+    {
+     "line": 18,
+     "text": "accept()",
+     "note": "presses Sign out"
+    }
+   ],
+   "say": "These three lines answer the Sign out question. I won't go deep here, because dialogs get a whole lecture in section 13. For now, just notice the order. We start waiting for the dialog, then we tap, then we accept it. And the last line matters too. A clean-up that doesn't check it worked is just a hope."
+  },
+  {
+   "id": "l21_aftereach",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    8,
+    20
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "test.afterEach",
+     "note": "runs even after a failure"
+    }
+   ],
+   "method": {
+    "signature": "test.afterEach(fn: (fixtures, testInfo) => Promise<void>)",
+    "text": "Runs after each test, whether it passed or failed. Put clean-up here, never at the end of the test."
+   },
+   "say": "And this is the whole point of after each. It runs after every test, passed or failed. If I'd put these lines at the bottom of the test instead, the first failed assertion would skip them, and the phone would stay signed in for whoever comes next."
+  },
+  {
+   "id": "l30_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 21,
+   "say": "With the hooks in place, the first test. Remember me keeps you signed in after a restart. We fill the email and the password, switch on Remember me with check, tap Sign in, and wait for the menu."
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 30,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-01/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-01/android-menu.png"
+    }
+   ],
+   "say": "Then we close the app and launch it again, which is what a customer does when they come back tomorrow. And we expect the menu to greet Demo, without any sign-in."
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    31,
+    32
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "terminateApp",
+     "note": "close the app"
+    },
+    {
+     "line": 32,
+     "text": "launchApp",
+     "note": "open it again"
+    }
+   ],
+   "say": "Here's the thing. This is the line that saves something on the phone, and it's why we need the after each at all. Brew Stop writes the user to its storage, and storage survives a restart. Mobilewright restarts the app before every test too, so without our clean-up, the next test would open already signed in."
+  },
+  {
+   "id": "l48_type",
+   "kind": "type",
+   "showLines": 48,
+   "typeFrom": 36,
+   "say": "And the second test is the opposite. Same sign-in, but no Remember me. After the restart, we expect the sign-in form again. This is exactly the test that would break if the first one leaked."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 48,
+   "focus": [
+    3,
+    20
+   ],
+   "say": "So, look at the shape of the file. Before each says where every test starts. After each puts the phone back. And the tests in between only say what they're about. Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 48,
+   "run": "pass",
+   "say": "N P X mobilewright test. First test: sign in with Remember me, the app closes, comes back, and the menu's still there. Then the after each kicks in. Settings, Sign out, yes. And the second test starts on a clean sign-in form, just like its before each demands. Four passed, two on each phone."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "Hi Demo",
+    "Hi Tejasvi"
+   ],
+   "focus": [
+    34,
+    34
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "Hi Tejasvi",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now, the claim was that after each runs even when a test fails. Let's not take my word for it. I'll break the first test, so it expects Hi Tejasvi, and run again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "The first test goes red on both phones, as it should. But watch what happens next. Settings, Sign out, and the second test still starts on the sign-in form, and passes. The failure stayed in its own test. It didn't spill into the next one. That's after each doing its job."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "beforeEach and afterEach",
+   "points": [
+    "beforeEach: where every test starts. Check it, so a bad start fails early.",
+    "afterEach: clean-up. It runs even when the test fails.",
+    "The app restarts before each test. Clean up what survives a restart."
+   ],
+   "say": "So, three things to keep. Before each is where every test starts, and it's worth checking, so a bad start fails early and clearly. After each is for clean-up, because it runs even when the test fails. And Mobilewright already restarts the app before each test, so clean up the things that survive a restart: saved data, permissions, location."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.2  beforeAll, afterAll and why to use them rarely",
+   "say": "Before each and after each run around every test. Next up, their once-only cousins, before all and after all, and why I almost never reach for them. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-01-beforeeach-and-aftereach",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 4 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › remember me keeps you signed in after a restart",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › remember me keeps you signed in after a restart",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › without remember me, a restart signs you out",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › without remember me, a restart signs you out",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  4 passed",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-01-beforeeach-and-aftereach",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › remember me keeps you signed in after a restart",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › remember me keeps you signed in after a restart",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"Hi Tejasvi, what would you like?\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"Hi Demo, what would you like?\"",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › without remember me, a restart signs you out",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › without remember me, a restart signs you out",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "12-01/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-01/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "12-01/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-01/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "Hi Demo",
+    "Hi Tejasvi"
+   ],
+   "expect": "fail",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "lecture": "14-02",
+ "file": "help-page.spec.ts",
+ "code_from": "course/lessons/14-02-getting-a-page/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's the editor. I'm creating one new file in the tests folder, called help page dot spec dot T S. And on the right, our two phones, both on Brew Stop's sign-in screen. Our job in this one is simple: get to the Help screen, get inside its web page, and prove we're really in there."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "expect as webExpect",
+     "note": "for the web side"
+    }
+   ],
+   "say": "We start with the usual import of test and expect from Mobilewright. And then a second line. We import Playwright's own expect, and we rename it to web expect."
+  },
+  {
+   "id": "l2_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    1,
+    2
+   ],
+   "say": "Why two expects? Honestly, Mobilewright's docs say its own expect works on web locators too. But in this course's framework, we use web expect for everything inside the page, and plain expect for everything native. So when you read a test, you can tell at a glance which side of the wall each check is on."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "marks": [
+    {
+     "line": 5,
+     "text": "device",
+     "note": "for the deep link"
+    }
+   ],
+   "say": "Then the test itself: the help page loads inside the app. And we ask for two fixtures, device and screen, because we're going to open a deep link."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 5,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-02/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-02/android-help.png"
+    }
+   ],
+   "say": "Next, we open brew stop colon slash slash help. That link signs in the demo user and goes straight to the Help screen. Then the two lines you know from section 13, which answer the iPhone's open in Brew Stop prompt. And then we check that the native Help heading is visible."
+  },
+  {
+   "id": "l9_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "getByTestId('help-title')",
+     "note": "native, outside the page"
+    }
+   ],
+   "say": "Notice this line is still native. Help title is the heading the app draws above the web page. So we're still in the corridor of the shopping centre. And that's on purpose: we don't try to get inside the shop until we know we're standing at its door."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 9,
+   "say": "Now the new part. We ask the screen for the WebView, take the first one, and ask it for its page. And we keep that in a variable called page."
+  },
+  {
+   "id": "l11_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    11,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "getByWebView()",
+     "note": "the door"
+    },
+    {
+     "line": 11,
+     "text": ".page()",
+     "note": "the floor plan"
+    }
+   ],
+   "method": {
+    "signature": "getByWebView(opts?: { testId?: string }): WebViewLocator\npage(): Promise<Page>",
+    "text": "Finds a WebView in the native tree. page() connects to the web page inside it and returns a Playwright-style Page."
+   },
+   "say": "Let me slow down here, because this one line is the whole lecture. Get by WebView finds a WebView in the native tree. First says, take the first one, and Brew Stop's Help screen only has one. Then page connects to the web page inside it. That's why we await it: it has to talk to the WebView before it can hand anything back. What we get is a page, and it behaves like Playwright's page."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 11,
+   "say": "And finally, the check. With web expect, we look for the element with the id help heading, using a CSS selector, and we expect its text to be: Help and feedback."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'#help-heading'",
+     "note": "CSS id, inside the page"
+    }
+   ],
+   "say": "And see the difference from line nine. Hash help heading isn't a native test ID. It's the id attribute in the web page's HTML. A native locator could never find it. Only the page can. So if this passes, we've proved we're really inside."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 14,
+   "say": "That's the whole test. Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 14,
+   "run": "pass",
+   "say": "N P X mobilewright test. On the iPhone, the link opens, we tap Open, and there's the Help screen. On Android, the same screen, no prompt. And in the terminal, two passed. One test, reading HTML inside a native app, on both phones."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "const page = await screen.getByWebView().first().page();",
+    "const page = await screen\n    .getByWebView({ testId: 'help-webview' })\n    .page();"
+   ],
+   "focus": [
+    11,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "testId: 'help-webview'",
+     "note": "what the docs suggest"
+    }
+   ],
+   "say": "Now, let's try what the docs suggest. The app gives its WebView a test ID, help webview. So instead of first, I'll ask for the WebView with that test ID. It reads better, doesn't it? Let's run it."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And look at Android. It went red. It couldn't find a WebView with that test ID. Here's why, and it took me a while to work out. Brew Stop uses a library called react native webview. On Android, that library puts the test ID on a wrapper view around the WebView, not on the WebView itself. So the WebView has no test ID at all. Whatever the iPhone does here, a line that only works on one phone is a broken line. So we go back to first, and we keep it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Getting a page",
+   "points": [
+    "getByWebView() finds the WebView; page() gets the web page inside.",
+    "Check the native screen first, then go inside.",
+    "With react-native-webview on Android, use first(), not testId."
+   ],
+   "say": "So, three things from this one. Get by WebView finds the WebView, and page gets you the web page inside it. Check the native screen first, then go inside. And with react native webview on Android, the test ID lands on the wrapper, so use first, not test ID."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.3  Web locators and assertions",
+   "say": "We're inside the page now, but all we've done is read one heading. In the next lecture, we'll look at all the ways to find things in there, and the web assertions that check them. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test help-page.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › help-page.spec.ts › the help page loads inside the app (6.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › help-page.spec.ts › the help page loads inside the app (8.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (15.1s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test help-page.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › help-page.spec.ts › the help page loads inside the app",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › help-page.spec.ts › the help page loads inside the app",
+    "tone": "ok"
+   },
+   {
+    "text": "    Error: no WebView matching testId \"help-webview\"",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 failed, 1 passed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "14-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-02/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "14-02/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-02/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "const page = await screen.getByWebView().first().page();",
+    "const page = await screen\n    .getByWebView({ testId: 'help-webview' })\n    .page();"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+[
+ "Let's write it. A new file in the tests folder. First line: we import test and expect from at mobilewright slash test.",
+ "This package is the test runner. It connects to the phone, opens the app before every test, and writes the report. Import from plain mobilewright instead, and you would do all of that by hand.",
+ "Now the test itself. We call test, give it a name in plain words, signs in and sees the menu, and a function that asks for screen.",
+ "Screen is a fixture. The runner prepares it before your first line runs, so the phone is connected and Brew Stop is already open. We just asked for it by name.",
+ "Step one and two. We find the email field by its test I D and fill it. Then the password field, with mask true.",
+ "Fill clears the field, then types. Mask true hides the text in the report, so a password never ends up somewhere the whole team can read it.",
+ "And notice await at the start of each line. Each step finishes before the next one starts.",
+ "Step three. Find the Sign in button and tap it.",
+ "Tap waits by itself until the button is visible, switched on and still. That is why there is no sleep anywhere in this file.",
+ "And the taste at the end. We expect the menu title to have the text: Hi Demo, what would you like?",
+ "To have text keeps checking for up to five seconds. Sign in takes about a second, and we never had to know that.",
+ "Now run it. N P X mobilewright test. On the left, the iPhone. On the right, the Android phone. Same file, same four lines. Two results, both green. One test, checked on two phones.",
+ "Now let's break it on purpose. I change the expected name to Tejasvi, and run again. Red. Expected Hi Tejasvi, received Hi Demo. That's a test doing its job. Always watch a new test fail once, so you know it can."
+]

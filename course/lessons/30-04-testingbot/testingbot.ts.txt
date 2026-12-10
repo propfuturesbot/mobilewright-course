@@ -1,0 +1,38 @@
+// .env (git-ignored): your keys from testingbot.com
+// MW_TARGET=testingbot
+// TESTINGBOT_KEY=...
+// TESTINGBOT_SECRET=...
+
+// src/config/targets.ts
+case 'testingbot': {
+  need('TESTINGBOT_KEY');
+  need('TESTINGBOT_SECRET');
+  const { TestingBotDriver } = load<
+    typeof import('@testingbot/mobilewright-driver')
+  >('@testingbot/mobilewright-driver');
+  return {
+    ...cloud,
+    driver: new TestingBotDriver({
+      apps: {
+        android: env.apps.android,
+        'ios-simulator': env.apps.iosSimulator,
+        ...(env.apps.iosReal
+          ? { 'ios-real': env.apps.iosReal }
+          : {}),
+      },
+      build: env.buildName,
+    }),
+    // TestingBot has simulators, so the iOS half
+    // needs no signed .ipa.
+    projects: [
+      {
+        name: 'android',
+        use: { platform: 'android', deviceType: 'emulator' },
+      },
+      {
+        name: 'ios',
+        use: { platform: 'ios', deviceType: 'simulator' },
+      },
+    ],
+  };
+}

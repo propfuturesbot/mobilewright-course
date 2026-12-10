@@ -1,0 +1,343 @@
+{
+ "lecture": "10-04",
+ "file": "cart-screenshots.spec.ts",
+ "code_from": "course/lessons/10-04-screenshots/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "10-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "10-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's a new file, cart screenshots dot spec dot T S. Both phones are on the sign-in screen. We'll open the cart with two items, check the total, and then take two pictures: one of the whole screen, and one of just the total."
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The import, and a test called: the cart shows two items and their total. And notice the brackets. After the fixtures, there's a second argument: test info."
+  },
+  {
+   "id": "head_why",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "testInfo",
+     "note": "this test's own folder"
+    }
+   ],
+   "method": {
+    "signature": "testInfo.outputPath(name: string): string",
+    "text": "A path inside this test's own output folder, under test-results."
+   },
+   "say": "Test info is the runner's notebook about this one test: its name, its status, and its own output folder. We'll use it to decide where our pictures go, and to put them in the report."
+  },
+  {
+   "id": "link_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Then the three lines we cleaned up last lecture. Open the cart link with an Espresso and a Butter Croissant, and tap Open only if the iPhone asks."
+  },
+  {
+   "id": "total_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 7,
+   "say": "We keep the total in a variable, because we'll use it twice. And we expect it to say five dollars. Three for the Espresso, two for the Croissant."
+  },
+  {
+   "id": "total_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "toHaveText('$5.00')",
+     "note": "check before the picture"
+    }
+   ],
+   "say": "And here's a habit worth having. Check first, then take the picture. To have text waits until the cart has really loaded. If we took the screenshot first, we might get a picture of a half-drawn screen."
+  },
+  {
+   "id": "screen_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 9,
+   "say": "Now the first picture. We ask test info for a path, output path, cart dot P N G. Then screen dot screenshot, with that path."
+  },
+  {
+   "id": "screen_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "testInfo.outputPath('cart.png')",
+     "note": "not in your project root"
+    }
+   ],
+   "method": {
+    "signature": "screen.screenshot(opts?: { path?, format?, quality?, scale?, clip? }): Promise<Buffer>",
+    "text": "Takes a picture of the whole phone screen. Saves it to path if you give one, and always returns it."
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "10-04/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "10-04/android-cart.png"
+    }
+   ],
+   "say": "Screen dot screenshot takes a picture of the whole phone screen. With a path, it also saves it as a file. And why output path, instead of just cart dot P N G? Because a plain name lands in your project folder, and with two phones running, the second picture would overwrite the first. Output path gives every test, on every phone, its own folder under test results. You can also ask for a JPEG, a quality, or a smaller scale, if file size matters."
+  },
+  {
+   "id": "el_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "say": "Second picture, and this time it goes straight into the report. Test info dot attach, with a name, cart total. The body is total dot screenshot. And the content type is image slash P N G."
+  },
+  {
+   "id": "el_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "total.screenshot()",
+     "note": "just this element"
+    }
+   ],
+   "method": {
+    "signature": "locator.screenshot(opts?: { timeout? }): Promise<Buffer>",
+    "text": "Waits for the element to be visible, then returns a cropped PNG of just that element."
+   },
+   "say": "A locator screenshot waits for the element, like every locator action does, and gives back a picture cropped to just that element. It doesn't take a path. It returns the image itself, as a buffer, a block of bytes, which is exactly what attach wants as its body."
+  },
+  {
+   "id": "attach_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    12,
+    15
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'cart total'",
+     "note": "shown in the report"
+    }
+   ],
+   "say": "Attach puts the picture inside the HTML report, next to this test, under the name cart total. That's usually where you want screenshots: right beside the steps, not in a folder somebody has to go and find."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 16,
+   "say": "So, one picture saved as a file, and one attached to the report. Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 16,
+   "run": "pass",
+   "say": "The cart opens on both, five dollars, and two passed. Nothing to see in the terminal, but each test now has a cart dot P N G in its folder under test results, and the report has the cart total picture attached to each of them."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "'$5.00'",
+    "'$6.00'"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'$6.00'",
+     "note": "wrong on purpose"
+    }
+   ],
+   "say": "Now the screenshot you get without asking. I'll break the check: six dollars instead of five. And run it again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "Red on both. And look under each failure in the terminal. There's an attachment called screenshot on failure. Mobilewright took a picture of the phone at the moment the test failed, and attached it for us, without one extra line of code."
+  },
+  {
+   "id": "option",
+   "kind": "explain",
+   "focus": [
+    9,
+    9
+   ],
+   "say": "That comes from an option called screenshot. Its default in Mobilewright is only on failure, and our config sets the same value, so you can see it. You can also set it to on, for a picture after every test, on first failure, for only the first try before a retry, or off. Most teams keep only on failure. The pictures that matter are the ones of broken tests."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Screenshots",
+   "points": [
+    "screen.screenshot: the whole screen, saved to a path.",
+    "locator.screenshot: one element, returned as bytes.",
+    "Use testInfo.outputPath and testInfo.attach.",
+    "A screenshot on failure is on by default."
+   ],
+   "say": "So, four things. Screen dot screenshot takes the whole screen and can save it to a path. Locator dot screenshot takes one element and gives you the bytes. Use test info's output path for files, and attach to put pictures in the report. And a screenshot on failure is on by default: you get it for free."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "10.5  Turning animations off",
+   "say": "Next, a short one: why moving screens make for shaky screenshots, and the one config line that turns the phone's animations off. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 10-04",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › cart-screenshots.spec.ts › the cart shows two items… (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › cart-screenshots.spec.ts › the cart shows two items… (9.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (11.5s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test 10-04",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › cart-screenshots.spec.ts › the cart shows… (11.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › cart-screenshots.spec.ts › the cart shows… (14.4s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"$6.00\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"$5.00\"",
+    "tone": "ok"
+   },
+   {
+    "text": "    attachment #1: screenshot-on-failure (image/png)",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "10-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "10-04/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "10-04/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "10-04/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "'$5.00'",
+    "'$6.00'"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

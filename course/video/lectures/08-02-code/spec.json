@@ -1,0 +1,266 @@
+{
+ "lecture": "08-02",
+ "file": "typing.spec.ts",
+ "code_from": "course/lessons/08-02-fill-and-clear/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Okay, a new file in the tests folder: typing dot spec dot T S. On the right, both phones are on the sign-in form, and that's exactly where we want to be today, because it has two text fields and a button that reacts to them."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "say": "The top is the same shape as last time. Import, a test name, fill replaces text, clear empties a field, and the device and screen fixtures. Then a deep link, and the little Open check for the iPhone."
+  },
+  {
+   "id": "l7_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'brewstop://login'",
+     "note": "signs out, shows the form"
+    }
+   ],
+   "say": "But notice the link is different. Plain brewstop colon slash slash login, with no user on the end. This one signs out first and opens the form. So no matter what an earlier test did, we always start on an empty sign-in screen. And as before, if the iPhone asks to open the link in Brew Stop, we tap Open. On Android that check just answers no after two seconds."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 7,
+   "say": "Next, three locators, each in a well-named variable. The email field, the password field, and the Sign in button."
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "say": "Why variables? Because we use each one several times, and a plain name makes every later line read like a sentence. Email dot fill. Sign in dot tap. And here's the thing to remember from the locators section: creating a locator doesn't touch the phone. It's only a description. So it costs nothing to make them up front."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-02/ios-email.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-02/android-email.png"
+    }
+   ],
+   "say": "Now the whiteboard. We fill the email field twice. First with someone else's address, then with the demo address. And then we expect the field's value to be only the demo address."
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "fill('demo@brewstop.app')",
+     "note": "replaces, never adds"
+    },
+    {
+     "line": 15,
+     "text": "toHaveValue",
+     "note": "what's typed in the field"
+    }
+   ],
+   "method": {
+    "signature": "fill(text: string, opts?: { timeout?: number; mask?: boolean }): Promise<void>",
+    "text": "Taps the field to focus it, clears it, then types the new text."
+   },
+   "say": "The second fill didn't add to the first. It replaced it. So it doesn't matter what was in the field before. Left over from another test, saved by the app, typed by autocomplete. You always end up with exactly your text. And we check it with to have value, because for a text field, the value is what the user typed. Like every expect on the screen, it keeps retrying until it matches."
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 16,
+   "say": "Next, the password. We fill it with mask true. And then we expect the Sign in button to be enabled, because the app switches it on once both fields have text."
+  },
+  {
+   "id": "l18_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "mask: true",
+     "note": "*** in the report"
+    },
+    {
+     "line": 18,
+     "text": "toBeEnabled",
+     "note": "proof the app got it"
+    }
+   ],
+   "say": "Every action is written into the test report as a step, along with the text you typed. With mask true, the report shows three stars instead. The phone still gets the real password. Only the report is hidden. Use it for every password, token and card number, even test ones, because reports get shared and attached to tickets. And notice we don't read the password back. Password fields show dots. So the button switching on is our proof the app received it."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-02/ios-cleared.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-02/android-cleared.png"
+    }
+   ],
+   "say": "Now the wipe on its own. Clear empties the email field. Then we expect the field to be empty, and the Sign in button to switch off again."
+  },
+  {
+   "id": "l22_method",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toBeDisabled",
+     "note": "the app noticed"
+    }
+   ],
+   "method": {
+    "signature": "clear(opts?: { timeout?: number }): Promise<void>",
+    "text": "Empties the field, like fill with an empty string."
+   },
+   "say": "This is how you test what happens when a user deletes their input. Here, the app must not let you sign in without an email. And checking the button is the important bit. It proves the app noticed the field was emptied, not just that the text went away."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 23,
+   "say": "Last, we put the demo email back in, because we just wiped it. Then we tap Sign in, and we expect the greeting on the menu: Hi Demo, what would you like?"
+  },
+  {
+   "id": "l27_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    24,
+    27
+   ],
+   "say": "Every check so far was about the fields. This last one proves the whole form still works after all that typing and wiping. The app took the final email and the masked password, and signed us in."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 28,
+   "say": "Let's run it on both phones, and then we'll open the report."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 28,
+   "run": "pass",
+   "say": "Watch the email field. One address appears, then it's replaced by the other. Never both. Then the field empties and the button greys out. Then sign-in, and the menu. Two passed. And if you open the report and find the password step, it shows three stars, not the password."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Typing",
+   "points": [
+    "fill wipes the field, then types. You get exactly your text.",
+    "clear empties a field. Check what the app does next.",
+    "Put mask: true on every secret."
+   ],
+   "say": "So. Fill wipes the field, then types, and you always get exactly your text. Clear empties a field, and the real test is what the app does next. And put mask true on every secret, so it never lands in a report."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.3  Switches: check, uncheck and setChecked",
+   "say": "In the next one we look at switches, and why you should never just tap one. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › typing.spec.ts:3:1 › fill replaces text, clear empties a field (10.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › typing.spec.ts:3:1 › fill replaces text, clear empties a field (17.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (21.6s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-02/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-02/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

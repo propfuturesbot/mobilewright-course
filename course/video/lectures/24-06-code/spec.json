@@ -1,0 +1,206 @@
+{
+ "lecture": "24-06",
+ "file": "gaps.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-06-finding-gaps-scenarios-with-no-test/gaps.md.txt",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md",
+  "    VERIFIED.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Every catalog has a summary table with a priority and a status on each row. So the first pass doesn't need an agent at all. It needs one line in the terminal."
+  },
+  {
+   "id": "run_grep",
+   "kind": "run",
+   "run": "grep",
+   "showLines": 0,
+   "say": "grep, for P1 or P2 followed by not automated, across every catalog. Five lines. Two in sign in: an unknown email, and remember me. Three in ordering: clearing the cart, the same drink twice, and signing out empties the cart. No tokens, no waiting."
+  },
+  {
+   "id": "catch",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "But here's the catch. That grep trusts the status column, and a status is only text that somebody typed, some time ago. Is it still true? That's a reading job across several files. And that's where an agent earns its keep."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "So here's the prompt. List every P1 and P2 scenario with no test. But don't trust the status column alone: check each automated by against the real test list, and against docs slash verified. Tell me where the catalog disagrees with itself, or is out of date. Write it to a file, and don't change the catalogs."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "No phone needed. It runs the test list, reads both catalogs and the verified file, compares them, and writes what it found."
+  },
+  {
+   "id": "gaps_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 0,
+   "say": "Here's the result. First, the gaps: the same five as our grep, which is reassuring. And one line I like: no P1 scenario is without a test. That's the sentence your team lead actually wants to hear."
+  },
+  {
+   "id": "self_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 19,
+   "marks": [
+    {
+     "line": 23,
+     "text": "\"Automated by\" is \"—\"",
+     "note": "says no test"
+    }
+   ],
+   "say": "Then, where the catalog disagrees with itself. O R D zero zero nine: its automated by is a dash, but its status names a test. And that test exists. So the grep would have been right by luck, and anyone reading only the automated by field would have written a second test for it."
+  },
+  {
+   "id": "stale_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 26,
+   "marks": [
+    {
+     "line": 29,
+     "text": "ORD-001, ORD-004",
+     "note": "dialog line is stale"
+    }
+   ],
+   "say": "And where it's out of date. Three scenarios still say their dialog or tab text isn't verified on a device. Docs slash verified says those tests pass on both phones. The catalog was written before the device runs, and nobody went back."
+  },
+  {
+   "id": "fix",
+   "kind": "explain",
+   "showLines": 36,
+   "say": "None of this is dramatic. But a catalog that's slightly wrong in four places is a catalog people stop trusting, and then it's worthless. The fix is boring, on purpose: a person updates those lines, in the same pull request as the next test. Changing the catalog is changing what the team believes about its own app. So a person does it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Finding gaps",
+   "points": [
+    "First pass: a grep. No tokens.",
+    "A status is text someone typed: check it against the tests.",
+    "A catalog that disagrees with itself loses trust.",
+    "P1 and P2 gaps are your automation backlog."
+   ],
+   "say": "So, four things to remember. The first pass is a grep, and it costs nothing. A status is just text somebody typed, so check it against the real tests. A catalog that disagrees with itself loses the team's trust. And your P1 and P2 gaps are your automation backlog."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.7  Reading the app's source for scenarios",
+   "say": "So far, everything came from the screen and the catalogs. In the next lecture, we go one level deeper, and have the agent read the app's own source code for rules the screen never shows. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "grep": [
+   {
+    "text": "$ grep -h \"| P[12] | Not automated\" docs/scenarios/*.md",
+    "tone": "plain"
+   },
+   {
+    "text": "| SIGN-006 | An unknown email shows the same error as a wrong password | P2 | Not automated |"
+   },
+   {
+    "text": "| SIGN-007 | \"Remember me\" keeps the customer signed in after a restart | P2 | Not automated |"
+   },
+   {
+    "text": "| ORD-007 | Clearing the cart empties it after confirmation | P2 | Not automated |"
+   },
+   {
+    "text": "| ORD-010 | Adding the same drink and size twice raises the quantity | P2 | Not automated |"
+   },
+   {
+    "text": "| ORD-013 | Signing out empties the cart | P2 | Not automated |"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> List every P1 and P2 scenario in docs/scenarios/ that"
+   },
+   {
+    "text": "  has no test. Don't trust the Status column alone: check"
+   },
+   {
+    "text": "  each Automated by against `npx mobilewright test --list`"
+   },
+   {
+    "text": "  and docs/VERIFIED.md, and list where the catalog"
+   },
+   {
+    "text": "  disagrees with itself or is out of date. Write the"
+   },
+   {
+    "text": "  result to course/lessons/24-06-finding-gaps-scenarios-"
+   },
+   {
+    "text": "  with-no-test/gaps.md. Don't change docs/scenarios/."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Bash npx mobilewright test --list"
+   },
+   {
+    "text": "● Read docs/scenarios/sign-in.md"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Read docs/VERIFIED.md"
+   },
+   {
+    "text": "● Write gaps.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "grep": {
+   "cmd": "grep -h \"| P[12] | Not automated\" docs/scenarios/*.md",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "List every P1 and P2 scenario in docs/scenarios/ that has no test. Don't trust the Status column alone: check each Automated by against `npx mobilewright test --list` and docs/VERIFIED.md, and list where the catalog disagrees with itself or is out of date. Write the result to course/lessons/24-06-finding-gaps-scenarios-with-no-test/gaps.md. Don't change docs/scenarios/.",
+   "platforms": [],
+   "expect": "pass",
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Grep",
+    "Glob",
+    "Bash(npx mobilewright test --list*)"
+   ],
+   "writes": "course/lessons/24-06-finding-gaps-scenarios-with-no-test/gaps.md"
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "lecture": "29-10",
+ "file": "nightly.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/29-10-merging-reports/merge-reports.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "  ▸ mobilewright-report",
+  "  ▸ src",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "And the last job in nightly dot Y M L, merge reports. One long line is wrapped over two. It means the same command."
+  },
+  {
+   "id": "t_needs",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "It needs both test jobs: Android regression, all three shards of it, and iOS regression. If not cancelled. On Ubuntu."
+  },
+  {
+   "id": "why_needs",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "needs: [android-regression, ios-regression]",
+     "note": "waits for all four"
+    },
+    {
+     "line": 4,
+     "text": "!cancelled()",
+     "note": "even if a shard failed"
+    }
+   ],
+   "say": "Needs, with both jobs, waits for all four machines to finish. And if not cancelled matters here too. Without it, this job is skipped as soon as any shard fails. And a night with a failure is exactly the night you want one report."
+  },
+  {
+   "id": "t_download",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 5,
+   "say": "Check out and set up, because merging needs Mobilewright and our config. Then download artifact, with a pattern."
+  },
+  {
+   "id": "why_download",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    9,
+    13
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "pattern: blob-*",
+     "note": "every blob artifact"
+    },
+    {
+     "line": 13,
+     "text": "merge-multiple: true",
+     "note": "one folder, not four"
+    }
+   ],
+   "method": {
+    "signature": "actions/download-artifact@v4",
+    "text": "Downloads artifacts from this run. pattern picks several by name; merge-multiple puts their files in one folder."
+   },
+   "say": "Pattern blob star picks every artifact whose name starts with blob: the three Android shards and the iPhone. Path, all blob reports. And merge multiple true puts all their files in that one folder, instead of one sub-folder per artifact. That's the folder the merge command wants."
+  },
+  {
+   "id": "t_merge",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "say": "Then the merge itself. npx mobilewright merge reports, reporter HTML, and the folder."
+  },
+  {
+   "id": "why_merge",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    14,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "merge-reports --reporter html",
+     "note": "one HTML report"
+    },
+    {
+     "line": 17,
+     "text": "./all-blob-reports",
+     "note": "every blob zip"
+    }
+   ],
+   "method": {
+    "signature": "npx mobilewright merge-reports [dir] --reporter html",
+    "text": "Reads every blob report in dir and writes one combined report with the given reporter."
+   },
+   "say": "Merge reports reads every blob zip in the folder, and writes one report from all of them. And here, dash dash reporter is exactly right. This isn't a test run. There's no list in the config to replace. We're just saying what kind of report to make from the blobs: HTML."
+  },
+  {
+   "id": "run_merge",
+   "kind": "run",
+   "run": "merge",
+   "showLines": 17,
+   "say": "Let's merge the two blobs I made a minute ago. Same command, pointed at the folder I copied them into."
+  },
+  {
+   "id": "run_show",
+   "kind": "run",
+   "run": "show",
+   "showLines": 17,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "29-10/merged-report.png"
+    }
+   ],
+   "say": "And open the result with npx mobilewright show report. One report, every test from both shards, side by side, as if they'd all run on one machine. On GitHub, that's the three Android shards and the iPhone, in one place."
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 17,
+   "say": "Finally, upload the merged report, as nightly report, and keep it thirty days."
+  },
+  {
+   "id": "why_thirty",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "name: nightly-report",
+     "note": "the one people read"
+    },
+    {
+     "line": 22,
+     "text": "retention-days: 30",
+     "note": "kept a month"
+    }
+   ],
+   "say": "Thirty days, not three. The blobs were only stepping stones. This is the report people actually read, and sometimes you want to compare tonight with two weeks ago."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Merging reports",
+   "points": [
+    "MW_BLOB=1 makes the config write a blob report.",
+    "--reporter on a test run replaces your config's list.",
+    "Download every blob-* into one folder.",
+    "merge-reports --reporter html makes one report."
+   ],
+   "say": "So, merging. M W blob equals one makes the config write a blob report. Don't pass dash dash reporter to a test run, because it replaces your config's reporters. The merge job downloads every blob into one folder. And merge reports, reporter HTML, turns them into one report for the whole night."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.11  Secrets, forks and cost",
+   "say": "That's the whole nightly pipeline. In the last lecture of this section, the things that bite you once it's running: secrets, pull requests from strangers, and the bill. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "merge": [
+   {
+    "text": "$ npx mobilewright merge-reports --reporter html ./all-blob-reports",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "merging reports from ./all-blob-reports"
+   },
+   {
+    "text": "  …"
+   }
+  ],
+  "show": [
+   {
+    "text": "$ npx mobilewright show-report",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit."
+   }
+  ]
+ },
+ "recordings": {
+  "merge": {
+   "cmd": "npx mobilewright merge-reports --reporter html /tmp/mw-all-blob-reports",
+   "show": "npx mobilewright merge-reports --reporter html ./all-blob-reports",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "show": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Right after 29-10's `merge` recording: `npx mobilewright show-report` from the repo root. Screenshot the report home page (all menu tests from both shards, Android) to public/29-10/merged-report.png. Capture the real show-report terminal line into terminal.show. Ctrl+C the server, then `rm -rf /tmp/mw-all-blob-reports`."
+  }
+ }
+}

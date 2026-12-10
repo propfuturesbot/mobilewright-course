@@ -1,0 +1,272 @@
+{
+ "lecture": "08-09",
+ "file": "coordinates.spec.ts",
+ "code_from": "course/lessons/08-09-coordinates-last-resort/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-09/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-09/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: coordinates dot spec dot T S. Two tests. The first taps a spot on the screen. The second draws its own finger path. And in both, we never guess a number."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-09/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-09/android-menu.png"
+    }
+   ],
+   "say": "First test: taps the Cart tab by its position. We start on the menu with the demo deep link, and answer the iPhone's Open prompt. Nothing new up here. The interesting part is how we find where to tap."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "say": "Now, instead of guessing where the Cart tab is, we ask. We find it with a locator, wait until it's visible, and read its bounding box. Its position and size on this phone."
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "toBeVisible()",
+     "note": "the waiting screen.tap won't do"
+    },
+    {
+     "line": 11,
+     "text": "boundingBox()",
+     "note": "where it is on this phone"
+    }
+   ],
+   "say": "This is checking the map before using the GPS. Mobilewright finds the element and tells us where it is, on whatever phone we're running on. And the assertion does the waiting that a coordinate tap won't do."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-09/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-09/android-cart.png"
+    }
+   ],
+   "say": "Then we tap at the centre of the box. The left edge plus half the width, and the top edge plus half the height. And we expect the cart title to say Your cart."
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "screen.tap(",
+     "note": "touches the glass, no waiting"
+    }
+   ],
+   "method": {
+    "signature": "tap(x: number, y: number): Promise<void>",
+    "text": "Taps a point on the screen, in points from the top-left corner. It does not wait."
+   },
+   "say": "Screen dot tap touches a point on the screen, measured in points from the top left corner. There's also screen dot double tap, and screen dot long press with a duration. None of them wait. Now, in real life you'd just write cart tab dot tap, which does all this for you. We did it by hand so you see the safe recipe. Get the coordinates from a locator, never from a guess."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 17,
+   "say": "Second test: drags the menu list with a custom gesture. Same start on the menu, with the demo deep link and the Open check. This time, instead of a tap, we'll draw a whole finger movement ourselves."
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 23,
+   "say": "We find the Cappuccino row, wait for it, read its box, and work out its centre as x and y. We keep the box as before, so we can prove afterwards that the list moved."
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 29,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-09/ios-dragged.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-09/android-dragged.png"
+    }
+   ],
+   "say": "Now the gesture. Screen dot gesture takes a list of pointers. Each pointer is one finger, and each finger is a list of points with a time."
+  },
+  {
+   "id": "l32_method",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    30,
+    32
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "time: 0",
+     "note": "finger down here"
+    },
+    {
+     "line": 31,
+     "text": "y: y - 150, time: 800",
+     "note": "150 up, over 800 ms"
+    }
+   ],
+   "method": {
+    "signature": "gesture(sequence: { pointers: { x; y; time }[][] }): Promise<void>",
+    "text": "Finger down on the first point, through each point at its time, lift at the last. It does not wait."
+   },
+   "say": "Here we have one finger. It starts at the centre of the row at time zero, and moves one hundred and fifty points up, arriving at eight hundred milliseconds. So it's a slow, gentle drag. And this is the most flexible gesture there is. Add a second list of points and you've got two fingers. That's how you'd pinch to zoom a map. Brew Stop has nothing to pinch, so one finger it is. But use gesture only when nothing else can make the movement, because every number in it is yours to get right."
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 33,
+   "say": "Last, we read the row's box again, and expect it to be higher on the screen than before."
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    34,
+    35
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "toBeLessThan(before.y)",
+     "note": "proves it did something"
+    }
+   ],
+   "say": "And this check is not optional. A gesture gives no feedback of its own. It can't fail because nothing happened. So without this line, the test would pass even if the drag missed the list completely. That's exactly the lying test from the start. Always follow a coordinate action with a check of what it was supposed to do."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 36,
+   "say": "Let's run both, and watch where the taps land."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 36,
+   "run": "pass",
+   "say": "In the first test, the Cart tab is tapped at a different spot on each phone, because the phones are different sizes. And the cart opens on both. In the second, the list creeps up under an invisible finger, and stops. Four passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Coordinates: the last resort",
+   "points": [
+    "screen.tap(x, y) and screen.gesture don't wait.",
+    "Never guess coordinates. Use a locator's boundingBox.",
+    "After a coordinate action, check what it should have done.",
+    "If a locator action can do it, use the locator action."
+   ],
+   "say": "To wrap up the section. Screen dot tap and screen dot gesture don't wait, so wait with an assertion first. Never guess coordinates. Get them from a locator's bounding box. After a coordinate action, check what it was supposed to do. And if a locator action can do the job, use the locator action."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.1  What an assertion is",
+   "say": "That's section 8. You can now do everything a finger can do. In section 9, we turn to the other half of every test: checking that the app did the right thing. We start with what an assertion actually is. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › coordinates.spec.ts:3:1 › taps the Cart tab by its position (2.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › coordinates.spec.ts:3:1 › taps the Cart tab by its position (3.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › coordinates.spec.ts:18:1 › drags the menu list with a custom gesture (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › coordinates.spec.ts:18:1 › drags the menu list with a custom gesture (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (14.4s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-09/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-09/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

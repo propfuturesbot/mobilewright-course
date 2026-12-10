@@ -1,0 +1,275 @@
+{
+ "lecture": "03-04",
+ "file": "setup.sh",
+ "code_from": "course/lessons/03-04-java-the-android-sdk-and-your-first-emulator/setup.sh",
+ "language": "bash",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "03-04/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the script for Android. It's longer than the iPhone one, but every line has one job, and we'll take them in order. On the right is the goal: an Android emulator, a virtual Pixel eight, on its home screen."
+  },
+  {
+   "id": "java_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Step one is Java seventeen. Brew install open J D K at seventeen. The Android tools need it, so it goes first."
+  },
+  {
+   "id": "sdk_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "say": "Step two. Instead of the full Android Studio, we install just the Android command line tools. It's smaller, and on a Mac it's all we need. If you already use Android Studio, that's fine too. Its SDK works the same; it just lives in a different folder."
+  },
+  {
+   "id": "env_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 5,
+   "say": "Step three tells every terminal where things are. These lines go into a file called zshrc, in your home folder. Every new terminal reads it when it starts."
+  },
+  {
+   "id": "env_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    8,
+    12
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "JAVA_HOME",
+     "note": "where Java is"
+    },
+    {
+     "line": 9,
+     "text": "ANDROID_HOME",
+     "note": "where the SDK is"
+    },
+    {
+     "line": 11,
+     "text": "platform-tools",
+     "note": "adb lives here"
+    },
+    {
+     "line": 12,
+     "text": "emulator",
+     "note": "the emulator command"
+    }
+   ],
+   "say": "Here are the signposts from the opener. JAVA HOME says where Java is. ANDROID HOME says where the SDK is. And then three PATH lines put Java, platform-tools, which is where A-D-B lives, and the emulator onto the terminal's map. One thing if you're on an older Intel Mac: replace slash opt slash homebrew with slash usr slash local."
+  },
+  {
+   "id": "pkgs_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "say": "Step four. First, sdkmanager dash dash licenses. It shows Google's licences one by one, and you answer yes to each. Then we download the packages."
+  },
+  {
+   "id": "pkgs_why",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    15,
+    18
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "--licenses",
+     "note": "answer y to each"
+    },
+    {
+     "line": 18,
+     "text": "arm64-v8a",
+     "note": "Apple silicon"
+    }
+   ],
+   "say": "There are five packages. Platform-tools gives us A-D-B. Then the emulator itself. The Android thirty-six platform and its build tools. And the system image, which is Android sixteen for the virtual phone. The last word matters: arm64 dash v8a is for Apple silicon Macs. On an Intel Mac, use x86 underscore 64 instead, or the emulator won't start."
+  },
+  {
+   "id": "avd_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "say": "Step five creates the virtual phone. Android calls it an A-V-D, an Android virtual device. We name it Pixel eight API thirty-six, give it the Pixel eight's screen, and build it from the system image we just downloaded."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 22,
+   "say": "Step six, the checks. Java dash version. Echo ANDROID HOME. A-D-B version. And emulator dash list A-V-Ds."
+  },
+  {
+   "id": "run_java",
+   "kind": "run",
+   "showLines": 28,
+   "run": "java",
+   "say": "Java seventeen, and ANDROID HOME points at the SDK. If Java says 'unable to locate a Java runtime' instead, this terminal hasn't read the new lines yet. Open a new terminal and try again."
+  },
+  {
+   "id": "run_sdk",
+   "kind": "run",
+   "showLines": 28,
+   "run": "sdk",
+   "say": "A-D-B answers with its version, and the emulator lists our one virtual phone: Pixel eight API thirty-six."
+  },
+  {
+   "id": "start_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 28,
+   "say": "Last step, and this is the one people forget. Start the emulator, in a second terminal tab, because it keeps running there. Then A-D-B devices, in the first one."
+  },
+  {
+   "id": "run_start",
+   "kind": "run",
+   "showLines": 32,
+   "run": "start",
+   "say": "Here it boots. The first start is the slow one, so give it a minute. And there's the home screen."
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 32,
+   "run": "devices",
+   "say": "And A-D-B can see it: emulator dash five five five four, state device. That means it's ready. If it says offline, it's still starting, so just wait."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Java, the SDK and an emulator",
+   "points": [
+    "Java 17 first, then the Android SDK.",
+    "ANDROID_HOME and PATH go in ~/.zshrc; open a new terminal.",
+    "Start the emulator yourself, and leave it running."
+   ],
+   "say": "So, three things. Java seventeen first, then the Android SDK. ANDROID HOME and the PATH lines go in your zshrc, and then you open a new terminal. And you start the emulator yourself, and leave it running."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.5  doctor and devices",
+   "say": "Both phones are running now. So in the next lecture, we ask Mobilewright's doctor to check everything at once, and we break something on purpose. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "java": [
+   {
+    "text": "$ java -version",
+    "tone": "plain"
+   },
+   {
+    "text": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "tone": "ok"
+   },
+   {
+    "text": "OpenJDK Runtime Environment Homebrew (build 17.0.21.1+0)"
+   },
+   {
+    "text": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)"
+   },
+   {
+    "text": "$ echo $ANDROID_HOME",
+    "tone": "plain"
+   },
+   {
+    "text": "/opt/homebrew/share/android-commandlinetools",
+    "tone": "ok"
+   }
+  ],
+  "sdk": [
+   {
+    "text": "$ adb version",
+    "tone": "plain"
+   },
+   {
+    "text": "Android Debug Bridge version 1.0.41"
+   },
+   {
+    "text": "Version 37.0.3-16887417"
+   },
+   {
+    "text": "Installed as /opt/homebrew/share/android-commandlinetools/platform-tools/adb"
+   },
+   {
+    "text": "Running on Darwin 27.0.0 (arm64)"
+   },
+   {
+    "text": "$ emulator -list-avds",
+    "tone": "plain"
+   },
+   {
+    "text": "Pixel_8_API_36",
+    "tone": "ok"
+   }
+  ],
+  "start": [
+   {
+    "text": "$ emulator -avd Pixel_8_API_36",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify): first lines the emulator prints"
+   }
+  ],
+  "devices": [
+   {
+    "text": "$ adb devices",
+    "tone": "plain"
+   },
+   {
+    "text": "List of devices attached"
+   },
+   {
+    "text": "emulator-5554\tdevice",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "start": [
+   {
+    "label": "ANDROID",
+    "video": "03-04/start-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "java": {
+   "cmd": "java -version; echo $ANDROID_HOME",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "sdk": {
+   "cmd": "adb version; emulator -list-avds",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "start": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass",
+   "what": "Stop the running Pixel_8_API_36 emulator (`adb emu kill`), then start it WITH a window: `emulator -avd Pixel_8_API_36` (in a second terminal; tools/env.sh sourced). Record the Android screen from the first frame to the settled home screen; trim long black stretches. Save the home screen as 03-04/android-home.png. Put the first few lines the emulator prints (max 7) into terminal.start. Afterwards return the emulator to the lane's usual state (the lane normally runs it headless)."
+  },
+  "devices": {
+   "cmd": "adb devices",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

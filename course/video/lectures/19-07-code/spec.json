@@ -1,0 +1,121 @@
+{
+ "lecture": "19-07",
+ "file": "before-commit.sh",
+ "language": "bash",
+ "code_from": "course/lessons/19-07-one-command-before-every-commit/before-commit.sh",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 19-07-one-command-before-every-commit",
+  "        before-commit.sh",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Last lecture of the section, and the shortest. We've got three guardrails now: the typecheck, the rule checker, and the reviewer. The first two are machines, and one command runs them both. I'll write it down in a small file, before commit dot S H."
+  },
+  {
+   "id": "three_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "N P M run check runs three scripts, joined with double ampersands. The typecheck. The framework rules. And lint colon lessons, which checks the lesson folders of this very course. In your own project, that third one is the part you'd swap for your own."
+  },
+  {
+   "id": "amp_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    1,
+    2
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "&&",
+     "note": "the first failure stops the rest"
+    }
+   ],
+   "say": "The double ampersand matters. Each step only runs if the one before it passed. So the cheapest check runs first, and you see the first problem, not a wall of them."
+  },
+  {
+   "id": "one_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 5,
+   "say": "And here's the one command. N P M run check, with dash dash silent to hide npm's banner lines."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 8,
+   "run": "check",
+   "say": "Let's run it. Twenty-nine files follow the framework rules. Every lesson follows the format. And the typecheck printed nothing, which means it passed. All green, in a few seconds."
+  },
+  {
+   "id": "same",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    8,
+    8
+   ],
+   "say": "And it's the exact same command our pull request workflow runs first, before a single phone boots. Green on your machine means green there. No surprises after you push. Our CLAUDE dot M D file tells AI agents the same thing: always run npm run check before you say you're done."
+  },
+  {
+   "id": "hook_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "say": "One last, optional trick. Git can run it for you. Put npm run check in a pre-commit hook, make the hook executable, and git refuses the commit whenever the check fails. Hooks live in your own dot git folder, not in the repo, so each person sets this up once, on their own machine."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One command",
+   "points": [
+    "npm run check: typecheck, then rules, then lessons.",
+    "&& stops at the first failure.",
+    "The same command runs locally and in CI.",
+    "Run it before every commit, or let a git hook do it."
+   ],
+   "say": "So: npm run check runs the typecheck, then the rules, then the lessons. The double ampersand stops at the first failure. It's the same command on your machine and in CI. And you run it before every commit, or let a git hook run it for you."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "20.1  A chatbot answers. An agent acts.",
+   "say": "Our guardrails are in place, and we're going to need them. From the next section on, we're not the only ones writing tests: an AI agent joins the team. We start with the basics: what changes when a model can actually do things. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "check": [
+   {
+    "text": "$ npm run check --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "✓ 49 lesson(s) follow the format",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "check": {
+   "cmd": "npm run check --silent",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

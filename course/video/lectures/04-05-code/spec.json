@@ -1,0 +1,244 @@
+{
+ "lecture": "04-05",
+ "file": "first-test.ps1",
+ "code_from": "course/lessons/04-05-first-android-test-on-windows/first-test.ps1",
+ "language": "powershell",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "04-05/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A fresh PowerShell window, and the emulator from the last lecture, running on the right. Here's the script: get the project, two checks, and then the tests."
+  },
+  {
+   "id": "repo_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Step one is the course project, exactly like on the Mac. Git clone, step into the folder, and npm C-I, which installs the exact Mobilewright version from the lock file."
+  },
+  {
+   "id": "run_ci",
+   "kind": "run",
+   "showLines": 4,
+   "run": "ci",
+   "say": "On Windows that matters even more. An old, globally installed Mobilewright is what gives you 'Unsupported platform: win32 x64'. With npm C-I and N P X, you always get the project's own copy. And if npm C-I crawls, Windows Security may be scanning every file; the setup guide shows how to exclude the project folder."
+  },
+  {
+   "id": "doctor_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Step two, the doctor. The same command as on the Mac."
+  },
+  {
+   "id": "run_doctor",
+   "kind": "run",
+   "showLines": 7,
+   "run": "doctor",
+   "say": "Read the Android lines first: Java, ANDROID HOME, A-D-B, the emulator. Those should all be green. If you see red under iOS, that's expected, because there's no Xcode on Windows. Anything red under Android, go back to lectures four point two to four point four."
+  },
+  {
+   "id": "devices_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "say": "Step three: N P X mobilewright devices."
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 10,
+   "run": "devices",
+   "say": "One line: our Android emulator, online. No iPhone, and that's fine."
+  },
+  {
+   "id": "test_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "say": "Step four, the moment of truth. The sign-in test from lecture one point one, the very same file. I've split the command over three lines with backticks, so it fits on screen."
+  },
+  {
+   "id": "project",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "`",
+     "note": "the line continues"
+    },
+    {
+     "line": 15,
+     "text": "--project=android",
+     "note": "the only phone here"
+    }
+   ],
+   "say": "And here's the one difference from the Mac. The course config has two projects, iOS and Android. On Windows there's no iPhone to connect to, so every test run gets dash dash project equals android. That runs only the Android half."
+  },
+  {
+   "id": "run_test",
+   "kind": "run",
+   "showLines": 15,
+   "run": "test",
+   "say": "Mobilewright installs Brew Stop on the emulator and opens it. The email goes in, the password, the tap, and there's the menu. One passed, on Android, on Windows. And not a single line of the test changed."
+  },
+  {
+   "id": "smoke_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "say": "Step five. The smoke tests: the quick checks the course runs on every pull request, tagged smoke. Android only, again. Then npm run report."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 19,
+   "run": "smoke",
+   "say": "Each one opens Brew Stop and checks one thing that matters: sign-in, the menu, the cart, and so on. And they pass."
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 19,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "04-05/report.png"
+    }
+   ],
+   "say": "And npm run report opens the H-T-M-L report in your browser. Every test, every step, green. The same report you'd get on a Mac."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Android on Windows",
+   "points": [
+    "npm ci, then always npx: the project's own Mobilewright.",
+    "Red iOS checks in the doctor are expected on Windows.",
+    "Add --project=android to every test run on Windows."
+   ],
+   "say": "So let's remember this. npm C-I, then always N P X, so you run the project's own Mobilewright. Red iOS lines in the doctor are expected on Windows. And every test run on Windows gets dash dash project equals android."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.6  Your iOS path: a cloud iPhone",
+   "say": "That's the Android half, running on Windows. In the next lecture, the iOS half: the very same tests, on an iPhone in the cloud. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "ci": [
+   {
+    "text": "PS> npm ci",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "doctor": [
+   {
+    "text": "PS> npx mobilewright doctor",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "devices": [
+   {
+    "text": "PS> npx mobilewright devices",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "test": [
+   {
+    "text": "PS> npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "smoke": [
+   {
+    "text": "PS> npx mobilewright test --project=android --grep \"@smoke\"",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ]
+ },
+ "videos": {
+  "test": [
+   {
+    "label": "ANDROID",
+    "video": "04-05/test-android-t.mp4"
+   }
+  ],
+  "smoke": [
+   {
+    "label": "ANDROID",
+    "video": "04-05/smoke-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "ci": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. In a NEW PowerShell window: `git clone <repo>`, `cd mobilewright-course`, `npm ci`. Capture the last lines of npm ci (8 lines max). Note how long it took."
+  },
+  "doctor": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "fail",
+   "what": "ON WINDOWS 11. `npx mobilewright doctor`; capture an excerpt of 8 lines max: the Android block (Java, JAVA_HOME, ANDROID_HOME, ADB, Emulator) and the Summary. Note exactly what the iOS block says on Windows (red? skipped? absent?) and fix the narration in step run_doctor to match."
+  },
+  "devices": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. `npx mobilewright devices` with only the Pixel 8 emulator running; capture the real table."
+  },
+  "test": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Uninstall Brew Stop first (`adb uninstall com.mwcourse.brewstop`) so the install is visible. Emulator on home screen: capture 04-05/android-home.png. Then `npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android` (typed as the three backtick lines in the file); record the Android screen; capture the real terminal. Check forward slashes in the path work on Windows."
+  },
+  "smoke": {
+   "cmd": "MANUAL",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. `npx mobilewright test --project=android --grep \"@smoke\"`; record the Android screen (trim to a ~20 s highlight if long, and say so in notes); capture the terminal summary (8 lines max: first test lines + 'N passed')."
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Not a run step (still for step 'report'): after run_smoke, `npm run report`; capture the browser as 04-05/report.png (report home, all green). Stop the server with Ctrl+C."
+  }
+ }
+}

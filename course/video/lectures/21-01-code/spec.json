@@ -1,0 +1,188 @@
+{
+ "lecture": "21-01",
+ "file": ".mcp.json",
+ "language": "json",
+ "code_from": "course/lessons/21-01-installing-mobile-mcp-in-claude-code/mcp.json",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "    .mcp.json",
+  "    CLAUDE.md",
+  "    package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's our project in the editor. No phones on the screen yet, because first we have to connect them to the agent. There are two ways to install Mobile MCP in Claude Code: one command in the terminal, or one small file in the repo. Let's do the command first, and then look at the file it's all about."
+  },
+  {
+   "id": "add",
+   "kind": "run",
+   "run": "add",
+   "showLines": 0,
+   "say": "Here's the command. claude mcp add, then a name for the server, mobile MCP. Then scope project, which means: write this into the repo, so everyone who opens the project gets the same server. And after the two dashes, the command that starts it: npx, dash y, at mobilenext slash mobile MCP, at latest."
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "And this is the file that's all about. It's called dot MCP dot JSON, and it sits at the top of the project. It starts with a list called MCP servers, and inside it, our server's name, mobile MCP."
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "say": "Then how to start it. The command is npx, and the arguments are dash y and the package name. That's the whole file. If you let the command write it, it may add a field or two, like the type, but it means exactly the same thing."
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "\"-y\"",
+     "note": "don't ask, just install"
+    },
+    {
+     "line": 5,
+     "text": "@latest",
+     "note": "newest release each start"
+    }
+   ],
+   "say": "Two small details here are worth a second look. Dash y tells npx not to stop and ask before it downloads the package, because nobody is there to answer. And at latest means you get the newest Mobile MCP every time it starts. That's handy while you learn. On a team, you might pin a version instead, so everyone's agent sees the same tools."
+  },
+  {
+   "id": "l2_why",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "\"mobile-mcp\"",
+     "note": "tool names start with this"
+    }
+   ],
+   "say": "And the name matters more than it looks. Claude Code puts it in front of every tool from this server. So the tool that lists elements shows up as m c p, mobile MCP, mobile list elements on screen. You'll see that full name when we allow tools by name later on."
+  },
+  {
+   "id": "list",
+   "kind": "run",
+   "run": "list",
+   "showLines": 8,
+   "say": "Now, is it really connected? claude mcp list starts every configured server and checks it answers. And there's our mobile MCP server, connected. If you see a failure here instead, it's nearly always Node, or the npx download, not your phone."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 8,
+   "say": "Connected is good, but I want proof that the agent can actually reach the phones. So let's ask it the simplest question there is."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 8,
+   "say": "List the available mobile devices. That's the whole prompt. And watch what the agent does. It finds the tool called mobile list available devices, calls it once, and tells us what it found: the Android emulator and the iPhone simulator that are running on this Mac. One tool call. That's Mobile MCP, installed and working."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Mobile MCP in Claude Code",
+   "points": [
+    "claude mcp add, or a .mcp.json file in the repo.",
+    "Scope project: everyone on the team gets the server.",
+    "Check it with claude mcp list.",
+    "First prompt: list the available mobile devices."
+   ],
+   "say": "So, four things to remember. You install Mobile MCP with claude mcp add, or with a dot MCP dot JSON file in the repo. Scope project puts it in the repo, so the whole team gets it. claude mcp list tells you it's connected. And your first prompt is always the same: list the available mobile devices."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.2  The same server in Codex and Cursor",
+   "say": "In the next lecture, we prove that none of this is tied to Claude Code. We'll plug the very same server into Codex and Cursor. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "add": [
+   {
+    "text": "$ claude mcp add --scope project mobile-mcp \\",
+    "tone": "plain"
+   },
+   {
+    "text": "    -- npx -y @mobilenext/mobile-mcp@latest",
+    "tone": "plain"
+   },
+   {
+    "text": "Added stdio MCP server mobile-mcp to project config",
+    "tone": "ok"
+   },
+   {
+    "text": "File modified: .mcp.json"
+   }
+  ],
+  "list": [
+   {
+    "text": "$ claude mcp list",
+    "tone": "plain"
+   },
+   {
+    "text": "Checking MCP server health..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "mobile-mcp: npx -y @mobilenext/mobile-mcp@latest - ✓ Connected",
+    "tone": "ok"
+   }
+  ],
+  "agent": [
+   {
+    "text": "● mobile_list_available_devices",
+    "tone": "ok"
+   },
+   {
+    "text": "  Pixel 8 API 36 (android, emulator, online)"
+   },
+   {
+    "text": "  iPhone 18 Pro (ios, simulator, online)"
+   }
+  ]
+ },
+ "recordings": {
+  "add": {
+   "cmd": "MANUAL",
+   "what": "In a scratch copy of the repo with .mcp.json deleted, run: claude mcp add --scope project mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest. Capture the real terminal text, then `cat .mcp.json`. Terminal only."
+  },
+  "list": {
+   "cmd": "MANUAL",
+   "what": "From the repo root: claude mcp list. Capture the real terminal text. Terminal only."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "List the available mobile devices. Don't do anything else.",
+   "platforms": [],
+   "allowedTools": [
+    "mcp__mobile-mcp__mobile_list_available_devices"
+   ],
+   "expect": "pass"
+  }
+ }
+}

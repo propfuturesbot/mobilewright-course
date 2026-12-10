@@ -1,0 +1,207 @@
+{
+ "lecture": "04-02",
+ "file": "setup.ps1",
+ "code_from": "course/lessons/04-02-node-java-and-android-studio-with-winget/setup.ps1",
+ "language": "powershell",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "This is PowerShell on Windows eleven, next to a small script, setup dot P S 1. Four installs, then the checks. Every command is in the course files, so you can copy them instead of typing."
+  },
+  {
+   "id": "node_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "First, Node. Winget install, and the package ID: Open J S dot Node J S dot L T S. L-T-S means long-term support, the version most people should run. The course needs twenty-two point twelve or newer, and the current L-T-S is newer than that."
+  },
+  {
+   "id": "node_id",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "OpenJS.NodeJS.LTS",
+     "note": "an exact package ID"
+    }
+   ],
+   "say": "Notice we install by the package's ID, not just the word node. An ID is exact, so winget can't pick the wrong package. If you ever need an ID, winget search finds it for you."
+  },
+  {
+   "id": "run_node",
+   "kind": "run",
+   "showLines": 4,
+   "run": "node",
+   "say": "Winget finds the package, downloads the installer, checks it, and installs it. If Windows asks whether to allow the change, say yes."
+  },
+  {
+   "id": "java_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Java seventeen next: Microsoft's build of OpenJDK. The Android tools are written in Java, and seventeen is the version they work best with."
+  },
+  {
+   "id": "studio_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "say": "And the big one, Android Studio. We won't write any code in it. We need it for the Android SDK, the emulator, and its Device Manager, where we'll create the virtual phone."
+  },
+  {
+   "id": "git_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "And one more, because Windows doesn't come with it: Git, which we'll use to get the course project. Dash dash I D with dash E means: exactly this ID, nothing that merely looks like it."
+  },
+  {
+   "id": "run_installs",
+   "kind": "run",
+   "showLines": 13,
+   "run": "installs",
+   "say": "Same pattern each time. Java and Android Studio are bigger downloads, so this part takes a few minutes."
+  },
+  {
+   "id": "wizard",
+   "kind": "explain",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "ANDROID STUDIO",
+     "src": "04-02/studio-sdk-manager.png"
+    }
+   ],
+   "say": "Now open Android Studio once, from the Start menu, and click through its setup wizard with the standard choices. That's what downloads the Android SDK. Then, on the welcome screen: More Actions, S-D-K Manager. Make sure the Android sixteen platform, API thirty-six, is ticked. And under S-D-K Tools: the build tools, platform-tools, and the Android Emulator."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 13,
+   "say": "Now the rule from the opener. Close this PowerShell window and open a new one, because only new windows see what the installers just changed. Then four checks: node, npm, java and git."
+  },
+  {
+   "id": "run_checks",
+   "kind": "run",
+   "showLines": 19,
+   "run": "checks",
+   "say": "Node prints its version, twenty-two point twelve or higher. npm answers. Java says seventeen. And Git prints its version. If any of them says 'not recognized', you're almost certainly in an old window."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Installing with winget",
+   "points": [
+    "winget install <ID>: Node, Java 17, Android Studio, Git.",
+    "Open Android Studio once: its wizard downloads the SDK.",
+    "Check everything in a NEW PowerShell window."
+   ],
+   "say": "So, from this lecture. Winget install, with an exact ID, gives you Node, Java seventeen, Android Studio and Git. Open Android Studio once, because its wizard downloads the SDK. And always check in a new PowerShell window."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.3  Environment variables and PATH",
+   "say": "Node and Java answer in a new window. But try A-D-B, and Windows won't find it yet. In the next lecture, we fix that with environment variables. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "node": [
+   {
+    "text": "PS> winget install OpenJS.NodeJS.LTS",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "installs": [
+   {
+    "text": "PS> winget install Microsoft.OpenJDK.17",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   },
+   {
+    "text": "PS> winget install Google.AndroidStudio",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   },
+   {
+    "text": "PS> winget install --id Git.Git -e --source winget",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "checks": [
+   {
+    "text": "PS> node -v",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   },
+   {
+    "text": "PS> npm -v",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   },
+   {
+    "text": "PS> java -version",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   },
+   {
+    "text": "PS> git --version",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ]
+ },
+ "recordings": {
+  "node": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Fresh machine without Node. Run `winget install OpenJS.NodeJS.LTS` in PowerShell and capture the terminal (max 7 lines after the command; keep the 'Successfully installed' line). Accept the UAC prompt off camera if possible."
+  },
+  "installs": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Run the three installs in order: `winget install Microsoft.OpenJDK.17`, `winget install Google.AndroidStudio`, `winget install --id Git.Git -e --source winget`. Terminal: for each, the command line plus its final 1-2 lines (8 lines total max)."
+  },
+  "studio": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Not a run step (still for step 'wizard'): open Android Studio, finish the setup wizard (Standard), then welcome screen > More Actions > SDK Manager. Capture 04-02/studio-sdk-manager.png showing SDK Platforms with Android 16 (API 36) ticked; also note whether the wizard already installed Build-Tools / Platform-Tools / Emulator (SDK Tools tab) and fix the narration if a box must be ticked by hand."
+  },
+  "checks": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. In a NEW PowerShell window: `node -v`, `npm -v`, `java -version`, `git --version`. Capture the real output (8 lines max: drop java's 2nd/3rd line if needed and say so in notes). node must be >= 22.12."
+  }
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "lecture": "11-01",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/11-01-the-config-file/mobilewright.config.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here's a copy of the course project, and I've emptied one file in its root: mobilewright dot config dot T S. That exact name matters. When you type npx mobilewright test, this is the file it looks for. The real one in the repo is much bigger, with cloud providers and reporters, and we'll build that in section seventeen. Today we write the small version from nothing, so every line makes sense."
+  },
+  {
+   "id": "import_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "say": "First line. We import define config, from mobilewright. Not from at mobilewright slash test this time. The config comes from the main package."
+  },
+  {
+   "id": "export_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 1,
+   "say": "Then export default, define config, and an object. Everything we set lives inside these curly brackets."
+  },
+  {
+   "id": "define_method",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "defineConfig",
+     "note": "checks every option"
+    }
+   ],
+   "method": {
+    "signature": "defineConfig(config: MobilewrightConfig): MobilewrightConfig",
+    "text": "Type-safe config helper for mobilewright.config.ts files."
+   },
+   "say": "Why wrap it in define config, instead of exporting a plain object? Because define config knows every option Mobilewright has. Your editor can suggest them as you type, and a typo, like platfrom, turns red before you ever run a test. It also quietly sets a few defaults for you. We'll meet one of them in lecture seven."
+  },
+  {
+   "id": "where_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 3,
+   "say": "Now, where are the tests? Test dir is the folder to search, and test match says which files in it count as tests."
+  },
+  {
+   "id": "where_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "'.'",
+     "note": "the config's own folder"
+    },
+    {
+     "line": 5,
+     "text": "'course/lessons/**/*.spec.ts'",
+     "note": "only these files"
+    }
+   ],
+   "say": "Dot means the folder this config file is in. That's also the default, so I'm writing it to make it visible, not because we must. And test match is a pattern. Star star means any folder, star dot spec dot T S means any file ending in spec dot T S. Leave it out, and Mobilewright takes any file ending in test or spec. We narrow it to the lesson files, so it never wanders into folders that aren't tests."
+  },
+  {
+   "id": "app_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 5,
+   "say": "Next, which phone and which app. Platform, i O S. And bundle ID, com dot mwcourse dot brewstop."
+  },
+  {
+   "id": "app_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "'ios'",
+     "note": "or 'android'"
+    },
+    {
+     "line": 7,
+     "text": "'com.mwcourse.brewstop'",
+     "note": "the app's unique name"
+    }
+   ],
+   "say": "Platform is either i O S or android. And the bundle ID is the app's unique name on the phone. On iOS it's called a bundle ID, on Android a package name, and Brew Stop uses the same one on both. This is the app Mobilewright restarts before every test. That's why, since section six, every test has started on a fresh sign-in screen without us writing a line for it."
+  },
+  {
+   "id": "timeout_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 7,
+   "say": "And one last setting: timeout, sixty thousand. Then we close the brackets."
+  },
+  {
+   "id": "timeout_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "60_000",
+     "note": "a minute per test"
+    }
+   ],
+   "say": "Timeout is the most time one whole test may take, in milliseconds. Sixty thousand is a minute. The underscore is only there for your eyes: sixty underscore thousand is the same number, just easier to read. Phones are slower than browsers, so we give each test a full minute."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 9,
+   "say": "Nine lines. Let's see if they're enough. I'll run the tiny test that lives in this lesson's folder: it only checks that the app opens on the sign-in screen."
+  },
+  {
+   "id": "run_ios",
+   "kind": "run",
+   "showLines": 9,
+   "run": "ios",
+   "say": "npx mobilewright test, eleven oh one. The iPhone restarts Brew Stop, the sign-in screen is there, and one passed. Notice the Android phone didn't move at all. Our config said platform i O S, so that's the only phone it used."
+  },
+  {
+   "id": "switch",
+   "kind": "edit",
+   "edit": [
+    "platform: 'ios'",
+    "platform: 'android'"
+   ],
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "'android'",
+     "note": "one word changed"
+    }
+   ],
+   "say": "Now, watch what one word does. I change platform to android, and run the exact same command again."
+  },
+  {
+   "id": "run_android",
+   "kind": "run",
+   "run": "android",
+   "say": "This time the iPhone sits still, and the Android phone restarts the app. One passed. Same test file, not one line of it changed. Only the config decided which phone to use. So from this we learn the big idea of this section: tests say what to check, and the config says where."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The config file",
+   "points": [
+    "mobilewright.config.ts, exported with defineConfig.",
+    "testDir and testMatch: which files are tests.",
+    "platform and bundleId: which phone, which app.",
+    "Tests say what to check. The config says where."
+   ],
+   "say": "So, from this one. The config is mobilewright dot config dot T S, and we export it with define config. Test dir and test match decide which files are tests. Platform and bundle ID decide which phone, and which app. And remember the split: tests say what to check, the config says where."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.2  Choosing a device",
+   "say": "Right now we said i O S, and Mobilewright picked any iPhone it could find. Next lecture, we choose exactly which one: by name, by type, by OS version, or by its ID. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "ios": [
+   {
+    "text": "$ npx mobilewright test 11-01",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (5.2s)",
+    "tone": "ok"
+   }
+  ],
+  "android": [
+   {
+    "text": "$ npx mobilewright test 11-01",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (2.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (4.1s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "ios": [
+   {
+    "label": "iPHONE",
+    "video": "11-01/ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "src": "11-01/android-login.png"
+   }
+  ],
+  "android": [
+   {
+    "label": "iPHONE",
+    "src": "11-01/ios-login.png"
+   },
+   {
+    "label": "ANDROID",
+    "video": "11-01/android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "ios": {
+   "cmd": "cp {spec} lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-01; rm lesson.config.ts",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass"
+  },
+  "android": {
+   "cmd": "cp {spec} lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-01; rm lesson.config.ts",
+   "edit": [
+    "platform: 'ios'",
+    "platform: 'android'"
+   ],
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

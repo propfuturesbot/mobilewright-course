@@ -1,0 +1,244 @@
+{
+ "lecture": "32-04",
+ "file": "ai-triage.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/32-04-running-claude-code-in-github-actions/ai-triage.yml",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "This is ai triage dot yml, in dot github slash workflows. I've wrapped three long lines to fit the screen. The YAML means the same thing.",
+   "showLines": 0
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "A comment block that says what it does: when the pull request tests fail, an agent reads the reports and writes a first diagnosis. It's this repo's own addition, not a Mobilewright feature. And it needs one secret. Then the name: AI failure triage."
+  },
+  {
+   "id": "t_on",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 5,
+   "say": "When does it run? Not on a pull request. On workflow run: when the workflow called Pull request has completed."
+  },
+  {
+   "id": "why_on",
+   "kind": "method",
+   "say": "Workflow run is GitHub's way of saying: start after that other workflow. Pull request is the name at the top of pr dot yml. And one detail worth knowing. GitHub runs the copy of this file that's on the default branch, main, not the copy in the pull request. So nobody can change what the triage does by editing this file in their own pull request.",
+   "showLines": 10,
+   "focus": [
+    7,
+    10
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "workflow_run:",
+     "note": "after another workflow"
+    },
+    {
+     "line": 9,
+     "text": "['Pull request']",
+     "note": "pr.yml's name"
+    }
+   ],
+   "method": {
+    "signature": "on: workflow_run",
+    "text": "Starts when another workflow's run completes. GitHub runs the copy of this file on the default branch."
+   }
+  },
+  {
+   "id": "t_perm",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "say": "Permissions. Read the code. Write to pull requests, so it can post a comment. And read Actions, so it can download the reports from the other run."
+  },
+  {
+   "id": "t_if",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 15,
+   "say": "Then the one job, triage, with a condition. Two things must both be true."
+  },
+  {
+   "id": "why_if",
+   "kind": "explain",
+   "say": "The run failed. And it came from a pull request, not from a push to main. A green run ends here, before a machine even starts. That's the smoke detector: silent unless there's smoke.",
+   "showLines": 21,
+   "focus": [
+    19,
+    21
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "conclusion == 'failure'",
+     "note": "only red runs"
+    },
+    {
+     "line": 21,
+     "text": "event == 'pull_request'",
+     "note": "not pushes to main"
+    }
+   ]
+  },
+  {
+   "id": "t_limits",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 21,
+   "say": "Ubuntu, a fifteen-minute limit, and the API key, from the repository's secrets."
+  },
+  {
+   "id": "t_steps",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 25,
+   "say": "The steps. Check out the code, so the agent can read the tests and the skill. Then download the reports from the failed run: every artifact starting with report dash, into a folder called failed reports."
+  },
+  {
+   "id": "why_runid",
+   "kind": "explain",
+   "say": "Run ID is the important line here. By default, download artifact looks in the current run. We point it at the run that failed, the one that triggered us. That's where the smoke jobs uploaded their reports. And notice the first condition, again: every step checks for the key. No secret, no agent, and the job ends green.",
+   "showLines": 35,
+   "focus": [
+    28,
+    33
+   ],
+   "marks": [
+    {
+     "line": 32,
+     "text": "workflow_run.id",
+     "note": "the failed run"
+    },
+    {
+     "line": 28,
+     "text": "env.ANTHROPIC_API_KEY != ''",
+     "note": "no key: nothing"
+    }
+   ]
+  },
+  {
+   "id": "t_action",
+   "kind": "type",
+   "showLines": 48,
+   "typeFrom": 35,
+   "say": "And then Claude Code, through Anthropic's GitHub action, claude code action. The key, and a prompt. Follow the triage failure skill. The reports are in failed reports. Here's the pull request's number. Post one comment. Do not change any file."
+  },
+  {
+   "id": "t_tools",
+   "kind": "type",
+   "showLines": 52,
+   "typeFrom": 48,
+   "say": "And the last setting: the allowed tools."
+  },
+  {
+   "id": "why_tools",
+   "kind": "method",
+   "say": "Read, search, and find files. And three G H commands: view the pull request, read its diff, and comment on it. No Edit. No Write. No git. Even if the agent decided it wanted to fix the test, it has no tool to do it with. The prompt says don't change files, and the tools make sure of it.",
+   "showLines": 52,
+   "focus": [
+    49,
+    52
+   ],
+   "marks": [
+    {
+     "line": 50,
+     "text": "Read,Grep,Glob",
+     "note": "read only"
+    },
+    {
+     "line": 51,
+     "text": "gh pr comment",
+     "note": "its only voice"
+    }
+   ],
+   "method": {
+    "signature": "claude_args: --allowedTools \"...\"",
+    "text": "Passed to Claude Code. A tool that is not on this list cannot run."
+   }
+  },
+  {
+   "id": "honest",
+   "kind": "explain",
+   "say": "Now, I have to be straight with you. This repo had never run on GitHub. So to show you the real thing, I pushed it to a test repository, opened a pull request with the broken espresso test from this section, and watched.",
+   "showLines": 52
+  },
+  {
+   "id": "gh_runs",
+   "kind": "run",
+   "run": "github-runs",
+   "say": "On the pull request, the Pull request workflow went red. Rules passed, and android smoke failed. And a minute later, a second workflow appeared on its own: AI failure triage.",
+   "showLines": 52,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "32-04/github-actions.png"
+    }
+   ]
+  },
+  {
+   "id": "gh_comment",
+   "kind": "explain",
+   "say": "And here's its comment on the pull request. The summary line, the failed test, the class with its evidence, and the next step. The same shape as on my laptop in the last lecture, because it's the same skill. And this time it had the diff, so it could see that nothing in the app had changed.",
+   "showLines": 52,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "32-04/github-comment.png"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Claude Code in GitHub Actions",
+   "points": [
+    "It starts only after Pull request fails on a PR.",
+    "It downloads the failed run's reports.",
+    "Read and comment tools only. 15 minutes at most.",
+    "No ANTHROPIC_API_KEY: it does nothing."
+   ],
+   "say": "So, four things. The triage starts only after the Pull request workflow fails on a pull request. It downloads that run's reports. It can only read and comment, for fifteen minutes at most. And without the Anthropic API key secret, it does nothing at all."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "32.5  Reading a diagnosis",
+   "say": "The diagnosis we got so far was for an easy failure. In the next lecture, three harder ones, and we check where the agent was right, and where it was wrong. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "github-runs": [
+   {
+    "text": "$ gh run list --limit 2",
+    "tone": "plain"
+   },
+   {
+    "text": "X  Pull request        add size test   pull_request",
+    "tone": "bad"
+   },
+   {
+    "text": "✓  AI failure triage   Pull request    workflow_run",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "github-runs": {
+   "cmd": "MANUAL",
+   "what": "BLOCKER: the repo has never run on GitHub (docs/CI.md). Push it to a test repository, set the ANTHROPIC_API_KEY secret, open a pull request whose only change is 'item-size-small' -> 'item-size-short' in a @smoke test that uses the size buttons (e.g. a copy of course/lessons/01-02's cart test moved into tests/cart/ with a @smoke tag), and capture 32-04/github-actions.png: the Actions tab showing 'Pull request' failed (rules green, android-smoke red) and 'AI failure triage' started after it. Terminal block: none needed beyond the default.",
+   "platforms": []
+  },
+  "gh-comment": {
+   "cmd": "MANUAL",
+   "what": "Same pull request: capture 32-04/github-comment.png, the triage comment on the PR's conversation tab. Paste its text into notes.md so the `gh_comment` narration can be checked against it.",
+   "platforms": []
+  }
+ }
+}

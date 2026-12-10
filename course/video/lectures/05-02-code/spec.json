@@ -1,0 +1,257 @@
+{
+ "lecture": "05-02",
+ "file": "values.ts",
+ "code_from": "course/lessons/05-02-values-variables-strings/values.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 05-02-values-variables-strings",
+  "        values.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Okay, here's the editor. There are no phones in this section, so the editor gets the whole screen. I'm creating a file called values dot T S, and we'll run it in a terminal to see what it prints. Everything in here is Brew Stop data, so none of it will feel random."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "First, a comment, so future us knows what this file is about. Then three jars. The shop is Brew Stop. The drink is Latte. And the price is four."
+  },
+  {
+   "id": "l4_why",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    2,
+    4
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "const",
+     "note": "never changes"
+    },
+    {
+     "line": 4,
+     "text": "let",
+     "note": "can change"
+    },
+    {
+     "line": 3,
+     "text": "'Latte'",
+     "note": "text goes in quotes"
+    }
+   ],
+   "say": "Look at the first word on each line. The shop and the drink use const, because they won't change. The price uses let, because in a moment, the customer is going to pick a bigger size. And notice the quotes. Text always goes in quotes. The number four doesn't, because it's a number, not text."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 4,
+   "say": "Then we print all three, with console dot log. That's how we'll look inside our code all through this section."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "say": "Now the customer picks Large, which costs one dollar more. So the price becomes the price plus one. And we print it again."
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "price = price + 1",
+     "note": "refill the jar"
+    }
+   ],
+   "say": "Read this line from the right. Take the current price, add one, and put the answer back into the price jar. That only works because we used let. Hold on to that thought, because we're going to break it on purpose in a minute."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "say": "And now, template strings. These use backticks instead of quotes, and anything inside a dollar sign and curly braces gets filled in. So we build the message Brew Stop shows when you add a drink, the price as money, and a test ID."
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "${drink}",
+     "note": "filled in with Latte"
+    },
+    {
+     "line": 14,
+     "text": "toFixed(2)",
+     "note": "two decimal places"
+    },
+    {
+     "line": 15,
+     "text": "${5}",
+     "note": "builds menu-item-5"
+    }
+   ],
+   "method": {
+    "signature": "number.toFixed(digits: number): string",
+    "text": "Turns a number into text with exactly that many decimal places. 5 becomes \"5.00\"."
+   },
+   "say": "Let's slow down here. On the first line, the drink slot is filled with Latte, so we get: Added Large Latte to your cart. That's the real message from the app. On the second, the first dollar sign is just a dollar sign, and the slot after it holds the price, turned into text with two decimal places by to fixed. So five becomes five dollars, zero zero. And the last one builds menu item five, which is a real test ID in Brew Stop. You'll write lines just like these in your tests."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "say": "Finally, we print the three strings we just built."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 19,
+   "run": "pass",
+   "say": "Now let's run it. I type npx tsx values dot T S. tsx is a small tool that runs a TypeScript file straight away. And here's our output. Brew Stop, Latte, four. Then five, after the customer picked Large. Then the message, the price as money, and the test ID. Everything we put in the jars, coming back out."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "let price = 4;",
+    "const price = 4;"
+   ],
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "const",
+     "note": "sealed on purpose"
+    }
+   ],
+   "say": "Now, let's break it. I'll change let to const on the price. So now the price jar is sealed. What do you think happens on line nine, where we try to change it?"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "It stops. The first line still prints, and then: type error, assignment to constant variable. And it even points at line nine. So from this we learn the rule: use const by default, and only use let when you really mean to change a value. Most values in a test never change, so most of the time, it's const."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Values, variables and strings",
+   "points": [
+    "const for values that never change. That's most of them.",
+    "let only when you'll change the value.",
+    "Text goes in quotes; numbers don't.",
+    "Template strings use backticks and ${ } slots."
+   ],
+   "say": "So let's remember four things. Use const for values that never change, which is most of them. Use let only when you really will change the value. Text goes in quotes, and numbers don't. And template strings use backticks, with dollar-curly-brace slots that fill themselves in."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "5.3  Functions and arrow functions",
+   "say": "We worked out the Large price by hand here. In the next lecture, we'll wrap that up in a function, so we can work out any price, any time, and you'll see the arrow function that every test is written with. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx tsx values.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "Brew Stop Latte 4"
+   },
+   {
+    "text": "5"
+   },
+   {
+    "text": "Added Large Latte to your cart"
+   },
+   {
+    "text": "$5.00"
+   },
+   {
+    "text": "menu-item-5"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx tsx values.ts",
+    "tone": "plain"
+   },
+   {
+    "text": "Brew Stop Latte 4"
+   },
+   {
+    "text": "values.ts:9"
+   },
+   {
+    "text": "price = price + 1;"
+   },
+   {
+    "text": "^"
+   },
+   {
+    "text": "TypeError: Assignment to constant variable.",
+    "tone": "bad"
+   },
+   {
+    "text": "    at <anonymous> (values.ts:9:1)"
+   },
+   {
+    "text": "    at Object.<anonymous> (values.ts:19:19)"
+   },
+   {
+    "text": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+   },
+   {
+    "text": "    at Object.transformer"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx tsx {spec}",
+   "platforms": [],
+   "edit": [
+    "let price = 4;",
+    "const price = 4;"
+   ],
+   "expect": "fail"
+  }
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "lecture": "10-03",
+ "file": "recorded-cart.spec.ts",
+ "code_from": "course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.draft.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "10-03/ios-settings.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "10-03/android-cart.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 15,
+   "say": "Here's the file from last lecture, exactly as Codegen recorded it. On the right, where the last run left us: the iPhone made it to Settings, and Android got stuck on the cart, waiting for a button that never comes. I'll go through it top to bottom, and for every line I'll ask the same question: does this say what the user does, on both phones?"
+  },
+  {
+   "id": "smells",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    3,
+    15
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "{ name: 'Open' }",
+     "note": "iPhone only"
+    },
+    {
+     "line": 6,
+     "text": ".nth(1)",
+     "note": "picks by position"
+    },
+    {
+     "line": 9,
+     "text": "tab-settings",
+     "note": "said twice"
+    },
+    {
+     "line": 12,
+     "text": "(62, 21)",
+     "note": "a spot on the glass"
+    }
+   ],
+   "say": "And here's my checklist, all in one picture. A prompt only one phone shows. A dot nth, which picks by position. A step said twice. And a tap at a spot on the glass. You'll find some of these in almost every recording, so it's worth learning to spot them."
+  },
+  {
+   "id": "double",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByTestId('tab-settings').tap();\n  await screen.getByTestId('tab-settings').tap();\n",
+    "  await screen.getByTestId('tab-settings').tap();\n"
+   ],
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "tab-settings",
+     "note": "once is enough"
+    }
+   ],
+   "say": "Let's start with the easy part: lines that shouldn't be here at all. First, the double tap on Settings. That was me being impatient with the picture. A test doesn't need it, because tap waits for the tab by itself. One line goes."
+  },
+  {
+   "id": "coords",
+   "kind": "edit",
+   "edit": [
+    "  await screen.tap(62, 21);\n",
+    ""
+   ],
+   "focus": [
+    8,
+    11
+   ],
+   "say": "The coordinates. What was that tap for? Nothing. I clicked the clock to show you what Codegen does with empty space. So the question has a simple answer, and the line goes. And if a coordinate tap in your own recording did matter, if it hit a real button, then that button needs a test ID. Ask for one, and use it, like we did in section eight."
+  },
+  {
+   "id": "geo",
+   "kind": "edit",
+   "edit": [
+    "  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n",
+    ""
+   ],
+   "focus": [
+    8,
+    11
+   ],
+   "say": "Then the location. It moved the phone to Tokyo, and then nothing used it. A recording often holds two stories. This one is about the cart and the signed-in user. The store finder is a different story, with its own test, in section thirteen. So it goes too."
+  },
+  {
+   "id": "nth",
+   "kind": "edit",
+   "edit": [
+    "  await expect(screen.getByTestId('cart-total').nth(1))",
+    "  await expect(screen.getByTestId('cart-total'))"
+   ],
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "getByTestId('cart-total')",
+     "note": "the ID is enough"
+    }
+   ],
+   "say": "Now the lines that stay, but need to change. First, the dot nth on the total. Codegen added it because the iPhone listed the same text twice. But the test ID already names exactly the element we mean. And our framework's cart tests use this plain locator on the iPhone, and they pass. So the position goes. When you see dot nth in a recording, first ask: is there a test ID I can use instead? Usually there is. If there isn't, that's a conversation with the developers, not a number to keep."
+  },
+  {
+   "id": "rename",
+   "kind": "edit",
+   "edit": [
+    "test('test', async ({ device, screen }) => {",
+    "test('a cart link signs Demo in and fills the cart',\n  async ({ device, screen }) => {"
+   ],
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'a cart link signs Demo in and fills the cart'",
+     "note": "what it proves"
+    }
+   ],
+   "say": "Now the name, the habit from lecture one. What does this test prove? That a cart link signs Demo in, and fills the cart. So that's the name."
+  },
+  {
+   "id": "prompt",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByRole('button', { name: 'Open' }).tap();\n",
+    "  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n"
+   ],
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "isVisible({ timeout: 2_000 })",
+     "note": "only if it's asked"
+    }
+   ],
+   "say": "And now the line that broke Android. The iPhone asks, open in Brew Stop. Android doesn't. So we don't tap Open every time, we tap it only if it's there. We look for it for up to two seconds, and if it shows up, we tap it. These are the same two lines we've used since section eight. On Android, is visible just says no, and we move on."
+  },
+  {
+   "id": "prompt_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": ".first()",
+     "note": "is there at least one?"
+    }
+   ],
+   "say": "And why is dot first all right here, when I just called position fragile? Because we don't care which Open button it is. We only care whether there's at least one. Dot nth one said: the second one, specifically. That's a very different promise."
+  },
+  {
+   "id": "after",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    3,
+    13
+   ],
+   "say": "Look at it now. Thirteen lines instead of fifteen, a name that says what it proves, two real checks, and nothing that only one phone would do. That's the whole job of cleaning up: same flow, fewer surprises. Let's prove it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 13,
+   "run": "pass",
+   "say": "Both phones open the link. The iPhone asks, and the test answers. Android doesn't ask, and the test doesn't wait. Five dollars on both, then Settings, and Demo in the name field. Two passed. The same recording that failed last time now works everywhere."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Cleaning up a recording",
+   "points": [
+    "Give it a name that says what it proves.",
+    "Replace .nth() and screen.tap(x, y) with test IDs.",
+    "Delete stutters and steps that belong to another test.",
+    "Handle anything only one phone does, then run on both."
+   ],
+   "say": "So here's the cleanup checklist. Give the test a name that says what it proves. Replace every dot nth and every screen dot tap with a locator, ideally a test ID. Delete the stutters, and anything that belongs to a different test. And handle whatever only one phone does, then run it on both. Oh, and one from lecture one: if the recording typed a password, add mask true."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "10.4  Screenshots",
+   "say": "Next, we look at the other thing that turns up when a test fails: the screenshot. How to take one yourself, of the screen or of one element, and how Mobilewright takes one for you. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 10-03",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › a cart link signs Demo in and fills the cart (6.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › a cart link signs Demo in and fills the cart (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (11.3s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "10-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "10-03/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test course/lessons/10-03-cleaning-up-recorded-code/test.spec.ts",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

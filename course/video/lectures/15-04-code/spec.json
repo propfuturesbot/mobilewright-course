@@ -1,0 +1,401 @@
+{
+ "lecture": "15-04",
+ "file": "sign-in.spec.ts",
+ "code_from": "course/lessons/15-04-the-five-most-common-errors/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "15-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "For this one, I'm bringing back an old friend: the sign-in test from the very first lecture. It passes on both phones. And we're going to break it, and the setup around it, five different ways. For each error, we'll read the message, find the cause, and fix it."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "say": "Here it is again. Fill the email, fill the password with mask true, tap Sign in, and expect the menu title to say Hi Demo. Ten lines, nothing new."
+  },
+  {
+   "id": "e1_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-04/ios-off.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-04/android-login.png"
+    }
+   ],
+   "say": "Error number one happens before any of this code runs. I've shut the iPhone simulator down, the way it would be after a restart. And I run the iPhone project."
+  },
+  {
+   "id": "run_nodevice",
+   "kind": "run",
+   "showLines": 10,
+   "run": "nodevice",
+   "say": "N P X mobilewright test, project iOS. And it stops straight away: no device matches. Then it helpfully lists what it can see, and the iPhone isn't on that list. Here's the fix, and it's the first thing to remember from section 3: Mobilewright doesn't start simulators or emulators for you. Boot it, check it with N P X mobilewright devices, and run again."
+  },
+  {
+   "id": "e2_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "say": "Error number two also has nothing to do with the test code. The app's bundle ID, the name the phone knows it by, comes from the config. In this course's framework, you can override it with an environment variable, app bundle I D. So I'll set it with a small typo: an extra p at the end of brew stop."
+  },
+  {
+   "id": "run_bundle",
+   "kind": "run",
+   "showLines": 10,
+   "run": "bundle",
+   "say": "And it fails before the first line of the test. Mobilewright tried to launch an app that isn't on the phone. The tell-tale sign is that it fails at launch, or on the very first step, on every single test, no matter what the test does. When everything fails at the start, check the bundle ID, and check the app is actually installed."
+  },
+  {
+   "id": "e3_edit",
+   "kind": "edit",
+   "edit": [
+    "getByTestId('login-email')",
+    "getByTestId('login-mail')"
+   ],
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "'login-mail'",
+     "note": "a typo in the test ID"
+    }
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-04/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-04/android-login.png"
+    }
+   ],
+   "say": "Now the errors that live in the code. Number three, the one you'll see most of all. I'll make a typo in the email field's test ID: login mail, instead of login email."
+  },
+  {
+   "id": "run_notfound",
+   "kind": "run",
+   "run": "notfound",
+   "say": "Red on both phones. Locator: no matching element found, after five thousand milliseconds. Read it carefully: no matching element. Not, the element was hidden. Not, it was switched off. Nothing at all matched. So either the test ID is wrong, or you're on the wrong screen, or something is covering the app. The screenshot tells you which screen you were on, and the view tree tells you the real test IDs. Here, the tree would show login email, and we'd spot the typo."
+  },
+  {
+   "id": "e3_fix",
+   "kind": "edit",
+   "edit": [
+    "getByTestId('login-mail')",
+    "getByTestId('login-email')"
+   ],
+   "focus": [
+    4,
+    4
+   ],
+   "say": "So I fix the typo, back to login email."
+  },
+  {
+   "id": "e4_edit",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n",
+    ""
+   ],
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "getByTestId('login-submit')",
+     "note": "password never filled"
+    }
+   ],
+   "say": "Number four. This time I'll delete the two password lines. So we fill the email, and go straight to tapping Sign in."
+  },
+  {
+   "id": "run_notenabled",
+   "kind": "run",
+   "run": "notenabled",
+   "say": "Red again, but read the message, because it's different. Element found, but not enabled. So the button is there. The test ID is right. It's just switched off, because Brew Stop only enables Sign in when both fields are filled. The fix here isn't in the locator at all. It's a missing step before it. When you see not enabled, ask: what does the app need before this button turns on?"
+  },
+  {
+   "id": "e4_fix",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByTestId('login-submit').tap();",
+    "  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();"
+   ],
+   "focus": [
+    5,
+    7
+   ],
+   "say": "So I put the password back, and the test is whole again."
+  },
+  {
+   "id": "e5_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-04/ios-open-prompt.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-04/android-login.png"
+    }
+   ],
+   "say": "And number five: timeouts. This is the one I want you to be most careful with, and I'll tell you how it bit me. Early on, a test opened a deep link on the iPhone, and nothing answered iOS's prompt: open in Brew Stop? The prompt just sat there, with our app stuck in the background."
+  },
+  {
+   "id": "run_timeout",
+   "kind": "run",
+   "showLines": 10,
+   "run": "timeout",
+   "say": "And from then on, every test failed in about one millisecond, with: launch app, timed out waiting for the app to be in the foreground. Even in the next run, and the one after that. The word timeout makes you want to raise a timeout. But no amount of waiting would have helped. Something was in the way. The fix was to answer the prompt in the code, which is why our navigator taps Open, and to restart the simulator to clear the one that was stuck."
+  },
+  {
+   "id": "e5_why",
+   "kind": "explain",
+   "showLines": 10,
+   "say": "And the same goes for the test timeout, a whole test taking longer than its limit. Before you raise any timeout, ask: what was it waiting for? The debug logs from the last lecture will tell you. Raise a timeout only when the thing really is slow, like a cloud phone, never to hide something that's stuck."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The five most common errors",
+   "points": [
+    "No device: boot it. Mobilewright never starts one for you.",
+    "Fails at launch, every test: check the bundle ID and the install.",
+    "Not found means no match. Not enabled means a missing step.",
+    "A timeout is a question: what was it waiting for?"
+   ],
+   "say": "So, four things to keep. No device: boot one, Mobilewright never starts it for you. If every test fails at launch, check the bundle ID and that the app is installed. No matching element means nothing matched, while not enabled means a step is missing before it. And a timeout isn't an answer, it's a question: what was it waiting for?"
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.5  Finding flaky tests",
+   "say": "All five of these fail every time, which makes them easy to catch. The hard ones fail only sometimes. In the next lecture, we'll learn how to find those, before they find you. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "nodevice": [
+   {
+    "text": "$ npx mobilewright test sign-in.spec.ts --project=ios",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu",
+    "tone": "bad"
+   },
+   {
+    "text": "    Error: no device matches criteria {\"platform\":\"ios\",...}.",
+    "tone": "bad"
+   },
+   {
+    "text": "    Available: Pixel_8_API_36 (emulator-5554, online)",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   }
+  ],
+  "bundle": [
+   {
+    "text": "$ APP_BUNDLE_ID=com.mwcourse.brewstopp npx mobilewright test sign-in.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu",
+    "tone": "bad"
+   },
+   {
+    "text": "    Error: failed to launch com.mwcourse.brewstopp",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ],
+  "notfound": [
+   {
+    "text": "$ npx mobilewright test sign-in.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu (6.2s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu (7.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Locator: no matching element found after 5000ms",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ],
+  "notenabled": [
+   {
+    "text": "$ npx mobilewright test sign-in.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu (6.4s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu (8.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Locator: element found but not enabled after 5000ms",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 failed",
+    "tone": "bad"
+   }
+  ],
+  "timeout": [
+   {
+    "text": "$ npx mobilewright test --project=ios",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › ... (1ms)",
+    "tone": "bad"
+   },
+   {
+    "text": "    launchApp: timed out waiting for \"com.mwcourse.brewstop\" to be in foreground",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › ... (1ms)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › ... (1ms)",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "notfound": [
+   {
+    "label": "iPHONE",
+    "video": "15-04/notfound-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "15-04/notfound-android-t.mp4"
+   }
+  ],
+  "notenabled": [
+   {
+    "label": "iPHONE",
+    "video": "15-04/notenabled-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "15-04/notenabled-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "nodevice": {
+   "cmd": "MANUAL",
+   "what": "Shut the iPhone simulator down (xcrun simctl shutdown <udid>), run `npx mobilewright test course/lessons/15-04-the-five-most-common-errors/test.spec.ts --project=ios`, capture the terminal, then boot the simulator again. Terminal only; still 15-04/ios-off.png."
+  },
+  "bundle": {
+   "cmd": "APP_BUNDLE_ID=com.mwcourse.brewstopp npx mobilewright test {spec}",
+   "platforms": [],
+   "expect": "fail"
+  },
+  "notfound": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "getByTestId('login-email')",
+    "getByTestId('login-mail')"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  },
+  "notenabled": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n",
+    ""
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  },
+  "timeout": {
+   "cmd": "MANUAL",
+   "what": "Do NOT reproduce (it leaves the simulator stuck). Terminal card reconstructed from docs/VERIFIED.md: every test failing in ~1 ms with 'launchApp: timed out waiting for \"com.mwcourse.brewstop\" to be in foreground'. Still 15-04/ios-open-prompt.png."
+  }
+ }
+}

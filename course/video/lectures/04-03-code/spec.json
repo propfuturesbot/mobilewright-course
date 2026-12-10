@@ -1,0 +1,199 @@
+{
+ "lecture": "04-03",
+ "file": "env.ps1",
+ "code_from": "course/lessons/04-03-environment-variables-and-path/env.ps1",
+ "language": "powershell",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's the script for this lecture, env dot P S 1. Four steps. But before we change anything, let me show you the problem we're fixing."
+  },
+  {
+   "id": "run_before",
+   "kind": "run",
+   "showLines": 0,
+   "run": "before",
+   "say": "A-D-B version, in a fresh window. And PowerShell says it doesn't recognise A-D-B. The tool is on the disk. Its folder just isn't on the list."
+  },
+  {
+   "id": "sdk_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "First, a short name for the SDK folder, so we don't type it four times. Android Studio's wizard put the SDK in your local app data folder, under Android, then S-D-K. Dollar env colon LOCALAPPDATA is that folder for whoever is signed in, so this line works on any machine."
+  },
+  {
+   "id": "home_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "say": "Step one: ANDROID HOME. Notice we don't just set it for this window. We save it."
+  },
+  {
+   "id": "home_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "SetEnvironmentVariable"
+    }
+   ],
+   "method": {
+    "signature": "[Environment]::SetEnvironmentVariable(name, value, target)",
+    "text": "Saves a variable. Target \"User\" keeps it for your account, in every NEW window."
+   },
+   "say": "This is the line that saves it for good. Three parts: the name, the value, and where to keep it. User means: for your account, in every new window from now on. A plain dollar env assignment would only last until you close this window."
+  },
+  {
+   "id": "path_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 6,
+   "say": "Step two is the PATH: the list of folders PowerShell searches when you type a command."
+  },
+  {
+   "id": "path_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "GetEnvironmentVariable",
+     "note": "read the current list"
+    },
+    {
+     "line": 11,
+     "text": "platform-tools",
+     "note": "adb lives here"
+    }
+   ],
+   "say": "And here's a trap. If we just set Path to our two folders, we'd wipe out everything that was already on it. So we read your current user PATH first, and add our two folders to the end: platform-tools, where A-D-B lives, and emulator. Run this part only once, or the folders get added twice."
+  },
+  {
+   "id": "java_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "say": "Step three is JAVA HOME. Java's installer put java on the PATH, but it doesn't set JAVA HOME unless you ask it to, and Android's tools like to have it."
+  },
+  {
+   "id": "java_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "Get-Command java",
+     "note": "where is java.exe?"
+    },
+    {
+     "line": 16,
+     "text": "Split-Path (Split-Path $java)",
+     "note": "up two folders"
+    }
+   ],
+   "say": "So instead of guessing the folder name, we ask PowerShell where java dot exe is. Then Split-Path, twice, goes up two folders: out of bin, to the top of the J-D-K. That top folder is what JAVA HOME should point at."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "say": "Now the important part. Close every PowerShell window. Not just this one: all of them. Then open a new one, and run the checks."
+  },
+  {
+   "id": "run_after",
+   "kind": "run",
+   "showLines": 21,
+   "run": "after",
+   "say": "ANDROID HOME shows the SDK folder. JAVA HOME shows the J-D-K folder. And A-D-B answers with its version. If a line comes back empty, you're in a window that was open before. Close it, and open another."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Environment variables and PATH",
+   "points": [
+    "ANDROID_HOME points at the Android SDK folder.",
+    "Add platform-tools and emulator to PATH; never replace it.",
+    "After any change, open a NEW PowerShell window."
+   ],
+   "say": "So let's remember this. ANDROID HOME points at the Android SDK folder. Platform-tools and emulator get added to your PATH, never replacing what's there. And after any change, open a new PowerShell window."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.4  Emulator hardware acceleration",
+   "say": "The tools can find each other now. Before we create the emulator, there's one switch that decides whether it's fast or painfully slow. That's the next lecture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "before": [
+   {
+    "text": "PS> adb version",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ],
+  "after": [
+   {
+    "text": "PS> echo $env:ANDROID_HOME",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   },
+   {
+    "text": "PS> echo $env:JAVA_HOME",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   },
+   {
+    "text": "PS> adb version",
+    "tone": "plain"
+   },
+   {
+    "text": "TODO(verify: record on Windows)"
+   }
+  ]
+ },
+ "recordings": {
+  "before": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. BEFORE running env.ps1, in a new PowerShell window: `adb version`. Capture the real 'not recognized' error (first 2-3 lines). If adb IS recognised already, tell the writer: the opener and this step must change."
+  },
+  "run_script": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Not a run step: run lines 2-16 of course/lessons/04-03-environment-variables-and-path/env.ps1 (PowerShell as Administrator, as docs/SETUP-WINDOWS.md says; note whether a normal window also works). Check `(Get-Command java).Source` really is inside the Microsoft JDK's bin folder (not a javapath shim); if not, the JAVA_HOME step must change."
+  },
+  "after": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "ON WINDOWS 11. Close all PowerShell windows, open a new one: `echo $env:ANDROID_HOME`, `echo $env:JAVA_HOME`, `adb version`. Real output into terminal.after (8 lines max; blur or replace the Windows user name in paths if it is personal, and say so in notes)."
+  }
+ }
+}

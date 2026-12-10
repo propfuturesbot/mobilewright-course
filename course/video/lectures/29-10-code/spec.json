@@ -1,0 +1,169 @@
+{
+ "lecture": "29-10",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/29-10-merging-reports/blob.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ blob-report",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "29-10/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Before the merge job, the setting that makes it possible. In this tab, a few lines of env dot T S, and the reporter list from our config. And on the right, the Android emulator, because this time we'll make real blob reports on my machine."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "In env dot T S, under reporting, two switches. Allure, which is section 31. And blob, which is on when M W blob is the string one."
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "process.env.MW_BLOB === '1'",
+     "note": "only the string 1"
+    }
+   ],
+   "say": "That's the variable we saw in both nightly jobs. Nothing else in the framework reads it directly. Everything goes through env dot reporting dot blob."
+  },
+  {
+   "id": "t_cfg",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 6,
+   "say": "And in the config, the reporter list. If blob is on, the list is just blob. Otherwise, the three reporters we use every day: list in the terminal, the HTML report, and JUnit for dashboards."
+  },
+  {
+   "id": "why_blob",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    9,
+    17
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "[['blob']]",
+     "note": "raw results only"
+    },
+    {
+     "line": 13,
+     "text": "['list']",
+     "note": "the everyday three"
+    }
+   ],
+   "method": {
+    "signature": "reporter: 'blob'",
+    "text": "Writes the run's raw results as a zip in blob-report/, to be merged into one report later."
+   },
+   "say": "A blob report isn't for reading. It's the raw results of the run, every test, every step, every screenshot, packed into a zip in a folder called blob report. Its only job is to be merged later with the blobs from other machines."
+  },
+  {
+   "id": "why_env_not_flag",
+   "kind": "explain",
+   "showLines": 17,
+   "say": "Now, why switch this with an environment variable, and not with dash dash reporter blob on the command line? Here's the thing. Dash dash reporter on the command line doesn't add a reporter, it replaces the whole list in your config. That's easy to forget, and then the JUnit file quietly disappears. So in this repo, the workflows never pass dash dash reporter to a test run. They set a variable, and the config stays the one place that decides."
+  },
+  {
+   "id": "run_b1",
+   "kind": "run",
+   "run": "blob1",
+   "showLines": 17,
+   "say": "Let's make some blobs. M W blob equals one, the menu tests, on Android, shard one of two. Watch the emulator. And notice the terminal stays almost silent. The list reporter isn't in the list right now, so nothing prints the tests. That's expected."
+  },
+  {
+   "id": "run_b2",
+   "kind": "run",
+   "run": "blob2",
+   "showLines": 17,
+   "say": "And shard two of two. Each run's zip, I copy into one folder, exactly like the merge job's download step will. Two machines' worth of blobs, made on one."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 17,
+   "say": "So now we've got blobs. Next, the job that turns them into one report."
+  }
+ ],
+ "terminal": {
+  "blob1": [
+   {
+    "text": "$ MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=1/2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": ""
+   }
+  ],
+  "blob2": [
+   {
+    "text": "$ MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=2/2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": ""
+   }
+  ]
+ },
+ "videos": {
+  "blob1": [
+   {
+    "label": "ANDROID",
+    "video": "29-10/blob1-android-t.mp4"
+   }
+  ],
+  "blob2": [
+   {
+    "label": "ANDROID",
+    "video": "29-10/blob2-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "blob1": {
+   "cmd": "rm -rf /tmp/mw-all-blob-reports && mkdir -p /tmp/mw-all-blob-reports && MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=1/2; s=$?; cp blob-report/*.zip /tmp/mw-all-blob-reports/; exit $s",
+   "show": "MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=1/2",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "blob2": {
+   "cmd": "MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=2/2; s=$?; cp blob-report/*.zip /tmp/mw-all-blob-reports/; exit $s",
+   "show": "MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=2/2",
+   "platforms": [
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

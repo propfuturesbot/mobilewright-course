@@ -1,0 +1,297 @@
+{
+ "lecture": "14-06",
+ "file": "feedback.spec.ts",
+ "code_from": "course/lessons/14-06-one-spec-for-browser-and-phone/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Right. New file in the tests folder: feedback dot spec dot T S. Phones on the sign-in screen. Here's the plan. We'll write the web part of a test once, as a plain function. Then we'll run that same function inside the app on both phones, and after that, in a desktop browser, with nothing but Playwright."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "type Page",
+     "note": "Playwright's Page type"
+    }
+   ],
+   "say": "Two imports. Test and expect from Mobilewright, as usual. And from Playwright, web expect, plus something new: the type called Page. That's Playwright's own description of a web page."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 2,
+   "say": "Now the body. A function called send feedback, which takes a page. It fills the name with Asha, fills the message with Lovely latte, clicks Send, and expects the thank you line."
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    4,
+    11
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "page: Page",
+     "note": "any Playwright page"
+    },
+    {
+     "line": 8,
+     "text": "click()",
+     "note": "works in both"
+    }
+   ],
+   "say": "Look at what this function doesn't mention. No screen, no device, no phone. Just a page. And notice I used click for the Send button here, not tap. That's on purpose. Tap in the WebView is a real touch through the phone. In a desktop browser, there's no phone, and Playwright's tap expects a touch screen. Click works in both places, so the shared body uses click."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 11,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-06/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-06/android-help.png"
+    }
+   ],
+   "say": "Then the phone test. It's our usual way in: the Help link, the iPhone's Open prompt, the native heading, and the page from the WebView. And then, one line: send feedback, page."
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    19,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "page()",
+     "note": "a Playwright-style Page"
+    },
+    {
+     "line": 20,
+     "text": "sendFeedback(page)",
+     "note": "same body"
+    }
+   ],
+   "method": {
+    "signature": "interface MobileWebViewPage extends Page",
+    "text": "Mobilewright's WebView page is declared as a Playwright Page, so code written for Playwright accepts it."
+   },
+   "say": "And why does that compile? Because Mobilewright declares its WebView page as a Playwright page. So any function written for Playwright will happily accept it. The phone part gets us to the door. The shared body does the shopping."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 21,
+   "say": "Let's run the phone half first."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 21,
+   "run": "pass",
+   "say": "N P X mobilewright test. Both phones open Help. Asha, Lovely latte, Send, and the thank you appears. Two passed. Nothing new there. Now for the interesting half."
+  },
+  {
+   "id": "edit_imports",
+   "kind": "edit",
+   "edit": [
+    "import { test, expect } from '@mobilewright/test';\nimport { expect as webExpect, type Page } from '@playwright/test';",
+    "import { readFileSync } from 'node:fs';\nimport { test, expect as webExpect, type Page }\n  from '@playwright/test';\n\nconst html = readFileSync(`${__dirname}/help.html`, 'utf8');"
+   ],
+   "focus": [
+    1,
+    5
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "from '@playwright/test'",
+     "note": "plain Playwright now"
+    },
+    {
+     "line": 5,
+     "text": "help.html",
+     "note": "the same HTML"
+    }
+   ],
+   "say": "I'm going to turn this into a browser test, and I'll only touch the top and the bottom. At the top, test now comes from Playwright itself, not from Mobilewright. And we read a file called help dot H T M L. That's the very same HTML that Brew Stop shows in its WebView, copied next to the test."
+  },
+  {
+   "id": "edit_test",
+   "kind": "edit",
+   "edit": [
+    "test('the feedback body runs in the app',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n  await sendFeedback(page);\n});",
+    "test('the feedback body runs in a browser', async ({ page }) => {\n  await page.setContent(html);\n  await sendFeedback(page);\n});"
+   ],
+   "focus": [
+    16,
+    19
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "async ({ page })",
+     "note": "Playwright's browser page"
+    },
+    {
+     "line": 17,
+     "text": "setContent(html)",
+     "note": "load the Help page"
+    }
+   ],
+   "say": "And at the bottom, the test asks for Playwright's own page fixture, which is a real browser tab. We set its content to the help page. And then the exact same line: send feedback, page. The body in the middle didn't change by a single character."
+  },
+  {
+   "id": "run_browser",
+   "kind": "run",
+   "run": "browser",
+   "showLines": 19,
+   "phones": [
+    {
+     "label": "CHROMIUM",
+     "src": "14-06/browser-thanks.png"
+    }
+   ],
+   "say": "This half isn't for the phones, so I run it with N P X playwright test, pointing at a small config next to it. It opens Chromium, loads the page, fills the form, and there's the thank you. One passed. The same body, checked in a browser in a couple of seconds, with no phone at all."
+  },
+  {
+   "id": "why_bother",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    7,
+    14
+   ],
+   "say": "So why bother? Because the browser run is fast and needs no device. Your web team can run it on every change. And the phone run proves the page also works where it really lives, inside the app. In a real project, you'd put send feedback in its own file and import it into both tests. I kept it in one view so you could watch it stay the same."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One body, two places",
+   "points": [
+    "A WebView page is typed as a Playwright Page.",
+    "Write the web steps once, as a function that takes a page.",
+    "Use click() and fill() in shared bodies: tap() needs a phone."
+   ],
+   "say": "So, three things to keep. Mobilewright's WebView page is typed as a Playwright page. That means you can write the web steps once, as a function that takes a page, and call it from both kinds of test. And in a shared body, use click and fill, because tap needs a real phone behind it."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.7  What WebViews cannot do",
+   "say": "We've seen a lot of what WebViews can do. In the last lecture of this section, we'll be honest about what they can't, and the limits I ran into myself. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test feedback.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › feedback.spec.ts › the feedback body runs in the app (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › feedback.spec.ts › the feedback body runs in the app (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (17.5s)",
+    "tone": "ok"
+   }
+  ],
+  "browser": [
+   {
+    "text": "$ npx playwright test --config course/lessons/14-06-one-spec-for-browser-and-phone/playwright.config.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ browser.pw.ts › the feedback body runs in a browser (0.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (1.4s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "14-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-06/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "browser": {
+   "cmd": "npx playwright test --config course/lessons/14-06-one-spec-for-browser-and-phone/playwright.config.ts",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "title": "08-07",
+ "file": "buttons.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('HOME sends the app to the background, and it comes back',\n  async ({ device, screen, app }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n  await screen.pressButton('HOME');\n  await expect\n    .poll(async () => (await device.getForegroundApp()).bundleId)\n    .not.toBe(app.bundleId);\n\n  await device.launchApp(app.bundleId);\n  await expect\n    .poll(async () => (await device.getForegroundApp()).bundleId)\n    .toBe(app.bundleId);\n});\n\ntest('Back from a drink returns to the menu on both phones',\n  async ({ device, screen, platform }) => {\n  const goBack = async () => {\n    if (platform === 'android') await screen.goBack();\n    else await screen.getByTestId('item-back').tap();\n  };\n\n  await device.openUrl('brewstop://item/5');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n\n  await goBack();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  await expect(screen.getByTestId('item-screen')).toBeHidden();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-07-code/audio/open-bd94c9ae6171.wav",
+   "duration": 10.217
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 4,
+     "text": "app",
+     "note": "our app's bundle ID"
+    }
+   ],
+   "audio": "08-07-code/audio/l4_type-2de68141efdb.wav",
+   "duration": 17.787
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-menu.png"
+    }
+   ],
+   "audio": "08-07-code/audio/l8_type-0006bd1e5882.wav",
+   "duration": 14.491
+  },
+  {
+   "id": "l8_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    8,
+    8
+   ],
+   "audio": "08-07-code/audio/l8_why-2975970bf4bb.wav",
+   "duration": 9.985
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-home.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-home.png"
+    }
+   ],
+   "audio": "08-07-code/audio/l13_type-a6ae842914fe.wav",
+   "duration": 8.824
+  },
+  {
+   "id": "l13_method",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    10,
+    13
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "pressButton('HOME')",
+     "note": "works on both phones"
+    },
+    {
+     "line": 12,
+     "text": "getForegroundApp()",
+     "note": "ask the phone"
+    }
+   ],
+   "method": {
+    "signature": "pressButton(button: 'HOME' | 'BACK' | 'VOLUME_UP' | ...): Promise<void>",
+    "text": "Presses a hardware button. Does not wait. Not every button exists on every phone."
+   },
+   "audio": "08-07-code/audio/l13_method-5e808130cbe9.wav",
+   "duration": 28.793
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-menu.png"
+    }
+   ],
+   "audio": "08-07-code/audio/l18_type-48e169280dd2.wav",
+   "duration": 8.982
+  },
+  {
+   "id": "l18_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    15,
+    18
+   ],
+   "audio": "08-07-code/audio/l18_why-6292af7c090e.wav",
+   "duration": 11.146
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 20,
+   "marks": [
+    {
+     "line": 22,
+     "text": "platform",
+     "note": "'ios' or 'android'"
+    }
+   ],
+   "audio": "08-07-code/audio/l27_type-2a3376a7fbbf.wav",
+   "duration": 15.557
+  },
+  {
+   "id": "l27_method",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    23,
+    26
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "screen.goBack()",
+     "note": "Android only"
+    },
+    {
+     "line": 25,
+     "text": "'item-back'",
+     "note": "the app's own button"
+    }
+   ],
+   "method": {
+    "signature": "goBack(): Promise<void>",
+    "text": "Presses Android's Back button. iPhones have no Back button."
+   },
+   "audio": "08-07-code/audio/l27_method-1f18bc19b76b.wav",
+   "duration": 27.539
+  },
+  {
+   "id": "l31_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 27,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-latte.png"
+    }
+   ],
+   "audio": "08-07-code/audio/l31_type-4d7651114fc0.wav",
+   "duration": 14.382
+  },
+  {
+   "id": "l35_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 32,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-menu.png"
+    }
+   ],
+   "audio": "08-07-code/audio/l35_type-df0b2aa115fd.wav",
+   "duration": 8.927
+  },
+  {
+   "id": "l35_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    33,
+    35
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "goBack()",
+     "note": "same line, both phones"
+    }
+   ],
+   "audio": "08-07-code/audio/l35_why-7942a4adb59f.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 36,
+   "audio": "08-07-code/audio/bridge-374dbc66998e.wav",
+   "duration": 2.415
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 36,
+   "audio": "08-07-code/audio/run_pass-419cc93f5d5d.wav",
+   "duration": 15.418,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › buttons.spec.ts:3:1 › HOME sends the app to the background, and it comes back (3.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › buttons.spec.ts:3:1 › HOME sends the app to the background, and it comes back (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › buttons.spec.ts:21:1 › Back from a drink returns to the menu on both phones (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › buttons.spec.ts:21:1 › Back from a drink returns to the menu on both phones (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (15.7s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Hardware buttons",
+   "points": [
+    "pressButton('HOME') works on both. Check with getForegroundApp.",
+    "goBack() is Android only. iPhones have no Back button.",
+    "Put platform differences in one small helper."
+   ],
+   "audio": "08-07-code/audio/remember-4e0761c38b55.wav",
+   "duration": 14.35
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.8  Reading values: getText, getValue and count",
+   "audio": "08-07-code/audio/outro-fbe35f637920.wav",
+   "duration": 9.242
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,12 @@
+# 15.6 Fixing flakiness at the cause
+
+motioncraft_preset: sticky-notes
+guaranteed_scenes: [board_metaphor, info_cards, board_narrative_scene]
+
+1 (whiteboard: a leaking pipe under a sink; one person keeps placing a bigger and bigger bucket under the drip, labelled "sleep 2s", "sleep 5s", "retries: 3"; a plumber beside them points at the loose joint in the pipe): "In the last lecture, we caught a flaky test, red-handed, on the iPhone. Now we fix it. And here's the thing about flaky tests: the easy fixes are all buckets. A sleep, a longer timeout, more retries. They catch the drip for a while. The pipe is still leaking. A plumber finds the loose joint and tightens it."
+
+2 (info cards, four cards appearing one by one, each with a small drawing: "Something on screen you didn't expect: a system sheet, a prompt"; "Data left over from another test: a favourite, a cart, a saved user"; "A step that runs before the app is ready: Back pressed before the add finished"; "Tests that depend on each other's order, or share one account"): "So where do the loose joints usually hide? In my experience, it's one of four places. Something on screen you didn't expect, like a system prompt. Data left over from another test, like a favourite that was never undone. A step that runs before the app is ready, like pressing Back before an add has finished. Or tests that only work in a certain order, or fight over the same account."
+
+3 (whiteboard story: three small panels; panel 1: an iPhone with "Open in 'Brew Stop'?" left on screen and the next three tests turning red; panel 2: a menu with a star left on Espresso from a previous test; panel 3: an Android phone where Back is pressed and a cart showing zero items, with a note "wait for 'Added' first"): "I've hit all of these on Brew Stop. A deep link prompt left on the iPhone broke every test that came after it, so that was order dependence. The favourites test undoes its own star, so the next test doesn't start with a surprise. And on Android, pressing Back right after Add to cart lost one add in two. The fix wasn't a sleep. It was waiting for the app's own Added message before leaving the screen."
+
+4 (spotlight: the iPhone from the last lecture with the "Save Password?" sheet, and a magnifying glass on it, labelled "something on screen you didn't expect"): "And our flaky sign-in test is the first kind: something on screen we didn't expect. So let's go and tighten that joint, properly, and then prove it's tight. Let me show you this in code."

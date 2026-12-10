@@ -1,0 +1,343 @@
+{
+ "title": "08-01",
+ "file": "favourite.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a long press marks a favourite, a tap opens the drink',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const espresso = screen.getByTestId('menu-item-1');\n  await espresso.longPress({ duration: 1000 });\n  await expect(screen.getByLabel('Espresso, $3.00, favorite'))\n    .toBeVisible();\n\n  await espresso.longPress({ duration: 1000 });\n  await expect(screen.getByLabel('Espresso, $3.00')).toBeVisible();\n\n  await espresso.tap();\n  await expect(screen.getByTestId('item-name'))\n    .toHaveText('Espresso');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "08-01-code/audio/open-4d3e0a716b52.wav",
+   "duration": 13.653
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 4,
+     "text": "device",
+     "note": "the phone itself"
+    }
+   ],
+   "audio": "08-01-code/audio/l4_type-592a3cb19802.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "08-01-code/audio/l7_type-ebf911313f23.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "l7_method",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "isVisible({ timeout: 2_000 })",
+     "note": "yes or no, never fails"
+    }
+   ],
+   "method": {
+    "signature": "isVisible(opts?: { timeout?: number }): Promise<boolean>",
+    "text": "Answers yes or no. With a timeout it keeps looking for that long first. It never fails the test."
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-open-prompt.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-menu.png"
+    }
+   ],
+   "audio": "08-01-code/audio/l7_method-08e06016b42e.wav",
+   "duration": 29.118
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-menu.png"
+    }
+   ],
+   "audio": "08-01-code/audio/l10_type-d36302e24804.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "duration: 1000",
+     "note": "one full second"
+    }
+   ],
+   "method": {
+    "signature": "longPress(opts?: { timeout?: number; duration?: number }): Promise<void>",
+    "text": "Waits like tap: exists, visible, enabled, still. Then presses the centre and holds for duration ms."
+   },
+   "audio": "08-01-code/audio/l10_method-89e7ce42f5bb.wav",
+   "duration": 29.629
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-favorite.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-favorite.png"
+    }
+   ],
+   "audio": "08-01-code/audio/l12_type-625154419938.wav",
+   "duration": 7.523
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "getByLabel",
+     "note": "what a screen reader says"
+    }
+   ],
+   "audio": "08-01-code/audio/l12_why-c1777d2998ad.wav",
+   "duration": 19.18
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "audio": "08-01-code/audio/l15_type-0e2fa027466d.wav",
+   "duration": 9.474
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "'Espresso, $3.00'",
+     "note": "whole label, exact match"
+    }
+   ],
+   "audio": "08-01-code/audio/l15_why-8300f23aed98.wav",
+   "duration": 18.994
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 16,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-01/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-01/android-item.png"
+    }
+   ],
+   "audio": "08-01-code/audio/l19_type-59d60f9186a9.wav",
+   "duration": 7.941
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    9,
+    19
+   ],
+   "audio": "08-01-code/audio/l19_why-567d13ba44c7.wav",
+   "duration": 21.966
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 20,
+   "audio": "08-01-code/audio/bridge-7725104afc9a.wav",
+   "duration": 2.508
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 20,
+   "audio": "08-01-code/audio/run_pass-f137cef427be.wav",
+   "duration": 14.907,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (6.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (7.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (11.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-01/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-01/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "longPress()",
+     "note": "no duration, on purpose"
+    }
+   ],
+   "audio": "08-01-code/audio/break-eb548a95fa25.wav",
+   "duration": 5.666,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a long press marks a favourite, a tap opens the drink',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const espresso = screen.getByTestId('menu-item-1');\n  await espresso.longPress();\n  await expect(screen.getByLabel('Espresso, $3.00, favorite'))\n    .toBeVisible();\n\n  await espresso.longPress({ duration: 1000 });\n  await expect(screen.getByLabel('Espresso, $3.00')).toBeVisible();\n\n  await espresso.tap();\n  await expect(screen.getByTestId('item-name'))\n    .toHaveText('Espresso');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "08-01-code/audio/run_fail-6fec2b808360.wav",
+   "duration": 20.294,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (6.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › favourite.spec.ts:3:1 › a long press marks a favourite, a tap opens the drink (8.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to be visible, but it was not",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (11.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "08-01/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "08-01/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Tap, double tap, long press",
+   "points": [
+    "tap is short, doubleTap is two quick taps, longPress is a hold.",
+    "Always give longPress a duration. 1000 ms is safe on both phones.",
+    "Check what the app shows, not just that the press happened."
+   ],
+   "audio": "08-01-code/audio/remember-6908d6968006.wav",
+   "duration": 16.997
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.2  Fill, clear and masked text",
+   "audio": "08-01-code/audio/outro-4507d126b0d1.wav",
+   "duration": 11.006
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

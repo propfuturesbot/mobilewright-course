@@ -1,0 +1,200 @@
+{
+ "lecture": "23-01",
+ "file": "unknown-email.spec.ts",
+ "code_from": "course/lessons/23-01-why-an-agent-ignores-your-conventions/without-handbook.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "        unknown-email.spec.ts",
+  "    ▸ cart",
+  "    ▸ menu",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "without-prompt",
+   "showLines": 0,
+   "say": "Here's the prompt, word for word, and it's the kind of thing you'd type on a Monday morning. Add a test for this: when someone signs in with an email that has no account, the app shows the same error as for a wrong password. Put it in tests slash auth slash unknown email dot spec dot T S. Keep every line to sixty-eight characters, so it fits on our screen. And don't run it on a phone yet. Now notice what I didn't say. Nothing about fixtures, tags, or test data. That's on purpose."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "without",
+   "showLines": 0,
+   "say": "First, the copy without a handbook. Everything you see here is the real session. The agent looks around the tests folder, opens a test or two, goes looking for the test IDs it needs, and writes the file. It's quick, and it sounds very sure of itself."
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'@mobilewright/test'",
+     "note": "not our fixtures"
+    }
+   ],
+   "say": "Here's what it wrote. Line one imports test and expect straight from at mobilewright slash test. That's what every Mobilewright example on the internet does, so honestly, it's a sensible guess."
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 1,
+   "say": "Then a describe block, and one test. It fills in an email, fills in a password, taps Sign in, and expects the error to say: wrong email or password. Read on its own, that's a decent test."
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    4,
+    16
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "getByTestId('login-password')",
+     "note": "locator in the test"
+    },
+    {
+     "line": 9,
+     "text": "'nobody@example.com'",
+     "note": "account typed in"
+    },
+    {
+     "line": 4,
+     "text": "test('unknown email",
+     "note": "no tag"
+    }
+   ],
+   "say": "But let's read it the way a reviewer on our team would. Every element is found right here in the test, with get by test ID. The email is typed in as a string. And there's no tag, so CI wouldn't know whether to run it on every pull request or at night. None of that is bad Mobilewright. It's just not our framework."
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "run": "lint-without",
+   "showLines": 17,
+   "say": "And we don't have to argue about it. Let's hand it to the judge: npm run lint colon framework, inside that same copy. Red. T1: it didn't import from the fixtures. T2: locators in a test. T6: an account typed in. T8: no tag. Every one of those rules is written down in our handbook. The agent just never saw it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 17,
+   "say": "So that's the copy without the handbook. Now, the exact same prompt, in the real repo."
+  }
+ ],
+ "terminal": {
+  "without-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Add a test for this: when someone signs in with an email"
+   },
+   {
+    "text": "  that has no account, the app shows the same error as for"
+   },
+   {
+    "text": "  a wrong password. Put it in tests/auth/unknown-"
+   },
+   {
+    "text": "  email.spec.ts. Keep every line 68 characters or fewer."
+   },
+   {
+    "text": "  Don't run it on a phone."
+   }
+  ],
+  "without": [
+   {
+    "text": "● Bash ls tests tests/auth"
+   },
+   {
+    "text": "● Read login.spec.ts"
+   },
+   {
+    "text": "● Grep testID=\"login-"
+   },
+   {
+    "text": "● Write unknown-email.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ],
+  "lint-without": [
+   {
+    "text": "$ npm run lint:framework",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ tests/auth/unknown-email.spec.ts:1  [T1] Tests import only from src/fixtures.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/unknown-email.spec.ts:10  [T2] Tests do not locate elements.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/unknown-email.spec.ts:9  [T6] No account literals in tests.",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✗ tests/auth/unknown-email.spec.ts:4  [T8] Every test needs a tag.",
+    "tone": "bad"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 rule violation(s) in 30 files",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "without-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'without' AGENT entry (already filled in under terminal)."
+  },
+  "without": {
+   "cmd": "AGENT",
+   "prompt": "Add a test for this: when someone signs in with an email that has no account, the app shows the same error as for a wrong password. Put it in tests/auth/unknown-email.spec.ts. Keep every line 68 characters or fewer. Don't run it on a phone.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(ls *)",
+    "Bash(npm run *)",
+    "mcp__mobile-mcp__*"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/23-01-without",
+   "writes": "tests/auth/unknown-email.spec.ts",
+   "collect": {
+    "tests/auth/unknown-email.spec.ts": "course/lessons/23-01-why-an-agent-ignores-your-conventions/without-handbook.spec.ts.txt"
+   }
+  },
+  "lint-without": {
+   "cmd": "npm run lint:framework",
+   "cwd": "../mw-scratch/23-01-without",
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

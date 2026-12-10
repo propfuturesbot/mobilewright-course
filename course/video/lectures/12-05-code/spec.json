@@ -1,0 +1,267 @@
+{
+ "lecture": "12-05",
+ "file": "flaky.spec.ts",
+ "code_from": "course/lessons/12-05-retries-and-flaky/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "A new file, flaky dot spec dot T S. Both phones on the sign-in screen. Now, I want to be really clear about what we're writing. This is a fake flaky test. It fails the first time and passes the second, every time, on purpose, so we can watch what the report does with it."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "The import, a comment that says loudly this is fake, and then one line: test dot describe dot configure, with retries one. That turns on one retry for the tests in this file."
+  },
+  {
+   "id": "l5_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "retries: 1",
+     "note": "one more try"
+    }
+   ],
+   "method": {
+    "signature": "test.describe.configure({ retries?: number, mode?, timeout? })",
+    "text": "Settings for the tests in this file or describe block. Overrides the config for them."
+   },
+   "say": "Where do retries usually live? In the config, for the whole suite. That's where this repo has them: one retry in CI, zero on your laptop. You can also pass dash dash retries on the command line. I'm setting it here, in the file, only so this one demo runs the same way everywhere."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 6,
+   "say": "Now the test. Notice it asks for a second thing after the fixtures: test info. Then we pick the title we expect. If this is the first try, we expect the wrong title, Coffee Shop. On any retry, we expect the right one, Brew Stop."
+  },
+  {
+   "id": "l11_why",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    8,
+    11
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "testInfo",
+     "note": "facts about this run"
+    },
+    {
+     "line": 9,
+     "text": "testInfo.retry === 0",
+     "note": "first try?"
+    }
+   ],
+   "method": {
+    "signature": "testInfo.retry: number",
+    "text": "0 on the first try, 1 on the first retry, and so on."
+   },
+   "say": "Test info is the test's own information about itself: its name, its project, and, what we need here, retry. Zero on the first try, one on the first retry. That's how we fake it. A real flaky test isn't this tidy. It fails one time in ten, because of timing, or a dialog, or the network. But the report treats both exactly the same."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 12,
+   "say": "And the check: the sign-in title should have that text."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 15,
+   "say": "So on the first try this fails, after five seconds of the expect timeout. Then the retry passes. Let's see what Mobilewright calls that."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "run": "pass",
+   "say": "N P X mobilewright test. Both phones sit on the sign-in screen while the first try fails. Then the app restarts and the retry passes. Now read the bottom of the terminal. It doesn't say passed. It says two flaky. And the run itself still finishes with exit code zero, which means CI would go green."
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    9,
+    11
+   ],
+   "say": "That's worth thinking about. Your pipeline is green, but there's a word in the report that says, this only worked on the second try. Someone has to read that word. Or you can make the pipeline read it for you."
+  },
+  {
+   "id": "run_strict",
+   "kind": "run",
+   "showLines": 15,
+   "run": "strict",
+   "say": "Same run, with one more flag: dash dash fail on flaky tests. Exactly the same results, two flaky. But this time the run exits with code one, and CI goes red. Some teams switch this on for their smoke tests, because a smoke test that needs two tries isn't telling you the truth."
+  },
+  {
+   "id": "what_now",
+   "kind": "explain",
+   "showLines": 15,
+   "say": "So what do you do with a flaky test? You don't raise the retry count, and you don't add a sleep. You run it many times, with dash dash repeat each twenty and retries zero, until it fails in front of you, and then you read that failure like any other. Section 15 does exactly that, on real flaky tests."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Retries and flaky",
+   "points": [
+    "A retry that passes makes the test flaky, not passed.",
+    "Flaky is a warning, not a success.",
+    "Retries in CI only. Locally, see the first failure.",
+    "--fail-on-flaky-tests turns the warning into a red run."
+   ],
+   "say": "Four things to keep. A test that passes on a retry is flaky, not passed. Flaky is a warning, not a success. Keep retries in CI only, so on your own machine you see the first failure. And dash dash fail on flaky tests turns that warning into a red run when you need it to."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.6  Parallelism: workers and fullyParallel",
+   "say": "Every run so far has used both phones. Next up, we look at how: workers, parallel mode, and why two workers need two phones. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-05-retries-and-flaky",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › fails the first time, passes on a retry",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › fails the first time, passes on a retry",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › fails the first time, passes on a retry (retry #1)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › fails the first time, passes on a retry (retry #1)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 flaky",
+    "tone": "bad"
+   },
+   {
+    "text": "$ echo $?",
+    "tone": "plain"
+   },
+   {
+    "text": "0",
+    "tone": "ok"
+   }
+  ],
+  "strict": [
+   {
+    "text": "$ npx mobilewright test course/lessons/12-05-retries-and-flaky --fail-on-flaky-tests",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [ios] › fails the first time, passes on a retry",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › fails the first time, passes on a retry",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › fails the first time, passes on a retry (retry #1)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › fails the first time, passes on a retry (retry #1)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 flaky",
+    "tone": "bad"
+   },
+   {
+    "text": "$ echo $?",
+    "tone": "plain"
+   },
+   {
+    "text": "1",
+    "tone": "bad"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "12-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-05/pass-android-t.mp4"
+   }
+  ],
+  "strict": [
+   {
+    "label": "iPHONE",
+    "video": "12-05/strict-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "12-05/strict-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}; echo $?",
+   "expect": "pass",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  },
+  "strict": {
+   "cmd": "npx mobilewright test {spec} --fail-on-flaky-tests; echo $?",
+   "expect": "fail",
+   "platforms": [
+    "ios",
+    "android"
+   ]
+  }
+ }
+}

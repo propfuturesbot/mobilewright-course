@@ -1,0 +1,308 @@
+{
+ "lecture": "08-07",
+ "file": "buttons.spec.ts",
+ "code_from": "course/lessons/08-07-hardware-buttons/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: buttons dot spec dot T S. Two tests again. One presses Home and brings the app back. The other goes Back from a drink page, on both phones, with the same line."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 4,
+     "text": "app",
+     "note": "our app's bundle ID"
+    }
+   ],
+   "say": "First test: HOME sends the app to the background, and it comes back. And this time we ask for a third fixture, called app. It knows our app's bundle ID, which is the app's unique name on the phone. You'll see why we need it in a moment."
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-menu.png"
+    }
+   ],
+   "say": "Then the demo deep link and the Open check. And one extra line: we expect the menu title to be visible, so we know our app is really in front."
+  },
+  {
+   "id": "l8_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    8,
+    8
+   ],
+   "say": "That extra line matters in this test. We're about to press Home, and then check that our app has gone. If it was never on the screen to begin with, that check would pass for the wrong reason."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-home.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-home.png"
+    }
+   ],
+   "say": "Now we press Home. Screen dot press button, with HOME in capitals. And then we ask the device which app is in front, again and again, until it's not ours."
+  },
+  {
+   "id": "l13_method",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    10,
+    13
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "pressButton('HOME')",
+     "note": "works on both phones"
+    },
+    {
+     "line": 12,
+     "text": "getForegroundApp()",
+     "note": "ask the phone"
+    }
+   ],
+   "method": {
+    "signature": "pressButton(button: 'HOME' | 'BACK' | 'VOLUME_UP' | ...): Promise<void>",
+    "text": "Presses a hardware button. Does not wait. Not every button exists on every phone."
+   },
+   "say": "Press button presses a hardware button. Home, Back, the volume buttons, and a few more. It doesn't wait for anything, and not every button exists on every phone. Home works on both. Now, after Home, there's nothing inside our app to check, because our app is gone from the screen. So we ask the phone. Get foreground app tells us which app is showing, and we compare its bundle ID with ours, from the app fixture. We never type it by hand. And it's wrapped in expect dot poll, because going home takes a moment."
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-menu.png"
+    }
+   ],
+   "say": "Then we come back. Device dot launch app brings Brew Stop to the front again, and we poll until our app is the one in front."
+  },
+  {
+   "id": "l18_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    15,
+    18
+   ],
+   "say": "This is the user returning to the app. In a real suite, you'd go on to check that their cart, or their half-typed order, survived the trip. And this proves both directions work on both phones: away, and back."
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 20,
+   "marks": [
+    {
+     "line": 22,
+     "text": "platform",
+     "note": "'ios' or 'android'"
+    }
+   ],
+   "say": "Now the second test: Back from a drink returns to the menu on both phones. We ask for one more fixture, platform. It says i O S or android. And first thing, we write a small helper called go back."
+  },
+  {
+   "id": "l27_method",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    23,
+    26
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "screen.goBack()",
+     "note": "Android only"
+    },
+    {
+     "line": 25,
+     "text": "'item-back'",
+     "note": "the app's own button"
+    }
+   ],
+   "method": {
+    "signature": "goBack(): Promise<void>",
+    "text": "Presses Android's Back button. iPhones have no Back button."
+   },
+   "say": "This is knowing which building you're in. On Android, screen dot go back presses the real Back button. On an iPhone there's no such button, so go back can't work there. Instead we tap the app's own Back to menu button, test ID item back. Now, why not just tap item back on both phones? Because Android users press the real Back button, and the app handles that separately. So on Android, that's the path worth testing. All the difference lives in these four lines."
+  },
+  {
+   "id": "l31_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 27,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-latte.png"
+    }
+   ],
+   "say": "Now we need a page to go back from. The deep link brewstop colon slash slash item slash five opens the Latte page directly. We answer the iPhone's Open prompt, and we expect the title to say Latte."
+  },
+  {
+   "id": "l35_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 32,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-07/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-07/android-menu.png"
+    }
+   ],
+   "say": "And here's the payoff. We call go back, the same line on both phones. Then we expect the menu title to be visible, and the item screen to be hidden."
+  },
+  {
+   "id": "l35_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    33,
+    35
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "goBack()",
+     "note": "same line, both phones"
+    }
+   ],
+   "say": "Two checks, because each one catches a different bug. The menu could show up behind a page that failed to close. Or the page could close and leave a blank screen. And on Android, if the app forgot to handle the Back button, the whole app would close instead, and the menu title would never appear."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 36,
+   "say": "Let's run both tests on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 36,
+   "run": "pass",
+   "say": "In the first test, both phones go to the home screen and come straight back to Brew Stop. In the second, watch the difference. On the iPhone, the test taps Back to menu at the top. On Android, nothing on the screen is tapped. The system Back does it. Same test, two buildings. Four passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Hardware buttons",
+   "points": [
+    "pressButton('HOME') works on both. Check with getForegroundApp.",
+    "goBack() is Android only. iPhones have no Back button.",
+    "Put platform differences in one small helper."
+   ],
+   "say": "Three things. Press button HOME works on both phones, and you check the result with get foreground app. Go back is Android only, because iPhones have no Back button. And put platform differences in one small helper, so the test itself stays the same for both."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.8  Reading values: getText, getValue and count",
+   "say": "Next, instead of doing things to the screen, we read things from it. And we'll see when that's the right move, and when it's a trap. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › buttons.spec.ts:3:1 › HOME sends the app to the background, and it comes back (3.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › buttons.spec.ts:3:1 › HOME sends the app to the background, and it comes back (4.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › buttons.spec.ts:21:1 › Back from a drink returns to the menu on both phones (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › buttons.spec.ts:21:1 › Back from a drink returns to the menu on both phones (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (15.7s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-07/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

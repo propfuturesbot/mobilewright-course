@@ -1,0 +1,187 @@
+{
+ "lecture": "10-05",
+ "file": "mobilewright.config.ts",
+ "code_from": "course/lessons/10-05-turning-animations-off/mobilewright.config.before.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "10-05/ios-cart.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "10-05/android-cart.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 15,
+   "say": "This time we're not in a test file. We're in mobilewright dot config dot T S, the file that sets up every run. This is a short version of it, so it fits on one screen. The whole of the next section goes through it line by line. Today we only care about one line."
+  },
+  {
+   "id": "use",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "screenshot: 'only-on-failure'",
+     "note": "from last lecture"
+    }
+   ],
+   "say": "This one. Use. It holds settings that apply to every test, on every phone. And you already know what's in it: screenshot, only on failure, the option from last lecture."
+  },
+  {
+   "id": "add",
+   "kind": "edit",
+   "edit": [
+    "use: { screenshot: 'only-on-failure' },",
+    "use: { screenshot: 'only-on-failure', animations: 'off' },"
+   ],
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "animations: 'off'",
+     "note": "one new setting"
+    }
+   ],
+   "say": "And I add one more setting: animations, off. That's the whole change."
+  },
+  {
+   "id": "method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "animations: 'off'"
+    }
+   ],
+   "method": {
+    "signature": "animations?: 'on' | 'off'",
+    "text": "System animations on the device. If omitted, the device is left unchanged."
+   },
+   "say": "Here's what it does. When Mobilewright connects to a phone, it switches the phone's own system animations off. And notice the other half of the hover: if you leave the option out, the phone is left exactly as it is. Mobilewright doesn't touch it."
+  },
+  {
+   "id": "sticky",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "say": "Here's the thing to know, though. It's a setting on the phone, not on the test. Mobilewright doesn't put it back when the run ends. So after this run, your simulator and your emulator stay without animations, even when you use them by hand. If that bothers you, set it to on, and run once."
+  },
+  {
+   "id": "where",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    13
+   ],
+   "say": "And because it belongs to the phone, it lives in the config. You can put it in this shared use, for both phones, or inside one project's use, for one phone. You can't change it from inside a test file. Right, let's run last lecture's screenshot test with it."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "run": "pass",
+   "say": "npx mobilewright test, ten oh four. Watch the screens change. No sliding, no fading. The cart just appears. Two passed. And that's why we do it. A screenshot taken while a screen is still sliding in catches half of one screen and half of the next. With animations off, there's nothing in between to catch."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Animations off",
+   "points": [
+    "animations: 'off' in the config's use.",
+    "It changes the phone, and stays changed.",
+    "Left out, the phone is left as it is."
+   ],
+   "say": "Three short points. Animations off goes in the config, in use. It changes the phone's own setting, and the phone stays that way after the run. And if you leave it out, Mobilewright leaves the phone alone."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.1  The config file",
+   "say": "And that's section ten. In the next section, we open this config file properly, starting from an empty file, and we go through every line of it, until one suite runs on two phones. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test 10-04",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › the cart shows two items… (8.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › the cart shows two items… (6.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (16.1s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "10-05/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "10-05/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "cp course/lessons/10-05-turning-animations-off/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 10-04; rm lesson.config.ts",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

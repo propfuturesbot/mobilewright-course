@@ -1,0 +1,237 @@
+{
+ "lecture": "18-06",
+ "file": "settings.spec.ts",
+ "code_from": "course/lessons/18-06-settings-and-help-tests/settings.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▾ settings",
+  "        settings.spec.ts",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Settings is where customers change things: their name, their notifications, and whether they're signed in at all. Here's settings dot spec dot T S. Both phones are on the sign-in screen, and we'll jump past it with a deep link again."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "say": "Import, a describe called Settings, and a before each. Before every test, open the settings screen with a deep link, then wait until it has loaded. Every test in this file starts right there."
+  },
+  {
+   "id": "before_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    4,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "navigator.open(links.settings)",
+     "note": "straight to settings"
+    }
+   ],
+   "say": "Navigator dot open is how every deep link in the framework gets opened. On an iPhone, a link opened from outside the app makes iOS ask: Open in Brew Stop? Navigator taps Open for us. That's why there's a rule against calling open URL anywhere else, and you'll meet that rule in the next section."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 7,
+   "say": "First, the smoke test: shows who is signed in. The settings screen should say: Signed in as, and then the standard user's email, straight from test data."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 17,
+   "say": "Second: a new display name shows on the menu. Rename to Asha, and check the screen says Name saved. Then switch to the menu tab, and the greeting at the top should now say: Hi Asha, what would you like? Two screens, one behaviour."
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    23,
+    31
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "rename('Asha')"
+    },
+    {
+     "line": 28,
+     "text": "tabs.open('menu')",
+     "note": "a different screen"
+    }
+   ],
+   "say": "Look at the second half. Seeing Name saved isn't really the point. The point is that the new name shows up somewhere else, on the menu. That's what the customer cares about, so that's where the test follows it. And rename taps Save, which also closes the keyboard, so it can't cover the tab bar on Android."
+  },
+  {
+   "id": "t3a_type",
+   "kind": "type",
+   "showLines": 43,
+   "typeFrom": 33,
+   "say": "Third: switches turn on and off. First, the starting state. Order updates starts on, and marketing emails starts off. We check both before we touch anything."
+  },
+  {
+   "id": "t3b_type",
+   "kind": "type",
+   "showLines": 50,
+   "typeFrom": 43,
+   "say": "Then flip both of them: check marketing, uncheck order updates. And check that both really flipped. Four expects, but one behaviour: the switches work."
+  },
+  {
+   "id": "t3_why",
+   "kind": "explain",
+   "showLines": 50,
+   "focus": [
+    39,
+    48
+   ],
+   "marks": [
+    {
+     "line": 44,
+     "text": ".check()",
+     "note": "flips it on"
+    },
+    {
+     "line": 39,
+     "text": "toBeChecked()",
+     "note": "starts on"
+    }
+   ],
+   "say": "Checking the starting state first matters. If marketing was already on, turning it on would prove nothing. Check and uncheck flip the switch the way a finger would, and to be checked waits for the switch to agree."
+  },
+  {
+   "id": "t4_type",
+   "kind": "type",
+   "showLines": 66,
+   "typeFrom": 50,
+   "say": "Fourth: signing out returns to the sign-in form. Sign out, and accept the dialog, and keep what it said. Check its message: You will need to sign in again. And then make sure we really are back on the sign-in screen, with expect loaded."
+  },
+  {
+   "id": "t5_type",
+   "kind": "type",
+   "showLines": 76,
+   "typeFrom": 66,
+   "say": "And the other answer: cancelling sign-out stays signed in. Sign out, but dismiss the dialog this time. We should still be on settings, still signed in."
+  },
+  {
+   "id": "dialogs_why",
+   "kind": "explain",
+   "showLines": 76,
+   "focus": [
+    56,
+    73
+   ],
+   "marks": [
+    {
+     "line": 56,
+     "text": "signOutAnd('accept')"
+    },
+    {
+     "line": 71,
+     "text": "signOutAnd('dismiss')"
+    }
+   ],
+   "say": "Same pattern as the cart. One dialog, two answers, two tests. And the same Android lesson: check the message, not the title."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 76,
+   "run": "pass",
+   "say": "Let's run it on both phones. Who's signed in. The rename, over to the menu, and hi Asha. The switches. Sign out, and cancel. Ten passed."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 76,
+   "say": "Settings has one more thing on it: a Help link. And that screen is different from everything we've tested so far, because its content is a web page. So it gets its own file."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/settings --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › settings/settings.spec.ts › Settings › shows who is signed in",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › settings/settings.spec.ts › Settings › shows who is signed in",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  ✓ [android] › settings/settings.spec.ts › Settings › cancelling sign-out stays signed in",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  10 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "18-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "18-06/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test tests/settings --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

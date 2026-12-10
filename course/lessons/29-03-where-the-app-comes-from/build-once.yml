@@ -1,0 +1,29 @@
+# NOT a file in this repo: the company pattern.
+# Build the app once, then hand the file to every test job.
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: npm ci --prefix demo-app
+      - run: tools/build-apps.sh android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-android
+          path: apps/BrewStop.apk
+          retention-days: 3
+
+  android-smoke:
+    needs: build-android
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_APP: build/BrewStop.apk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-android
+          path: build
+      # ...then the KVM and emulator steps from 29.4

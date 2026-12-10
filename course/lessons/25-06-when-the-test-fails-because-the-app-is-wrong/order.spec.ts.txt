@@ -1,0 +1,29 @@
+import {
+  test,
+  expect,
+  menu,
+  money,
+  priceOf,
+} from '../../src/fixtures';
+
+test.describe('Ordering', () => {
+  // ... the tests from before, and ORD-007 and ORD-014 ...
+
+  // ORD-015
+  test(
+    'each order gets its own number',
+    { tag: ['@regression'] },
+    async ({ order, cartScreen }) => {
+      await order.startWithCart([menu.espresso]);
+      await cartScreen.placeOrderAnd('accept');
+      await expect(cartScreen.orderNumber).toBeVisible();
+      const first = await cartScreen.orderNumber.getText();
+      await cartScreen.orderDone.tap();
+
+      await order.startWithCart([menu.latte]);
+      await cartScreen.placeOrderAnd('accept');
+
+      await expect(cartScreen.orderNumber).not.toHaveText(first);
+    },
+  );
+});

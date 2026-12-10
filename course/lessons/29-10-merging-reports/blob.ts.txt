@@ -1,0 +1,17 @@
+// src/config/env.ts
+reporting: {
+  allure: process.env.ALLURE === '1',
+  /** Set by the sharded CI jobs so the reports can be merged. */
+  blob: process.env.MW_BLOB === '1',
+},
+
+// mobilewright.config.ts
+const reporters: [string, Record<string, unknown>?][] =
+  env.reporting.blob
+    ? [['blob']] // sharded CI jobs: merged in a later job
+    : [
+        ['list'],
+        ['html', { open: 'never' }],
+        // JUnit XML is what CI dashboards and Datadog read.
+        ['junit', { outputFile: 'test-results/junit.xml' }],
+      ];

@@ -1,0 +1,237 @@
+{
+ "lecture": "26-03",
+ "file": "ONE-TEST.md",
+ "language": "markdown",
+ "code_from": "course/lessons/26-03-one-test-end-to-end/maps/ONE-TEST.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-03-one-test-end-to-end",
+  "      ▾ maps",
+  "          ONE-TEST.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "prompt",
+   "showLines": 0,
+   "say": "Here's the prompt. Trace one test, changing the quantity changes the total. And I'm specific about how deep to go: the spec line, the fixture, the flow, the util, the screen method, the locator, the test ID, and then the button in the app's own source. A sequence diagram first, then every step with a file and a line number."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "Watch the order it reads things in. It starts at the test, then follows each call down, one file at a time. Fixtures, the order flow, the navigator, the deep links, the cart screen, the base screen. And at the end, it searches the app's source for the test ID. That's the last hop: from our code into the app."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "The map starts with the test's name and where it lives, file and line. So the first thing you do is open that line, and keep it next to the map."
+  },
+  {
+   "id": "t_seq",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 4,
+   "say": "Then the sequence diagram. Six columns, from the test on the left to the phone on the right. And the arrows go down the page in the order things actually happen."
+  },
+  {
+   "id": "why_seq",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    7,
+    21
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "N->>P: openUrl brewstop://cart?add=1,201",
+     "note": "first touch of the phone"
+    },
+    {
+     "line": 20,
+     "text": "C->>P: tap getByTestId('cart-plus-1-small')",
+     "note": "second touch"
+    }
+   ],
+   "say": "Read it top to bottom, and it's the whole story in eight arrows. The test asks for two fixtures. The flow opens a deep link with the espresso and the croissant already in the cart. The navigator hands it to the phone. Then the test taps plus on the espresso line, and checks the total. Notice that only two arrows actually reach the phone. Everything else is our code talking to our code."
+  },
+  {
+   "id": "t_steps1",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 22,
+   "say": "Under the diagram, the same steps in words, each with its file and line. The first four get us into the cart: build the fixtures, open the link, answer iOS's open prompt, and wait for the cart's loaded marker."
+  },
+  {
+   "id": "why_fixtures",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    26,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "builds only the fixtures the test names",
+     "note": "nothing extra is built"
+    }
+   ],
+   "say": "Step one has a detail that surprises people. The runner builds only the fixtures this test names. It asks for order and cart screen, so the stores screen, the help screen and the rest are never created. Asking for a fixture is how you say what you need."
+  },
+  {
+   "id": "t_steps2",
+   "kind": "type",
+   "showLines": 41,
+   "typeFrom": 33,
+   "say": "Steps five to eight are the tap and the check. The screen object builds the test ID from the drink and the size. Base screen turns it into get by test ID. The app's own source shows where that ID comes from. And the expected eight dollars comes from the data layer, not from a typed-in number."
+  },
+  {
+   "id": "why_id",
+   "kind": "method",
+   "showLines": 41,
+   "focus": [
+    34,
+    39
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "cart-plus-1-small",
+     "note": "built by the screen object"
+    },
+    {
+     "line": 39,
+     "text": "CartScreen.tsx:78",
+     "note": "set by the app"
+    }
+   ],
+   "method": {
+    "signature": "getByTestId(testId: string): Locator",
+    "text": "Reads the iOS accessibility identifier and the Android resource-id: the testID the app set."
+   },
+   "say": "Here's the hop most people never make: from our locator into the app. The test ID cart plus one small isn't magic. It's built by the screen object, and the app gives exactly that ID to its plus button. When a locator ever stops working, this is the chain you follow, in this order."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One test, end to end",
+   "points": [
+    "Follow one test from the spec line down to the app.",
+    "A test gets only the fixtures it names.",
+    "The test ID is built in the screen object and set in the app.",
+    "Most calls never touch the phone."
+   ],
+   "say": "So, from tracing one test. Follow it from the spec line all the way down to the app's source. A test only gets the fixtures it names. A test ID is built in the screen object, and set by the app. And most of the calls never touch the phone at all: only two did here."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.4  The dependency map",
+   "say": "We know how a test runs once everything's in place. In the next lecture, we map what has to be in place first: packages, phones, environment variables and CI. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow map 3 in .claude/skills/map-framework/SKILL.md,"
+   },
+   {
+    "text": "  one test end to end, for the test \"changing the"
+   },
+   {
+    "text": "  quantity changes the total\" in"
+   },
+   {
+    "text": "  tests/cart/order.spec.ts. Trace every call: the spec"
+   },
+   {
+    "text": "  line, the fixture, the flow method, the util, the"
+   },
+   {
+    "text": "  screen method, the locator, the test ID, and the"
+   },
+   {
+    "text": "  element in demo-app/src. Give a Mermaid sequence"
+   },
+   {
+    "text": "  diagram, then each step with file and line. Write it"
+   },
+   {
+    "text": "  to course/lessons/26-03-one-test-end-to-end/maps/ONE-"
+   },
+   {
+    "text": "  TEST.md. Keep lines under 68 characters. Do not change"
+   },
+   {
+    "text": "  any other file."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read tests/cart/order.spec.ts",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read src/fixtures/index.ts"
+   },
+   {
+    "text": "● Read src/flows/order.flow.ts"
+   },
+   {
+    "text": "● Read src/utils/navigator.ts"
+   },
+   {
+    "text": "● Read src/utils/deeplinks.ts"
+   },
+   {
+    "text": "● Read src/screens/cart.screen.ts"
+   },
+   {
+    "text": "● Read src/screens/base.screen.ts"
+   },
+   {
+    "text": "● Grep \"cart-plus\" demo-app/src"
+   },
+   {
+    "text": "● Write maps/ONE-TEST.md",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "prompt": {
+   "cmd": "MANUAL",
+   "what": "The prompt given to claude -p (terminal text only), exactly as in recordings.agent.prompt."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Follow map 3 in .claude/skills/map-framework/SKILL.md, one test end to end, for the test \"changing the quantity changes the total\" in tests/cart/order.spec.ts. Trace every call: the spec line, the fixture, the flow method, the util, the screen method, the locator, the test ID, and the element in demo-app/src. Give a Mermaid sequence diagram, then each step with file and line. Write it to course/lessons/26-03-one-test-end-to-end/maps/ONE-TEST.md. Keep lines under 68 characters. Do not change any other file.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/26-03-one-test-end-to-end/maps/ONE-TEST.md"
+  }
+ }
+}

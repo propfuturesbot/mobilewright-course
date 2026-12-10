@@ -1,0 +1,205 @@
+{
+ "lecture": "18-02b",
+ "file": "first-launch.spec.ts",
+ "code_from": "course/lessons/18-02-sign-in-tests/first-launch.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-02b/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-02b/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's that second file, first launch dot spec dot T S, right next to login. It tests the welcome banner. The app shows it the very first time you open it, and never again after that."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "Same import line as always. Then a comment that explains the catch before anyone trips over it. To test a first launch, the app needs no saved data at all. App dot clear data gives us that on Android and on iPhone simulators. On a real iPhone, it can't work."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 6,
+   "say": "So the describe block starts with a skip. It takes a condition, and a reason that shows up in the report."
+  },
+  {
+   "id": "skip_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    8,
+    11
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "deviceType === 'real'",
+     "note": "only real iPhones"
+    }
+   ],
+   "method": {
+    "signature": "test.skip(condition: (fixtures) => boolean, description?: string)",
+    "text": "Skips every test in this block when the condition is true. The description is shown in the report."
+   },
+   "say": "The condition gets the fixtures, so it can ask: which phone, and what kind of device? On a real iPhone, clearing data can't work. So instead of failing with a confusing error, the test is skipped, with a reason anyone can read. On simulators and emulators, it runs as normal."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 11,
+   "say": "Now the test itself, tagged regression, and it asks for three fixtures: app, device, and the login screen. Clear the app's data. Then launch it again, because clearing data also stops the app. The welcome banner should be visible. Dismiss it, and it should be gone."
+  },
+  {
+   "id": "clear_method",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "app.clearData()"
+    }
+   ],
+   "method": {
+    "signature": "app.clearData(): Promise<void>",
+    "text": "Clears the app's data and stops the app. Launch it again with device.launchApp(). Throws on a real iPhone."
+   },
+   "say": "Clear data is a big hammer. It wipes everything the app has saved, and stops it, so the next launch is exactly like a fresh install. That's why the framework's instructions say: never call it outside this file. One file owns the hammer, so you always know where the app gets wiped."
+  },
+  {
+   "id": "l30_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 22,
+   "say": "Then the important half. Close the app completely, launch it again, wait for the sign-in screen, and the banner must still be hidden."
+  },
+  {
+   "id": "twice_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    24,
+    27
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "terminateApp",
+     "note": "close it for real"
+    },
+    {
+     "line": 27,
+     "text": "toBeHidden()",
+     "note": "never again"
+    }
+   ],
+   "say": "And this is the half people forget. Showing the banner once is easy. Never again is the actual promise. So we terminate the app, launch it a second time, and check the banner stays hidden. Without these four lines, the test's name would be lying."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 30,
+   "run": "pass",
+   "say": "Let's run it. On both phones, the app is wiped, and it opens with the banner. Dismiss it. Close the app, open it again, and no banner. Two passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Sign-in tests",
+   "points": [
+    "Only sign-in tests use the form. The rest start signed in.",
+    "Ask for users by role: users.standard, users.locked.",
+    "Change only the thing the test is about.",
+    "\"Never again\" means: restart, and check again."
+   ],
+   "say": "So, from the sign-in tests. Only tests about signing in use the form; everything else starts signed in. Ask for users by role, never by email. Change only the one thing the test is about, like the password. And when a feature promises never again, restart the app and check again."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.3  Menu tests",
+   "say": "We're through the front door. In the next lecture, we walk into the menu: forty items, a search box, filters, a long scroll and a long press. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/auth/first-launch.spec.ts --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › auth/first-launch.spec.ts › First launch › the welcome banner shows once, then never again",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › auth/first-launch.spec.ts › First launch › the welcome banner shows once, then never again",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "18-02b/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "18-02b/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test tests/auth/first-launch.spec.ts --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

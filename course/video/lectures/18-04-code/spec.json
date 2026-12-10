@@ -1,0 +1,307 @@
+{
+ "lecture": "18-04",
+ "file": "order.spec.ts",
+ "code_from": "course/lessons/18-04-ordering-tests/order.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Now the part of the app that makes money: ordering. This is the cart folder, and order dot spec dot T S. The real file has six tests. I'll walk you through five of them. The sixth, the same drink in two sizes, works the same way, and you'll see it pass in the run."
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "The import brings menu, money and price of. Price of works out what the app should show for a drink, in a size, times a quantity. Money formats a number the way the app does, with a dollar sign and two decimals."
+  },
+  {
+   "id": "t1a_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 9,
+   "say": "First test, the smoke test for ordering: a customer orders a drink from the menu. This is the one journey that has to work, so it goes through the real menu. Start signed in. Open the latte, choose large, and check the price on the item screen."
+  },
+  {
+   "id": "t1_price",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "priceOf(menu.latte, 'Large')",
+     "note": "4.00 + 1.00"
+    }
+   ],
+   "say": "Price of latte, large. The test never says five dollars. The data layer knows a latte is four dollars and large adds one, and price of does the sum and the formatting. Change a price in one place, and every test follows it."
+  },
+  {
+   "id": "t1b_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 20,
+   "say": "Then add it, and the app should confirm it: Added Large Latte to your cart, with the drink's name from test data."
+  },
+  {
+   "id": "t1c_type",
+   "kind": "type",
+   "showLines": 39,
+   "typeFrom": 24,
+   "say": "Then open the cart with the tab, and the total should be that same price. Place the order, accepting the confirmation, and keep what the dialog said. Check its message, and that an order number shows up. That's the whole journey, from the menu to an order number, in one test, and it's the one we'd least like to break."
+  },
+  {
+   "id": "t1_method",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    31,
+    36
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "placeOrderAnd('accept')"
+    },
+    {
+     "line": 34,
+     "text": "dialog.message",
+     "note": "not the title"
+    }
+   ],
+   "method": {
+    "signature": "placeOrderAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen>",
+    "text": "Starts listening for the dialog, taps Place order, answers it, and returns what the dialog said."
+   },
+   "say": "Place order and, accept. It starts listening for the dialog before it taps, so the dialog can never slip past us. Then it answers, and hands back what the dialog said. And read the comment: we check the message, not the title. On Android, this alert's title comes back empty. We found that out on a real emulator, so the test checks the part that's true on both phones."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 51,
+   "typeFrom": 39,
+   "say": "Second: changing the quantity changes the total. This one doesn't go anywhere near the menu. Start with an espresso and a butter croissant already in the cart, and check that the total is both prices added up, using money."
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 51,
+   "focus": [
+    45,
+    48
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "order.startWithCart([",
+     "note": "a deep link fills it"
+    }
+   ],
+   "say": "Start with cart opens a deep link that puts those items straight into the cart. This test is about the quantity buttons, not the menu. Every screen we don't tap through is time saved, and one less way for this test to fail for a reason it's not about."
+  },
+  {
+   "id": "t2b_type",
+   "kind": "type",
+   "showLines": 65,
+   "typeFrom": 51,
+   "say": "Then tap plus on the espresso line. The quantity should be two. The espresso line should cost two espressos, which is price of, espresso, small, times two. And the total should go up by exactly one espresso."
+  },
+  {
+   "id": "t2b_why",
+   "kind": "explain",
+   "showLines": 65,
+   "focus": [
+    61,
+    63
+   ],
+   "marks": [
+    {
+     "line": 62,
+     "text": "money(menu.espresso.price * 2",
+     "note": "the sum, not $8.00"
+    }
+   ],
+   "say": "See how the expected total is written as a sum: two espressos plus a croissant. When this fails one day, you can read what the app should have done, right there in the code."
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 79,
+   "typeFrom": 65,
+   "say": "Third: taking the last one out removes the line. This is an edge case, and edges are where bugs live. Start with one espresso, tap minus, and the cart shouldn't show a line with zero in it. It should say: Your cart is empty."
+  },
+  {
+   "id": "t4_type",
+   "kind": "type",
+   "showLines": 94,
+   "typeFrom": 79,
+   "say": "Fourth: cancelling the confirmation keeps the cart. Start with one espresso again. Place the order, but this time, dismiss the dialog, like a customer who changed their mind. The total hasn't changed, and there's no order number on the screen."
+  },
+  {
+   "id": "t4_why",
+   "kind": "explain",
+   "showLines": 94,
+   "focus": [
+    87,
+    92
+   ],
+   "marks": [
+    {
+     "line": 87,
+     "text": "placeOrderAnd('dismiss')"
+    },
+    {
+     "line": 92,
+     "text": "toBeHidden()",
+     "note": "nothing was ordered"
+    }
+   ],
+   "say": "The cancel path matters just as much as the happy one. A customer who taps cancel and gets charged anyway is a customer you lose. And to be hidden on the order number is how we prove nothing was ordered."
+  },
+  {
+   "id": "t5_type",
+   "kind": "type",
+   "showLines": 110,
+   "typeFrom": 94,
+   "say": "And the last one I'll show: the cart tab shows how many items are in it. Start signed in. Add an espresso, then a medium masala chai, both from the menu, the long way round. And the cart tab at the bottom should read: Cart, two."
+  },
+  {
+   "id": "t5_why",
+   "kind": "explain",
+   "showLines": 110,
+   "focus": [
+    104,
+    107
+   ],
+   "marks": [
+    {
+     "line": 104,
+     "text": "order.addFromMenu(menu.espresso)",
+     "note": "through the menu"
+    }
+   ],
+   "say": "This time we do go through the menu, on purpose, with add from menu. The badge has to count items the way a customer really adds them. And that flow waits for the app to confirm each add before it goes back. On Android, pressing Back too early once lost the add. We fixed it in the flow, so no test has to remember it."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 110,
+   "run": "pass",
+   "say": "Let's run the whole cart folder on both phones. Latte, large, added, cart, place order, accepted, and there's the order number. Then the quantities, the empty cart, the cancelled order, the two sizes, and the badge. Twelve passed: six tests, two phones."
+  },
+  {
+   "id": "honest",
+   "kind": "explain",
+   "showLines": 110,
+   "focus": [
+    96,
+    96
+   ],
+   "say": "One honest note. The two-sizes test I skipped over failed once on the iPhone, while scrolling to the second latte. It has passed since, and nobody has reproduced it yet. That's written down in docs slash verified dot M D. And it's exactly the kind of red we'll chase together in lecture 18.8."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Ordering tests",
+   "points": [
+    "Expected prices come from priceOf and money.",
+    "Start in the cart with order.startWithCart([...]).",
+    "Test the cancel path, not only the happy one.",
+    "Assert what's true on both phones: the message, not the title."
+   ],
+   "say": "So, from the ordering tests. Expected prices come from price of and money, never typed in. Start in the cart with start with cart. Test the cancel path, not only the happy one. And assert what's true on both phones: the dialog's message, not its title."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.5  Store finder tests",
+   "say": "In the next lecture, we leave the counter and go looking for a store: one test per city, written in a loop, with a permission prompt to answer. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/cart --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › a customer orders a drink from the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › a customer orders a drink from the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › the cart tab shows how many items are in it",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  12 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "18-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "18-04/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test tests/cart --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

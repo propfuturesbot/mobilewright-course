@@ -1,0 +1,348 @@
+{
+ "lecture": "07-03",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/07-03-get-by-role/test.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 07-03-get-by-role",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "07-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "07-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file, and both phones are on sign-in. This time, let's pretend Brew Stop has no test IDs at all, and find things the way a screen reader does."
+  },
+  {
+   "id": "fields_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "say": "We ask for the text field named Email, and fill it. Then the text field named Password. The role is textfield, all one word. And the name is the field's accessibility label, the words a screen reader would say."
+  },
+  {
+   "id": "fields_why",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'textfield'",
+     "note": "the kind of thing"
+    },
+    {
+     "line": 5,
+     "text": "name: 'Email'",
+     "note": "what it's called"
+    }
+   ],
+   "method": {
+    "signature": "getByRole(role: string, options?: { name?: string | RegExp })",
+    "text": "Maps each element's native type to a role (EditText and TextField both become textfield), then matches the name."
+   },
+   "say": "So why give a role at all? Why not just, the thing named Email? Because the role tightens the description. A caption, a field and a button could all carry similar words. Saying text field rules out everything else. And here's how it works on two phones. Mobilewright looks at each element's native type and maps it to a role. An Android Edit Text and an iPhone Text Field both become textfield. Even the password, which on the iPhone is a secure text field, a different native type, still counts as a textfield."
+  },
+  {
+   "id": "button_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 8,
+   "say": "Then we ask for the button named Sign in, and tap it."
+  },
+  {
+   "id": "button_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "name: 'Sign in'",
+     "note": "reads like a sentence"
+    }
+   ],
+   "say": "This reads like something a person would say: tap the Sign in button. That makes the test easy to read. The cost is the one from the last lecture. If the words change to Log in, this line breaks. So reach for a role when there's no test ID, or when the words themselves are what you want to check. And for a button, the name is its accessibility label, or if there isn't one, its text. Brew Stop labels every button, so here the name is just the words on it."
+  },
+  {
+   "id": "exact_lower",
+   "kind": "edit",
+   "edit": [
+    "name: 'Sign in'",
+    "name: 'sign in'"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'sign in'",
+     "note": "no match: capitals"
+    }
+   ],
+   "say": "Now, how exact is that name? Let me change it to lowercase, sign in. That finds nothing. A plain string name has to match the whole name, capital letters included.",
+   "showLines": 9
+  },
+  {
+   "id": "exact_part",
+   "kind": "edit",
+   "edit": [
+    "name: 'sign in'",
+    "name: 'Sign'"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'Sign'",
+     "note": "no match: only part"
+    }
+   ],
+   "say": "And just Sign? Also nothing. Part of a name isn't enough. That's strict on purpose. A loose match could quietly find the wrong button, like Sign in with Google sitting right next to Sign in.",
+   "showLines": 9
+  },
+  {
+   "id": "exact_back",
+   "kind": "edit",
+   "edit": [
+    "name: 'Sign'",
+    "name: 'Sign in'"
+   ],
+   "focus": [
+    9,
+    9
+   ],
+   "say": "So, the exact name, and we're back in business. If you need a looser match, you say so on purpose, and we'll see how in a moment.",
+   "showLines": 9
+  },
+  {
+   "id": "filter_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "07-03/ios-menu-tea.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "07-03/android-menu-tea.png"
+    }
+   ],
+   "say": "On the menu, there are four filter buttons. We tap the button named Show Tea, and check the count says twelve items."
+  },
+  {
+   "id": "filter_trap",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "'Show Tea'",
+     "note": "not what you see"
+    }
+   ],
+   "say": "And here's the trap I promised. On screen, those buttons just say All, Coffee, Tea and Bakery. But their names, the words a screen reader says, are Show All, Show Coffee, and so on. The developer gave them a longer label, so screen reader users know what the button does. Write name Tea, and nothing matches. So when a name doesn't match, check the label. The Inspector, a few lectures from now, shows it to you."
+  },
+  {
+   "id": "pattern_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 13,
+   "say": "Next, a drink. Every menu row is a button, and its name is the drink plus the price, like Earl Grey, two seventy-five. We don't want the price in our test. So instead of a string, we pass a pattern between slashes: a name that starts with Earl Grey and a comma. Then we check the drink screen."
+  },
+  {
+   "id": "pattern_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "/^Earl Grey,/",
+     "note": "starts with"
+    }
+   ],
+   "method": {
+    "signature": "name: string | RegExp",
+    "text": "A string must match the whole name exactly. A RegExp only has to match somewhere: anchor it with ^. Add i to ignore case."
+   },
+   "say": "Why a pattern? If we wrote the full name with the price, the test would break every time the price changed, and this test isn't about prices. A string has to match the whole name. A pattern only has to match somewhere in it. So the little hat at the start means starts with, and the comma stops it matching a longer name, like Earl Grey Latte, if the menu ever adds one. Add an i after the last slash if you want to ignore capitals."
+  },
+  {
+   "id": "switch_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 18,
+   "say": "Now a second test, back on the sign-in screen. We store the switch named Remember me in a variable, and expect it not to be checked. It starts off."
+  },
+  {
+   "id": "switch_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    21,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "'switch'",
+     "note": "switches have a role"
+    },
+    {
+     "line": 23,
+     "text": ".not",
+     "note": "turns it around"
+    }
+   ],
+   "say": "We store the locator because we'll use it three times. And remember from lecture seven point one, storing it does nothing on the phone. Each use looks it up fresh. And not, in front of the assertion, turns it around. It passes when the switch is off."
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 23,
+   "say": "Then we call check, and expect the switch to be checked."
+  },
+  {
+   "id": "check_method",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    25,
+    26
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "check()",
+     "note": "make sure it's on"
+    }
+   ],
+   "method": {
+    "signature": "check(): Promise<void>",
+    "text": "Turns a switch, checkbox or radio on. Does nothing if it is already on. uncheck() does the opposite."
+   },
+   "say": "Why check, and not tap? A tap flips the switch. If it was already on, a tap turns it off. Check means, make sure it's on. If it's already on, it does nothing. So the test is safe whatever state the app starts in. Pair it with to be checked, to prove it worked."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 27,
+   "run": "pass",
+   "say": "Let's run both tests on both phones. Watch them fill the fields, tap Show Tea, and open Earl Grey. Then the second test flips Remember me on. Same roles, same names, and two very different native screens underneath."
+  },
+  {
+   "id": "header_note",
+   "kind": "explain",
+   "showLines": 27,
+   "say": "One word about headers. Brew Stop marks its titles as headers, and there is a header role. But each phone can report a title differently. So before you rely on a header role, check it in the Inspector, on both phones."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "getByRole with a name",
+   "points": [
+    "getByRole finds by what it is, then by its name.",
+    "The name is usually the label, not always the visible text.",
+    "A string name is exact. Use /^Earl Grey,/ for part of it.",
+    "Use check() on switches, not tap()."
+   ],
+   "say": "So from this lecture. Get by role finds an element by what it is, then by its name. The name is usually the accessibility label, which isn't always the text you see. A string name must match exactly, so use a pattern for part of a name. And use check on switches, not tap, so the test doesn't depend on the starting state."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.4  getByText, getByLabel, getByPlaceholder",
+   "say": "Roles find things by what they are. But some tests are really about words: a title, an error, an empty search. In the next lecture, we meet the three locators that read words. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and opens a tea using roles and names (8.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and opens a tea using roles and names (9.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:20:1 › finds the remember-me switch by role (2.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:20:1 › finds the remember-me switch by role (1.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (19.6s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "07-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "07-03/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

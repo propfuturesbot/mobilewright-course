@@ -1,0 +1,10 @@
+# 15.2 The view tree on failure
+
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, board_labeled_diagram]
+
+1 (whiteboard story: a tester looking at a failure screenshot of Brew Stop's menu; the title "Hi Demo, what would you like?" is clearly visible in the screenshot, but the error beside it says "no matching element found"; the tester scratches her head): "In the last lecture, the view tree was the clue that cracked the Save Password mystery. Here's why you need it. Sometimes the screenshot shows exactly what you were looking for. The title is right there, on the screen. And the error still says: no matching element found. The picture says one thing, the test says another. Who's lying?"
+
+2 (board metaphor: a photograph of a crowded room next to the guest list for the same room; in the photo, everyone looks the same; on the list, each person has a name badge number; one name on the list is slightly different from what the host was calling out): "Think of a party. The photo shows you who was in the room. But you were calling out for someone by their name badge, and nobody answered. The photo can't tell you why. The guest list can: it shows the badge everyone was really wearing. Maybe the name was spelt differently. The screenshot is the photo. The view tree is the guest list."
+
+3 (labelled diagram that builds: a failed test on the left; two arrows going into a report on the right; one labelled "screenshot (on by default)", the other labelled "view-tree-on-failure (when viewTree: 'on-failure')"; the view tree is drawn as nested boxes with fields "type", "label", "identifier", "text", "isVisible", "isEnabled"): "Mobilewright already saves a screenshot when a test fails. Switch on one more option, view tree on failure, and it also saves the whole element tree from that exact moment. Every element, with its type, its label, its test ID, its text, and whether it was visible and enabled. It's attached to the report, right next to the screenshot. Let me show you this in code."

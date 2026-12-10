@@ -1,0 +1,231 @@
+{
+ "lecture": "29-02",
+ "file": "action.yml",
+ "language": "yaml",
+ "code_from": "course/lessons/29-02-your-first-workflow/action.yml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▾ actions",
+  "      ▾ setup",
+  "          action.yml",
+  "    ▸ workflows",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json",
+  "  package-lock.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here we are in the editor. This time the file lives in dot github, slash actions, slash setup, and it's called action dot Y M L. It's our own small action. Every job in every workflow in this repo calls it, right after checking out the code. It's short, so let's read all of it."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "At the top, a name and a description. The name is what you'll see in the log on GitHub, so it should say what happens in plain words: set up the test project."
+  },
+  {
+   "id": "t_runs",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 5,
+   "say": "Then, how it runs. Using composite. And then a list of steps, exactly like the steps in a job."
+  },
+  {
+   "id": "why_composite",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    6,
+    8
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "using: composite",
+     "note": "just a list of steps"
+    }
+   ],
+   "method": {
+    "signature": "runs.using: composite",
+    "text": "An action made of ordinary workflow steps. They run inside the job that uses the action."
+   },
+   "say": "Composite is the simplest kind of action there is. No code, no container. It's just steps, pasted into whichever job calls it. So when we change Node's version here, every job in every workflow changes with it. One place to edit, instead of five."
+  },
+  {
+   "id": "t_node",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "say": "First step: set up Node. Version twenty-two, and cache npm."
+  },
+  {
+   "id": "why_node",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "node-version: 22",
+     "note": "Mobilewright needs 22.12+"
+    },
+    {
+     "line": 12,
+     "text": "cache: npm",
+     "note": "reuse downloaded packages"
+    }
+   ],
+   "say": "Two choices here. Twenty-two, because Mobilewright one point oh needs Node twenty-two point twelve or newer, and this gets the newest twenty-two. And cache npm. The first run downloads every package. After that, GitHub keeps the download cache, keyed on our package lock file, so later runs skip most of the downloading."
+  },
+  {
+   "id": "t_java",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 12,
+   "say": "Second step: set up Java. The Temurin build of Java seventeen."
+  },
+  {
+   "id": "why_java",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    13,
+    16
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "Java to talk to Android",
+     "note": "why Java is here"
+    },
+    {
+     "line": 16,
+     "text": "java-version: 17",
+     "note": "same as your laptop"
+    }
+   ],
+   "say": "Why Java, in a JavaScript project? The description at the top says it: Mobilewright needs Java to talk to Android. You installed it on your own machine back in the setup sections. A fresh runner needs it too, every single time."
+  },
+  {
+   "id": "t_ci",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 16,
+   "say": "And the last step: npm C I, with shell bash."
+  },
+  {
+   "id": "why_ci",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "npm ci",
+     "note": "exactly the lock file"
+    },
+    {
+     "line": 18,
+     "text": "shell: bash",
+     "note": "required in composite"
+    }
+   ],
+   "method": {
+    "signature": "npm ci",
+    "text": "Installs exactly the versions in package-lock.json, from scratch. Fails if package.json and the lock file disagree."
+   },
+   "say": "Notice it's npm C I, not npm install. C I installs exactly what's written in the lock file, and stops with an error if the lock file and package dot json disagree. So the runner gets the exact Mobilewright version you tested with, every time. And shell bash is there because, in a composite action, every run step has to say which shell it uses."
+  },
+  {
+   "id": "how_used",
+   "kind": "explain",
+   "showLines": 18,
+   "say": "So how does a job use it? In the workflow, the job checks out the code first, and then says: uses, dot slash dot github slash actions slash setup. The order matters. The action lives in our repo, so until the code is checked out, there's nothing at that path to use. Checkout, then setup. Every job in this repo starts with those two lines."
+  },
+  {
+   "id": "gh_setup",
+   "kind": "run",
+   "run": "gh_setup",
+   "showLines": 18,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-02/github-setup-steps.png"
+    }
+   ],
+   "say": "Here's what that looks like on GitHub, in the rules job of a pull request. The setup step opens up into its three parts: Node, Java, and npm C I. And on the second run, the npm cache is already there, so the install is quicker."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Your first workflow",
+   "points": [
+    "A job starts on a brand-new machine, every time.",
+    "Checkout, setup, run, upload: always in that order.",
+    "Shared steps go in one composite action.",
+    "npm ci installs exactly the lock file."
+   ],
+   "say": "So, from this one. A job starts on a brand-new machine every time, so it has to set everything up. Checkout, setup, run, upload, always in that order. Steps that every job needs go into one composite action. And npm C I installs exactly what's in the lock file."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.3  Where the app comes from",
+   "say": "We've got the code and the tools on the runner. But a mobile test needs one more thing: the app itself. In the next lecture, we look at where it comes from. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "gh_setup": [
+   {
+    "text": "$ (GitHub: rules job, step Run ./.github/actions/setup)",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Run actions/setup-node@v4"
+   },
+   {
+    "text": "  Found in cache @ /opt/hostedtoolcache/node/22.x"
+   },
+   {
+    "text": "  Cache restored from key: node-cache-Linux-x64-npm-…"
+   },
+   {
+    "text": "Run actions/setup-java@v4"
+   },
+   {
+    "text": "  Java 17 (temurin) was set up"
+   },
+   {
+    "text": "Run npm ci"
+   },
+   {
+    "text": "  added … packages in …s",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "gh_setup": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs the repo pushed to GitHub. Open any pr.yml run (a pull request), click the 'rules' job, expand 'Run ./.github/actions/setup' so its three sub-steps (setup-node, setup-java, npm ci) are visible, on a SECOND run so 'Cache restored' shows. Screenshot to public/29-02/github-setup-steps.png. Copy the real log lines of that step into terminal.gh_setup (replace the placeholder)."
+  }
+ }
+}

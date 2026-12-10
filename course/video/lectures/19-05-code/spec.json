@@ -1,0 +1,190 @@
+{
+ "lecture": "19-05",
+ "file": "save-password.spec.ts",
+ "code_from": "course/lessons/19-05-a-reviewed-exception/save-password.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "        save-password.spec.ts",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    3,
+    17
+   ],
+   "say": "Here's a test I actually wanted. On a simulator, npm run setup colon iOS simulator switches off the iPhone's Save Password sheet, because that sheet hides our app. This test checks that the setup worked: sign in, wait for the menu, and the Not Now button of that sheet should not be there. We're only linting it today. It never touches a phone."
+  },
+  {
+   "id": "run_flag",
+   "kind": "run",
+   "showLines": 17,
+   "run": "flagged",
+   "say": "And the checker says no. T2, line fourteen: tests don't locate elements. Normally the fix is easy: add a getter with a test ID to a screen object. But this button belongs to iOS, not to Brew Stop. We can't give it a test ID. It can never have one."
+  },
+  {
+   "id": "allow",
+   "kind": "edit",
+   "edit": [
+    "      screen.getByRole('button', { name: 'Not Now' }),",
+    "      screen.getByRole( // framework-allow T2: iOS sheet, no test ID\n        'button',\n        { name: 'Not Now' },\n      ),"
+   ],
+   "focus": [
+    13,
+    18
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "// framework-allow T2: iOS sheet, no test ID",
+     "note": "the rule, then why"
+    }
+   ],
+   "say": "So this is a real exception. On that exact line, a comment: framework allow, T2, then a colon, and the reason: iOS sheet, no test ID."
+  },
+  {
+   "id": "run_allow",
+   "kind": "run",
+   "showLines": 20,
+   "run": "allowed",
+   "say": "Thirty files follow the rules. The exception is accepted, but only for T2, and only on this one line. Another rule on the same line would still be caught, and the same mistake one line down would be caught too."
+  },
+  {
+   "id": "noreason",
+   "kind": "edit",
+   "edit": [
+    "      screen.getByRole( // framework-allow T2: iOS sheet, no test ID\n        'button',\n        { name: 'Not Now' },\n      ),",
+    "      screen.getByRole( // framework-allow T2\n        'button',\n        { name: 'Not Now' },\n      ),"
+   ],
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "// framework-allow T2",
+     "note": "no reason"
+    }
+   ],
+   "say": "Now watch this. I delete the reason."
+  },
+  {
+   "id": "run_noreason",
+   "kind": "run",
+   "showLines": 20,
+   "run": "noreason",
+   "say": "Still green. The script only looks for framework allow and the rule's id. It can't judge a reason, so it doesn't even try. That's why the reason is compulsory, and it's a rule for people: in review, an exception without a reason gets sent back. Six months from now, someone will read this line and wonder whether it's safe to remove. The reason is the answer."
+  },
+  {
+   "id": "restore",
+   "kind": "edit",
+   "edit": [
+    "      screen.getByRole( // framework-allow T2\n        'button',\n        { name: 'Not Now' },\n      ),",
+    "      screen.getByRole( // framework-allow T2: iOS sheet, no test ID\n        'button',\n        { name: 'Not Now' },\n      ),"
+   ],
+   "focus": [
+    14,
+    14
+   ],
+   "say": "So the reason goes back in. And one tip: search for framework allow across src and tests, and you get the full list of exceptions in the project. If that list keeps growing, either a rule is wrong, or people are dodging it. Either way, it's worth a conversation."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "A reviewed exception",
+   "points": [
+    "// framework-allow <id>: reason, on the line itself.",
+    "It covers one rule, on one line.",
+    "The script ignores the reason. Reviewers don't.",
+    "Search framework-allow to list every exception."
+   ],
+   "say": "Four things. An exception is a comment on the line itself: framework allow, the rule's id, a colon and the reason. It covers one rule, on one line. The script ignores the reason, but reviewers don't. And a search for framework allow lists every exception you have."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.6  The review checklist and the /review-test skill",
+   "say": "Here's a question to take with you. Look at this test again. It's typed, it passes the checker, it has a tag. Is it actually a good test? That's the reviewer's job, and it's the next lecture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "flagged": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✗ tests/auth/save-password.spec.ts:14  [T2] Tests do not locate elements. Add a",
+    "tone": "bad"
+   },
+   {
+    "text": "  locator to a screen object.",
+    "tone": "bad"
+   },
+   {
+    "text": "1 rule violation(s) in 30 files"
+   }
+  ],
+  "allowed": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 30 files follow the framework rules",
+    "tone": "ok"
+   }
+  ],
+  "noreason": [
+   {
+    "text": "$ npm run lint:framework --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 30 files follow the framework rules",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "flagged": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/save-password.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "platforms": [],
+   "expect": "fail"
+  },
+  "allowed": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/save-password.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "edit": [
+    "      screen.getByRole('button', { name: 'Not Now' }),",
+    "      screen.getByRole( // framework-allow T2: iOS sheet, no test ID\n        'button',\n        { name: 'Not Now' },\n      ),"
+   ],
+   "platforms": [],
+   "expect": "pass"
+  },
+  "noreason": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} tests/auth/save-password.spec.ts npm run lint:framework --silent",
+   "show": "npm run lint:framework --silent",
+   "edit": [
+    "      screen.getByRole('button', { name: 'Not Now' }),",
+    "      screen.getByRole( // framework-allow T2\n        'button',\n        { name: 'Not Now' },\n      ),"
+   ],
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

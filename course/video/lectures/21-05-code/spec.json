@@ -1,0 +1,186 @@
+{
+ "lecture": "21-05",
+ "file": "two-prompts.md",
+ "language": "markdown",
+ "code_from": "course/lessons/21-05-elements-not-screenshots/two-prompts.md",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "21-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's our experiment sheet. On the right, the Android emulator, on the Brew Stop sign-in screen. I'll write down both prompts first, so you can see they really are the same task, and then we'll run them one after the other."
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "say": "Prompt A. Sign in with the demo account shown on the screen, then tell me the price and the test ID of the Latte. And one restriction: you may only see the screen with mobile list elements on screen. The text version."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "say": "Prompt B. Word for word the same task, but this time it may only look with mobile take screenshot. The picture version. I also take the element list away from it completely, so it can't quietly peek."
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "say": "And here's what we'll compare. Is the price right? Did it find the test ID? Did it tap by ref, or by guessing a position on the screen? And the last line of each session: how many turns, how many seconds, and how many dollars."
+  },
+  {
+   "id": "run_text",
+   "kind": "run",
+   "run": "text",
+   "showLines": 18,
+   "say": "Session A, the element list. Watch how it moves. It reads the list, finds the email and password fields by their refs, types, and taps Sign in by ref. Then it reads the menu's list, and there's the Latte: a button with its price in the label, and its test ID right next to it. Look at the last line in the terminal. That's what this session cost."
+  },
+  {
+   "id": "run_pixels",
+   "kind": "run",
+   "run": "pixels",
+   "showLines": 18,
+   "say": "Now session B, pictures only. Same start, same phone. This time it takes a screenshot, and it has to work out from the pixels where the email field is, and tap that position. After every tap, another screenshot, to see what changed. It can read the Latte and its price off the picture. But watch what it says about the test ID."
+  },
+  {
+   "id": "compare",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    14,
+    18
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "test ID",
+     "note": "not in a picture"
+    },
+    {
+     "line": 17,
+     "text": "by ref, or by position",
+     "note": "positions break"
+    }
+   ],
+   "say": "So let's fill in our sheet. The price: both can read it, because it's printed on the screen. The test ID: only the text session can know it, because a test ID is never drawn on the screen. It lives in the element tree. How it tapped: by ref, against guessing a position, and a guessed position is exactly what we never want in a test. And the cost: compare the two last lines yourself. That's the real answer to which one is cheaper, on this screen, today."
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "showLines": 18,
+   "say": "So here's the rule I take from this. For writing tests, read the element list. Use a screenshot when the question is really about how something looks: a layout that's broken, a colour, an image that didn't load. That's the one job a picture does better."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Elements, not screenshots",
+   "points": [
+    "Test IDs are in the element list, never in a picture.",
+    "Element refs beat guessed positions.",
+    "Measure the cost: read each session's last line.",
+    "Screenshots are for questions about looks."
+   ],
+   "say": "To remember. Test IDs live in the element list, never in a picture. Tapping by ref beats tapping a guessed position. Don't guess what a session costs: read its last line. And save screenshots for questions about how things look."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.6  Logs and crashes",
+   "say": "So far, the agent has only looked at the screen. But when something goes wrong, the screen often isn't where the answer is. In the next lecture, we ask the agent to read the device logs and the crash reports. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "text": [
+   {
+    "text": "● mobile_list_available_devices  → Pixel 8 API 36",
+    "tone": "ok"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen"
+   },
+   {
+    "text": "● tap @e9 · type · tap @e10 · type · tap @e13"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen"
+   },
+   {
+    "text": "  Latte, $4.00 · id menu-item-5",
+    "tone": "ok"
+   }
+  ],
+  "pixels": [
+   {
+    "text": "● mobile_list_available_devices  → Pixel 8 API 36",
+    "tone": "ok"
+   },
+   {
+    "text": "● mobile_take_screenshot"
+   },
+   {
+    "text": "● tap at x,y · type · tap at x,y · type · tap at x,y"
+   },
+   {
+    "text": "● mobile_take_screenshot"
+   },
+   {
+    "text": "  Latte, $4.00 · test ID: not visible in a screenshot"
+   }
+  ]
+ },
+ "videos": {
+  "text": [
+   {
+    "label": "ANDROID",
+    "video": "21-05/text-android-t.mp4"
+   }
+  ],
+  "pixels": [
+   {
+    "label": "ANDROID",
+    "video": "21-05/pixels-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "text": {
+   "cmd": "AGENT",
+   "prompt": "Use Mobile MCP on the Android emulator. Brew Stop (com.mwcourse.brewstop) is open on its sign-in screen. Sign in with the demo account shown on the sign-in screen, then tell me the price and the test ID of the Latte on the menu. See the screen ONLY with mobile_list_elements_on_screen. Do not take screenshots. Do not write any files.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__mobile_list_available_devices",
+    "mcp__mobile-mcp__mobile_list_elements_on_screen",
+    "mcp__mobile-mcp__mobile_click_on_screen_at_coordinates",
+    "mcp__mobile-mcp__mobile_type_keys",
+    "mcp__mobile-mcp__mobile_swipe_on_screen"
+   ],
+   "expect": "pass"
+  },
+  "pixels": {
+   "cmd": "AGENT",
+   "prompt": "Use Mobile MCP on the Android emulator. Brew Stop (com.mwcourse.brewstop) is open on its sign-in screen. Sign in with the demo account shown on the sign-in screen, then tell me the price and the test ID of the Latte on the menu. See the screen ONLY with mobile_take_screenshot. Do not list elements. Do not write any files.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__mobile_list_available_devices",
+    "mcp__mobile-mcp__mobile_take_screenshot",
+    "mcp__mobile-mcp__mobile_click_on_screen_at_coordinates",
+    "mcp__mobile-mcp__mobile_type_keys",
+    "mcp__mobile-mcp__mobile_swipe_on_screen"
+   ],
+   "expect": "pass"
+  }
+ }
+}

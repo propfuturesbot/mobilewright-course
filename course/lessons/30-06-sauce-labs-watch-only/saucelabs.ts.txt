@@ -1,0 +1,28 @@
+// .env: MW_TARGET=saucelabs, SAUCE_USERNAME, SAUCE_ACCESS_KEY
+
+// src/config/targets.ts
+case 'saucelabs': {
+  need('SAUCE_USERNAME');
+  need('SAUCE_ACCESS_KEY');
+  const { sauceLabsDriver } = load<
+    typeof import('@saucelabs/mobilewright-driver')
+  >('@saucelabs/mobilewright-driver');
+  return {
+    ...cloud,
+    driver: sauceLabsDriver({ build: env.buildName }),
+    projects: realDeviceProjects(
+      {
+        platform: 'android',
+        deviceType: 'real',
+        deviceName: /Google_Pixel(?!.*Fold)/,
+        osVersion: '>=13',
+      },
+      {
+        platform: 'ios',
+        deviceType: 'real',
+        deviceName: /iPhone/,
+        osVersion: '>=17',
+      },
+    ),
+  };
+}

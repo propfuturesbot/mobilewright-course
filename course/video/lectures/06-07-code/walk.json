@@ -1,0 +1,216 @@
+{
+ "title": "06-07",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest.describe('Sign in', () => {\n  test.beforeEach(async ({ screen }) => {\n    await screen.getByTestId('login-email')\n      .fill('demo@brewstop.app');\n  });\n\n  test('signs in with the right password', async ({ screen }) => {\n    await screen.getByTestId('login-password')\n      .fill('coffee123', { mask: true });\n    await screen.getByTestId('login-submit').tap();\n    await expect(screen.getByTestId('menu-title'))\n      .toHaveText('Hi Demo, what would you like?');\n  });\n\n  test('shows an error for a wrong password',\n    async ({ screen }) => {\n      await screen.getByTestId('login-password')\n        .fill('not-my-password', { mask: true });\n      await screen.getByTestId('login-submit').tap();\n      await expect(screen.getByTestId('login-error'))\n        .toHaveText('Wrong email or password');\n    });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "06-07-code/audio/open-044f7209de96.wav",
+   "duration": 6.594
+  },
+  {
+   "id": "d_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "06-07-code/audio/d_type-da671523b8f1.wav",
+   "duration": 9.242
+  },
+  {
+   "id": "d_method",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'Sign in'",
+     "note": "prefix in the report"
+    },
+    {
+     "line": 3,
+     "text": "() =>",
+     "note": "not async"
+    }
+   ],
+   "method": {
+    "signature": "test.describe(title: string, callback: () => void)",
+    "text": "Groups tests under one name. Only collects tests; never touches the phone."
+   },
+   "audio": "06-07-code/audio/d_method-1df6bb910229.wav",
+   "duration": 25.913
+  },
+  {
+   "id": "b_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "audio": "06-07-code/audio/b_type-8e8760fa5fe2.wav",
+   "duration": 10.124
+  },
+  {
+   "id": "b_method",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    4,
+    7
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "before every test"
+    }
+   ],
+   "method": {
+    "signature": "test.beforeEach(fn: ({ screen, device, app }) => Promise<void>)",
+    "text": "Runs before each test in the group, with the same fixtures a test can ask for."
+   },
+   "audio": "06-07-code/audio/b_method-e83aa29355e2.wav",
+   "duration": 21.502
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 7,
+   "audio": "06-07-code/audio/t1_type-ffcd918e3008.wav",
+   "duration": 18.091
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 15,
+   "audio": "06-07-code/audio/t2_type-95f18c16afbb.wav",
+   "duration": 19.4
+  },
+  {
+   "id": "diff",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    9,
+    24
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "'coffee123'",
+     "note": "what differs"
+    },
+    {
+     "line": 20,
+     "text": "'not-my-password'",
+     "note": "what differs"
+    },
+    {
+     "line": 14,
+     "text": "toHaveText",
+     "note": "own check"
+    },
+    {
+     "line": 23,
+     "text": "toHaveText",
+     "note": "own check"
+    }
+   ],
+   "audio": "06-07-code/audio/diff-d3fe00755db8.wav",
+   "duration": 21.966
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 25,
+   "audio": "06-07-code/audio/run_pass-16cf757ef87c.wav",
+   "duration": 14.675,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:9:3 › Sign in › signs in with the right password (5.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:9:3 › Sign in › signs in with the right password (7.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:17:3 › Sign in › shows an error for a wrong password (4.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:17:3 › Sign in › shows an error for a wrong password (7.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (22.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "describe and beforeEach",
+   "points": [
+    "test.describe groups tests under one name.",
+    "test.beforeEach runs before every test in the group.",
+    "Each test still gets a fresh app and makes its own check."
+   ],
+   "audio": "06-07-code/audio/remember-b3d44933bc3c.wav",
+   "duration": 26.099
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "7.1  What a locator is",
+   "audio": "06-07-code/audio/outro-1ebcb93e185a.wav",
+   "duration": 12.353
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-07-grouping-with-describe",
+  "        test.spec.ts",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

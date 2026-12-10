@@ -1,0 +1,220 @@
+{
+ "lecture": "26-04",
+ "file": "DEPENDENCIES.md",
+ "language": "markdown",
+ "code_from": "course/lessons/26-04-the-dependency-map/maps/DEPENDENCIES.md",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-04-the-dependency-map",
+  "      ▾ maps",
+  "          DEPENDENCIES.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "prompt",
+   "showLines": 0,
+   "say": "The prompt for the dependency map. Read package dot json, the two config files, the example env file, the workflows and the CI doc. List everything the framework needs from outside the repo. Secrets by name only. And end with anything that doesn't match between the code and the docs."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "It reads package dot json first, then the two config files, because that's where every environment variable is read. Then the example env file, so it can compare the two. And then the five workflows. Notice it never reads a secret's value. It can't: only their names are in the repo, which is exactly how it should be."
+  },
+  {
+   "id": "t_pkgs",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 0,
+   "say": "First, packages, with their exact versions. Mobilewright and its test runner, both at one point oh point one. Playwright's test package, which we only need for the help page. TypeScript. Two cloud drivers. And Node twenty-two point twelve or newer."
+  },
+  {
+   "id": "why_pkgs",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    7,
+    14
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "exact versions",
+     "note": "pinned, no ^"
+    },
+    {
+     "line": 12,
+     "text": "loaded only for that MW_TARGET",
+     "note": "cloud only"
+    }
+   ],
+   "say": "Two things worth noticing. The versions are exact, no little hat in front of them. So everyone, and CI, runs the same Mobilewright. And the cloud drivers are installed, but only loaded when you choose that cloud. If you only test locally, they never run."
+  },
+  {
+   "id": "t_phones",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 14,
+   "say": "Then the phones and the apps. And here's the one that gets every new joiner on day one: Mobilewright doesn't start the simulator or the emulator for you. They have to be running already."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 31,
+   "typeFrom": 22,
+   "say": "Then the environment variables, grouped by job. Which phones, which apps, which accounts, which reports. Every one of them is read in the two config files, and nowhere else."
+  },
+  {
+   "id": "t_ci",
+   "kind": "type",
+   "showLines": 40,
+   "typeFrom": 31,
+   "say": "Then CI. Five workflows, when each one runs, and what it needs. The pull request workflow needs no secrets at all. The cloud run, the AI triage and the Datadog upload each need a key, and each one skips itself when its key isn't set."
+  },
+  {
+   "id": "t_surprises",
+   "kind": "type",
+   "showLines": 46,
+   "typeFrom": 40,
+   "say": "And last, the surprises. This is the section I asked for, and it found two."
+  },
+  {
+   "id": "why_surprises",
+   "kind": "explain",
+   "showLines": 46,
+   "focus": [
+    42,
+    46
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "missing from .env.example",
+     "note": "code and docs differ"
+    },
+    {
+     "line": 46,
+     "text": "none of the workflows has run",
+     "note": "honest, and worth knowing"
+    }
+   ],
+   "say": "First: three variables that the code reads, the locked account's email and password, and the build name, aren't in the example env file. So a new joiner copying that file would never know they exist. That's a real gap, and a nice small fix for later. And second, the CI doc itself admits that none of the workflows has run on GitHub yet. That's an honest line, and it's exactly the kind of thing you want to know in week one."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The dependency map",
+   "points": [
+    "List what the framework needs from outside: packages, phones, variables, CI.",
+    "Exact versions mean everyone runs the same thing.",
+    "Secrets by name, never by value.",
+    "Compare what the code reads with what the docs say."
+   ],
+   "say": "So, the dependency map. It lists everything from outside the repo: packages, phones, variables and CI. Exact versions mean everyone runs the same thing. Secrets go in by name, never by value. And the most useful part is the comparison: what the code reads, against what the docs say."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.5  The coverage map",
+   "say": "Now we know what it needs to run. In the next lecture, we find out what it actually tests, and more importantly, what it doesn't. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow map 4 in .claude/skills/map-framework/SKILL.md,"
+   },
+   {
+    "text": "  the dependency map. Read package.json,"
+   },
+   {
+    "text": "  src/config/env.ts, src/config/targets.ts,"
+   },
+   {
+    "text": "  .env.example, .github/workflows/ and docs/CI.md. List"
+   },
+   {
+    "text": "  packages with versions, phones and app files, every"
+   },
+   {
+    "text": "  environment variable the code reads, and each workflow"
+   },
+   {
+    "text": "  with its trigger and the secrets it needs, by name"
+   },
+   {
+    "text": "  only. End with anything that does not match between"
+   },
+   {
+    "text": "  the code and the docs. Write it to"
+   },
+   {
+    "text": "  course/lessons/26-04-the-dependency-"
+   },
+   {
+    "text": "  map/maps/DEPENDENCIES.md. Keep lines under 68"
+   },
+   {
+    "text": "  characters. Do not change any other file."
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Read package.json",
+    "tone": "ok"
+   },
+   {
+    "text": "● Read src/config/env.ts"
+   },
+   {
+    "text": "● Read src/config/targets.ts"
+   },
+   {
+    "text": "● Read .env.example"
+   },
+   {
+    "text": "● Glob .github/workflows/*.yml  → 5 files"
+   },
+   {
+    "text": "● Read docs/CI.md"
+   },
+   {
+    "text": "● Write maps/DEPENDENCIES.md",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "prompt": {
+   "cmd": "MANUAL",
+   "what": "The prompt given to claude -p (terminal text only), exactly as in recordings.agent.prompt."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Follow map 4 in .claude/skills/map-framework/SKILL.md, the dependency map. Read package.json, src/config/env.ts, src/config/targets.ts, .env.example, .github/workflows/ and docs/CI.md. List packages with versions, phones and app files, every environment variable the code reads, and each workflow with its trigger and the secrets it needs, by name only. End with anything that does not match between the code and the docs. Write it to course/lessons/26-04-the-dependency-map/maps/DEPENDENCIES.md. Keep lines under 68 characters. Do not change any other file.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/26-04-the-dependency-map/maps/DEPENDENCIES.md"
+  }
+ }
+}

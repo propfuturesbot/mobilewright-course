@@ -1,0 +1,339 @@
+{
+ "title": "09-08",
+ "file": "poll.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a search narrows the menu and the label agrees with the list',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  const menuCount = screen.getByTestId('menu-count');\n  const itemsShown = async () =>\n    parseInt(await menuCount.getText(), 10);\n\n  await expect.poll(itemsShown).toBeGreaterThan(0);\n  const everything = await itemsShown();\n\n  await screen.getByTestId('menu-search').fill('latte');\n  await expect\n    .poll(itemsShown, 'the search should narrow the menu')\n    .toBeLessThan(everything);\n\n  const rows = screen.getByTestId('menu-list').getByRole('button');\n  await screen.getByTestId('menu-search').fill('mocha');\n  await expect\n    .poll(\n      async () => ({\n        label: await itemsShown(),\n        rows: await rows.count(),\n      }),\n      { timeout: 10_000 },\n    )\n    .toEqual({ label: 2, rows: 2 });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-08/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "09-08-code/audio/open-5bcf5e0b14d8.wav",
+   "duration": 11.378
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "09-08-code/audio/l4_type-bd62e284dd09.wav",
+   "duration": 8.764
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "audio": "09-08-code/audio/l9_type-d4fe6b87237c.wav",
+   "duration": 11.927
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "audio": "09-08-code/audio/l12_type-9ce6c0a74be4.wav",
+   "duration": 11.517
+  },
+  {
+   "id": "l12_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "async () =>",
+     "note": "a question, not an answer"
+    },
+    {
+     "line": 12,
+     "text": "parseInt",
+     "note": "'40 items' becomes 40"
+    }
+   ],
+   "audio": "09-08-code/audio/l12_why-b217b899c497.wav",
+   "duration": 23.777
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-08/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-08/android-menu.png"
+    }
+   ],
+   "audio": "09-08-code/audio/l15_type-a8159d0c5a79.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await expect.poll(itemsShown)",
+     "note": "asks until it's true"
+    }
+   ],
+   "method": {
+    "signature": "expect.poll(fn, messageOrOptions?): assertions",
+    "text": "Calls fn, checks the answer, and if it fails waits 0.1, 0.25, 0.5, then 1 s between tries. 5 s in total by default."
+   },
+   "audio": "09-08-code/audio/l15_method-098472fc4f03.wav",
+   "duration": 25.681
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-08/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-08/android-latte.png"
+    }
+   ],
+   "audio": "09-08-code/audio/l20_type-117ad80850b2.wav",
+   "duration": 12.074
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "'the search should narrow the menu'",
+     "note": "the step title in the report"
+    },
+    {
+     "line": 20,
+     "text": "toBeLessThan(everything)",
+     "note": "fewer than before"
+    }
+   ],
+   "audio": "09-08-code/audio/l20_why-00da94c4c536.wav",
+   "duration": 18.251
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 21,
+   "audio": "09-08-code/audio/l23_type-89e37406fc1e.wav",
+   "duration": 8.382
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 24,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-08/ios-mocha.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-08/android-mocha.png"
+    }
+   ],
+   "audio": "09-08-code/audio/l32_type-581f46a1fc0f.wav",
+   "duration": 11.006
+  },
+  {
+   "id": "l32_method",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    24,
+    32
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "rows.count()",
+     "note": "doesn't wait on its own"
+    },
+    {
+     "line": 30,
+     "text": "timeout: 10_000",
+     "note": "for this one check"
+    }
+   ],
+   "method": {
+    "signature": "expect.poll(fn, { timeout?, intervals?, message? })",
+    "text": "The second argument is a message, or options: timeout in ms, intervals between tries, and message."
+   },
+   "audio": "09-08-code/audio/l32_method-8bd4ba40826e.wav",
+   "duration": 24.381
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 33,
+   "audio": "09-08-code/audio/bridge-84c448322547.wav",
+   "duration": 1.347
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 33,
+   "audio": "09-08-code/audio/run_pass-626a69f21817.wav",
+   "duration": 9.427,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (7.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (13.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (17.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-08/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-08/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    32,
+    32
+   ],
+   "marks": [
+    {
+     "line": 32,
+     "text": "rows: 3",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "09-08-code/audio/break-0f4c31e467a3.wav",
+   "duration": 4.133,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a search narrows the menu and the label agrees with the list',\n  async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  const menuCount = screen.getByTestId('menu-count');\n  const itemsShown = async () =>\n    parseInt(await menuCount.getText(), 10);\n\n  await expect.poll(itemsShown).toBeGreaterThan(0);\n  const everything = await itemsShown();\n\n  await screen.getByTestId('menu-search').fill('latte');\n  await expect\n    .poll(itemsShown, 'the search should narrow the menu')\n    .toBeLessThan(everything);\n\n  const rows = screen.getByTestId('menu-list').getByRole('button');\n  await screen.getByTestId('menu-search').fill('mocha');\n  await expect\n    .poll(\n      async () => ({\n        label: await itemsShown(),\n        rows: await rows.count(),\n      }),\n      { timeout: 10_000 },\n    )\n    .toEqual({ label: 2, rows: 3 });\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "09-08-code/audio/run_fail-8484c94e1cc3.wav",
+   "duration": 11.471,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (17.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › poll.spec.ts:3:1 › a search narrows the menu and the label agrees with the list (23.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Timeout 10000ms exceeded while waiting on the predicate",
+      "tone": "bad"
+     },
+     {
+      "text": "  Timeout 10000ms exceeded while waiting on the predicate",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-08/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-08/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "expect.poll",
+   "points": [
+    "expect.poll makes a plain value check wait. Give it a function.",
+    "Put await in front of it.",
+    "Use it when no screen assertion fits.",
+    "Add a message so the report says what you meant."
+   ],
+   "audio": "09-08-code/audio/remember-c9ad6619eb9d.wav",
+   "duration": 13.793
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.9  Soft assertions",
+   "audio": "09-08-code/audio/outro-2fbe4909a74c.wav",
+   "duration": 10.449
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

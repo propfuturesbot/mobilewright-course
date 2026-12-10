@@ -1,0 +1,152 @@
+{
+ "lecture": "31-06",
+ "file": "checkly.ts",
+ "code_from": "course/lessons/31-06-checkly/checkly.ts.txt",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "This file is a recipe, not a file from the repo. Four parts: install the reporter, add a switch in env dot T S, add one line to the config, and run it. None of it is in the repo today.",
+   "showLines": 0
+  },
+  {
+   "id": "t_install",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Part one. Install Checkly's reporter as a dev dependency. It's a reporter for Playwright's test runner, which, as we've seen, is exactly what Mobilewright can load."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 2,
+   "say": "Part two. In env dot T S, a new switch, next to the one for Allure: checkly, true when CHECKLY is one."
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "say": "Why there, and not straight in the config? Because of a framework rule: only the config layer reads environment variables, so there's exactly one file that lists every setting. And like Allure, it's off unless you switch it on.",
+   "showLines": 9,
+   "focus": [
+    4,
+    9
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "the only file that reads the environment",
+     "note": "one place for settings"
+    },
+    {
+     "line": 7,
+     "text": "process.env.CHECKLY === '1'",
+     "note": "off by default"
+    }
+   ]
+  },
+  {
+   "id": "t_config",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "say": "Part three. In mobilewright dot config dot T S, the same pattern as Allure. If the switch is on, push the reporter onto the list."
+  },
+  {
+   "id": "why_push",
+   "kind": "method",
+   "say": "And because it's pushed, everything else keeps working. Your list output, your HTML report, and your JUnit file for Datadog. Checkly just gets one more copy of the results.",
+   "showLines": 14,
+   "focus": [
+    12,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "'@checkly/playwright-reporter'",
+     "note": "added, not swapped"
+    }
+   ],
+   "method": {
+    "signature": "reporters.push([name, options?])",
+    "text": "Adds one more reporter to the list. list, html and junit keep running."
+   }
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 14,
+   "say": "Part four. Run it with CHECKLY equals one. And Checkly's account details, its API key and its account ID, go in your dot env file locally, or in CI secrets. Never in the code."
+  },
+  {
+   "id": "honest",
+   "kind": "explain",
+   "say": "Now, honestly, what's verified here, and what isn't. That Mobilewright can load a Playwright reporter: verified, Allure proves it. That Mobilewright's docs list Checkly as an integration: yes. That this reporter sends our mobile runs to Checkly: I ran it once, with a trial account, to show you the result. It isn't part of the repo, and I'd test it in your own setup before you depend on it.",
+   "showLines": 17
+  },
+  {
+   "id": "checkly",
+   "kind": "run",
+   "run": "checkly",
+   "say": "Here's that run in Checkly. The test session, with our tests from both phones, their status and their timings, next to whatever else the team already watches there.",
+   "showLines": 17,
+   "phones": [
+    {
+     "label": "CHECKLY",
+     "src": "31-06/checkly-session.png"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Checkly",
+   "points": [
+    "Any Playwright reporter can plug into Mobilewright.",
+    "Add it behind a switch in env.ts, like Allure.",
+    "Keys live in .env or CI secrets, never in code.",
+    "An add-on: not wired into this repo."
+   ],
+   "say": "So, to remember. Any reporter for Playwright's test runner can plug into Mobilewright. Add it behind a switch in env dot T S, the way Allure is. Keep its keys in dot env or in CI secrets. And Checkly is an add-on here, not part of the repo."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.7  What to measure",
+   "say": "We can now send results almost anywhere. In the last lecture of this section, the harder question: which numbers are actually worth watching. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "checkly": [
+   {
+    "text": "$ CHECKLY=1 npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts › signs in and sees the menu (4.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (13.1s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "checkly": {
+   "cmd": "MANUAL",
+   "what": "BLOCKER: needs a Checkly account (trial is fine). In a scratch copy of the repo (never in this one): `npm i -D @checkly/playwright-reporter`, apply checkly.ts.txt parts 2 and 3, put the Checkly API key and account ID in .env under the names the reporter's docs give, then `CHECKLY=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --workers=2`. Capture 31-06/checkly-session.png (the test session in Checkly with both results). Terminal block: the run's output including any line the reporter prints (e.g. a session link). If it does not work with Mobilewright 1.0.1, tell the writer: the `honest` and `checkly` narration must change.",
+   "platforms": []
+  }
+ }
+}

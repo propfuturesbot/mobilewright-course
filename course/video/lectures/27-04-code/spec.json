@@ -1,0 +1,280 @@
+{
+ "lecture": "27-04",
+ "file": "before-push.sh",
+ "language": "bash",
+ "code_from": "course/lessons/27-04-run-what-ci-runs-before-you-push/before-push.sh",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .github/workflows",
+  "  ▾ course/lessons",
+  "    ▾ 27-04-run-what-ci-runs-before-you-push",
+  "        before-push.sh",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "27-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "27-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "We've got a test that passed six times. Before I push it, I'm going to run what CI will run, in the same order. And I'll keep the commands in a little script, before push dot S H, so I never have to remember them."
+  },
+  {
+   "id": "t_check",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "say": "Step one is what the rules job runs: N P M run check. Types, framework rules and the lesson format. No phone needed, and it takes seconds."
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "run": "check",
+   "showLines": 3,
+   "say": "Green. Twenty-nine framework files follow the rules, and the lessons follow the format. The typecheck printed nothing, which means it passed. And notice: my new test is in there. The typecheck reads the lesson folder too."
+  },
+  {
+   "id": "t_smoke",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "say": "Step two is what the two smoke jobs run: N P M run test colon smoke. Every smoke test, on both phones."
+  },
+  {
+   "id": "why_smoke",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "test:smoke",
+     "note": "runs @smoke only"
+    }
+   ],
+   "say": "Now here's an honest question. Does this run my new test? No. My test is tagged regression, so the smoke run skips it. That's fine. I already ran my test three times. This run answers a different question: did I break anything that every pull request depends on?"
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "run": "smoke",
+   "showLines": 6,
+   "say": "Both phones, one after the other. Sign in, menu, ordering, deep links, settings, the store finder. Eleven passed, one skipped. The skipped one is the store finder on Android, which is marked fix me, as the coverage map told us. Nothing I did broke the smoke set."
+  },
+  {
+   "id": "t_review",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "say": "And step three: a second reader. In Claude Code, slash review test. On a real branch, it reads your diff against main."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "prompt",
+   "showLines": 10,
+   "say": "This repo has no git history yet, so I point it at the test file instead of a diff. Review it against the framework's rules, with the scenario next to it."
+  },
+  {
+   "id": "run_review",
+   "kind": "run",
+   "run": "review",
+   "showLines": 10,
+   "say": "It runs N P M run check itself first, and reports what that says. Then it reads the test and the scenario, and checks what a machine can't: does the test check what its name says? Could it pass if clearing were broken? It wouldn't: the empty message only shows up once the cart is really empty."
+  },
+  {
+   "id": "review_result",
+   "kind": "explain",
+   "showLines": 10,
+   "say": "And it does flag one thing, which is exactly the kind of thing a reviewer cares about: the scenario still says the dialog is titled Clear cart, and the test checks the message instead. The test's right. The scenario's wording is out of date. That goes in my pull request description, as a question for the reviewer."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Run what CI runs, before you push",
+   "points": [
+    "npm run check: what the rules job runs.",
+    "npm run test:smoke: what the smoke jobs run.",
+    "Your @regression test is not in the smoke run.",
+    "/review-test: a second reader for your own change."
+   ],
+   "say": "So, before you push. N P M run check is what the rules job runs. Test colon smoke is what the smoke jobs run, and remember, your regression test isn't in it. And slash review test gives you a second reader for your own change, before a person spends time on it."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.5  A pull request reviewers approve",
+   "say": "Everything's green, and we've got one question for the reviewer. In the next lecture, we write the pull request that a reviewer can approve in five minutes. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /review-test Follow .claude/skills/review-"
+   },
+   {
+    "text": "  test/SKILL.md and review course/lessons/27-03-write-"
+   },
+   {
+    "text": "  the-test-in-the-house-style/clear-cart.spec.ts, a new"
+   },
+   {
+    "text": "  test for ORD-007 in docs/scenarios/ordering.md. There"
+   },
+   {
+    "text": "  is no git history yet, so review that file instead of"
+   },
+   {
+    "text": "  a diff. Write your findings to"
+   },
+   {
+    "text": "  course/lessons/27-04-run-what-ci-runs-before-you-"
+   },
+   {
+    "text": "  push/REVIEW.md. Do not change any other file."
+   }
+  ],
+  "check": [
+   {
+    "text": "$ npm run check --silent",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "✓ 179 lesson(s) follow the format",
+    "tone": "ok"
+   }
+  ],
+  "smoke": [
+   {
+    "text": "$ npm run test:smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 12 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo …",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 skipped",
+    "tone": "plain"
+   },
+   {
+    "text": "  11 passed (1.6m)",
+    "tone": "ok"
+   }
+  ],
+  "review": [
+   {
+    "text": "● Read .claude/skills/review-test/SKILL.md",
+    "tone": "ok"
+   },
+   {
+    "text": "● Bash npm run check  → passes"
+   },
+   {
+    "text": "● Read clear-cart.spec.ts"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Read src/screens/cart.screen.ts"
+   },
+   {
+    "text": "● Write REVIEW.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  Must fix: none."
+   },
+   {
+    "text": "  Consider: ORD-007 still names the dialog title."
+   }
+  ]
+ },
+ "videos": {
+  "smoke": [
+   {
+    "label": "iPHONE",
+    "video": "27-04/smoke-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "27-04/smoke-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "check": {
+   "cmd": "npm run check --silent",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "smoke": {
+   "cmd": "npm run test:smoke",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "prompt": {
+   "cmd": "MANUAL",
+   "what": "The /review-test prompt (terminal text only), exactly as in recordings.review.prompt."
+  },
+  "review": {
+   "cmd": "AGENT",
+   "prompt": "Follow .claude/skills/review-test/SKILL.md and review course/lessons/27-03-write-the-test-in-the-house-style/clear-cart.spec.ts, a new test for ORD-007 in docs/scenarios/ordering.md. There is no git history yet, so review that file instead of a diff. Write your findings to course/lessons/27-04-run-what-ci-runs-before-you-push/REVIEW.md. Do not change any other file.",
+   "platforms": [],
+   "allowedTools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Bash(npm run check:*)"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/27-04-run-what-ci-runs-before-you-push/REVIEW.md"
+  }
+ }
+}

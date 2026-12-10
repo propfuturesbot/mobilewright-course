@@ -1,0 +1,270 @@
+{
+ "lecture": "25-07",
+ "file": "ordering.md",
+ "language": "markdown",
+ "code_from": "course/lessons/25-07-automating-a-batch/ordering-summary.md.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Here's the batch prompt. Slash write test: automate O R D zero zero eight, zero ten, zero eleven, zero twelve and zero thirteen, one scenario at a time. For each one, write the test, run it three times on each phone, and update the scenario in three places, the table row, automated by, and status, before starting the next. And a summary table at the end. Notice I spelled out the three places. That's lecture twenty-three point eight. In your own repo, you'd fix the skill once instead."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "This is the longest session in the course, so it's sped up a lot. One scenario at a time. Keeping items when asked to clear. The same drink twice. An empty cart. Done after an order. And signing out. Each one written, run three times on Android and three on the iPhone, and its catalog entry updated, before the next one starts. [TODO(verify): the real order, any failures and what it changed.]"
+  },
+  {
+   "id": "table",
+   "kind": "explain",
+   "showLines": 34,
+   "focus": [
+    16,
+    33
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "| ORD-008",
+     "note": "one of today's five"
+    },
+    {
+     "line": 34,
+     "text": "Blocked: app bug",
+     "note": "from lecture 25.6"
+    }
+   ],
+   "say": "And here's the catalog's summary table at the end of the day. Zero zero seven to zero fourteen: automated. Zero fifteen: blocked, app bug. Every row matches reality, and nobody has to go back and tidy up afterwards. That's the point of labelling each loaf as it comes out."
+  },
+  {
+   "id": "run_diff",
+   "kind": "run",
+   "run": "diffstat",
+   "showLines": 34,
+   "say": "git diff stat, in the scratch copy: everything this section has done. Three files. The catalog, the cart screen with its one new getter, and the ordering spec. That's a pull request a person can actually read."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 34,
+   "say": "And my own check: the five new tests, on both phones. The cart clears and keeps, the quantity goes up, the empty cart, Done, and signing out. Ten passed."
+  },
+  {
+   "id": "cost",
+   "kind": "explain",
+   "showLines": 34,
+   "say": "So what did a batch cost, next to one scenario? [TODO(verify): the batch's time and cost from its result line, next to 25.2's single scenario, said honestly.]"
+  },
+  {
+   "id": "caution",
+   "kind": "explain",
+   "showLines": 34,
+   "say": "A batch worked here because the five were small, alike, and in one file. Five unrelated features in one session is a different story. The session gets long, and every step rereads everything before it. Which is exactly what the next lecture is about."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Automating a batch",
+   "points": [
+    "Batch small, similar scenarios, one at a time.",
+    "Each: write, 3 runs per phone, update the catalog.",
+    "Keep the catalog right as you go, not afterwards.",
+    "Read the summary, then check it yourself."
+   ],
+   "say": "So, four things to remember. Batch small, similar scenarios, and still do them one at a time. Each one: write it, three runs per phone, update the catalog. Keep the catalog right as you go, not afterwards. And read the summary, then check it yourself."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.8  Keeping cost under control",
+   "say": "Every one of these sessions ran on a meter. In the next lecture, we look at that meter, and how to keep it low. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /write-test Automate ORD-008, ORD-010, ORD-011, ORD-012"
+   },
+   {
+    "text": "  and ORD-013 from docs/scenarios/ordering.md, one"
+   },
+   {
+    "text": "  scenario at a time. For each one: write the test, run it"
+   },
+   {
+    "text": "  three times in a row on each phone, and update the"
+   },
+   {
+    "text": "  scenario in three places (its row in the table at the"
+   },
+   {
+    "text": "  top, Automated by, Status) before you start the next."
+   },
+   {
+    "text": "  …"
+   }
+  ],
+  "agent": [
+   {
+    "text": "● Skill write-test"
+   },
+   {
+    "text": "● Read docs/scenarios/ordering.md"
+   },
+   {
+    "text": "● Edit order.spec.ts  (ORD-008)",
+    "tone": "ok"
+   },
+   {
+    "text": "● Bash npx mobilewright test ... --repeat-each=3"
+   },
+   {
+    "text": "● Edit ordering.md  (ORD-008)",
+    "tone": "ok"
+   },
+   {
+    "text": "  … the same for ORD-010, ORD-011, ORD-012, ORD-013"
+   },
+   {
+    "text": "● Write report.md",
+    "tone": "ok"
+   },
+   {
+    "text": "  [TODO(verify)] turns · s · $",
+    "tone": "ok"
+   }
+  ],
+  "diffstat": [
+   {
+    "text": "$ git diff --stat",
+    "tone": "plain"
+   },
+   {
+    "text": " docs/scenarios/ordering.md | [TODO(verify)]"
+   },
+   {
+    "text": " src/screens/cart.screen.ts |  1 +"
+   },
+   {
+    "text": " tests/cart/order.spec.ts   | [TODO(verify)]"
+   },
+   {
+    "text": " 3 files changed"
+   }
+  ],
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"keeping items|same drink and size twice|empty cart says so|returns to an empty cart|signing out empties\"",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  10 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "25-07/agent-android-t.mp4"
+   }
+  ],
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "25-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "25-07/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Terminal text only: the prompt of the 'agent' entry (already under terminal)."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "/write-test Automate ORD-008, ORD-010, ORD-011, ORD-012 and ORD-013 from docs/scenarios/ordering.md, one scenario at a time. For each one: write the test, run it three times in a row on each phone, and update the scenario in three places (its row in the table at the top, Automated by, Status) before you start the next. Keep every line 68 characters or fewer. At the end, write a table of scenario, test name and passing runs per phone to course/lessons/25-07-automating-a-batch/report.md.",
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob",
+    "Skill",
+    "Bash(npm run *)",
+    "Bash(npx mobilewright *)",
+    "Bash(git diff *)"
+   ],
+   "expect": "pass",
+   "cwd": "../mw-scratch/25",
+   "writes": "course/lessons/25-07-automating-a-batch/report.md",
+   "collect": {
+    "course/lessons/25-07-automating-a-batch/report.md": "course/lessons/25-07-automating-a-batch/report.md"
+   }
+  },
+  "diffstat": {
+   "cmd": "git diff --stat",
+   "cwd": "../mw-scratch/25",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test tests/cart/order.spec.ts -g \"keeping items|same drink and size twice|empty cart says so|returns to an empty cart|signing out empties\"",
+   "cwd": "../mw-scratch/25",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

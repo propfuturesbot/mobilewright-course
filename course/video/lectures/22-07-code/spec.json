@@ -1,0 +1,192 @@
+{
+ "lecture": "22-07",
+ "file": "first-suite.spec.ts",
+ "code_from": "course/lessons/22-07-an-agent-writes-a-first-suite/first-suite.spec.ts",
+ "phones": [
+  {"label": "iPHONE", "src": "22-07/ios-login.png"},
+  {"label": "ANDROID", "src": "22-07/android-login.png"}
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here's our starting point. This lesson's folder, with no test in it. The Android emulator on the sign-in screen. And the iPhone, which the agent won't touch: that one's for us at the end."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 0,
+   "say": "Here's the prompt. Read Mobilewright's write tests skill and follow it. Write a first smoke suite with three tests: signing in and seeing the menu, a wrong password showing an error, and the search narrowing the menu. Read the account from the environment, verify every test three runs in a row on Android, and don't touch anything outside this folder."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 0,
+   "say": "Off it goes. It reads the skill, then the project: it finds our config and some existing tests, so it adapts instead of setting anything up. Then it explores, scenario by scenario. It signs in and reads the menu's element list. It tries a wrong password and reads the error. It types into the search box and reads the count. Then it writes the file, and starts running it. Three runs, on the emulator, and you can watch the phone sign in again and again, by itself. At the end of the terminal, the last line tells us how long the whole session took, and what it cost."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Let's review what it wrote. The import, and the account from two environment variables, exactly like the last lecture. No secrets in the file."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "say": "Then a describe block called Brew Stop smoke, using the word I used in the prompt. And a before each: every test starts by filling in the email. That's the one step all three share."
+  },
+  {
+   "id": "l9_why",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [7, 9],
+   "marks": [
+    {"line": 7, "text": "test.beforeEach", "note": "runs before every test"}
+   ],
+   "method": {
+    "signature": "test.beforeEach(hook: ({ screen }) => Promise<void>)",
+    "text": "Runs before each test in this describe block, with the same fixtures the test gets."
+   },
+   "say": "Before each is something we covered in section 12. It runs before every test in the block. It's a sensible choice here, but notice it only moved one line. The password and the tap are still repeated in every test, because one test uses the wrong password. That's fine. Clear and a little repetitive beats clever."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 9,
+   "say": "Test one. The real password, masked, tap Sign in, and expect the menu title to be the greeting."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 17,
+   "say": "Test two, the wrong password. And look, even a wrong password is filled with mask true. Then it expects the login error to say: Wrong email or password. That's the exact text it read on the screen while exploring."
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [23, 24],
+   "marks": [
+    {"line": 24, "text": "'Wrong email or password'", "note": "read on the real screen"}
+   ],
+   "say": "This is the kind of test people forget to write, and agents are good at. It checks that the app says no clearly. And it's checking the message itself, not just that some error appeared."
+  },
+  {
+   "id": "l35_type",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 25,
+   "say": "Test three. Sign in, type latte into the search box, and expect the count to say six items."
+  },
+  {
+   "id": "l35_why",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [31, 33],
+   "marks": [
+    {"line": 33, "text": "'6 items'", "note": "is six right?"}
+   ],
+   "say": "And here's where I do my real job. Six items: is that right, or is it just what the app happened to show? An agent can only tell you what it saw. So I check it against the menu: Latte, Iced Latte, Vanilla Latte, Caramel Latte, Matcha Latte and Turmeric Latte. Six. Good. If the app had shown seven, the right answer would be a bug report, not a test that expects seven."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 35,
+   "say": "The agent proved it on Android. Now let's run the whole suite on both phones. Three tests, two phones, six results. And all six pass. From a folder with no tests to a passing suite, and I didn't type a single line of it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "An agent writes a first suite",
+   "points": [
+    "Give it the scenarios, the skill and the limits.",
+    "It explores each one, writes, then runs it 3 times.",
+    "Check facts like counts against the app yourself.",
+    "Run the suite on the phone it didn't explore."
+   ],
+   "say": "So, to remember. Give the agent the scenarios, the skill, and clear limits. It explores each one, writes the test, and runs it three times before it calls it done. You still check the facts it asserts, like a count, against what the app should do. And run the suite on the phone it didn't explore."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.8  What the skill refuses to do",
+   "say": "A good procedure isn't only a list of things to do. It's also a list of things you must never do. In the next lecture, we look at what the write tests skill refuses to do, and why each rule is there. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {"text": "$ claude", "tone": "plain"},
+   {"text": "> Read the mobilewright-write-tests skill and follow"},
+   {"text": "  it. Write a first smoke suite: sign in, a wrong"},
+   {"text": "  password, search narrows the menu. Account in"},
+   {"text": "  BREWSTOP_EMAIL / BREWSTOP_PASSWORD. Three runs in a"},
+   {"text": "  row on Android. Only this lesson's folder."}
+  ],
+  "agent": [
+   {"text": "● Read SKILL.md", "tone": "ok"},
+   {"text": "● Read mobilewright.config.ts · Read tests/auth/login.spec.ts"},
+   {"text": "● mobile_list_elements_on_screen · sign in · menu"},
+   {"text": "● wrong password · read login-error"},
+   {"text": "● type latte in menu-search · read menu-count"},
+   {"text": "● Write first-suite.spec.ts", "tone": "ok"},
+   {"text": "● Bash npx mobilewright test first-suite.spec.ts --project=android"},
+   {"text": "  3 passed · 3 passed · 3 passed", "tone": "ok"}
+  ],
+  "pass": [
+   {"text": "$ npx mobilewright test", "tone": "plain"},
+   {"text": ""},
+   {"text": "  ✓ [android] › first-suite.spec.ts › signs in and sees the menu", "tone": "ok"},
+   {"text": "  ✓ [android] › first-suite.spec.ts › a wrong password shows an error", "tone": "ok"},
+   {"text": "  ✓ [android] › first-suite.spec.ts › search narrows the menu", "tone": "ok"},
+   {"text": "  ✓ [ios] › first-suite.spec.ts › signs in and sees the menu", "tone": "ok"},
+   {"text": "  ✓ [ios] › first-suite.spec.ts › a wrong password shows an error", "tone": "ok"},
+   {"text": "  ✓ [ios] › first-suite.spec.ts › search narrows the menu", "tone": "ok"},
+   {"text": "  6 passed", "tone": "ok"}
+  ]
+ },
+ "videos": {
+  "agent": [
+   {"label": "ANDROID", "video": "22-07/agent-android-t.mp4"}
+  ],
+  "pass": [
+   {"label": "iPHONE", "video": "22-07/pass-ios-t.mp4"},
+   {"label": "ANDROID", "video": "22-07/pass-android-t.mp4"}
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Nothing to record. The lane writes terminal['agent-prompt'] from the agent prompt only if that key is missing: see notes.md."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Read node_modules/mobilewright/skills/mobilewright-write-tests/SKILL.md and follow it. Write a first smoke suite for Brew Stop (com.mwcourse.brewstop) with three tests: signing in shows the menu; a wrong password shows an error and stays on the sign-in form; searching the menu narrows the list. Explore each scenario on the Android emulator with Mobile MCP first, using the demo account shown on the sign-in screen. In the tests, read the account from the environment variables BREWSTOP_EMAIL and BREWSTOP_PASSWORD, which are already set; never print their values. Put all three tests in course/lessons/22-07-an-agent-writes-a-first-suite/first-suite.spec.ts, importing from @mobilewright/test like the other files in course/lessons, every line 68 characters or fewer. Verify with npx mobilewright test course/lessons/22-07-an-agent-writes-a-first-suite/first-suite.spec.ts --project=android: three runs in a row, all passing. Skip the CI section. Do not change anything outside that folder, and do not commit.",
+   "platforms": ["android"],
+   "allowedTools": [
+    "mcp__mobile-mcp__*",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(npx mobilewright test:*)"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/22-07-an-agent-writes-a-first-suite/first-suite.spec.ts"
+  },
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": ["ios", "android"],
+   "expect": "pass"
+  }
+ }
+}

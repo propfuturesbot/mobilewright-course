@@ -1,0 +1,346 @@
+{
+ "lecture": "27-03",
+ "file": "clear-cart.spec.ts",
+ "code_from": "course/lessons/27-03-write-the-test-in-the-house-style/clear-cart.spec.ts",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 27-03-write-the-test-in-the-house-style",
+  "        clear-cart.spec.ts",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "27-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "27-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "So here we are in the editor, with both phones on the right. In the real pull request, this test goes inside the ordering describe block, in tests slash cart slash order dot spec. For the course, I'm putting it in its own file in the lesson folder, so you can run exactly this one test. That's also why the import path has one extra dot-dot."
+  },
+  {
+   "id": "t_import",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'../../../src/fixtures'",
+     "note": "the only import"
+    }
+   ],
+   "say": "The import, from source slash fixtures, like every test in this repo. Test, expect, and menu, because we need two drinks. Nothing from at mobilewright slash test directly."
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 1,
+   "say": "Then the describe block, named after the feature: Ordering. Then the test, and its name. I've wrapped it over a few lines, the way the formatter does, so nothing goes off the screen."
+  },
+  {
+   "id": "why_name",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'clearing the cart empties it after confirmation'",
+     "note": "the scenario title"
+    },
+    {
+     "line": 6,
+     "text": "{ tag: ['@regression'] }",
+     "note": "not @smoke"
+    }
+   ],
+   "say": "The name is the scenario's title, word for word: clearing the cart empties it after confirmation. A sentence about the app. And it's tagged regression, not smoke. If clearing the cart broke, it'd be annoying, but people could still order a coffee. Smoke is for the things that make the app unusable."
+  },
+  {
+   "id": "t_arrange",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "say": "Arrange. Start with cart, with an espresso and a butter croissant: two different items, like the scenario says. A deep link, so no taps to get there."
+  },
+  {
+   "id": "t_act",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 11,
+   "say": "Then a blank line, and the act. One line. Clear and, accept. And I keep what the dialog said, because I want to check it in a moment."
+  },
+  {
+   "id": "why_act",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "cartScreen.clearAnd('accept')",
+     "note": "the one action"
+    }
+   ],
+   "method": {
+    "signature": "clearAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen>",
+    "text": "Starts waiting for the dialog, taps Clear cart, answers it, and returns what it said."
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "27-03/ios-clear-dialog.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "27-03/android-clear-dialog.png"
+    }
+   ],
+   "say": "This is the one action the test is about, so it sits on its own, with a blank line on either side. Anyone skimming the test sees arrange, act, assert, without reading a word."
+  },
+  {
+   "id": "t_assert",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 13,
+   "say": "And the assert. First the dialog's message: this removes every item. With the same comment the neighbours use. Then the cart's empty message: your cart is empty."
+  },
+  {
+   "id": "why_assert",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    15,
+    20
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "expect(dialog.message)",
+     "note": "message, not title"
+    },
+    {
+     "line": 19,
+     "text": "'Your cart is empty'",
+     "note": "words on screen: a literal"
+    }
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "27-03/ios-cart-empty.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "27-03/android-cart-empty.png"
+    }
+   ],
+   "say": "Two things to notice. The scenario says the dialog is titled Clear cart, but I check the message, because Android reports alert titles as empty. That's the neighbours' habit, comment and all. And the empty message is a literal, because it's words on the screen, not data. Both habits came straight from the conventions list."
+  },
+  {
+   "id": "t_close",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 20,
+   "say": "Close the test and the describe block, and that's it. Twenty-three lines, and not one of them is new framework code."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 23,
+   "say": "Now the house rule: three passes in a row, on both phones. So I run it with repeat each equals three. Watch the cart fill up from the link, the dialog, clear, and the empty cart. Three times on the iPhone, three times on Android. Six passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "edit": [
+    "expect(dialog.message).toBe('This removes every item.');",
+    "expect(dialog.title).toBe('Clear cart?');"
+   ],
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "dialog.title",
+     "note": "what the scenario says"
+    }
+   ],
+   "say": "And now, let's watch it fail on purpose, in an instructive way. What if I'd followed the scenario literally, and checked the title, Clear cart? I'll change that one line and run it again."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "run": "fail",
+   "say": "And there it is. Android fails: it expected Clear cart, and received an empty string. The iPhone reads the title fine. So the neighbours' comment wasn't decoration. It's the reason this test works on both phones. Let me put the message check back."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Write the test in the house style",
+   "points": [
+    "Name the test with the scenario title.",
+    "Arrange with a deep link, one act, then assert.",
+    "Copy the neighbours' habits, comments included.",
+    "Three passes in a row, on both phones."
+   ],
+   "say": "So, writing in the house style. Name the test with the scenario's title. Arrange with a deep link, do one action, then assert. Copy the neighbours' habits, comments included, because they usually have a reason. And it isn't done until it's passed three times in a row, on both phones."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.4  Run what CI runs, before you push",
+   "say": "The test passes. But before anyone else sees it, we run exactly what CI will run. That's the next lecture. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test clear-cart.spec.ts --repeat-each=3",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (6.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (4.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (4.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed (31.0s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test clear-cart.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (6.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (4.2s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Expected: \"Clear cart?\"",
+    "tone": "bad"
+   },
+   {
+    "text": "    Received: \"\"",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "27-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "27-03/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "iPHONE",
+    "video": "27-03/fail-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "27-03/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec} --repeat-each=3",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec}",
+   "edit": [
+    "expect(dialog.message).toBe('This removes every item.');",
+    "expect(dialog.title).toBe('Clear cart?');"
+   ],
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

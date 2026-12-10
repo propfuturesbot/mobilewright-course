@@ -1,0 +1,133 @@
+{
+ "lecture": "22-06",
+ "file": "skill-map.md",
+ "language": "markdown",
+ "code_from": "course/lessons/22-06-the-write-tests-skill/skill-map.md",
+ "phones": [
+  {"label": "ANDROID", "src": "22-06/android-login.png"}
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "The skill's own file is long, and its lines are too wide for this screen. So I'm writing a one-page map of it as we read, and I'll keep the real file open next to me. First question: where is it?"
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "say": "It's already on your machine. It ships inside the mobilewright package you installed at the start of the course: node modules, mobilewright, skills, mobilewright write tests, SKILL dot M D. Any agent that can read files can follow it from there."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 5,
+   "say": "Or, for Claude Code, you can install it as a plugin, with these two commands from Mobilewright's README. Add Mobilewright's plugin marketplace, then install the plugin. After that, Claude Code knows the skill by name, in every project. Codex has an equivalent pair of commands, and the README covers Cursor too."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 9,
+   "say": "Now the steps it gives the agent. One, when to use it. Two, detect the project: is there a Mobilewright config already? Other test frameworks? Three, if there's nothing at all, set up Mobilewright from scratch. Four, if there is a suite, adapt to it: same file names, same helpers, same style. And five, explore the flow on the device with Mobile MCP first, and only then write."
+  },
+  {
+   "id": "l16_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [13, 15],
+   "marks": [
+    {"line": 15, "text": "Adapt to the existing suite", "note": "match, don't restructure"}
+   ],
+   "say": "Step four is the one I like most. It says: read the config and two or three existing tests, and match what they do. And never restructure, rename or clean up the tests that are already there. That's the difference between a helpful new colleague and one who rewrites your project on their first day."
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 16,
+   "say": "The rest. Six, app state: never clear the app's data, and never reinstall the app, ask the user instead. Seven, secrets: logins come from environment variables, and passwords are filled with mask true. Eight, run every new test three times in a row. Nine, only touch CI if the repo already uses GitHub Actions. Ten, finish with a checklist for the human. And eleven, a table of common mistakes."
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [17, 19],
+   "marks": [
+    {"line": 18, "text": "process.env, mask: true", "note": "no secrets in code"},
+    {"line": 19, "text": "three runs in a row", "note": "or it isn't done"}
+   ],
+   "say": "If you remember only two of these, make it seven and eight. Secrets never go into the code. And a test isn't done because it passed once. It's done when it has passed three times in a row. Those two rules alone get rid of most of the problems in agent-written tests."
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "run": "agent-prompt",
+   "showLines": 22,
+   "say": "Now let's hand it to an agent. My prompt: read the skill and follow it. The flow is simple: sign in, and check the menu greeting. While you explore, use the demo account on the sign-in screen. In the test, read it from two environment variables. Write one test, in this lesson's folder, and verify it on Android, three times."
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "run": "agent",
+   "showLines": 22,
+   "say": "And now watch the steps go by. It reads the skill. It looks for a Mobilewright config, finds ours, and reads a couple of existing tests, so it's in step four, not step three. Then step five: it explores the sign-in on the phone, reading the element list on each screen. It writes the test. And step eight: it runs it, once, twice, three times. Each run, you'll see the phone sign in again by itself."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 22,
+   "say": "It says it's done, and it says three passes. But we've learned not to take 'it says' for an answer. So let's open the file it wrote, and review it against the skill, line by line."
+  }
+ ],
+ "terminal": {
+  "agent-prompt": [
+   {"text": "$ claude", "tone": "plain"},
+   {"text": "> Read node_modules/mobilewright/skills/"},
+   {"text": "  mobilewright-write-tests/SKILL.md and follow it."},
+   {"text": "  Flow: sign in to Brew Stop, check the menu greeting."},
+   {"text": "  Account in BREWSTOP_EMAIL / BREWSTOP_PASSWORD."},
+   {"text": "  One test, greeting.spec.ts. Verify on Android."}
+  ],
+  "agent": [
+   {"text": "● Read SKILL.md", "tone": "ok"},
+   {"text": "● Glob mobilewright.config.*  → mobilewright.config.ts"},
+   {"text": "● Read tests/auth/login.spec.ts"},
+   {"text": "● mobile_list_elements_on_screen"},
+   {"text": "● tap login-email · type · tap login-password · type · tap"},
+   {"text": "● Write greeting.spec.ts", "tone": "ok"},
+   {"text": "● Bash npx mobilewright test greeting.spec.ts --project=android"},
+   {"text": "  1 passed · 1 passed · 1 passed", "tone": "ok"}
+  ]
+ },
+ "videos": {
+  "agent": [
+   {"label": "ANDROID", "video": "22-06/agent-android-t.mp4"}
+  ]
+ },
+ "recordings": {
+  "agent-prompt": {
+   "cmd": "MANUAL",
+   "what": "Nothing to record. The lane writes terminal['agent-prompt'] from the agent prompt only if that key is missing: see notes.md."
+  },
+  "agent": {
+   "cmd": "AGENT",
+   "prompt": "Read node_modules/mobilewright/skills/mobilewright-write-tests/SKILL.md and follow it. The flow: on the Android emulator, sign in to Brew Stop (com.mwcourse.brewstop) and check that the menu shows the greeting for the demo user. While exploring with Mobile MCP, use the demo account shown on the sign-in screen. In the test, read the account from the environment variables BREWSTOP_EMAIL and BREWSTOP_PASSWORD, which are already set; never print their values. Write exactly one test to course/lessons/22-06-the-write-tests-skill/greeting.spec.ts, importing from @mobilewright/test like the other files in course/lessons, every line 68 characters or fewer. Verify it with npx mobilewright test course/lessons/22-06-the-write-tests-skill/greeting.spec.ts --project=android, three runs in a row. Skip the CI section: this lesson is about the local test only. Do not change src/, tests/, the config or CI files, and do not commit.",
+   "platforms": ["android"],
+   "allowedTools": [
+    "mcp__mobile-mcp__*",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash(npx mobilewright test:*)"
+   ],
+   "expect": "pass",
+   "writes": "course/lessons/22-06-the-write-tests-skill/greeting.spec.ts"
+  }
+ }
+}

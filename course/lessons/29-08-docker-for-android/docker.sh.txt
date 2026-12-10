@@ -1,0 +1,8 @@
+# Mobilewright's official image. It is Linux: no Android
+# SDK needed inside, and no iPhone simulator possible.
+docker run --rm \
+  -v "$(pwd):/home/mwuser" \
+  -e MW_TARGET=testingbot \
+  -e TESTINGBOT_KEY -e TESTINGBOT_SECRET \
+  ghcr.io/mobile-next/mobilewright \
+  test tests --project=android --grep @smoke

@@ -1,0 +1,185 @@
+{
+ "lecture": "30-05",
+ "file": "targets.ts",
+ "code_from": "course/lessons/30-05-mobile-next-cloud/mobilenext.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Same file as last time, targets dot T S, two more pieces of it. A helper that every real-device cloud uses, and the Mobile Next case, which is the shortest in the file."
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "say": "In dot env, just two lines this time: M W underscore target equals mobile next, and your Mobile Next A P I key."
+  },
+  {
+   "id": "t_rdp",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 1,
+   "say": "First the helper, real device projects. It takes how we'd like the Android phone and the iPhone, and it always adds the Android project, with our A P K. The iPhone is a different story."
+  },
+  {
+   "id": "m_rdp",
+   "kind": "method",
+   "showLines": 20,
+   "focus": [
+    6,
+    20
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "if (env.apps.iosReal)",
+     "note": "only with a signed .ipa"
+    },
+    {
+     "line": 10,
+     "text": "installApps: env.apps.android",
+     "note": "our .apk"
+    }
+   ],
+   "method": {
+    "signature": "realDeviceProjects(android: Use, ios: Use): Project[]",
+    "text": "Always returns the android project; adds the ios project only when IOS_IPA points at a signed .ipa."
+   },
+   "say": "Here's the rule from the last lecture, in code. The iPhone project is only added if env dot apps dot I O S real is set, and that comes from I O S underscore I P A. No signed app, no iPhone project, and so no confusing install errors on real iPhones. Android always runs."
+  },
+  {
+   "id": "t_case",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 20,
+   "say": "And now Mobile Next. Need the key, load the driver, and create it."
+  },
+  {
+   "id": "why_driver",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    22,
+    33
+   ],
+   "marks": [
+    {
+     "line": 29,
+     "text": "new MobileNextDriver()",
+     "note": "reads the key itself"
+    },
+    {
+     "line": 26,
+     "text": "@mobilewright/driver-mobilenext",
+     "note": "ships with Mobilewright"
+    },
+    {
+     "line": 32,
+     "text": "osVersion: '>=17'",
+     "note": "iOS 17 or newer"
+    }
+   ],
+   "say": "Look how little there is. New mobile next driver, with no options at all. It reads M O B I L E N E X T underscore A P I underscore key from the environment by itself. And notice the package name: at mobilewright slash driver dash mobile next. It's part of Mobilewright, so there's nothing extra to install."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 35,
+   "say": "So with the key in dot env, let's run the smoke tests on real phones."
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "run": "smoke",
+   "showLines": 35,
+   "say": "M W underscore target equals mobile next, npm run test colon smoke. This time it's only the Android project, on a real phone, because I haven't set a signed iPhone app. Same tests, same result in the terminal."
+  },
+  {
+   "id": "uploaded",
+   "kind": "explain",
+   "showLines": 35,
+   "phones": [
+    {
+     "label": "MOBILE NEXT",
+     "src": "30-05/mobilenext-run.png"
+    }
+   ],
+   "say": "And here's the bit that's special to Mobile Next. When the run ends, the driver uploads the results to mobilenext dot A I by itself, and there's our run, on their site. If you'd rather it didn't, the driver takes a test result option: upload report on, off, or only on failure. We use the default, which is on."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Mobile Next Cloud",
+   "points": [
+    "The driver ships with Mobilewright: nothing to install.",
+    "One key: MOBILENEXT_API_KEY.",
+    "Real devices: Android always, iPhone with IOS_IPA.",
+    "Results upload to mobilenext.ai after each run."
+   ],
+   "say": "So, Mobile Next. The driver ships with Mobilewright, so there's nothing to install. You need one key. It's real devices, so Android always runs, and the iPhone runs when you give it a signed app. And after each run, the results go up to mobilenext dot A I by themselves."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.6  Sauce Labs (watch only)",
+   "say": "Next, a provider a lot of big companies already pay for: Sauce Labs. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "smoke": [
+   {
+    "text": "$ MW_TARGET=mobilenext npm run test:smoke",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "> mobilewright test tests --grep @smoke"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "tone": "ok"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  6 passed (2.1m)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "smoke": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Needs a Mobile Next Cloud account and API key. .env: MW_TARGET=mobilenext, MOBILENEXT_API_KEY (no IOS_IPA). Run `MW_TARGET=mobilenext npm run test:smoke`; capture the full terminal output for terminal.smoke (replace the placeholder: whether the tokyo geolocation test passes, fails or is skipped on a real Android phone is unknown). Then screenshot the uploaded run on mobilenext.ai -> public/30-05/mobilenext-run.png (blur account details)."
+  }
+ }
+}

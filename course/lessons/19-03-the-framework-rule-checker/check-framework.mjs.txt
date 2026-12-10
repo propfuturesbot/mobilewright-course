@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+// The framework's rules, checked by a machine so people and AI
+// agents cannot drift.
+// Each rule has an id. docs/BEST-PRACTICES.md explains the reasons.
+// Run: npm run lint:framework
+
+const lineRules = [
+  {
+    id: 'T1',
+    where: /^tests\//,
+    bad: /from ['"](?!(\.\.\/)+src\/fixtures['"])/,
+    message: 'Tests import only from src/fixtures.',
+  },
+  {
+    id: 'T4',
+    where: /^(tests|src)\//,
+    bad: /\bscreen\.(tap|doubleTap|longPress)\(\s*\d/,
+    message: 'No coordinates. Locate the element.',
+  },
+  {
+    id: 'C2',
+    where: /^(src|tests)\//,
+    bad: /['"`]brewstop:\/\//,
+    except: /^src\/utils\/deeplinks\.ts$/,
+    message: 'Deep links live in src/utils/deeplinks.ts.',
+  },
+  // ... and T2, T3, T5, T6, T7, S1, S2, F1, C1, C3: same shape
+];
+
+const files = [
+  ...walk(join(root, 'src')),
+  ...walk(join(root, 'tests')),
+];
+for (const path of files) {
+  const file = relative(root, path);
+  const text = readFileSync(path, 'utf8');
+  const lines = text.split('\n');
+
+  for (const rule of lineRules) {
+    if (!rule.where.test(file) || rule.except?.test(file)) continue;
+    lines.forEach((line, i) => {
+      if (
+        line.trim().startsWith('//') ||
+        line.trim().startsWith('*')
+      )
+        return;
+      // a reviewed, explained exception
+      if (line.includes('framework-allow ' + rule.id)) return;
+      if (rule.bad.test(line)) report(file, i + 1, rule);
+    });
+  }
+
+  // T8: every test carries @smoke or @regression, so CI knows
+  // when to run it.
+  if (/^tests\//.test(file)) {
+    lines.forEach((line, i) => {
+      if (!/^\s*test\(/.test(line)) return;
+      const head = lines.slice(i, i + 3).join(' ');
+      if (!/@smoke|@regression/.test(head)) {
+        report(file, i + 1, {
+          id: 'T8',
+          message: 'Every test needs a tag: @smoke or @regression.',
+        });
+      }
+    });
+  }
+}
+
+console.log(
+  problems
+    ? `\n${problems} rule violation(s) in ${files.length} files`
+    : `✓ ${files.length} files follow the framework rules`,
+);
+process.exit(problems ? 1 : 0);

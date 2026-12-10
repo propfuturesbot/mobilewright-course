@@ -1,0 +1,189 @@
+{
+ "lecture": "19-02",
+ "file": "login.screen.ts",
+ "code_from": "course/lessons/19-02-typecheck-as-the-first-guardrail/login.screen.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▾ src",
+  "    ▾ screens",
+  "        base.screen.ts",
+  "        cart.screen.ts",
+  "        login.screen.ts",
+  "        menu.screen.ts",
+  "        ...",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 49,
+   "say": "So here's our first guardrail, and you've had it all along: TypeScript. This is login dot screen dot T S, the screen object from section 17. And notice: no phones on the right today. Everything in this section happens before a phone is even switched on."
+  },
+  {
+   "id": "signin",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    16,
+    25
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "async signIn(user: User)",
+     "note": "who calls this?"
+    }
+   ],
+   "say": "Look at sign in. Who calls it? The auth flow does, to sign in through the form. And two tests in tests slash auth call it directly: the wrong password, and the locked account. Three callers, in three different places. Keep that number in your head."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 49,
+   "run": "pass",
+   "say": "First, the check on a clean tree. N P M run typecheck. That's T S C, the TypeScript compiler, with no emit: it reads every file, works out every type, and writes nothing. And the result is nothing at all. With T S C, no output is good news. It took well under a second."
+  },
+  {
+   "id": "rename",
+   "kind": "edit",
+   "edit": [
+    "async signIn(user: User)",
+    "async submitForm(user: User)"
+   ],
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "submitForm",
+     "note": "renamed on purpose"
+    }
+   ],
+   "say": "Now, a very normal Tuesday. Someone decides sign in is a confusing name, since it doesn't wait for the result, and renames it to submit form. Right here in the screen object, and nowhere else. They forget about the callers. It happens to all of us."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 49,
+   "run": "fail",
+   "say": "Run the typecheck again. Three errors. Auth dot flow, line twenty-seven. Login dot spec, line eleven. And login dot spec, line eighteen. Property sign in does not exist on type login screen. Every caller, in one go, with the file, the line and the column."
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    20,
+    20
+   ],
+   "say": "Think about what happens without this. The phones find out. You start a run, wait for the simulator, and the tests fail one by one, with a much less helpful message. Here, we found all three in under a second, before a single phone woke up. That's why the typecheck runs first in npm run check. It's the cheapest guardrail we have."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "async submitForm(user: User)",
+    "async signIn(user: User)"
+   ],
+   "focus": [
+    20,
+    20
+   ],
+   "say": "The fix: either rename it back, or rename it properly. In VS Code, put the cursor on the name and press F2, rename symbol. It changes the method and every caller, together. For the demo, I'll just put it back."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Typecheck",
+   "points": [
+    "npm run typecheck = tsc --noEmit -p .",
+    "It reads every file in src and tests.",
+    "One rename: every broken caller, in a second.",
+    "Rename with F2, so the callers change too."
+   ],
+   "say": "Four things. N P M run typecheck runs T S C with no emit. It reads every file in src and tests. One rename shows you every broken caller, in about a second. And when you rename, use F2, so the callers change with it."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.3  The framework rule checker",
+   "say": "TypeScript knows whether the code makes sense. It has no idea whether it follows our rules. A test that locates its own elements compiles perfectly well. So in the next lecture, we meet the checker that does know our rules. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npm run typecheck",
+    "tone": "plain"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 typecheck"
+   },
+   {
+    "text": "> tsc --noEmit -p ."
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npm run typecheck",
+    "tone": "plain"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 typecheck"
+   },
+   {
+    "text": "> tsc --noEmit -p ."
+   },
+   {
+    "text": "src/flows/auth.flow.ts(27,24): error TS2339: Property 'signIn' does not exist on",
+    "tone": "bad"
+   },
+   {
+    "text": "  type 'LoginScreen'.",
+    "tone": "bad"
+   },
+   {
+    "text": "tests/auth/login.spec.ts(11,23): error TS2339: Property 'signIn' does not exist on",
+    "tone": "bad"
+   },
+   {
+    "text": "  type 'LoginScreen'.",
+    "tone": "bad"
+   },
+   {
+    "text": "tests/auth/login.spec.ts(18,23): error TS2339: Property 'signIn' does not exist on",
+    "tone": "bad"
+   },
+   {
+    "text": "  type 'LoginScreen'.",
+    "tone": "bad"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} src/screens/login.screen.ts npm run typecheck",
+   "show": "npm run typecheck",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh {spec} src/screens/login.screen.ts npm run typecheck",
+   "show": "npm run typecheck",
+   "edit": [
+    "async signIn(user: User)",
+    "async submitForm(user: User)"
+   ],
+   "platforms": [],
+   "expect": "fail"
+  }
+ }
+}

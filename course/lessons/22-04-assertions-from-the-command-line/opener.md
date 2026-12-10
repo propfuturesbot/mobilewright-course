@@ -1,0 +1,7 @@
+motioncraft_preset: swiss-poster
+guaranteed_scenes: [board_narrative_scene, board_metaphor, diagram_moves]
+
+1 (whiteboard story: a robot that has just tapped Sign in, saying 'I think it worked?'): "In the last lecture, we signed in with the CLI, and I checked the menu with my own eyes. That's fine for me. But an agent doesn't have eyes. After it taps Sign in, how does it know it worked? It could take another snapshot and read through it. Or it could just ask one clear question."
+2 (whiteboard metaphor: a pilot running a pre-flight checklist, each item answered with a simple 'check' or 'fail'): "Think of a pilot's checklist. Each item is a yes or no question, and the answer is short: check, or fail. Nobody reads a whole manual to find out whether the fuel cap is on."
+3 (MotionCraft diagram that builds: 'expect visible --text ...' -> the phone -> two exits: 'found' with exit code 0 and a green tick, 'not found' with a non-zero exit code and a red cross; an arrow from the exit code back to the agent): "The CLI has that checklist built in. Expect visible, with the text you want to see. If it's on the screen, the command succeeds. If it isn't, it fails. And it says so in the simplest way a program can: its exit code. Zero means yes. Anything else means no. Every agent, every script and every CI system understands that."
+4 (closing board: 'one question, one number'): "So let's ask the phone two questions, one true and one false, and look at the numbers that come back. Let me show you."

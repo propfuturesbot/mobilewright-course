@@ -1,0 +1,268 @@
+{
+ "title": "06-06",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "06-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "06-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "06-06-code/audio/open-d91f90248d32.wav",
+   "duration": 5.991
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "audio": "06-06-code/audio/t1_type-00f96e23b7fc.wav",
+   "duration": 23.545
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 10,
+   "audio": "06-06-code/audio/t2_type-45ca649d9a50.wav",
+   "duration": 21.309
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "what can I get you?",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "06-06-code/audio/break-5a64d6496f2a.wav",
+   "duration": 18.808,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what can I get you?');\n});\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "06-06-code/audio/run_fail-7aee8a789c9c.wav",
+   "duration": 17.647,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/06-06-html-report --reporter html",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  Expected element to have text \"Hi Demo, what can I get you?\", but got \"Hi Demo, what would you like?\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Hi Demo, what can I get you?\", but got \"Hi Demo, what would you like?\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 passed (32.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-06/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-06/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "why_reporter",
+   "kind": "explain",
+   "audio": "06-06-code/audio/why_reporter-6cdf3b48072b.wav",
+   "duration": 17.879
+  },
+  {
+   "id": "show_report",
+   "kind": "run",
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-totals.png"
+    }
+   ],
+   "audio": "06-06-code/audio/show_report-65af294a96b5.wav",
+   "duration": 23.22,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright show-report",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "filter",
+   "kind": "explain",
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-filter-android.png"
+    }
+   ],
+   "audio": "06-06-code/audio/filter-fc4f5a04b65d.wav",
+   "duration": 29.071
+  },
+  {
+   "id": "steps",
+   "kind": "explain",
+   "focus": [
+    4,
+    9
+   ],
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-steps.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "mask: true",
+     "note": "shown masked"
+    }
+   ],
+   "audio": "06-06-code/audio/steps-30ff2ef4dc4a.wav",
+   "duration": 28.561
+  },
+  {
+   "id": "shot",
+   "kind": "explain",
+   "focus": [
+    7,
+    7
+   ],
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "06-06/report-screenshot.png"
+    }
+   ],
+   "audio": "06-06-code/audio/shot-e55db45694cc.wav",
+   "duration": 20.666
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "06-06/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "06-06/android-login.png"
+    }
+   ],
+   "audio": "06-06-code/audio/fix-97ba3469a74f.wav",
+   "duration": 2.415,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});\n\ntest('shows an error for a wrong password', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});"
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "audio": "06-06-code/audio/run_pass-93b1a489e413.wav",
+   "duration": 9.706,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/06-06-html-report --reporter html",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  4 passed (24.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "06-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "06-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The HTML report",
+   "points": [
+    "--reporter html writes it; show-report opens it.",
+    "Filter by status, by phone with p:android, or by name.",
+    "A failed test shows the error, every step and a screenshot.",
+    "Masked text stays hidden, so it's safe to share."
+   ],
+   "audio": "06-06-code/audio/remember-234bd403655f.wav",
+   "duration": 20.016
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "6.7  Grouping tests with describe",
+   "audio": "06-06-code/audio/outro-93d3b78272f9.wav",
+   "duration": 11.517
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 06-06-html-report",
+  "        test.spec.ts",
+  "  ▸ mobilewright-report",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

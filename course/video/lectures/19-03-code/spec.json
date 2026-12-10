@@ -1,0 +1,221 @@
+{
+ "lecture": "19-03",
+ "file": "check-framework.mjs",
+ "language": "javascript",
+ "code_from": "course/lessons/19-03-the-framework-rule-checker/check-framework.mjs.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▾ tools",
+  "      build-apps.sh",
+  "      check-framework.mjs",
+  "      env.sh",
+  "      ▸ simulator-setup",
+  "  package.json"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 74,
+   "say": "TypeScript just caught a broken rename. But it would happily compile a test full of sleeps. So the framework has a second guardrail, written for our rules and nothing else: tools slash check framework dot M J S. It's a small Node script, and I'll show you the parts that matter. Most of the rules are folded away, because they all look the same."
+  },
+  {
+   "id": "header",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    1,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "Each rule has an id"
+    },
+    {
+     "line": 4,
+     "text": "BEST-PRACTICES.md",
+     "note": "the why"
+    }
+   ],
+   "say": "The header says what it's for: so people and AI agents cannot drift. And every rule has an id, with its reason written up in docs slash best practices. The script says what. The doc says why."
+  },
+  {
+   "id": "shape",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    8,
+    13
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "id: 'T1'",
+     "note": "the name you'll see"
+    },
+    {
+     "line": 10,
+     "text": "where: /^tests\\//",
+     "note": "which files"
+    },
+    {
+     "line": 11,
+     "text": "bad:",
+     "note": "the forbidden pattern"
+    },
+    {
+     "line": 12,
+     "text": "message:",
+     "note": "what to do instead"
+    }
+   ],
+   "say": "Here's one rule, T1, and it has four parts. An id. Where: which files it applies to, here anything under tests. Bad: a pattern for the line it's hunting for, here an import from anywhere except src slash fixtures. And a message that says what to do instead. Not just no. What instead."
+  },
+  {
+   "id": "except",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    20,
+    26
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "except:",
+     "note": "the one file allowed"
+    }
+   ],
+   "say": "Some rules have a fifth part: except. C2 says no brewstop links in src or tests, except in deeplinks dot T S, because holding the links is that file's whole job."
+  },
+  {
+   "id": "folded",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    27,
+    27
+   ],
+   "say": "The rules I've folded away have exactly the same shape. Fourteen in all. T1 to T8 are about tests. S1 and S2 are about screen objects. F1 is about flows. And C1 to C3 are about config and deep links. In the next lecture, we'll break every one of them."
+  },
+  {
+   "id": "loop",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    34,
+    51
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "rule.where.test(file)",
+     "note": "does it apply here?"
+    },
+    {
+     "line": 43,
+     "text": "startsWith('//')",
+     "note": "comments skipped"
+    },
+    {
+     "line": 48,
+     "text": "framework-allow",
+     "note": "lecture 19.5"
+    },
+    {
+     "line": 49,
+     "text": "report(file, i + 1, rule)",
+     "note": "file, line, rule"
+    }
+   ],
+   "say": "The engine is simple. For every file in src and tests, and every rule that applies to it, look at each line. Skip comments. Skip a line marked framework allow, with this rule's id; we'll come back to that in lecture 19.5. And if the bad pattern matches, report the file, the line, and the rule. Notice it works one line at a time. That keeps it fast, and easy to read. It also means it checks form, not meaning. Hold on to that thought."
+  },
+  {
+   "id": "t8",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    53,
+    66
+   ],
+   "marks": [
+    {
+     "line": 58,
+     "text": "lines.slice(i, i + 3)",
+     "note": "this line + the next two"
+    }
+   ],
+   "say": "T8 is the one special rule. It finds every line that starts a test, and looks at that line and the next two for a tag: at smoke, or at regression. Three lines, because a test's name and options sit just below it, the way our tests are formatted."
+  },
+  {
+   "id": "exit",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    69,
+    74
+   ],
+   "marks": [
+    {
+     "line": 74,
+     "text": "process.exit(problems ? 1 : 0)",
+     "note": "1 means stop"
+    }
+   ],
+   "say": "And the ending matters most. It prints a count, and exits with one if anything's wrong, zero if not. That exit code is what lets npm run check, and CI, stop on a broken rule."
+  },
+  {
+   "id": "run_clean",
+   "kind": "run",
+   "showLines": 74,
+   "run": "clean",
+   "say": "Let's run it on the real suite: N P M run lint colon framework. I've added dash dash silent, which only hides npm's own banner lines, and an echo of the exit code. Twenty-nine files follow the framework rules. Exit code zero."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The rule checker",
+   "points": [
+    "npm run lint:framework runs tools/check-framework.mjs.",
+    "A rule: id, where, bad pattern, message (and except).",
+    "The why for each rule: docs/BEST-PRACTICES.md.",
+    "Exit code 1 stops npm run check, and CI."
+   ],
+   "say": "So. N P M run lint colon framework runs one small script. Every rule has an id, where it applies, a bad pattern, and a message, and sometimes an exception. The why behind each rule lives in docs slash best practices. And exit code one is what stops npm run check, and CI."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.4  Reading the rules one by one",
+   "say": "Twenty-nine clean files is reassuring, but it doesn't show you much. In the next lecture, we write a test the wrong way on purpose, again and again, and watch every rule catch it. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "clean": [
+   {
+    "text": "$ npm run lint:framework --silent; echo \"exit code $?\"",
+    "tone": "plain"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules",
+    "tone": "ok"
+   },
+   {
+    "text": "exit code 0"
+   }
+  ]
+ },
+ "recordings": {
+  "clean": {
+   "cmd": "npm run lint:framework --silent; echo \"exit code $?\"",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "lecture": "14-04",
+ "file": "touch-and-type.spec.ts",
+ "code_from": "course/lessons/14-04-click-or-tap-fill-or-presssequentially/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Here we go. A new file in the tests folder: touch and type dot spec dot T S. Phones on the sign-in screen, as always. In this one we'll use all four actions on the Help page: click, tap, fill and press sequentially. And we'll check each one actually did something."
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-help.png"
+    }
+   ],
+   "say": "The first ten lines are our usual way in. Imports, the deep link to the Help screen, the iPhone's Open prompt, the native heading, and then the page from inside the WebView."
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "say": "Now, the Help page has a question: Can I get a refund? Tap it, and the answer opens underneath. So we keep two locators. Refund is the question, found by its text. And answer is the hidden answer, found by its id."
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "getByText",
+     "note": "the question"
+    },
+    {
+     "line": 13,
+     "text": "'#faq-refund-answer'",
+     "note": "the answer"
+    }
+   ],
+   "say": "Why put them in variables? Because we're going to use each one twice. And because a name like refund reads better in the next lines than a long locator would."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-faq-open.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-faq-open.png"
+    }
+   ],
+   "say": "First, we click the question. And we expect the answer to be visible."
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "click()",
+     "note": "synthetic, inside the page"
+    }
+   ],
+   "method": {
+    "signature": "click(opts?: { timeout?: number }): Promise<void>",
+    "text": "Waits until the element is visible and enabled, then fires a click inside the page. No touch reaches the device."
+   },
+   "say": "Click waits until the question is visible and enabled, and then it fires a click from inside the page itself. The phone's screen is never touched. For a details tag like this one, that's all it takes to open it."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-help.png"
+    }
+   ],
+   "say": "Then we tap the same question. That should close it again, so now we expect the answer to be hidden."
+  },
+  {
+   "id": "l17_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    16,
+    16
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "tap()",
+     "note": "a real touch"
+    }
+   ],
+   "method": {
+    "signature": "tap(opts?: { timeout?: number }): Promise<void>",
+    "text": "A real touch: waits until visible, enabled and still, then taps the element's on-screen centre through the device."
+   },
+   "say": "And tap is the real thing. It waits until the question is visible, enabled and not moving. Then it works out where that element sits on the phone's actual screen, and taps there, through the device, like a finger would. That's why tap only works on a page you got from get by WebView: it needs a real phone behind it."
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    14,
+    17
+   ],
+   "say": "Notice that both worked here. Brew Stop's page doesn't care how it's pressed. Many pages are like that. But if your web team uses touch events, or checks that an event came from a real user, click can pass while real users are stuck. When in doubt, tap. It's the user's path."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 17,
+   "say": "Now typing. We fill the name field with Asha."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-typed.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-typed.png"
+    }
+   ],
+   "say": "And for the message box, we use press sequentially, with: Lovely latte."
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    19,
+    21
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "fill('Asha')",
+     "note": "sets the value"
+    },
+    {
+     "line": 21,
+     "text": "pressSequentially",
+     "note": "real keyboard"
+    }
+   ],
+   "method": {
+    "signature": "pressSequentially(text: string, opts?: { delay?: number; mask?: boolean }): Promise<void>",
+    "text": "Taps the field until it has focus, then types each key on the device keyboard. Appends: call clear() first to replace."
+   },
+   "say": "Here's the difference. Fill drops the value straight into the field from inside the page. No tap, no keyboard, and it replaces what was there. Press sequentially taps the field, checks that it really got focus, and taps once more if it didn't. Then it types each key on the phone's own keyboard. And it adds to the end. So if the field might not be empty, clear it first."
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 21,
+   "say": "And then we prove both worked. We expect the name field to have the value Asha, and the message box to have the value Lovely latte."
+  },
+  {
+   "id": "l24_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toHaveValue",
+     "note": "what's in the field"
+    }
+   ],
+   "say": "Why check at all? Because an action that returns without an error isn't proof. To have value reads what's actually in the field, and retries until it matches. That's how we know the page saw what we typed."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 25,
+   "say": "Let's run it on both phones, and this time, watch the screen closely."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 25,
+   "run": "pass",
+   "say": "N P X mobilewright test. Watch the refund question. It opens, with no touch at all. That was click. Then it closes, and that was a real tap. Then Asha appears in a blink: fill. And then the keyboard comes up and Lovely latte types out, key by key. That's press sequentially. Two passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "click or tap, fill or pressSequentially",
+   "points": [
+    "click() is synthetic. tap() is a real touch through the device.",
+    "fill() sets the value. pressSequentially() types on the keyboard.",
+    "pressSequentially() appends: clear() first to replace.",
+    "When in doubt, take the user's path: tap."
+   ],
+   "say": "So, four things to keep. Click is a synthetic click, tap is a real touch. Fill sets the value, press sequentially types on the real keyboard. Press sequentially adds to the end, so clear first if you need to replace. And when in doubt, take the user's path, and tap."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.5  From web back to native",
+   "say": "We can read the page and touch it. Next, we'll send the feedback form, and follow the message all the way out of the web page and back into the native app. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test touch-and-type.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › touch-and-type.spec.ts › a synthetic click, a real tap, and two ways to type (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › touch-and-type.spec.ts › a synthetic click, a real tap, and two ways to type (12.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (22.4s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "14-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "14-04/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

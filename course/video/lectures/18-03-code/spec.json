@@ -1,0 +1,294 @@
+{
+ "lecture": "18-03",
+ "file": "menu.spec.ts",
+ "code_from": "course/lessons/18-03-menu-tests/menu.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▾ menu",
+  "        menu.spec.ts",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "We're signed in, and the first thing a customer sees is the menu. Forty items, a search box, filters, and a list long enough that you have to scroll. The tests for all of it live in one file: menu dot spec dot T S. Both phones are on the sign-in screen for now, and you'll see how every test here skips past it."
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "say": "The import has grown a little. Besides test and expect, we want menu, which knows our drinks, counts, which knows how many items each category has, and price of."
+  },
+  {
+   "id": "before_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 7,
+   "say": "Then a describe called Menu, and a before each hook. Before every test in this file: start signed in."
+  },
+  {
+   "id": "before_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "auth.startSignedIn()"
+    }
+   ],
+   "method": {
+    "signature": "startSignedIn(): Promise<void>",
+    "text": "Opens the signed-in deep link (brewstop://login?as=demo) and waits for the menu. No form."
+   },
+   "say": "Start signed in opens a deep link that signs the demo user in and lands on the menu, then waits for it. Why not use the form? Two reasons. It's much faster. And if the sign-in form ever breaks, exactly one test should go red, the one about the form. Not all six menu tests along with it."
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 12,
+   "say": "First test, with the smoke tag: shows the whole menu. The count label should say forty items, using counts dot all. And espresso, the first drink on the list, should be visible."
+  },
+  {
+   "id": "t1_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "counts.all",
+     "note": "40, from test data"
+    }
+   ],
+   "say": "There's no forty in the test. The number lives in the data layer, right next to the menu it describes. If the menu grows to forty-two, you change one file, and every test that counts follows."
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 37,
+   "typeFrom": 23,
+   "say": "Next: search narrows the list. Type latte into the search box. Now there should be six items. And there's a comment that lists all six by name, so anyone can check that number by eye. Latte should be on the screen, and espresso should be gone."
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 37,
+   "focus": [
+    31,
+    35
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "'6 items'",
+     "note": "explained just above"
+    },
+    {
+     "line": 35,
+     "text": "toBeHidden()",
+     "note": "proves it narrowed"
+    }
+   ],
+   "say": "That last line is what makes this a real search test. Finding latte proves nothing on its own: it was on the menu before we searched. Espresso disappearing is what proves the list actually narrowed. When you write a filter test, always check something that should vanish."
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 49,
+   "typeFrom": 37,
+   "say": "A search with no match says so. Type pizza, and the empty message should say: Nothing matches your search. It's the sad path, and real customers hit it more than you'd think."
+  },
+  {
+   "id": "t4_type",
+   "kind": "type",
+   "showLines": 62,
+   "typeFrom": 49,
+   "say": "A category filter shows only that category. Tap the tea filter with show only. The count should now match counts dot tea, again from the data layer, and masala chai, one of our teas, should be on the screen."
+  },
+  {
+   "id": "t4_method",
+   "kind": "method",
+   "showLines": 62,
+   "focus": [
+    55,
+    55
+   ],
+   "marks": [
+    {
+     "line": 55,
+     "text": "showOnly('tea')"
+    }
+   ],
+   "method": {
+    "signature": "showOnly(name: MenuFilter): Promise<void>",
+    "text": "Taps the filter chip: 'all', 'coffee', 'tea' or 'bakery'."
+   },
+   "say": "Show only takes a menu filter: all, coffee, tea or bakery. That's a type. So if you write juice, the editor tells you before any phone does. We'll lean on that a lot in the next section."
+  },
+  {
+   "id": "t5_type",
+   "kind": "type",
+   "showLines": 75,
+   "typeFrom": 62,
+   "say": "Next: the last item can be reached by scrolling. Open the scone, the very last thing on the whole menu, way down at the bottom. Then check that the item screen shows its name, and its price from price of."
+  },
+  {
+   "id": "t5_why",
+   "kind": "explain",
+   "showLines": 75,
+   "focus": [
+    68,
+    68
+   ],
+   "marks": [
+    {
+     "line": 68,
+     "text": "openItem(menu.scone)",
+     "note": "scrolls, then taps"
+    }
+   ],
+   "say": "So where's the scrolling? It's inside open item. The screen object scrolls the list until the drink is on screen, then taps it. The test only says what the customer wants. How to get there is the screen object's job."
+  },
+  {
+   "id": "t6_type",
+   "kind": "type",
+   "showLines": 88,
+   "typeFrom": 75,
+   "say": "And the last one: a long press marks a favourite. Toggle favourite on espresso, which is a long press on its row. Then the favourite version of that row should be visible."
+  },
+  {
+   "id": "t6_why",
+   "kind": "explain",
+   "showLines": 88,
+   "focus": [
+    81,
+    85
+   ],
+   "marks": [
+    {
+     "line": 81,
+     "text": "toggleFavorite",
+     "note": "holds for a second"
+    },
+    {
+     "line": 84,
+     "text": "favoriteRow",
+     "note": "found by its label"
+    }
+   ],
+   "say": "Two small secrets in here, and both live in the screen object. Toggle favourite holds the press for a full second, because React Native treats anything under half a second as a tap. And the favourite row is the one place we find something by its label instead of a test ID, because the star is part of what the row says out loud."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 88,
+   "run": "pass",
+   "say": "Six tests, two phones. Let's run the menu folder. Watch the menu: the count, the search for latte, the pizza, the tea filter, the long scroll down to the scone, and the long press. Twelve passed."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Menu tests",
+   "points": [
+    "Start signed in with a deep link, not the form.",
+    "Counts and prices come from src/data.",
+    "Check what disappears, not only what appears.",
+    "How to scroll or long-press lives in the screen object."
+   ],
+   "say": "Four things from the menu. Start signed in with a deep link, not the form. Counts and prices come from the data layer. In a filter test, check what disappears, not only what appears. And the how, scrolling or holding a press, belongs in the screen object."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.4  Ordering tests",
+   "say": "We can find any drink now. In the next lecture, we buy one: the cart, quantities, totals, and a confirmation dialog. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test tests/menu --workers=2",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › menu/menu.spec.ts › Menu › shows the whole menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › menu/menu.spec.ts › Menu › shows the whole menu",
+    "tone": "ok"
+   },
+   {
+    "text": "  ..."
+   },
+   {
+    "text": "  ✓ [android] › menu/menu.spec.ts › Menu › a long press marks a favourite",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  12 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "18-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "18-03/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test tests/menu --workers=2",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "lecture": "03-07",
+ "file": "test.spec.ts",
+ "code_from": "course/lessons/03-07-your-editor/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "03-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "03-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "This is VS Code, with the course project open. I used File, Open Folder, and picked the mobilewright course folder. That part matters: open the whole project, not one file, so the editor can find Mobilewright's types inside node modules. On the right, both phones are on the Brew Stop sign-in screen. I'll create one small file in this lesson's folder, test dot spec dot T S."
+  },
+  {
+   "id": "import_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "say": "First line, the same as in lecture one point one. We bring in test and expect from Mobilewright's test runner."
+  },
+  {
+   "id": "test_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 1,
+   "say": "Then a test, with a plain-English name: opens on the sign-in screen. And we ask for screen, our hands on the phone."
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 3,
+   "say": "And one check. We expect the element with the test ID login title to have the text: Sign in to Brew Stop. As I type screen dot, VS Code pops up a list of everything screen can do, so I don't have to remember the spelling."
+  },
+  {
+   "id": "hover",
+   "kind": "method",
+   "showLines": 5,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId"
+    }
+   ],
+   "method": {
+    "signature": "(method) Screen.getByTestId(testId: string): Locator",
+    "text": "Takes a test ID and returns a Locator: how to find that element."
+   },
+   "say": "And here's the other thing an editor gives you. Hover over get by test ID, and VS Code shows what it is. It takes a test ID, which is a string, and it gives back a locator. All of that comes from TypeScript, and it's built into VS Code. No extension to install."
+  },
+  {
+   "id": "close_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 5,
+   "say": "Close the test, and that's the whole file."
+  },
+  {
+   "id": "typo",
+   "kind": "edit",
+   "edit": [
+    "getByTestId",
+    "getByTestID"
+   ],
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestID",
+     "note": "one wrong capital"
+    }
+   ],
+   "say": "Now let's make the mistake from the start of the lecture. A capital D instead of a small d. In VS Code, this gets a red squiggly underline straight away. And you can check the whole project from the terminal, too."
+  },
+  {
+   "id": "run_typo",
+   "kind": "run",
+   "run": "typo",
+   "say": "npm run typecheck. It reads every file in the project, and it never touches a phone. And it points right at line four: property get by test I-D does not exist on type Screen. Did you mean get by test I-d? There's a second error below it, but that's just the first one knocking over the next line. So always fix the top error first."
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "edit": [
+    "getByTestID",
+    "getByTestId"
+   ],
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId",
+     "note": "fixed"
+    }
+   ],
+   "say": "Back to a small d, and the red line is gone."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 6,
+   "run": "pass",
+   "say": "Now the real run, from VS Code's own terminal. N P X mobilewright test, and this lesson's folder. Both phones launch Brew Stop, and two passed. The course config uses two workers, one for each phone, so the iPhone and the Android test run side by side."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Your editor",
+   "points": [
+    "Open the whole project folder in VS Code.",
+    "Hints and hovers come from TypeScript: no extension needed.",
+    "npm run typecheck finds typos without a phone.",
+    "Run tests from the built-in terminal."
+   ],
+   "say": "So, four things. Open the whole project folder, not a single file. The hints and hovers come from TypeScript, with nothing extra to install. npm run typecheck catches typos without starting a phone. And you run tests from VS Code's built-in terminal."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.1  What works on Windows and what does not",
+   "say": "And that's your Mac, ready for the whole course. Next up is the Windows setup. If you're only on a Mac, you can jump to section five, but stay for lecture four point six if you're curious how a cloud iPhone works. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "typo": [
+   {
+    "text": "$ npm run typecheck",
+    "tone": "plain"
+   },
+   {
+    "text": "> tsc --noEmit -p ."
+   },
+   {
+    "text": "course/lessons/03-07-your-editor/test.spec.ts(4,23):",
+    "tone": "bad"
+   },
+   {
+    "text": "  error TS2551: Property 'getByTestID' does not exist",
+    "tone": "bad"
+   },
+   {
+    "text": "  on type 'Screen'. Did you mean 'getByTestId'?",
+    "tone": "bad"
+   },
+   {
+    "text": "course/lessons/03-07-your-editor/test.spec.ts(5,6):",
+    "tone": "bad"
+   },
+   {
+    "text": "  error TS2339: Property 'toHaveText' does not exist",
+    "tone": "bad"
+   },
+   {
+    "text": "  on type 'ValueAssertions<any>'.",
+    "tone": "bad"
+   }
+  ],
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/03-07-your-editor",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › opens on the sign-in screen",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › opens on the sign-in screen",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "03-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "03-07/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "typo": {
+   "cmd": "npm run typecheck",
+   "platforms": [],
+   "expect": "fail",
+   "edit": [
+    "getByTestId",
+    "getByTestID"
+   ]
+  },
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "vscode": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Not a run step: screen-capture VS Code for the opener/IDE B-roll if wanted: File > Open Folder > mobilewright-course; typing `screen.` in this lesson's test.spec.ts showing the autocomplete list; the red squiggle on `getByTestID` with its hover error. Save as 03-07/vscode-open.png, vscode-autocomplete.png, vscode-squiggle.png."
+  }
+ }
+}

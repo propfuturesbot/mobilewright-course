@@ -1,0 +1,126 @@
+{
+ "lecture": "25-05",
+ "file": "order.spec.ts",
+ "code_from": "course/lessons/25-05-reviewing-agent-written-tests/order.spec.ts.txt",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    11,
+    41
+   ],
+   "say": "Now my own reading. I've put the existing order test at the top of the file, so we can compare it with ours. And I bring three questions to every test, whoever wrote it."
+  },
+  {
+   "id": "q1",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    43,
+    59
+   ],
+   "marks": [
+    {
+     "line": 53,
+     "text": "cartScreen.clearAnd('accept')",
+     "note": "the step"
+    },
+    {
+     "line": 58,
+     "text": "cartScreen.emptyMessage",
+     "note": "the end state"
+    }
+   ],
+   "say": "Question one: does it test the scenario? Zero zero seven says: two items, clear, confirm, and the cart is empty. The test starts with two items, clears and accepts, and checks the empty message. Every step and the end state are there. Yes."
+  },
+  {
+   "id": "q2",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    59,
+    59
+   ],
+   "say": "Question two: is the assertion strong? The trick is to ask: could this pass if the feature were broken? If Clear did nothing at all, the empty message would never appear, and the test fails. That's strong."
+  },
+  {
+   "id": "q2b",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    37,
+    75
+   ],
+   "marks": [
+    {
+     "line": 37,
+     "text": "toContainText('Order #')",
+     "note": "true for any number"
+    },
+    {
+     "line": 75,
+     "text": "toContainText('Order #')",
+     "note": "here too"
+    }
+   ],
+   "say": "Now look at the order number check, in the old test and in our new one. To contain text: Order hash. That passes for any order number at all. Even the same number for every order. Sound familiar? It's exactly the rule we found in the source in lecture twenty-four point seven. Neither test would ever catch it."
+  },
+  {
+   "id": "q3",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    64,
+    77
+   ],
+   "marks": [
+    {
+     "line": 73,
+     "text": "cartScreen.orderTitle",
+     "note": "the only new check"
+    }
+   ],
+   "say": "Question three: is anything duplicated? Yes, and the agent was right. Both tests place an order. I'd still keep zero fourteen: it's cheap, it starts with a deep link, and if the heading breaks, a test with a clear name fails. But that's a decision, and it's mine. I'll write it in the pull request."
+  },
+  {
+   "id": "outcome",
+   "kind": "explain",
+   "showLines": 78,
+   "say": "So here's the outcome of the review. Nothing must be fixed. I change O R D zero zero seven's expected result to the message, myself, because the catalog is what the team believes. A note about the duplicate goes in the pull request. And one new worry, the order number, which is the next lecture's job."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reviewing agent-written tests",
+   "points": [
+    "First /review-test, then your own reading.",
+    "Ask: could it pass if the feature were broken?",
+    "Look for duplicates of tests you already have.",
+    "The agent advises. The reviewer decides."
+   ],
+   "say": "So, four things to remember. First the review test skill, then your own reading. Ask whether the test could pass if the feature were broken. Look for duplicates of tests you already have. And the agent advises, but the reviewer decides."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.6  When the test fails because the app is wrong",
+   "say": "That weak order number check has been bugging us since lecture twenty-four point seven. In the next lecture, we write the test that would catch it, and watch it fail. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

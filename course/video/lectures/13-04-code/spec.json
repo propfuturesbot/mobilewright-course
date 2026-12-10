@@ -1,0 +1,337 @@
+{
+ "lecture": "13-04",
+ "file": "nearest-store.spec.ts",
+ "code_from": "course/lessons/13-04-geolocation/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Okay, a new file: nearest store dot spec dot T S. Both phones on the sign-in screen. By the end, the iPhone will think it's in Tokyo, and then in London."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "say": "The imports, and then two places. A location is just two numbers. Latitude, how far north or south. And longitude, how far east or west. We store Tokyo and London as named constants."
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "TOKYO",
+     "note": "a name, not magic numbers"
+    },
+    {
+     "line": 5,
+     "text": "-0.1278",
+     "note": "west is negative"
+    }
+   ],
+   "say": "Why give them names? So the test reads like a sentence: set the location to Tokyo. Raw numbers in the middle of a test tell the reader nothing, and one wrong digit puts you in the middle of the sea. And notice London's longitude is negative. West of Greenwich is negative, east is positive."
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 6,
+   "say": "Then our open link helper from 13.1, which taps the iPhone's Open prompt."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "say": "Now the honest part, before any test. Test dot fixme, with a condition: when the platform is Android. And a reason: set geolocation does not reach the app on the Android emulator."
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    16,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "platform === 'android'",
+     "note": "only this platform"
+    },
+    {
+     "line": 19,
+     "text": "'setGeolocation does not reach the app on the Android emulator'",
+     "note": "the reason, in the report"
+    }
+   ],
+   "say": "Here's what happened. On this course's Android emulator, set geolocation says it worked. No error. But the app never receives a location, and waits forever. I tried Android's own tools too, and the app still didn't get a fix. So rather than pretend, the Android half is marked fixme, with the reason, which you met in section 12. It shows up in every report, so it can't be forgotten. On other Android setups, like a different emulator image or a cloud phone, it may well work. Try it, and if it does, delete this line."
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 20,
+   "say": "Next, the clean-up, before we fake anything. An after each that calls set geolocation with null, which removes the fake location."
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    21,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "setGeolocation(null)",
+     "note": "back to the real location"
+    }
+   ],
+   "method": {
+    "signature": "device.setGeolocation(geo?: { latitude, longitude } | null): Promise<void>",
+    "text": "Overrides the GPS position the phone reports, for every app. null or nothing clears it. Throws on out-of-range numbers."
+   },
+   "say": "Why after each? Because the fake location is set on the phone, not in our app. Every app on that phone sees it, and it can outlive our test. And after each runs even when the test fails, which is exactly when you'd otherwise forget. Notice it's on device, not screen. Screen is what the user sees and touches. Device is the phone itself: where it is, which links it opens."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 24,
+   "say": "Now the test: finds the nearest store from a fake location. And its first line moves the phone to Tokyo."
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "setGeolocation(TOKYO)",
+     "note": "before the app asks"
+    }
+   ],
+   "say": "We set it first, before we even open the Stores screen, so the very first answer the app gets is the fake one. And set geolocation checks your numbers before sending them. Latitude must be between minus ninety and ninety, longitude between minus one eighty and one eighty, so swapped numbers fail straight away."
+  },
+  {
+   "id": "l29_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 28,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-permission.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "say": "Then the permission prompt. Screen dot on dialog: if the dialog's type is permission, accept it."
+  },
+  {
+   "id": "l29_why",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    29,
+    31
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "dialog.type() === 'permission'",
+     "note": "only permission prompts"
+    }
+   ],
+   "say": "This is the standing answer from last lecture, with one extra check. We only say yes to permission prompts. If some other alert popped up, an error say, we want the test to notice it, not quietly click it away. The prompt belongs to the phone, not to Brew Stop, so its words differ on each platform. Accept presses the allow button on whichever phone we're on."
+  },
+  {
+   "id": "l37_type",
+   "kind": "type",
+   "showLines": 40,
+   "typeFrom": 32,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-tokyo.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "say": "Then we open the Stores screen with our link, tap find my nearest store, and check two things. The store's name is Brew Stop Shibuya, which is the Tokyo store, and the distance says less than one kilometre away."
+  },
+  {
+   "id": "l37_why",
+   "kind": "explain",
+   "showLines": 40,
+   "focus": [
+    36,
+    39
+   ],
+   "marks": [
+    {
+     "line": 37,
+     "text": "{ timeout: 15_000 }",
+     "note": "getting a fix is slow"
+    },
+    {
+     "line": 38,
+     "text": "stores-nearest-distance",
+     "note": "not right by luck"
+    }
+   ],
+   "say": "The first check gets fifteen seconds, the one-step timeout from lecture 12.4. Working out where you are is one of the slow things a phone does, and the prompt has to be answered first. On a healthy phone it still passes in a second or two. And we check the distance as well, because a bug that picks the right store by luck would still get the distance wrong."
+  },
+  {
+   "id": "l43_type",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 40,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-london.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "say": "And finally, we fly to London in the same test. Set the location, tap the button again, and expect Covent Garden."
+  },
+  {
+   "id": "l43_why",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    41,
+    44
+   ],
+   "say": "Why a second city? Because a test with only Tokyo would pass even if the app showed Tokyo to everyone. A second place proves the app reads the location every time. And notice there's no permission prompt the second time. The phone remembers we said yes. Which is a hint about the next lecture."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 45,
+   "say": "Let's run it on both phones, and see what each one does."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 45,
+   "run": "pass",
+   "say": "N P X mobilewright test. On the iPhone, the Stores screen opens, the permission prompt flashes up and is accepted, and there's the card: Brew Stop Shibuya, less than one kilometre away. Then it changes to Covent Garden. On Android, nothing moves, and the terminal says why: the test is marked fixme, and skipped, with our reason. One passed, one skipped. And if you run this on a cloud phone, check your provider supports setting location first."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Geolocation",
+   "points": [
+    "setGeolocation moves the phone. It does not grant permission.",
+    "Clear it in afterEach with setGeolocation(null).",
+    "Answer the permission prompt with screen.on('dialog') + accept.",
+    "Test two places, so you know the app really reads it."
+   ],
+   "say": "So, four things to keep. Set geolocation moves the phone, but it doesn't grant permission. Clear it in an after each with null, so it's undone even when a test fails. Answer the permission prompt with screen dot on dialog and accept, never by button text. And test two places, so you know the app really reads the location."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.5  App data and first-launch screens",
+   "say": "The phone remembered our yes to the permission prompt. So how do you test that prompt again, or the welcome banner a brand new user sees? Next up, app data, and starting the app as if it were brand new. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/13-04-geolocation",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › finds the nearest store from a fake location",
+    "tone": "ok"
+   },
+   {
+    "text": "  - [android] › finds the nearest store from a fake location",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 skipped"
+   },
+   {
+    "text": "  1 passed",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "13-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "src": "13-04/android-fixme.png"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios"
+   ],
+   "expect": "pass"
+  }
+ }
+}

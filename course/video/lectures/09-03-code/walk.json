@@ -1,0 +1,357 @@
+{
+ "title": "09-03",
+ "file": "states.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('the sign-in button and the switches are in the right state',\n  async ({ screen }) => {\n  const signIn = screen.getByTestId('login-submit');\n  await expect(signIn).toBeVisible();\n  await expect(signIn).toBeDisabled();\n\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await expect(signIn).toBeDisabled();\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await expect(signIn).toBeEnabled();\n\n  await signIn.tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  await expect(screen.getByTestId('login-screen')).toBeHidden();\n\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-order-updates'))\n    .toBeChecked();\n\n  await screen.getByTestId('settings-marketing').tap();\n  await expect(screen.getByTestId('settings-marketing'))\n    .toBeChecked();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "09-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "09-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "09-03-code/audio/open-e6769f413487.wav",
+   "duration": 9.892
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "09-03-code/audio/l4_type-60780c56ce0e.wav",
+   "duration": 8.655
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 4,
+   "audio": "09-03-code/audio/l7_type-52ff178b3b1c.wav",
+   "duration": 12.957
+  },
+  {
+   "id": "l7_method",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "toBeVisible()",
+     "note": "is it there at all?"
+    },
+    {
+     "line": 7,
+     "text": "toBeDisabled()",
+     "note": "there, but switched off"
+    }
+   ],
+   "method": {
+    "signature": "toBeDisabled(): Promise<void>",
+    "text": "Passes when the element is there but switched off. Fails if it is missing."
+   },
+   "audio": "09-03-code/audio/l7_method-3c62a43a89c0.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-email.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-email.png"
+    }
+   ],
+   "audio": "09-03-code/audio/l13_type-0961afcaa09c.wav",
+   "duration": 13.4
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    9,
+    13
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "toBeDisabled()",
+     "note": "catches the bug"
+    },
+    {
+     "line": 13,
+     "text": "toBeEnabled()",
+     "note": "waits for the redraw"
+    }
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-filled.png"
+    }
+   ],
+   "audio": "09-03-code/audio/l13_why-465bffd31d01.wav",
+   "duration": 18.251
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-menu.png"
+    }
+   ],
+   "audio": "09-03-code/audio/l17_type-a4f6b587b07a.wav",
+   "duration": 9.036
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "toBeHidden()",
+     "note": "passes when it's gone"
+    }
+   ],
+   "audio": "09-03-code/audio/l17_why-15752c096a2f.wav",
+   "duration": 18.715
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-settings.png"
+    }
+   ],
+   "audio": "09-03-code/audio/l21_type-8785a3019fbc.wav",
+   "duration": 7.945
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    20,
+    21
+   ],
+   "method": {
+    "signature": "toBeChecked(): Promise<void>",
+    "text": "Passes when a switch, checkbox or radio button is on. Works on iPhone and Android switches."
+   },
+   "audio": "09-03-code/audio/l21_method-7a5ad189fd4d.wav",
+   "duration": 10.217
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "09-03/ios-marketing.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "09-03/android-marketing.png"
+    }
+   ],
+   "audio": "09-03-code/audio/l25_type-65be1754f804.wav",
+   "duration": 8.218
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    23,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "tap()",
+     "note": "like a real finger"
+    }
+   ],
+   "audio": "09-03-code/audio/l25_why-b17d92dc4f34.wav",
+   "duration": 20.48
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 26,
+   "audio": "09-03-code/audio/bridge-c83ea0a2be7e.wav",
+   "duration": 2.694
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 26,
+   "audio": "09-03-code/audio/run_pass-830c1f9056e4.wav",
+   "duration": 9.752,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (7.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (10.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (14.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    20,
+    21
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "'settings-marketing'",
+     "note": "wrong switch on purpose"
+    }
+   ],
+   "audio": "09-03-code/audio/break-e5d8adcfd8a8.wav",
+   "duration": 10.403,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('the sign-in button and the switches are in the right state',\n  async ({ screen }) => {\n  const signIn = screen.getByTestId('login-submit');\n  await expect(signIn).toBeVisible();\n  await expect(signIn).toBeDisabled();\n\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await expect(signIn).toBeDisabled();\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await expect(signIn).toBeEnabled();\n\n  await signIn.tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  await expect(screen.getByTestId('login-screen')).toBeHidden();\n\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-marketing'))\n    .toBeChecked();\n\n  await screen.getByTestId('settings-marketing').tap();\n  await expect(screen.getByTestId('settings-marketing'))\n    .toBeChecked();\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "09-03-code/audio/run_fail-8710d85caad5.wav",
+   "duration": 12.167,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (11.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › states.spec.ts:3:1 › the sign-in button and the switches are in the right state (14.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to be checked, but it was not",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to be checked, but it was not",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "09-03/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "09-03/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "State assertions",
+   "points": [
+    "toBeVisible / toBeHidden: can the user see it?",
+    "toBeEnabled / toBeDisabled: can they press it? Fail if missing.",
+    "toBeChecked: is the switch on?",
+    "Check the state in between, not only at the end."
+   ],
+   "audio": "09-03-code/audio/remember-dc181e1174bd.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "9.4  Text and value assertions",
+   "audio": "09-03-code/audio/outro-b8dfccb35267.wav",
+   "duration": 10.031
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

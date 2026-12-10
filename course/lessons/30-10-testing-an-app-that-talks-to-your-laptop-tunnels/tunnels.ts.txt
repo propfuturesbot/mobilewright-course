@@ -1,0 +1,28 @@
+// NOT in this repo's config: Brew Stop has no server,
+// so it needs no tunnel. This is what you would add.
+
+// TestingBot (from its driver's README)
+// Needs Java, and: npm i -D testingbot-tunnel-launcher
+driver: new TestingBotDriver({
+  apps: { android: env.apps.android },
+  tunnel: true, // started before the first device
+}),
+
+// ...or use a tunnel you started yourself
+driver: new TestingBotDriver({
+  apps: { android: env.apps.android },
+  tunnelIdentifier: 'my-tunnel',
+}),
+
+// Sauce Labs (from its driver's README)
+driver: sauceLabsDriver({
+  sauceConnect: true,
+  sauceConnectOpts: {
+    // optional: only these hosts use the tunnel
+    tunnelDomains: ['.*\\.internal'],
+  },
+}),
+
+// In the app: not localhost. The phone's localhost is
+// the phone. Use a name the tunnel can route, e.g.
+// http://localtest.me:3000 (Sauce: proxyLocalhost 'allow')

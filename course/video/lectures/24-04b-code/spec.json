@@ -1,0 +1,120 @@
+{
+ "lecture": "24-04",
+ "file": "ordering.md",
+ "language": "markdown",
+ "code_from": "course/lessons/24-04-the-scenario-catalog/ordering.md.txt",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md"
+ ],
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 55,
+   "focus": [
+    1,
+    37
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "Prices used below:",
+     "note": "no looking things up"
+    }
+   ],
+   "say": "Now a real catalog: ordering dot M D. It starts with a line of prices, so nobody has to look them up, and then the summary table. Thirteen scenarios, and their status at a glance."
+  },
+  {
+   "id": "row",
+   "kind": "explain",
+   "showLines": 55,
+   "focus": [
+    21,
+    21
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "| ORD-007",
+     "note": "our example"
+    }
+   ],
+   "say": "In the summary, O R D zero zero seven: clearing the cart empties it after confirmation. P2, and not automated."
+  },
+  {
+   "id": "entry",
+   "kind": "explain",
+   "showLines": 55,
+   "focus": [
+    41,
+    55
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "Two different items in the cart.",
+     "note": "a deep link can do this"
+    },
+    {
+     "line": 51,
+     "text": "\"Clear cart?\"",
+     "note": "exact text"
+    },
+    {
+     "line": 55,
+     "text": "`CartScreen.clearAnd('accept')` already",
+     "note": "a hint for whoever automates"
+    }
+   ],
+   "say": "And here's its full entry. Preconditions: signed in, two different items in the cart, which a deep link can set up. Steps: tap Clear cart, tap Clear. Expected: the confirmation is titled Clear cart, and afterwards, your cart is empty. And the status line has a little gift for whoever automates it: clear and accept already exists, on the cart screen object. A good catalog doesn't just say what to test. It points at the code to reuse."
+  },
+  {
+   "id": "run_ls",
+   "kind": "run",
+   "run": "ls",
+   "showLines": 55,
+   "say": "Let's list the folder. Three files: the README and two catalogs. The menu catalog the agent wrote is still sitting in our lesson folder. It doesn't go in here until somebody has checked it."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The scenario catalog",
+   "points": [
+    "One file per feature, in docs/scenarios.",
+    "Every scenario: id, title, priority, type, preconditions, steps, expected.",
+    "Automated by and Status say what proves it.",
+    "The title becomes the name. The priority becomes the tag."
+   ],
+   "say": "So, four things to remember. One file per feature, in docs slash scenarios. Every scenario has an id, a title, a priority, a type, preconditions, steps, and an expected result. Automated by and status say what proves it. And the title becomes the test's name, while the priority becomes its tag."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.5  Reviewing the agent's scenarios",
+   "say": "Before the agent's menu catalog goes into that folder, someone has to check it. In the next lecture, that someone is us. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "ls": [
+   {
+    "text": "$ ls docs/scenarios",
+    "tone": "plain"
+   },
+   {
+    "text": "README.md\tordering.md\tsign-in.md"
+   }
+  ]
+ },
+ "recordings": {
+  "ls": {
+   "cmd": "ls docs/scenarios",
+   "platforms": [],
+   "expect": "pass"
+  }
+ }
+}

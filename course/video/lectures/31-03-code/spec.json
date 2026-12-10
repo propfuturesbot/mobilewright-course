@@ -1,0 +1,251 @@
+{
+ "lecture": "31-03",
+ "file": "cart.spec.ts",
+ "code_from": "course/lessons/31-03-allure-steps-features-and-severity/cart.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "31-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "31-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "say": "We'll write one test, cart dot spec dot T S: the espresso order from the very start of the course. But this time, we write it for the report as much as for the phone. Both phones are on the sign-in screen.",
+   "showLines": 0
+  },
+  {
+   "id": "t_imports",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Two imports. Test and expect, as always. And everything from allure J S commons, under the name allure. That package came along with allure playwright. It's how a test talks to the Allure report."
+  },
+  {
+   "id": "t_test",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 2,
+   "say": "Then the test itself, with a name that says what the customer does."
+  },
+  {
+   "id": "t_labels",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "say": "Now three labels, before any step. A feature: Ordering. A story: add a drink to the cart. And a severity: critical."
+  },
+  {
+   "id": "why_labels",
+   "kind": "method",
+   "say": "Feature and story are the supermarket aisles. Allure has a page called Behaviors that groups every test by feature, then by story, so a product owner can find the ordering tests without knowing a single file name. And severity answers one question: if this fails, how bad is it? There are five levels, from blocker down to trivial. Ordering a drink is the whole point of the app, so this one is critical.",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "feature('Ordering')",
+     "note": "the aisle"
+    },
+    {
+     "line": 7,
+     "text": "Severity.CRITICAL",
+     "note": "how bad if it fails"
+    }
+   ],
+   "method": {
+    "signature": "severity(name: string): PromiseLike<void>",
+    "text": "One of blocker, critical, normal, minor or trivial. Shown on the test, and used to sort and filter."
+   }
+  },
+  {
+   "id": "t_step1",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 7,
+   "say": "Then the steps. The first one wraps the sign-in: the email, the password with mask true, and the tap."
+  },
+  {
+   "id": "why_step",
+   "kind": "method",
+   "say": "Test dot step comes from the test runner, not from Allure. That's the nice part: the HTML report shows exactly the same steps. And remember our flows in the framework? This is what they do inside. So a test that uses flows gets steps like these for free.",
+   "showLines": 15,
+   "focus": [
+    9,
+    15
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "test.step('Sign in as the demo user'",
+     "note": "one line in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.step(title: string, body: () => Promise<T>): Promise<T>",
+    "text": "Groups the actions inside under one title, in the HTML report and in Allure."
+   }
+  },
+  {
+   "id": "t_step2",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 15,
+   "say": "The second step: open the espresso, choose small, tap Add. And notice the last line. We wait until the app says the item was added, before we go anywhere else."
+  },
+  {
+   "id": "why_added",
+   "kind": "explain",
+   "say": "That line isn't there for the report. It's the lesson from section 15: wait for the result of an action before you leave the screen. The agent's version, back in lecture 1.2, went straight to the cart, and I said then I'd keep an eye on that.",
+   "showLines": 22,
+   "focus": [
+    21,
+    21
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'item-added'",
+     "note": "wait for the result"
+    }
+   ]
+  },
+  {
+   "id": "t_step3",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 22,
+   "say": "And the last step: open the cart, and check the total. Three dollars."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "say": "Same actions as in lecture 1.2, plus labels and steps. Let's run it with Allure switched on.",
+   "showLines": 29
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "run": "pass",
+   "say": "ALLURE equals one, both phones. Sign in, the espresso, small, Add, and the cart. Two passed: one for each phone, and each one is now a result in allure results.",
+   "showLines": 29
+  },
+  {
+   "id": "report_behaviors",
+   "kind": "run",
+   "run": "report",
+   "say": "Now the report. I've generated it and opened it, and gone to Behaviors. There's Ordering, and under it, add a drink to the cart, with our test, once for each phone. Not a file name in sight.",
+   "showLines": 29,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-03/allure-behaviors.png"
+    }
+   ]
+  },
+  {
+   "id": "report_steps",
+   "kind": "explain",
+   "say": "Open one, and the top shows the severity: critical. And the body reads like what the customer did. Sign in as the demo user. Add a small espresso. The cart shows the price. Each step folds open to show the actions inside it, and how long each one took.",
+   "showLines": 29,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-03/allure-steps.png"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Steps, features and severity",
+   "points": [
+    "feature and story group tests the way people look.",
+    "severity says how bad a failure would be.",
+    "test.step titles show in HTML and in Allure.",
+    "Labels change the report, not the test."
+   ],
+   "say": "So, to remember. Feature and story group tests the way people look for them. Severity says how bad a failure would be. Test dot step names show up in the HTML report and in Allure. And none of it changes what the test does on the phone. Only how the report reads."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.4  Allure history in CI",
+   "say": "So far, each report knows about one run. In the next lecture, we keep Allure's history between CI runs, so it can show trends. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ ALLURE=1 npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 2 tests using 2 workers"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › cart.spec.ts › adds a small Espresso to the cart (9.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › cart.spec.ts › adds a small Espresso to the cart (12.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  2 passed (13.0s)",
+    "tone": "ok"
+   }
+  ],
+  "report": [
+   {
+    "text": "$ allure generate allure-results --clean -o allure-report",
+    "tone": "plain"
+   },
+   {
+    "text": "Report successfully generated to allure-report",
+    "tone": "ok"
+   },
+   {
+    "text": "$ allure open allure-report",
+    "tone": "plain"
+   },
+   {
+    "text": "Server started at <http://127.0.0.1:52134/>. Press <Ctrl+C> to exit",
+    "tone": "ok"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "rm -rf allure-results && ALLURE=1 npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass",
+   "show": "ALLURE=1 npx mobilewright test {spec}"
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "what": "After `pass`, run `allure generate allure-results --clean -o allure-report && allure open allure-report` and capture: 31-03/allure-behaviors.png (Behaviors tab: Ordering > Add a drink to the cart > the test, one result per platform), 31-03/allure-steps.png (one result opened: Severity critical in the header, the three steps 'Sign in as the demo user', 'Add a small Espresso', 'The cart shows the price', the middle one expanded). Terminal block: the generate + open output. Ctrl+C after.",
+   "platforms": []
+  }
+ }
+}

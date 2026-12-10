@@ -1,0 +1,83 @@
+// ── src/data/users.ts ──
+/** LAYER 3: TEST DATA. Tests ask for a user by role, never by
+ *  typing an email. */
+import { env } from '../config/env';
+
+export type User = {
+  email: string; password: string; name: string
+};
+
+export const users = {
+  /** A normal customer who can sign in. */
+  standard: env.users.standard as User,
+  /** An account the app refuses to sign in. */
+  locked: env.users.locked as User,
+  /** A user that does not exist. */
+  unknown: {
+    email: 'nobody@brewstop.app',
+    password: 'wrong-password',
+    name: 'Nobody',
+  } as User,
+};
+
+// ── src/data/menu.ts ──
+/** LAYER 3: TEST DATA. Known menu items and prices, so tests never
+ *  contain magic numbers. */
+export type Size = 'Small' | 'Medium' | 'Large';
+export type Drink = { id: number; name: string; price: number };
+
+export const menu = {
+  espresso: { id: 1, name: 'Espresso', price: 3.0 },
+  latte: { id: 5, name: 'Latte', price: 4.0 },
+  masalaChai: { id: 101, name: 'Masala Chai', price: 2.5 },
+  butterCroissant: {
+    id: 201, name: 'Butter Croissant', price: 2.0,
+  },
+  /** The last item in the list. Reaching it needs scrolling. */
+  scone: { id: 212, name: 'Scone', price: 2.25 },
+} satisfies Record<string, Drink>;
+
+export const sizeExtra: Record<Size, number> = {
+  Small: 0, Medium: 0.5, Large: 1,
+};
+
+export const counts = { all: 40, coffee: 16, tea: 12, bakery: 12 };
+
+/** Formats money the way the app shows it. */
+export const money = (amount: number) => `$${amount.toFixed(2)}`;
+
+/** The price the app should show for a drink in a size, times a
+ *  quantity. */
+export const priceOf = (
+  drink: Drink,
+  size: Size = 'Small',
+  quantity = 1,
+) => money((drink.price + sizeExtra[size]) * quantity);
+
+// ── src/data/places.ts ──
+/** LAYER 3: TEST DATA. Places to put the phone, and the store the
+ *  app should find there. */
+export type Place = {
+  latitude: number; longitude: number;
+  nearestStore: string; nearestCity: string
+};
+
+export const places = {
+  tokyo: {
+    latitude: 35.6595, longitude: 139.7005,
+    nearestStore: 'Brew Stop Shibuya', nearestCity: 'Tokyo',
+  },
+  london: {
+    latitude: 51.5117, longitude: -0.124,
+    nearestStore: 'Brew Stop Covent Garden', nearestCity: 'London',
+  },
+  bengaluru: {
+    latitude: 12.9784, longitude: 77.6408,
+    nearestStore: 'Brew Stop Indiranagar', nearestCity: 'Bengaluru',
+  },
+  /** Reykjavik has no store. London is the closest. */
+  reykjavik: {
+    latitude: 64.1466, longitude: -21.9426,
+    nearestStore: 'Brew Stop Covent Garden', nearestCity: 'London',
+  },
+} satisfies Record<string, Place>;

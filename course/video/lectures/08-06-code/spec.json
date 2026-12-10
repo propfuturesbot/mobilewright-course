@@ -1,0 +1,340 @@
+{
+ "lecture": "08-06",
+ "file": "keyboard.spec.ts",
+ "code_from": "course/lessons/08-06-keyboard/test.spec.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "08-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "08-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "New file: keyboard dot spec dot T S. Two tests. In the first, we move the keyboard out of the way ourselves. In the second, we check that the app moves it for us."
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-menu.png"
+    }
+   ],
+   "say": "First test: hides the keyboard before tapping the tab bar. We start on the menu with the demo deep link, and we answer the iPhone's Open prompt if it shows up. Same three lines as always. The interesting part starts right after them."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-search.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-search.png"
+    }
+   ],
+   "say": "Now we fill the search box with latte. Typing into a field opens the keyboard. Then we expect the count to say six items."
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "'6 items'",
+     "note": "lets the app react"
+    }
+   ],
+   "say": "And this assertion is doing more than it looks. Remember the twist. On Android, the keyboard slides up a moment after fill has finished. If we tried to hide it on the very next line, there might be nothing to hide yet. This assertion gives the app time to react to our typing, and by the time it passes, the keyboard's up. And it's a real check too. The search worked."
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 12,
+   "say": "Now we move the van. Screen dot keyboard dot hide closes the keyboard. And then we wait until screen dot keyboard dot is visible says false."
+  },
+  {
+   "id": "l14_method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    13,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "keyboard.hide()",
+     "note": "safe if none is showing"
+    },
+    {
+     "line": 14,
+     "text": "expect.poll",
+     "note": "asks again until false"
+    }
+   ],
+   "method": {
+    "signature": "keyboard.isVisible(): Promise<boolean>",
+    "text": "Is the on-screen keyboard showing right now? It does not wait."
+   },
+   "say": "Two things here. Hide does nothing if no keyboard is showing. So it's safe on a phone where the keyboard never opened, like an iPhone simulator with the computer's keyboard attached. And is visible doesn't wait. It answers for this instant. The keyboard slides away with an animation, so one quick look could still see it. That's why we wrap it in expect dot poll, which asks again and again until the answer is false. We'll meet expect dot poll properly in section 9."
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-settings.png"
+    }
+   ],
+   "say": "And now the tab bar is reachable. We tap the Settings tab, and expect the Settings title to be visible."
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "tap()",
+     "note": "would have hit a key"
+    }
+   ],
+   "say": "Notice that tap couldn't save us on its own. Its checks are about the element. It exists, it's visible, it's enabled. The tab bar was all of those. It was just covered. So here's a rule worth keeping: hide the keyboard before you tap anything low on the screen."
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 19,
+   "say": "Now the second test: saving the name closes the keyboard. This one opens the Settings tab directly, with brewstop colon slash slash settings, and the same Open check. No search box this time. We'll type into the display name field instead."
+  },
+  {
+   "id": "l31_type",
+   "kind": "type",
+   "showLines": 31,
+   "typeFrom": 25,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "08-06/ios-saved.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "08-06/android-saved.png"
+    }
+   ],
+   "say": "We type a new display name, Asha, and tap Save name. We expect the text Name saved. And then we expect the keyboard to be closed, using the same expect dot poll as before."
+  },
+  {
+   "id": "l31_why",
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    26,
+    30
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "toBe(false)",
+     "note": "the app closed it"
+    }
+   ],
+   "say": "Brew Stop closes the keyboard itself when you save, like most good forms. So here we don't hide it. We check that the app did. If a developer removes that from the app, the user is left staring at a keyboard, and this test catches it. And we can tap Save straight after typing, because it sits high on the screen, where the keyboard can't cover it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 31,
+   "say": "Let's run both tests."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 31,
+   "run": "pass",
+   "say": "In the first test, watch the keyboard come up as latte is typed, slide away, and then the Settings tab opens. In the second, the keyboard closes the moment Save is tapped. Four passed."
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "showLines": 28,
+   "edit": [
+    "  await screen.keyboard.hide();\n  await expect.poll(() => screen.keyboard.isVisible()).toBe(false);\n\n  await screen.getByTestId('tab-settings')",
+    "  await screen.getByTestId('tab-settings')"
+   ],
+   "focus": [
+    13,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "tab-settings",
+     "note": "straight after the search"
+    }
+   ],
+   "say": "Now let's see the original bug for ourselves. I'll delete the two keyboard lines from the first test, so we tap the tab bar straight after the search. And this time I'll run it on Android only. On the iPhone simulator this test still passes, because with the computer's keyboard attached, no on-screen keyboard comes up to get in the way."
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 28,
+   "run": "fail",
+   "say": "There it is. The Settings title never shows. The keyboard was sitting on top of the tab bar, and the tap went to a key. So a test that's green on the iPhone can still be broken on Android, and that's exactly why we hide the keyboard on both. Put the two lines back."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The keyboard",
+   "points": [
+    "The keyboard can cover buttons near the bottom.",
+    "On Android it opens after fill returns. Let the app react first.",
+    "keyboard.hide() is safe when no keyboard is showing.",
+    "If the app should close it, assert with expect.poll."
+   ],
+   "say": "So. The keyboard can cover buttons near the bottom, and then a tap lands on a key. On Android, the keyboard opens a moment after fill returns, so let the app react before you hide it. Keyboard dot hide is safe to call when no keyboard is showing. And if the app should close the keyboard, assert it with expect dot poll and is visible."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "8.7  Hardware buttons and Back",
+   "say": "Next, we leave the screen altogether, and press the phone's own buttons: Home, and Back. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › keyboard.spec.ts:3:1 › hides the keyboard before tapping the tab bar (4.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › keyboard.spec.ts:3:1 › hides the keyboard before tapping the tab bar (8.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › keyboard.spec.ts:20:1 › saving the name closes the keyboard (4.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › keyboard.spec.ts:20:1 › saving the name closes the keyboard (5.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  4 passed (21.4s)",
+    "tone": "ok"
+   }
+  ],
+  "fail": [
+   {
+    "text": "$ npx mobilewright test --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✘ [android] › keyboard.spec.ts:3:1 › hides the keyboard before tapping the tab bar (8.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [android] › keyboard.spec.ts:17:1 › saving the name closes the keyboard (4.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  Expected element to be visible, but it was not",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 passed (16.3s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "08-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "08-06/pass-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "ANDROID",
+    "video": "08-06/fail-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "fail": {
+   "cmd": "npx mobilewright test {spec} --project=android",
+   "edit": [
+    "  await screen.keyboard.hide();\n  await expect.poll(() => screen.keyboard.isVisible()).toBe(false);\n\n  await screen.getByTestId('tab-settings')",
+    "  await screen.getByTestId('tab-settings')"
+   ],
+   "platforms": [
+    "android"
+   ],
+   "expect": "fail"
+  }
+ }
+}

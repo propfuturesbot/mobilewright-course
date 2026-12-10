@@ -1,0 +1,16 @@
+import { test, expect, users } from '../../src/fixtures';
+
+test.describe('Sign in', () => {
+  test(
+    'an unknown email shows the same error as a wrong password',
+    { tag: ['@regression'] },
+    async ({ loginScreen }) => {
+      await loginScreen.signIn(users.unknown);
+
+      await expect(loginScreen.error).toHaveText(
+        'Wrong email or password',
+      );
+      await expect(loginScreen.submit).toBeVisible();
+    },
+  );
+});
