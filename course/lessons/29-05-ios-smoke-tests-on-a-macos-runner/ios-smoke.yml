@@ -18,10 +18,9 @@ jobs:
       - name: Turn off password AutoFill
         # A fresh simulator offers to save the password
         # after sign-in, and that sheet hides the app.
-        # A cold simulator can drop the first try.
-        run: >-
-          npm run setup:ios-simulator ||
-          npm run setup:ios-simulator
+        # A cold simulator can drop the first try,
+        # so this script retries up to 3 times.
+        run: npm run setup:ios-simulator:ci
       - name: Run @smoke on the iPhone simulator
         run: >-
           npx mobilewright test ./tests --project=ios --grep @smoke
