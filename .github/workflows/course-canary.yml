@@ -36,7 +36,7 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          # CI emulators sometimes freeze the launcher; don't let its 'isn't responding' dialog cover the app.
+          # CI emulators starve the launcher; hide its 'isn't responding' dialog so it can't cover the app.
           script: |
-            adb shell settings put secure anr_show_background 0
+            adb shell settings put global hide_error_dialogs 1
             npx mobilewright test course/lessons --project=android --reporter list
