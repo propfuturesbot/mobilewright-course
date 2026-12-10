@@ -26,3 +26,11 @@
 ## Recorded 2026-12-10
 
 - No ANTHROPIC_API_KEY secret. Real behaviour shown: 26 triage runs that day; skipped ones followed green/push runs, 'success' ones (e.g. 48579247872) followed failed PR runs and skipped every step in ~5 s. Stills github-actions.png (actor column blurred) + github-triage-job.png; no comment still. A real diagnosis comment needs the key.
+
+## Re-recorded 2026-12-10 (with ANTHROPIC_API_KEY)
+
+- Throwaway PR #4 (ItemScreen size test ID -> `item-size-<size>-btn`): pr.yml red on both smoke jobs. First triage
+  run failed: "Could not fetch an OIDC token" (claude-code-action needs a token: main's 7ac492e passes
+  `github_token: ${{ secrets.GITHUB_TOKEN }}` and sets GH_TOKEN). After the fix, re-run -> triage succeeded:
+  7 turns, 24 s, $0.21, correct diagnosis (test bug, revert line 13). Still github-comment.png. PR #4 closed
+  unmerged, branch deleted.

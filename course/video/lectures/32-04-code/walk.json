@@ -1,7 +1,7 @@
 {
  "title": "32-04",
  "file": "ai-triage.yml",
- "code": "# When the pull-request tests fail, an AI agent reads the\n# reports and writes a first diagnosis on the pull request.\n# This repository's own addition, not a Mobilewright feature.\n# Needs the ANTHROPIC_API_KEY secret. Without it: does nothing.\nname: AI failure triage\n\non:\n  workflow_run:\n    workflows: ['Pull request']\n    types: [completed]\n\npermissions:\n  contents: read\n  pull-requests: write\n  actions: read\n\njobs:\n  triage:\n    if: >-\n      github.event.workflow_run.conclusion == 'failure' &&\n      github.event.workflow_run.event == 'pull_request'\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    env:\n      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n    steps:\n      - uses: actions/checkout@v4\n        if: env.ANTHROPIC_API_KEY != ''\n      - uses: actions/download-artifact@v4\n        if: env.ANTHROPIC_API_KEY != ''\n        with:\n          run-id: ${{ github.event.workflow_run.id }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          pattern: report-*\n          path: failed-reports\n      - uses: anthropics/claude-code-action@v1\n        if: env.ANTHROPIC_API_KEY != ''\n        with:\n          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}\n          prompt: |\n            Follow the skill in\n            .claude/skills/triage-failure/SKILL.md.\n            The failed run's reports are in ./failed-reports\n            (JUnit XML in test-results/junit.xml, screenshots\n            and view trees next to it). The pull request is\n            #${{github.event.workflow_run.pull_requests[0].number}}.\n            Post one comment on that pull request with your\n            diagnosis. Do not change any file.\n          claude_args: >-\n            --allowedTools \"Read,Grep,Glob,\n            Bash(gh pr comment:*),Bash(gh pr view:*),\n            Bash(gh pr diff:*)\"",
+ "code": "# When the pull-request tests fail, an AI agent reads the\n# reports and writes a first diagnosis on the pull request.\n# This repository's own addition, not a Mobilewright feature.\n# Needs the ANTHROPIC_API_KEY secret. Without it: does nothing.\nname: AI failure triage\n\non:\n  workflow_run:\n    workflows: ['Pull request']\n    types: [completed]\n\npermissions:\n  contents: read\n  pull-requests: write\n  actions: read\n\njobs:\n  triage:\n    if: >-\n      github.event.workflow_run.conclusion == 'failure' &&\n      github.event.workflow_run.event == 'pull_request'\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    env:\n      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n      GH_TOKEN: ${{ github.token }}\n    steps:\n      - uses: actions/checkout@v4\n        if: env.ANTHROPIC_API_KEY != ''\n      - uses: actions/download-artifact@v4\n        if: env.ANTHROPIC_API_KEY != ''\n        with:\n          run-id: ${{ github.event.workflow_run.id }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          pattern: report-*\n          path: failed-reports\n      - uses: anthropics/claude-code-action@v1\n        if: env.ANTHROPIC_API_KEY != ''\n        with:\n          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}\n          # This workflow's own token: no GitHub App needed.\n          github_token: ${{ secrets.GITHUB_TOKEN }}\n          prompt: |\n            Follow the skill in\n            .claude/skills/triage-failure/SKILL.md.\n            The failed run's reports are in ./failed-reports\n            (JUnit XML in test-results/junit.xml, screenshots\n            and view trees next to it). The pull request is\n            #${{github.event.workflow_run.pull_requests[0].number}}.\n            Post one comment on that pull request with your\n            diagnosis. Do not change any file.\n          claude_args: >-\n            --allowedTools \"Read,Grep,Glob,\n            Bash(gh pr comment:*),Bash(gh pr view:*),\n            Bash(gh pr diff:*)\"",
  "phones": [],
  "steps": [
   {
@@ -96,35 +96,35 @@
   {
    "id": "t_limits",
    "kind": "type",
-   "showLines": 25,
+   "showLines": 26,
    "typeFrom": 21,
-   "audio": "32-04-code/audio/t_limits-3a4abb2e9675.wav",
-   "duration": 7.182
+   "audio": "32-04-code/audio/t_limits-6a4f05e31e03.wav",
+   "duration": 10.867
   },
   {
    "id": "t_steps",
    "kind": "type",
-   "showLines": 35,
-   "typeFrom": 25,
+   "showLines": 36,
+   "typeFrom": 26,
    "audio": "32-04-code/audio/t_steps-b5715f540c81.wav",
    "duration": 19.673
   },
   {
    "id": "why_runid",
    "kind": "explain",
-   "showLines": 35,
+   "showLines": 36,
    "focus": [
-    28,
-    33
+    29,
+    34
    ],
    "marks": [
     {
-     "line": 32,
+     "line": 33,
      "text": "workflow_run.id",
      "note": "the failed run"
     },
     {
-     "line": 28,
+     "line": 29,
      "text": "env.ANTHROPIC_API_KEY != ''",
      "note": "no key: nothing"
     }
@@ -135,35 +135,53 @@
   {
    "id": "t_action",
    "kind": "type",
-   "showLines": 48,
-   "typeFrom": 35,
+   "showLines": 51,
+   "typeFrom": 36,
    "audio": "32-04-code/audio/t_action-79f9adeb78e6.wav",
-   "duration": 34.891
+   "duration": 41.055
+  },
+  {
+   "id": "why_token",
+   "kind": "explain",
+   "showLines": 51,
+   "focus": [
+    40,
+    42
+   ],
+   "marks": [
+    {
+     "line": 42,
+     "text": "github_token: ${{ secrets.GITHUB_TOKEN }}",
+     "note": "this run's token"
+    }
+   ],
+   "audio": "32-04-code/audio/why_token-06f2617ed518.wav",
+   "duration": 21.595
   },
   {
    "id": "t_tools",
    "kind": "type",
-   "showLines": 52,
-   "typeFrom": 48,
+   "showLines": 55,
+   "typeFrom": 51,
    "audio": "32-04-code/audio/t_tools-901ee33b9d05.wav",
    "duration": 9.255
   },
   {
    "id": "why_tools",
    "kind": "method",
-   "showLines": 52,
+   "showLines": 55,
    "focus": [
-    49,
-    52
+    52,
+    55
    ],
    "marks": [
     {
-     "line": 50,
+     "line": 53,
      "text": "Read,Grep,Glob",
      "note": "read only"
     },
     {
-     "line": 51,
+     "line": 54,
      "text": "gh pr comment",
      "note": "its only voice"
     }
@@ -178,71 +196,57 @@
   {
    "id": "honest",
    "kind": "explain",
-   "showLines": 52,
-   "audio": "32-04-code/audio/honest-da77e2fe7c46.wav",
-   "duration": 18.344
+   "showLines": 55,
+   "audio": "32-04-code/audio/honest-00fd5e76d1b8.wav",
+   "duration": 20.805
   },
   {
    "id": "gh_runs",
    "kind": "run",
-   "showLines": 52,
-   "phones": [
-    {
-     "label": "GITHUB",
-     "src": "32-04/github-actions.png"
-    }
-   ],
-   "audio": "32-04-code/audio/gh_runs-6676443abdc4.wav",
-   "duration": 20.991,
+   "showLines": 55,
+   "audio": "32-04-code/audio/gh_runs-5f693a63460d.wav",
+   "duration": 25.31,
    "run": {
     "terminal": [
      {
-      "text": "$ gh run list --workflow ai-triage.yml --limit 7",
+      "text": "$ gh run list --workflow ai-triage.yml --limit 4",
       "tone": "plain"
      },
      {
       "text": ""
      },
      {
-      "text": "-  AI failure triage  workflow_run  skipped  16:43 UTC"
-     },
-     {
-      "text": "-  AI failure triage  workflow_run  skipped  15:52 UTC"
-     },
-     {
-      "text": "-  AI failure triage  workflow_run  skipped  15:35 UTC"
-     },
-     {
-      "text": "-  AI failure triage  workflow_run  skipped  15:30 UTC"
-     },
-     {
-      "text": "-  AI failure triage  workflow_run  skipped  15:22 UTC"
-     },
-     {
-      "text": "✓  AI failure triage  workflow_run  success  15:21 UTC",
+      "text": "✓  AI failure triage  workflow_run  success   19:21 UTC   44s",
       "tone": "ok"
      },
      {
-      "text": "-  AI failure triage  workflow_run  skipped  15:21 UTC"
+      "text": "-  AI failure triage  workflow_run  skipped   19:18 UTC"
+     },
+     {
+      "text": "-  AI failure triage  workflow_run  skipped   19:03 UTC"
+     },
+     {
+      "text": "✘  AI failure triage  workflow_run  failure   18:57 UTC",
+      "tone": "bad"
+     },
+     {
+      "text": "   Could not fetch an OIDC token. Did you remember to add",
+      "tone": "bad"
+     },
+     {
+      "text": "   `id-token: write` to your workflow permissions?",
+      "tone": "bad"
      },
      {
       "text": ""
      },
      {
-      "text": "$ gh run view 48579247872",
-      "tone": "plain"
+      "text": "   (fixed: github_token: ${{ secrets.GITHUB_TOKEN }})",
+      "tone": "ok"
      },
      {
-      "text": "  ✓ Set up job"
-     },
-     {
-      "text": "  - Run actions/checkout@v4            skipped"
-     },
-     {
-      "text": "  - Run actions/download-artifact@v4   skipped"
-     },
-     {
-      "text": "  - Run anthropics/claude-code-action  skipped"
+      "text": "   result: 7 turns · 24 s · $0.21",
+      "tone": "ok"
      }
     ]
    }
@@ -250,15 +254,15 @@
   {
    "id": "gh_comment",
    "kind": "explain",
-   "showLines": 52,
+   "showLines": 55,
    "phones": [
     {
      "label": "GITHUB",
-     "src": "32-04/github-triage-job.png"
+     "src": "32-04/github-comment.png"
     }
    ],
-   "audio": "32-04-code/audio/gh_comment-ba2d1705edae.wav",
-   "duration": 27.585
+   "audio": "32-04-code/audio/gh_comment-604aee76880e.wav",
+   "duration": 43.375
   },
   {
    "id": "remember",
@@ -268,10 +272,10 @@
     "It starts only after Pull request fails on a PR.",
     "It downloads the failed run's reports.",
     "Read and comment tools only. 15 minutes at most.",
-    "No ANTHROPIC_API_KEY: it does nothing."
+    "It needs the API key and the workflow's GitHub token."
    ],
-   "audio": "32-04-code/audio/remember-5528f48cce81.wav",
-   "duration": 19.226
+   "audio": "32-04-code/audio/remember-ac68356233db.wav",
+   "duration": 16.672
   },
   {
    "id": "outro",

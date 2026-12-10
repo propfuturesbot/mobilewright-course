@@ -90,34 +90,34 @@
   {
    "id": "t_limits",
    "kind": "type",
-   "showLines": 25,
+   "showLines": 26,
    "typeFrom": 21,
-   "say": "Ubuntu, a fifteen-minute limit, and the API key, from the repository's secrets."
+   "say": "Ubuntu, a fifteen-minute limit, the API key from the repository's secrets, and G H token, this run's own GitHub token, so the agent's G H commands can talk to GitHub."
   },
   {
    "id": "t_steps",
    "kind": "type",
-   "showLines": 35,
-   "typeFrom": 25,
+   "showLines": 36,
+   "typeFrom": 26,
    "say": "The steps. Check out the code, so the agent can read the tests and the skill. Then download the reports from the failed run: every artifact starting with report dash, into a folder called failed reports."
   },
   {
    "id": "why_runid",
    "kind": "explain",
    "say": "Run ID is the important line here. By default, download artifact looks in the current run. We point it at the run that failed, the one that triggered us. That's where the smoke jobs uploaded their reports. And notice the first condition, again: every step checks for the key. No secret, no agent, and the job ends green.",
-   "showLines": 35,
+   "showLines": 36,
    "focus": [
-    28,
-    33
+    29,
+    34
    ],
    "marks": [
     {
-     "line": 32,
+     "line": 33,
      "text": "workflow_run.id",
      "note": "the failed run"
     },
     {
-     "line": 28,
+     "line": 29,
      "text": "env.ANTHROPIC_API_KEY != ''",
      "note": "no key: nothing"
     }
@@ -126,34 +126,51 @@
   {
    "id": "t_action",
    "kind": "type",
-   "showLines": 48,
-   "typeFrom": 35,
+   "showLines": 51,
+   "typeFrom": 36,
    "say": "And then Claude Code, through Anthropic's GitHub action, claude code action. The key, and a prompt. Follow the triage failure skill. The reports are in failed reports. Here's the pull request's number. Post one comment. Do not change any file."
+  },
+  {
+   "id": "why_token",
+   "kind": "explain",
+   "showLines": 51,
+   "focus": [
+    40,
+    42
+   ],
+   "marks": [
+    {
+     "line": 42,
+     "text": "github_token: ${{ secrets.GITHUB_TOKEN }}",
+     "note": "this run's token"
+    }
+   ],
+   "say": "And this line wasn't in my first version. The action has to act on GitHub somehow. Without a token, it tries to log in through Anthropic's GitHub App, with an OIDC token, and my first real run failed right there: could not fetch an OIDC token. Passing the workflow's own GitHub token fixed it. No app to install, and the token only has the permissions at the top of this file."
   },
   {
    "id": "t_tools",
    "kind": "type",
-   "showLines": 52,
-   "typeFrom": 48,
+   "showLines": 55,
+   "typeFrom": 51,
    "say": "And the last setting: the allowed tools."
   },
   {
    "id": "why_tools",
    "kind": "method",
    "say": "Read, search, and find files. And three G H commands: view the pull request, read its diff, and comment on it. No Edit. No Write. No git. Even if the agent decided it wanted to fix the test, it has no tool to do it with. The prompt says don't change files, and the tools make sure of it.",
-   "showLines": 52,
+   "showLines": 55,
    "focus": [
-    49,
-    52
+    52,
+    55
    ],
    "marks": [
     {
-     "line": 50,
+     "line": 53,
      "text": "Read,Grep,Glob",
      "note": "read only"
     },
     {
-     "line": 51,
+     "line": 54,
      "text": "gh pr comment",
      "note": "its only voice"
     }
@@ -166,31 +183,25 @@
   {
    "id": "honest",
    "kind": "explain",
-   "say": "Now, I have to be straight with you about what happens in my repository. I haven't added the Anthropic API key as a secret. That's a deliberate choice for this course repo: the agent costs money on every failure, and a course repo fails on purpose a lot. So let's look at what this file really did today, without the key.",
-   "showLines": 52
+   "say": "Now let's watch it for real. The Anthropic key is a secret in my course repository, and I opened a throwaway pull request that breaks one thing on purpose: it renames the size buttons' test ID in the item screen object, to item size, the size, dash B T N. The app still uses the old ID. Let's see whether the agent figures that out.",
+   "showLines": 55
   },
   {
    "id": "gh_runs",
    "kind": "run",
    "run": "github-runs",
-   "say": "Here's the AI failure triage workflow in the Actions tab. Twenty-six runs today, every one started by itself after the Pull request workflow finished. Most have the grey skipped icon: the run they followed was green, or came from a push to main, so the job's condition was false and no machine started. And a few are green: those followed a pull request run that really failed.",
-   "showLines": 52,
-   "phones": [
-    {
-     "label": "GITHUB",
-     "src": "32-04/github-actions.png"
-    }
-   ]
+   "say": "The Pull request workflow went red: rules passed, and the order smoke test failed on both phones. A minute later, AI failure triage started by itself. And my first real run failed. Not the agent, the plumbing: could not fetch an OIDC token. That's the line we just added, github token. With it on main, I re-ran the failed job, the triage fired again, and this time it worked. Seven turns, twenty-four seconds, about twenty-one cents.",
+   "showLines": 55
   },
   {
    "id": "gh_comment",
    "kind": "explain",
-   "say": "Open one of the green ones. The triage job started, because a pull request run had failed. And then: checkout, skipped. Download the reports, skipped. Claude code action, skipped. Five seconds, and done. That's every step checking for the key, exactly as we read it. No secret, no agent, no comment, no cost. Add the Anthropic API key secret, and the next failing pull request gets a diagnosis comment in the same shape as the one on my laptop in the last lecture.",
-   "showLines": 52,
+   "say": "And here's its comment on the pull request. One test failed on both phones, one problem, most likely a test bug in this PR. It names the test and the exact step: item screen, choose size. The screenshot shows the buttons are there, so the locator is wrong, not the app. Then the evidence: this PR's only change, the new dash B T N suffix, and the app's own source, which still sets the old test ID. Not flaky, not the environment: the other four smoke tests passed. Next step: revert line thirteen, or change the app in the same PR. That is exactly right. And it says honestly what it couldn't check: there was no view tree in the reports. That's the same shape as on my laptop in the last lecture, because it's the same skill.",
+   "showLines": 55,
    "phones": [
     {
      "label": "GITHUB",
-     "src": "32-04/github-triage-job.png"
+     "src": "32-04/github-comment.png"
     }
    ]
   },
@@ -202,9 +213,9 @@
     "It starts only after Pull request fails on a PR.",
     "It downloads the failed run's reports.",
     "Read and comment tools only. 15 minutes at most.",
-    "No ANTHROPIC_API_KEY: it does nothing."
+    "It needs the API key and the workflow's GitHub token."
    ],
-   "say": "So, four things. The triage starts only after the Pull request workflow fails on a pull request. It downloads that run's reports. It can only read and comment, for fifteen minutes at most. And without the Anthropic API key secret, it starts, skips every step, and does nothing at all."
+   "say": "So, four things. The triage starts only after the Pull request workflow fails on a pull request. It downloads that run's reports. It can only read and comment, for fifteen minutes at most. And it needs two keys: the Anthropic API key secret, and this workflow's own GitHub token, passed to the action."
   },
   {
    "id": "outro",
@@ -216,64 +227,56 @@
  "terminal": {
   "github-runs": [
    {
-    "text": "$ gh run list --workflow ai-triage.yml --limit 7",
+    "text": "$ gh run list --workflow ai-triage.yml --limit 4",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "-  AI failure triage  workflow_run  skipped  16:43 UTC"
-   },
-   {
-    "text": "-  AI failure triage  workflow_run  skipped  15:52 UTC"
-   },
-   {
-    "text": "-  AI failure triage  workflow_run  skipped  15:35 UTC"
-   },
-   {
-    "text": "-  AI failure triage  workflow_run  skipped  15:30 UTC"
-   },
-   {
-    "text": "-  AI failure triage  workflow_run  skipped  15:22 UTC"
-   },
-   {
-    "text": "✓  AI failure triage  workflow_run  success  15:21 UTC",
+    "text": "✓  AI failure triage  workflow_run  success   19:21 UTC   44s",
     "tone": "ok"
    },
    {
-    "text": "-  AI failure triage  workflow_run  skipped  15:21 UTC"
+    "text": "-  AI failure triage  workflow_run  skipped   19:18 UTC"
+   },
+   {
+    "text": "-  AI failure triage  workflow_run  skipped   19:03 UTC"
+   },
+   {
+    "text": "✘  AI failure triage  workflow_run  failure   18:57 UTC",
+    "tone": "bad"
+   },
+   {
+    "text": "   Could not fetch an OIDC token. Did you remember to add",
+    "tone": "bad"
+   },
+   {
+    "text": "   `id-token: write` to your workflow permissions?",
+    "tone": "bad"
    },
    {
     "text": ""
    },
    {
-    "text": "$ gh run view 48579247872",
-    "tone": "plain"
+    "text": "   (fixed: github_token: ${{ secrets.GITHUB_TOKEN }})",
+    "tone": "ok"
    },
    {
-    "text": "  ✓ Set up job"
-   },
-   {
-    "text": "  - Run actions/checkout@v4            skipped"
-   },
-   {
-    "text": "  - Run actions/download-artifact@v4   skipped"
-   },
-   {
-    "text": "  - Run anthropics/claude-code-action  skipped"
+    "text": "   result: 7 turns · 24 s · $0.21",
+    "tone": "ok"
    }
   ]
  },
  "recordings": {
   "github-runs": {
    "cmd": "MANUAL",
-   "what": "Recorded 2026-12-10 WITHOUT the ANTHROPIC_API_KEY secret (not set; only the user can add it): real triage runs on the repo, 26 that day; skipped ones followed green/push runs, 'success' ones followed failed PR runs and skipped every step (run 48579247872). Stills: github-actions.png (list, actor column blurred), github-triage-job.png. A real diagnosis comment needs the key.",
+   "what": "Recorded 2026-12-10 on throwaway PR #4 (size test ID renamed to item-size-*-btn): pr.yml failed (android+ios smoke); triage run 48622379353 failed (OIDC, no github_token); after fix 7ac492e, re-run -> triage 48627047258 success: 7 turns, 24 s, $0.21, comment correct (test bug, revert line 13). PR closed unmerged, branch deleted.",
    "platforms": []
   },
   "gh-comment": {
    "cmd": "MANUAL",
-   "what": "Recorded 2026-12-10 WITHOUT the ANTHROPIC_API_KEY secret (not set; only the user can add it): real triage runs on the repo, 26 that day; skipped ones followed green/push runs, 'success' ones followed failed PR runs and skipped every step (run 48579247872). Stills: github-actions.png (list, actor column blurred), github-triage-job.png. A real diagnosis comment needs the key.",
+   "what": "Recorded 2026-12-10 on throwaway PR #4 (size test ID renamed to item-size-*-btn): pr.yml failed (android+ios smoke); triage run 48622379353 failed (OIDC, no github_token); after fix 7ac492e, re-run -> triage 48627047258 success: 7 turns, 24 s, $0.21, comment correct (test bug, revert line 13). PR closed unmerged, branch deleted.",
    "platforms": []
   }
  }
