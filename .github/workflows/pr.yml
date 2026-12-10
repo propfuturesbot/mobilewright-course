@@ -44,7 +44,7 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          script: npx mobilewright test tests --project=android --grep @smoke
+          script: npx mobilewright test ./tests --project=android --grep @smoke
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -68,7 +68,7 @@ jobs:
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
       - name: Run @smoke on the iPhone simulator
-        run: npx mobilewright test tests --project=ios --grep @smoke
+        run: npx mobilewright test ./tests --project=ios --grep @smoke
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

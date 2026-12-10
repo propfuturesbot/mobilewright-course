@@ -36,7 +36,7 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          script: npx mobilewright test tests --project=android --shard=${{ matrix.shard }}/3
+          script: npx mobilewright test ./tests --project=android --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -57,7 +57,7 @@ jobs:
           UDID=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))] | last | .udid')
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
-      - run: npx mobilewright test tests --project=ios
+      - run: npx mobilewright test ./tests --project=ios
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -78,6 +78,9 @@ jobs:
           path: all-blob-reports
           merge-multiple: true
       - name: Merge every shard into one HTML report
+        # merge-reports writes to playwright-report/ unless told otherwise; show-report and the upload read mobilewright-report/
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: mobilewright-report
         run: npx mobilewright merge-reports --reporter html ./all-blob-reports
       - uses: actions/upload-artifact@v4
         with:

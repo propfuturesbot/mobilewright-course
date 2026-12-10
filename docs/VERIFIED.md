@@ -61,7 +61,9 @@ iOS: 44 passed, 1 failed (8.8: fixed, see below). After the fixes, every lesson 
   is up the app is missing from the accessibility tree, so every next step fails with "no matching element". Fixed in
   two ways: `npm run setup:ios-simulator` turns AutoFill off on a simulator, and `LoginScreen.dismissSavePasswordIfShown`
   taps "Not Now" (for cloud iPhones, which cannot be configured). Both were proven: with AutoFill on, the framework's
-  sign-in test passed 4 of 4; the plain lesson file failed 2 of 3, as expected.
+  sign-in test passed 4 of 4; the plain lesson file failed 2 of 3, as expected. On 2026-12-09, with AutoFill on, lesson 15.5's
+  plain test failed 13 of 20 iPhone runs, in streaks, and every retry right after a failure failed too (3 runs of
+  `--repeat-each=5 --retries=1`).
 - **iPhone: "Open in 'Brew Stop'?" prompt.** A deep link opened from outside the app asks this. Until someone taps
   Open, the app stays in the background, and every later test fails in about 1 ms with "launchApp: timed out waiting
   ... to be in foreground", even in later runs. `src/utils/navigator.ts` taps Open; framework rule C3 forbids
@@ -71,7 +73,7 @@ iOS: 44 passed, 1 failed (8.8: fixed, see below). After the fixes, every lesson 
 - **Two test runs at once break each other.** Two `mobilewright test` processes on one Mac (even on different phones)
   fail with "WebSocket connection closed (code=1006)". Use one process with `--workers=2`.
 - **iPhone: "the same drink in two sizes" failed once** with "Element not scrolled into view after 10 swipes" on the
-  second Latte. Not yet reproduced or explained.
+  second Latte. Reproduced and explained on 2026-12-09: see issue 12 (fixed in `MenuScreen`).
 
 
 1. **Android reports an alert's title as empty.** For a React Native `Alert`,
@@ -120,14 +122,21 @@ iOS: 44 passed, 1 failed (8.8: fixed, see below). After the fixes, every lesson 
    "selectOption is not a function". The feedback test leaves the `<select>` at its
    default.
 
-9. **A second web-view session in one run hangs, and can freeze the emulator.** The
-   first `getByWebView().page()` in a run works. The next one, in a later test, hangs in
-   mobilecli's `device.webview.list` call for 60 s; the following tests then fail with
-   "WebSocket connection closed" or a `device.dump.ui` timeout, and twice the emulator
-   stopped answering adb until it was killed and cold-booted. Each help test passes when
-   run alone, and the first full run after a cold boot passed both. The help tests are
-   `fixme` on Android until this is fixed upstream; report it to mobile-next with the
-   repro `npx mobilewright test tests/help --project=android --repeat-each=3`.
+9. **Android: a web-view session hangs while Google Messages is frozen in the background.**
+   (Re-diagnosed 2026-12-09; the earlier reading, "only the first web-view session in a run works", was wrong.)
+   `getByWebView().page()` hangs in mobilecli's `device.webview.list` call for 60 s, the test fails with
+   "WebSocket connection closed (code=1005)", and later tests can fail with "installApp timed out". The cause:
+   the emulator's Google Messages app (`com.google.android.apps.messaging`) opens a DevTools socket
+   (`@stetho_com.google.android.apps.messaging_devtools_remote`), and Android's cached-app freezer freezes
+   Messages about 30 s after it goes to the background. mobilecli talks to every `*devtools_remote` socket while
+   listing web views; a frozen process never answers, so the list never returns (during a hang the socket's
+   connection count in `adb shell cat /proc/net/unix` climbed from 2 to 46). Proof: with Messages frozen
+   (`dumpsys activity processes` shows `isFrozen=true`) the 14.3 lesson failed; right after
+   `adb shell am force-stop com.google.android.apps.messaging`, 14.3, 14.4 and 14.5 passed **in one run** (three
+   web-view sessions, 13 s). That also explains why "the first run after a cold boot" passed: Messages had not
+   started yet. Workaround: force-stop Messages right before a web-view run (it restarts on its own later), or use
+   an image without it. The help tests are still `fixme` on Android; report to mobile-next with this repro: freeze
+   Messages (open it, press Home, wait 60 s), then `npx mobilewright test tests/help --project=android`.
 10. **One worker cannot run both phones: the second platform is never allocated.** With
     `workers: 1` (the `defineConfig` default) and the `ios` and `android` projects, the iOS
     test runs and passes, then the Android test waits for a device until
@@ -145,3 +154,62 @@ iOS: 44 passed, 1 failed (8.8: fixed, see below). After the fixes, every lesson 
     After an agent session with `@mobilenext/mobile-mcp`, the next `mobilewright test`
     could not allocate the Android emulator. Stopping the leftover process
     (`pkill -f mobilecli-darwin`) fixed it. Close the agent session before running tests.
+12. **`scrollIntoViewIfNeeded()` does not wait, and "in view" means "on the phone's screen" (fixed in
+    `MenuScreen`).** Three things, seen on the iPhone 18 Pro simulator on 2026-12-09 (16.2 failed 4 of 4 runs with
+    "Element not scrolled into view after 10 swipes"; the cart-tab test failed 3 of 3):
+    (a) it reads the tree once and, if the element is not there yet, swipes in its default direction (`up`) at
+    once. Brew Stop's menu shows its title 0.7 s before the list, so the first swipes happened on an empty screen
+    and the list then glided past the latte. (b) After a swipe an iOS list keeps gliding; the check runs 200 ms
+    later, sees the row, returns, and the tap lands on a moving list, which only stops it (the tap is lost).
+    (c) The check compares the row with the whole screen, so a row behind the search box or the tab bar counts as
+    visible. Android passed every time (slower tree reads, short fling). Fixes: `MenuScreen.expectLoaded()` also
+    waits for `menu-spinner` to be hidden, and `MenuScreen.openItem`/`toggleFavorite` scroll, wait until two
+    reads give the same position, and nudge the row inside `menu-list` with a short slow `screen.swipe` if it
+    stopped under the header or tab bar. This was the unexplained "same drink in two sizes" iPhone failure above.
+13. **A file filter is a regular expression over the whole path (fixed in `package.json`).** `mobilewright test
+    tests` also ran lesson files whose folder names contain "tests" (`06-04-running-tests`, `15-05-finding-flaky-tests`,
+    `22-06-the-write-tests-skill`, ...): 74 tests instead of 62. `./tests` (or an absolute path) is resolved as a
+    folder: 62 tests. The `test`, `test:ios`, `test:android`, `test:smoke` and `test:regression` scripts now use
+    `./tests`.
+14. **Foldable emulator: folding locks the outer screen, and `screenSize()` lags the hinge.** Checked 2026-12-09 on a
+    `Pixel_9_Pro_Fold_API_36` AVD (device profile `pixel_9_pro_fold`, the installed `android-36;google_apis;arm64-v8a`
+    image), Mobilewright 1.0.1. `device.setFoldState('folded')` works (2076x2152 -> 1080x2424), but Android's default
+    "continue apps on fold" shows the lock screen with "Swipe up to continue" on the outer screen; the app is hidden
+    until someone swipes. A swipe sent before that text is on screen is refused ("device refused MotionEvent
+    ACTION_UP", 4 of 4); after `expect(getByText('Swipe up to continue')).toBeVisible()` it worked 4 of 4.
+    `device.screenSize()` read right after `setFoldState` can still report the previous screen (seen once: "Expected
+    1080 > 2076"); read it after the app is visible on the new screen. A run that fails while folded leaves the inner
+    screen locked too (`adb shell wm dismiss-keyguard` clears it). The emulator's screen recording keeps going across
+    the fold. Lesson 13.7 handles all of this.
+
+15. **A mobilecli daemon started without `ANDROID_HOME` never sees the emulator.** Mobilewright starts one
+    `mobilecli daemon` (`~/.mobilecli/daemon.sock`) and reuses it for 30 minutes. If the first command of the day ran
+    in a shell without `source tools/env.sh` (no `ANDROID_HOME`), `npx mobilewright devices` lists only the iPhone,
+    even after the env is set, while `adb devices` shows `emulator-5554 device`. `pkill -f mobilecli-darwin`, then
+    run again from a shell with the env: both phones come back (checked 2026-12-10).
+16. **CI and lesson workflows used the `tests` filter (fixed).** Issue 13 also applied to `.github/workflows/pr.yml`,
+    `nightly.yml`, `cloud.yml` and the workflow files in lessons 28.3, 29.4, 29.5, 29.7, 29.8, 29.9 and 30.8: a
+    `--shard=1/3 --list` run with `tests` listed lesson files (`test.spec.ts`, `greeting.spec.ts`, ...). They now use
+    `./tests`; with it, the three shards list only `tests/` (checked 2026-12-10).
+17. **`mobilewright-cli` (`@mobilewright/cli` 1.0.1) facts, checked 2026-12-10 on the Pixel 8 API 36 emulator.** The
+    Android device ID is the AVD name, `Pixel_8_API_36` (`--device emulator-5554` fails: "device not found"). On Brew
+    Stop's sign-in screen (welcome banner up) the refs are Email `e9`, Password `e10`, Sign in `e13`; on the menu `e13`
+    is the "Bakery" filter text. Every action prints the Mobilewright code it ran ("### Ran Mobilewright code"), and
+    `tap` also prints a fresh snapshot. `expect visible --text` waits up to 5000 ms (`--timeout`), prints `ok: visible`
+    or "error: Expected element to be visible, but it was not", and exits 0 or 1. `mobilewright-cli install` writes
+    only `.claude/skills/mobilewright-cli/SKILL.md` (plus an empty, git-ignored `.mobilewright-cli/`).
+18. **`adb shell monkey -p com.mwcourse.brewstop -c android.intent.category.LAUNCHER 1` leaves the home screen up** on
+    the API 36 emulator. `adb shell am start -W -n com.mwcourse.brewstop/.MainActivity` starts the app
+    (`record.py`'s agent lane now uses it).
+19. **A test that fails and then passes on its retry ends the run with exit code 0** and "1 flaky" (`CI=1`, retries 1,
+    Android, 2026-12-10).
+20. **No phone of the requested platform:** with the iPhone simulator shut down, `--project=ios` fails in 1 ms with
+    `HTTP 503: {"error":"no device matches criteria {...}. No devices found."}`; the online Android emulator is not
+    listed (2026-12-10).
+21. **`claude mcp list` (Claude Code 2.1.332) shows a server from the project's `.mcp.json` as "⏸ Pending approval (run
+    `claude` to approve)"** until someone approves it in an interactive session. `claude mcp add --scope project`
+    writes `"type": "stdio"` and `"env": {}` as well. `claude -p --mcp-config .mcp.json` (the recording lane) needs no
+    approval.
+22. **This Mac's Xcode 27.2 has no `Simulator.app`** (nothing under `Contents/Developer/Applications`), so
+    `open -a Simulator` fails with "Unable to find application named 'Simulator'". Simulators run headless; recordings
+    use `xcrun simctl io <udid> recordVideo`. Lecture 3.3's `open -a Simulator` line is unverified here.

@@ -49,7 +49,7 @@ jobs:
         if: env.PROVIDER_KEY != ''
       - name: Run on ${{ matrix.target }}
         if: env.PROVIDER_KEY != ''
-        run: npx mobilewright test tests --grep "${{ inputs.grep || '@smoke' }}"
+        run: npx mobilewright test ./tests --grep "${{ inputs.grep || '@smoke' }}"
       - name: Build the Allure report
         if: ${{ !cancelled() && env.PROVIDER_KEY != '' }}
         run: npx --yes allure-commandline generate allure-results --clean -o allure-report

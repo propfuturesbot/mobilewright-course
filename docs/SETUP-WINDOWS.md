@@ -96,6 +96,8 @@ It lists one `emulator-…` device.
 
 ## 7. Get the project
 
+Install Git first if you don't have it: `winget install Git.Git`, then open a new PowerShell window.
+
 ```powershell
 git clone <your copy of this repository>
 cd mobilewright-course
@@ -112,7 +114,7 @@ npx mobilewright doctor
 npx mobilewright devices
 ```
 
-The second lists your Android emulator. iOS checks fail on Windows; that is expected.
+The second lists your Android emulator. There is no iOS section on Windows; that is expected, because there is no Xcode to check.
 
 ## 9. Run the Android smoke tests
 
@@ -170,4 +172,5 @@ Cloud devices cost money after any trial ends. Check the provider's current pric
 | `npx mobilewright devices` shows nothing | The emulator is not running | Start it in Virtual Device Manager and wait for the home screen |
 | `npm ci` is very slow | Antivirus scanning `node_modules` | Add the project folder to Windows Security exclusions |
 | `running scripts is disabled on this system` | PowerShell execution policy | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| `emu geo fix: KO: unknown command` (location tests) | The emulator console wants an auth token | `Set-Content "$env:USERPROFILE\.emulator_console_auth_token" ""`, then restart the emulator |
 | iOS tests fail with "no device" | iOS cannot run locally on Windows | Use the cloud path above |
