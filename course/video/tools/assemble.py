@@ -13,7 +13,7 @@ What it does, every time (the owner's rules in course/production/RECIPE.md):
 - Loudness: both parts to -16 LUFS before joining.
 Prints the cut it made; check the contact sheet it writes (out/<id>-sheet.png) before uploading.
 """
-import json, re, subprocess, sys, urllib.request
+import os, shutil, json, re, subprocess, sys, urllib.request
 from pathlib import Path
 
 VIDEO = Path(__file__).resolve().parents[1]
@@ -45,7 +45,7 @@ def speech_segments(p, start=0.0):
 
 
 def transcribe(p, a, b) -> str:
-    wav = VIDEO / "out" / "_seg.wav"
+    wav = VIDEO / "out" / f"_seg-{os.getpid()}.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a}", "-to", f"{b}", "-i", str(p), "-ac", "1", "-ar", "16000", str(wav)])
     out = subprocess.run(["whisper-cli", "-m", str(WHISPER_MODEL), "-f", str(wav), "-nt", "-np"], capture_output=True, text=True).stdout
     wav.unlink(missing_ok=True)
@@ -54,7 +54,7 @@ def transcribe(p, a, b) -> str:
 
 def words_tail(p, start):
     """[(t, word)] for the audio after `start`, from whisper's word-level timestamps."""
-    wav = VIDEO / "out" / "_tail.wav"
+    wav = VIDEO / "out" / f"_tail-{os.getpid()}.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start}", "-i", str(p), "-ac", "1", "-ar", "16000", str(wav)])
     out = subprocess.run(["whisper-cli", "-m", str(WHISPER_MODEL), "-f", str(wav), "-ml", "1", "-sow", "-np"],
                          capture_output=True, text=True).stdout
@@ -116,7 +116,7 @@ def norm(src, dst, extra_v=""):
 
 def sheet(p, out):
     d = dur(p)
-    tmp = VIDEO / "out" / "_sheet"
+    tmp = VIDEO / "out" / f"_sheet-{os.getpid()}"
     tmp.mkdir(exist_ok=True)
     for f in tmp.glob("*.png"):
         f.unlink()
@@ -124,6 +124,7 @@ def sheet(p, out):
     for i in range(n):
         run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{d * (i + 0.5) / n:.2f}", "-i", str(p), "-frames:v", "1", "-vf", "scale=320:-1", str(tmp / f"{i:02d}.png")])
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp / "%02d.png"), "-vf", "tile=6x4", str(out)])
+    shutil.rmtree(tmp, ignore_errors=True)
 
 
 def main():

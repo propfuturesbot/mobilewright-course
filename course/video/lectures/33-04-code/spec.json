@@ -82,7 +82,7 @@
    "id": "cloud",
    "kind": "run",
    "run": "cloud",
-   "say": "And the cloud run. Now, honestly: my course repository has no cloud secrets set, so here's what that run really looks like for me. One job per provider in the matrix, and every one says no secrets, skipping, and goes green in seconds. Add one provider's secrets, and that job runs this test on its devices, and uploads an HTML report and an Allure report. Everything else on this page, you've just seen for real.",
+   "say": "And the cloud run, started by hand, a real one on my repository with all three providers' secrets set. One job per provider. Mobile Next went green on a real Android phone and uploaded its report. Sauce Labs said four oh three: my plan doesn't include their device API. And TestingBot ran out of time on the iPhone half, the free plan problem from section thirty. In your fork, where this test lives in tests slash settings, the regression grep would include our new test on every provider that works for you.",
    "showLines": 10,
    "phones": [
     {
@@ -414,7 +414,7 @@
   },
   "cloud": {
    "cmd": "MANUAL",
-   "what": "2026-12-10: no cloud secrets in the repo; still = cloud.yml run 48601500857 (all 3 providers skipped). Re-record with a real provider run once the user adds secrets.",
+   "what": "2026-12-10: real cloud.yml run 48612913668 with secrets (dispatched @smoke): mobilenext green, saucelabs 403, testingbot cancelled at 45 min. Still = its summary (actor blurred).",
    "platforms": []
   },
   "allure": {

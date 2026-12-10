@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 15
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         if: env.ANTHROPIC_API_KEY != ''
@@ -38,6 +39,8 @@ jobs:
         if: env.ANTHROPIC_API_KEY != ''
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Use this workflow's own token (pull-requests: write) instead of the Claude GitHub App.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Follow the skill in .claude/skills/triage-failure/SKILL.md.
             The failed run's reports are in ./failed-reports (JUnit XML in test-results/junit.xml,

@@ -6,7 +6,8 @@
   "1.1": {
    "id": 60016369,
    "asset": 78809065,
-   "uploaded": "out/01-01-one-test-two-phones.mp4"
+   "uploaded": "video/out/01-01.mp4",
+   "code_fix": "invented-code scenes redrawn 2026-12-10"
   },
   "1.2": {
    "id": 60016815,
@@ -38,7 +39,8 @@
   },
   "2.4": {
    "id": 60016829,
-   "uploaded": "video/out/upload/02-04.mp4"
+   "uploaded": "video/out/upload/02-04.mp4",
+   "code_fix": "invented-code scenes redrawn 2026-12-10"
   },
   "2.5": {
    "id": 60016831,

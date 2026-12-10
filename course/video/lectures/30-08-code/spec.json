@@ -213,7 +213,7 @@
    "id": "secrets",
    "kind": "explain",
    "showLines": 72,
-   "say": "So where do the secrets go? In your repository on GitHub: Settings, Secrets and variables, Actions, then New repository secret. Add only the ones for the provider you use, with exactly these names. Now, in my course repository, I haven't added any cloud secrets at all. So let's see what this file does then, because that's exactly what happens in a fork, or before you sign up with anyone."
+   "say": "So where do the secrets go? In your repository on GitHub: Settings, Secrets and variables, Actions, then New repository secret. Add only the ones for the provider you use, with exactly these names. In my course repository, I've now added all three providers' secrets, so let's see what a real run does with them."
   },
   {
    "id": "run_noskip",
@@ -226,7 +226,7 @@
      "src": "30-08/github-cloud-run.png"
     }
    ],
-   "say": "Actions, Cloud devices, Run workflow, and I left grep at smoke. Three jobs, one per row of the matrix, and all three green. Testing bot, mobile next and sauce labs. Green doesn't mean they tested anything. Let's open one."
+   "say": "Actions, Cloud devices, Run workflow, and I left grep at smoke. Three jobs, and three very different results. Mobile Next: green. Sauce Labs: red. TestingBot: cancelled, after forty-five minutes. Read the annotations, because this is what a real first run on three clouds looks like."
   },
   {
    "id": "artifact",
@@ -238,7 +238,7 @@
      "src": "30-08/github-cloud-job.png"
     }
    ],
-   "say": "Here's the testing bot job. The skip step ran, and printed: no secrets for testing bot, skipping. Every other step, checkout, setup, the tests, Allure and the upload, has the grey skipped icon. Five seconds, no phone, no cost, and no artifact. Add the two testing bot secrets, run it again, and this same job runs the tests and uploads its report, which you open with npx mobilewright show report, just like in section 29."
+   "say": "Here's the story, job by job. Mobile Next ran the Android smoke tests on a real phone: five passed, and the Tokyo one skipped, in a minute and a half. Its report is down here, as an artifact. Sauce Labs failed every test in milliseconds, with a four oh three: the real device access API is only on their enterprise plans. That's an account problem, not a test problem. And TestingBot? On Android, only sign-in passed. Every test that starts with a deep link failed fast, the driver bug we saw in the TestingBot lecture. Then the iPhone tests failed at once, and the job sat there until GitHub's forty-five minute limit cancelled it. That's exactly the caution I gave you: two workers, two projects, and the iPhone half waiting for a device. On the free plan, run each platform on its own."
   },
   {
    "id": "remember",
@@ -250,7 +250,7 @@
     "The runner is plain Ubuntu: the phones are in the cloud.",
     "@smoke by default, any tag from the Run workflow box."
    ],
-   "say": "So, the cloud workflow. One job per provider, from a matrix. A provider with no secret is skipped, not failed. The runner is plain Ubuntu, because the phones are in the cloud. And it runs at smoke by default, or any tag you type in the Run workflow box."
+   "say": "So, the cloud workflow. One job per provider, from a matrix. A provider with no secret is skipped, not failed. The runner is plain Ubuntu, because the phones are in the cloud. And read every job of a real run: one green, one blocked by the plan, and one waiting on the iPhone told me more than any green tick would."
   },
   {
    "id": "outro",
@@ -269,31 +269,40 @@
     "text": ""
    },
    {
-    "text": "✓ cloud (testingbot, TESTINGBOT_KEY)",
+    "text": "✓ cloud (mobilenext)   Running 6 tests using 2 workers",
     "tone": "ok"
    },
    {
-    "text": "    No secrets for testingbot; skipping."
-   },
-   {
-    "text": "✓ cloud (mobilenext, MOBILENEXT_API_KEY)",
+    "text": "    5 passed, 1 skipped (1.5m)   artifact: cloud-report-mobilenext",
     "tone": "ok"
    },
    {
-    "text": "    No secrets for mobilenext; skipping."
+    "text": "✘ cloud (saucelabs)    6 failed (plus retries), each in ~3 ms",
+    "tone": "bad"
    },
    {
-    "text": "✓ cloud (saucelabs, SAUCE_ACCESS_KEY)",
-    "tone": "ok"
+    "text": "    403 Access API Not Available For Your Plan:",
+    "tone": "bad"
    },
    {
-    "text": "    No secrets for saucelabs; skipping."
+    "text": "    ... available to enterprise plans only",
+    "tone": "bad"
    },
    {
-    "text": ""
+    "text": "✘ cloud (testingbot)   Running 12 tests using 2 workers",
+    "tone": "bad"
    },
    {
-    "text": "Status: Success   Artifacts: –"
+    "text": "    [android] sign-in passed; deep-link tests failed (~1.4 s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    [ios] failed in 3 ms, then waited",
+    "tone": "bad"
+   },
+   {
+    "text": "    The job has exceeded the maximum execution time of 45m0s",
+    "tone": "bad"
    }
   ]
  },
@@ -302,7 +311,7 @@
    "cmd": "MANUAL",
    "platforms": [],
    "expect": "pass",
-   "what": "Recorded 2026-12-10: no cloud secrets in the repo (only the user can add them). Dispatched cloud.yml (run 48601500857, grep @smoke): 3 jobs green, each printed 'No secrets for <target>; skipping.', all other steps skipped, no artifact. Stills: github-cloud-run.png (summary, actor blurred), github-cloud-job.png (testingbot job). A run WITH secrets is still to record if the user adds them."
+   "what": "Recorded 2026-12-10 with all provider secrets set: run 48612913668 (@smoke). mobilenext green (Android, 5 passed, 1 skipped, artifact), saucelabs 403 enterprise-only, testingbot Android only sign-in passed (openUrl bug), iOS failed instantly then hung until the 45-min job timeout (cancelled). Stills: github-cloud-run.png (actor blurred), github-cloud-job.png (annotations + artifacts)."
   },
   "secrets_page": {
    "cmd": "MANUAL",

@@ -214,8 +214,8 @@
    "id": "secrets",
    "kind": "explain",
    "showLines": 72,
-   "audio": "30-08-code/audio/secrets-0bcf03e60caf.wav",
-   "duration": 21.641
+   "audio": "30-08-code/audio/secrets-f81c45ab69a9.wav",
+   "duration": 19.365
   },
   {
    "id": "run_noskip",
@@ -227,8 +227,8 @@
      "src": "30-08/github-cloud-run.png"
     }
    ],
-   "audio": "30-08-code/audio/run_noskip-560a484219d7.wav",
-   "duration": 14.071,
+   "audio": "30-08-code/audio/run_noskip-bd16a269e7d4.wav",
+   "duration": 20.016,
    "run": {
     "terminal": [
      {
@@ -239,31 +239,40 @@
       "text": ""
      },
      {
-      "text": "✓ cloud (testingbot, TESTINGBOT_KEY)",
+      "text": "✓ cloud (mobilenext)   Running 6 tests using 2 workers",
       "tone": "ok"
      },
      {
-      "text": "    No secrets for testingbot; skipping."
-     },
-     {
-      "text": "✓ cloud (mobilenext, MOBILENEXT_API_KEY)",
+      "text": "    5 passed, 1 skipped (1.5m)   artifact: cloud-report-mobilenext",
       "tone": "ok"
      },
      {
-      "text": "    No secrets for mobilenext; skipping."
+      "text": "✘ cloud (saucelabs)    6 failed (plus retries), each in ~3 ms",
+      "tone": "bad"
      },
      {
-      "text": "✓ cloud (saucelabs, SAUCE_ACCESS_KEY)",
-      "tone": "ok"
+      "text": "    403 Access API Not Available For Your Plan:",
+      "tone": "bad"
      },
      {
-      "text": "    No secrets for saucelabs; skipping."
+      "text": "    ... available to enterprise plans only",
+      "tone": "bad"
      },
      {
-      "text": ""
+      "text": "✘ cloud (testingbot)   Running 12 tests using 2 workers",
+      "tone": "bad"
      },
      {
-      "text": "Status: Success   Artifacts: –"
+      "text": "    [android] sign-in passed; deep-link tests failed (~1.4 s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    [ios] failed in 3 ms, then waited",
+      "tone": "bad"
+     },
+     {
+      "text": "    The job has exceeded the maximum execution time of 45m0s",
+      "tone": "bad"
      }
     ]
    }
@@ -278,8 +287,8 @@
      "src": "30-08/github-cloud-job.png"
     }
    ],
-   "audio": "30-08-code/audio/artifact-b10eaeeb5a8f.wav",
-   "duration": 26.285
+   "audio": "30-08-code/audio/artifact-dbac9a48744d.wav",
+   "duration": 46.765
   },
   {
    "id": "remember",
@@ -291,8 +300,8 @@
     "The runner is plain Ubuntu: the phones are in the cloud.",
     "@smoke by default, any tag from the Run workflow box."
    ],
-   "audio": "30-08-code/audio/remember-71449b7d7f19.wav",
-   "duration": 14.025
+   "audio": "30-08-code/audio/remember-6fb301b20acc.wav",
+   "duration": 19.83
   },
   {
    "id": "outro",

@@ -283,3 +283,8 @@ iOS: 44 passed, 1 failed (8.8: fixed, see below). After the fixes, every lesson 
     image's CLI and the repo's @playwright/test are two copies). `--entrypoint npx ... mobilewright test` (the repo's
     own CLI; node_modules installed on macOS) works: TestingBot Android @smoke, 2 workers, 52 s, 1 passed, 5 failed,
     the same failures as without Docker (openUrl, issue 24; resetGeolocation unsupported).
+42. **cloud.yml with all provider secrets (run 48612913668, @smoke, 2026-12-10):** Mobile Next green (Android real
+    device, 5 passed, 1 skipped, 1.5 min; report uploaded). Sauce Labs: every test 403 "Access API Not Available For
+    Your Plan ... enterprise plans only". TestingBot (both projects, 2 workers): Android only sign-in passed (openUrl,
+    issue 24), iOS tests failed in 3 ms and the job then hung until the 45-minute timeout cancelled it. Run each
+    platform separately on TestingBot's free plan.
