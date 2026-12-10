@@ -259,7 +259,10 @@
     "text": "56:  storesScreen: async ({ screen, os }, use) => use(new StoresScreen(screen, os)),"
    },
    {
-    "text": "57:  settingsScreen: async ({ screen, os }, use) => use(new SettingsScreen(screen, os)),"
+    "text": "57:  settingsScreen: async ({ screen, os }, use) => use(new SettingsScreen(screen,"
+   },
+   {
+    "text": "  os)),"
    },
    {
     "text": "58:  helpScreen: async ({ screen, os }, use) => use(new HelpScreen(screen, os)),"

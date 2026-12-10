@@ -129,69 +129,51 @@
  "terminal": {
   "smoke": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-07-tags-and-grep --grep @smoke",
+    "text": "$ npx mobilewright test --grep @smoke",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › a customer signs in and sees the menu @smoke",
+    "text": "  ✓ [android] › tags.spec.ts:3:1 › a customer signs in and sees the menu @smoke (4.0s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a customer signs in and sees the menu @smoke",
+    "text": "  ✓ [ios] › tags.spec.ts:3:1 › a customer signs in and sees the menu @smoke (7.5s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed",
+    "text": "  2 passed (11.6s)",
     "tone": "ok"
    }
   ],
   "invert": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-07-tags-and-grep --grep-invert @smoke",
+    "text": "$ npx mobilewright test --grep-invert @smoke",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 4 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › a wrong password shows an error @regression",
+    "text": "  ✓ [ios] › tags.spec.ts:14:1 › a wrong password shows an error @regression (7.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a wrong password shows an error @regression",
+    "text": "  ✓ [android] › tags.spec.ts:14:1 › a wrong password shows an error @regression (4.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › a locked account cannot sign in @regression @auth",
+    "text": "  ✓ [ios] › tags.spec.ts:26:1 › a locked account cannot sign in @regression @auth (7.4s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a locked account cannot sign in @regression @auth",
+    "text": "  ✓ [android] › tags.spec.ts:26:1 › a locked account cannot sign in @regression @auth (3.9s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  4 passed",
+    "text": "  4 passed (24.0s)",
     "tone": "ok"
    }
   ]

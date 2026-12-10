@@ -1,0 +1,297 @@
+{
+ "title": "17-09",
+ "file": "src/flows (2 files)",
+ "code": "// ── src/flows/auth.flow.ts ──\n/**\n * LAYER 5: FLOWS. A flow is a business task that crosses several\n * screens: \"sign in\", \"order a drink\". Tests read like the task;\n * screens hold the detail.\n *\n * Rule for this layer: a flow gets the app into a state. It does\n * not check the thing a test is about. A flow may wait for a screen\n * to load, because the next step needs it.\n */\n// (excerpt: 6 import lines: test, users, two screens, links,\n// Navigator)\n\nexport class AuthFlow {\n  constructor(\n    private readonly navigator: Navigator,\n    private readonly login: LoginScreen,\n    private readonly menu: MenuScreen,\n  ) {}\n\n  /** Signs in through the form, the way a customer does. Use it in\n   *  tests ABOUT signing in. */\n  async signInThroughForm(\n    user: User = users.standard,\n  ): Promise<void> {\n    await test.step(`Sign in as ${user.email}`, async () => {\n      await this.login.expectLoaded();\n      await this.login.signIn(user);\n      await this.login.dismissSavePasswordIfShown();\n      await this.menu.expectLoaded();\n    });\n  }\n\n  /**\n   * Signs in with a deep link, skipping the form. Use it in every\n   * test that is NOT about signing in: it is faster, and a broken\n   * login form then fails one test, not all.\n   */\n  async startSignedIn(): Promise<void> {\n    await test.step('Start signed in (deep link)', async () => {\n      await this.navigator.open(links.signedIn);\n      await this.menu.expectLoaded();\n    });\n  }\n}\n\n// ── src/flows/order.flow.ts ──\n// (excerpt: 8 import lines left out)\n\nexport class OrderFlow {\n  constructor(\n    private readonly navigator: Navigator,\n    private readonly menu: MenuScreen,\n    private readonly item: ItemScreen,\n    private readonly cart: CartScreen,\n    private readonly tabs: TabBar,\n  ) {}\n\n  /** Adds a drink through the menu, the way a customer does. Ends\n   *  back on the menu. */\n  async addFromMenu(\n    drink: Drink,\n    size: Size = 'Small',\n  ): Promise<void> {\n    await test.step(\n      `Add ${size} ${drink.name} from the menu`,\n      async () => {\n        await this.menu.openItem(drink);\n        await this.item.expectLoaded();\n        await this.item.choose(size);\n        await this.item.add();\n        // Wait for the app to confirm the add before leaving.\n        // Pressing Back too soon can close the screen before the\n        // app has handled the tap, and the add is lost.\n        await this.item.addedMessage.waitFor({ state: 'visible' });\n        await this.item.goBack();\n        await this.menu.expectLoaded();\n      },\n    );\n  }\n\n  /** Opens the cart with these drinks already in it (size Small),\n   *  using a deep link. */\n  async startWithCart(drinks: Drink[]): Promise<void> {\n    await test.step(\n      `Start with ${drinks\n        .map((d) => d.name)\n        .join(', ')} in the cart`,\n      async () => {\n        await this.navigator.open(\n          links.cart(drinks.map((d) => d.id)),\n        );\n        await this.cart.expectLoaded();\n      },\n    );\n  }\n\n  async openCart(): Promise<void> {\n    await this.tabs.open('cart');\n    await this.cart.expectLoaded();\n  }\n}",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "17-09/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "17-09/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    12
+   ],
+   "audio": "17-09-code/audio/open-82109a7c00a4.wav",
+   "duration": 18.762
+  },
+  {
+   "id": "auth_ctor",
+   "kind": "explain",
+   "focus": [
+    14,
+    19
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "Navigator",
+     "note": "from utils"
+    },
+    {
+     "line": 17,
+     "text": "LoginScreen",
+     "note": "from screens"
+    }
+   ],
+   "audio": "17-09-code/audio/auth_ctor-ded0db5b82c5.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "form",
+   "kind": "method",
+   "focus": [
+    21,
+    32
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "users.standard",
+     "note": "default user"
+    },
+    {
+     "line": 29,
+     "text": "dismissSavePasswordIfShown()",
+     "note": "the iPhone sheet"
+    },
+    {
+     "line": 30,
+     "text": "this.menu.expectLoaded()",
+     "note": "ready, not 'right'"
+    }
+   ],
+   "method": {
+    "signature": "signInThroughForm(user?: User): Promise<void>",
+    "text": "Waits for the form, signs in, closes the iPhone's Save Password sheet if shown, waits for the menu."
+   },
+   "audio": "17-09-code/audio/form-a2e4862fcf3b.wav",
+   "duration": 16.254
+  },
+  {
+   "id": "step",
+   "kind": "explain",
+   "focus": [
+    26,
+    26
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "test.step(`Sign in as ${user.email}`",
+     "note": "a named step"
+    }
+   ],
+   "audio": "17-09-code/audio/step-beb204d61705.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "deeplink",
+   "kind": "method",
+   "focus": [
+    34,
+    44
+   ],
+   "marks": [
+    {
+     "line": 41,
+     "text": "this.navigator.open(links.signedIn)",
+     "note": "skip the form"
+    }
+   ],
+   "method": {
+    "signature": "startSignedIn(): Promise<void>",
+    "text": "Opens the signed-in deep link and waits for the menu. For every test that is not about signing in."
+   },
+   "audio": "17-09-code/audio/deeplink-050f0a58fa9f.wav",
+   "duration": 14.675
+  },
+  {
+   "id": "order_ctor",
+   "kind": "explain",
+   "focus": [
+    50,
+    57
+   ],
+   "audio": "17-09-code/audio/order_ctor-a2e342a0fa61.wav",
+   "duration": 6.687
+  },
+  {
+   "id": "addfrommenu",
+   "kind": "method",
+   "focus": [
+    59,
+    80
+   ],
+   "marks": [
+    {
+     "line": 66,
+     "text": "`Add ${size} ${drink.name} from the menu`",
+     "note": "step title"
+    },
+    {
+     "line": 75,
+     "text": "addedMessage.waitFor",
+     "note": "the real bug fix"
+    }
+   ],
+   "method": {
+    "signature": "addFromMenu(drink: Drink, size?: Size): Promise<void>",
+    "text": "Opens the drink, picks the size, adds it, waits for the confirmation, goes back. Ends on the menu."
+   },
+   "audio": "17-09-code/audio/addfrommenu-733395b1d039.wav",
+   "duration": 17.879
+  },
+  {
+   "id": "startwithcart",
+   "kind": "method",
+   "focus": [
+    82,
+    96
+   ],
+   "marks": [
+    {
+     "line": 91,
+     "text": "links.cart(drinks.map((d) => d.id))",
+     "note": "the cart link, with IDs"
+    }
+   ],
+   "method": {
+    "signature": "startWithCart(drinks: Drink[]): Promise<void>",
+    "text": "Opens the cart with these drinks already in it (size Small), using a deep link."
+   },
+   "audio": "17-09-code/audio/startwithcart-a960fcc8953e.wav",
+   "duration": 15.372
+  },
+  {
+   "id": "opencart",
+   "kind": "explain",
+   "focus": [
+    98,
+    101
+   ],
+   "audio": "17-09-code/audio/opencart-54f956ed0a3c.wav",
+   "duration": 7.43
+  },
+  {
+   "id": "no_expect",
+   "kind": "explain",
+   "focus": [
+    59,
+    101
+   ],
+   "audio": "17-09-code/audio/no_expect-a644c12d4c23.wav",
+   "duration": 18.344
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "focus": [
+    39,
+    44
+   ],
+   "audio": "17-09-code/audio/bridge-b391e3a76af0.wav",
+   "duration": 10.495
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "audio": "17-09-code/audio/run_pass-ec2ffe68686b.wav",
+   "duration": 11.564,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/cart/order.spec.ts --grep \"orders a drink\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (6.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (9.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (13.0s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "17-09/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "17-09/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "focus": [
+    40,
+    40
+   ],
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "17-09/report-steps.png"
+    }
+   ],
+   "audio": "17-09-code/audio/report-88ccc0f0840d.wav",
+   "duration": 10.96
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 5: flows",
+   "points": [
+    "A flow is a task across screens: it sets up a state.",
+    "Sign in through the form only in tests about it.",
+    "Wrap every flow in test.step with a clear title.",
+    "Flows never assert (F1). No sleeps (T3)."
+   ],
+   "audio": "17-09-code/audio/remember-542cea3b302b.wav",
+   "duration": 15.975
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.10  Layer 6: src/fixtures",
+   "audio": "17-09-code/audio/outro-0409492001da.wav",
+   "duration": 10.17
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▾ flows",
+  "        auth.flow.ts",
+  "        order.flow.ts",
+  "    ▸ fixtures",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

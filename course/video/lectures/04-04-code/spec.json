@@ -14,7 +14,7 @@
    "id": "open",
    "kind": "explain",
    "showLines": 0,
-   "say": "This is an administrator PowerShell. I right-clicked PowerShell in the Start menu and chose Run as administrator, because changing Windows features needs it. On the right is where we're heading: a Pixel eight emulator, running smoothly on its home screen."
+   "say": "This is an administrator PowerShell. To open one, right-click PowerShell in the Start menu and choose Run as administrator, because changing Windows features needs it. On the right is where we're heading: a Pixel eight emulator, running smoothly on its home screen."
   },
   {
    "id": "check_type",
@@ -135,20 +135,49 @@
  "terminal": {
   "check": [
    {
-    "text": "PS> Get-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform",
+    "text": "PS> Get-WindowsOptionalFeature -Online `",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": ">>   -FeatureName HypervisorPlatform",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "FeatureName      : HypervisorPlatform"
+   },
+   {
+    "text": "DisplayName      : Windows Hypervisor Platform"
+   },
+   {
+    "text": "RestartRequired  : Possible"
+   },
+   {
+    "text": "State            : Disabled"
    }
   ],
   "enable": [
    {
-    "text": "PS> Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All",
+    "text": "PS> Enable-WindowsOptionalFeature -Online `",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": ">>   -FeatureName HypervisorPlatform -All",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Path          :"
+   },
+   {
+    "text": "Online        : True"
+   },
+   {
+    "text": "RestartNeeded : True"
    }
   ],
   "accel": [
@@ -157,7 +186,17 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "accel:"
+   },
+   {
+    "text": "0"
+   },
+   {
+    "text": "WHPX(10.0.26100) is installed and usable.",
+    "tone": "ok"
+   },
+   {
+    "text": "accel"
    }
   ],
   "start": [
@@ -166,7 +205,12 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "PS> adb shell getprop sys.boot_completed",
+    "tone": "plain"
+   },
+   {
+    "text": "1",
+    "tone": "ok"
    }
   ],
   "devices": [
@@ -175,7 +219,10 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "List of devices attached"
+   },
+   {
+    "text": "emulator-5554   device"
    }
   ]
  },

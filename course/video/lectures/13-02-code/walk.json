@@ -1,0 +1,303 @@
+{
+ "title": "13-02",
+ "file": "links.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\n// The same helper as 13.1: taps the iPhone's \"Open\" prompt.\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest('a link fills the cart', async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://cart?add=1,201');\n\n  await expect(screen.getByTestId('cart-line-name-1-small'))\n    .toHaveText('Small Espresso');\n  await expect(screen.getByTestId('cart-line-name-201-small'))\n    .toHaveText('Small Butter Croissant');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n});\n\ntest('the link opens our app, not another one',\n  async ({ device, screen, app }) => {\n  await openLink(device, screen, 'brewstop://menu');\n\n  const foreground = await device.getForegroundApp();\n  expect(foreground.bundleId).toBe(app.bundleId);\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n});\n\ntest('a link to a missing drink lands on the menu',\n  async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://item/999');\n\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  await expect(screen.getByTestId('item-screen')).toBeHidden();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "13-02-code/audio/open-5e9c4600d7e5.wav",
+   "duration": 9.381
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "audio": "13-02-code/audio/l9_type-b87c5ffdc423.wav",
+   "duration": 23.327
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-02/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-02/android-cart.png"
+    }
+   ],
+   "audio": "13-02-code/audio/l19_type-fae37e7075f1.wav",
+   "duration": 23.0
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    14,
+    21
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "add=1,201",
+     "note": "item ids from the link"
+    },
+    {
+     "line": 21,
+     "text": "'$5.00'",
+     "note": "3.00 + 2.00"
+    }
+   ],
+   "audio": "13-02-code/audio/l19_why-ac0c502988d3.wav",
+   "duration": 16.208
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 23,
+   "audio": "13-02-code/audio/l28_type-e06174903fea.wav",
+   "duration": 17.873
+  },
+  {
+   "id": "l28_method",
+   "kind": "method",
+   "showLines": 32,
+   "focus": [
+    28,
+    29
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "device.getForegroundApp()",
+     "note": "which app is in front"
+    },
+    {
+     "line": 29,
+     "text": "app.bundleId",
+     "note": "our app's ID"
+    }
+   ],
+   "method": {
+    "signature": "device.getForegroundApp(): Promise<AppInfo>",
+    "text": "The app currently in front of the user, with its bundleId. Answers once; it does not wait."
+   },
+   "audio": "13-02-code/audio/l28_method-ad3e2efddc1a.wav",
+   "duration": 24.149
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 39,
+   "typeFrom": 32,
+   "audio": "13-02-code/audio/l36_type-08e153a7c7e2.wav",
+   "duration": 15.8
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 39,
+   "focus": [
+    33,
+    38
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "item/999",
+     "note": "a link that can't work"
+    }
+   ],
+   "audio": "13-02-code/audio/l36_why-c4d5076eea09.wav",
+   "duration": 14.629
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 39,
+   "audio": "13-02-code/audio/bridge-84c448322547.wav",
+   "duration": 1.486
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 39,
+   "audio": "13-02-code/audio/run_pass-59d56e9ac5d1.wav",
+   "duration": 11.796,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › links.spec.ts:24:1 › the link opens our app, not another one (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › links.spec.ts:13:1 › a link fills the cart (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › links.spec.ts:13:1 › a link fills the cart (2.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › links.spec.ts:24:1 › the link opens our app, not another one (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (25.7s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "13-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "add=1,1",
+     "note": "two espressos instead"
+    }
+   ],
+   "audio": "13-02-code/audio/break-0879715282cc.wav",
+   "duration": 5.944,
+   "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\n// The same helper as 13.1: taps the iPhone's \"Open\" prompt.\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest('a link fills the cart', async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://cart?add=1,1');\n\n  await expect(screen.getByTestId('cart-line-name-1-small'))\n    .toHaveText('Small Espresso');\n  await expect(screen.getByTestId('cart-line-name-201-small'))\n    .toHaveText('Small Butter Croissant');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n});\n\ntest('the link opens our app, not another one',\n  async ({ device, screen, app }) => {\n  await openLink(device, screen, 'brewstop://menu');\n\n  const foreground = await device.getForegroundApp();\n  expect(foreground.bundleId).toBe(app.bundleId);\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n});\n\ntest('a link to a missing drink lands on the menu',\n  async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://item/999');\n\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  await expect(screen.getByTestId('item-screen')).toBeHidden();\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "13-02-code/audio/run_fail-f9b761a42e72.wav",
+   "duration": 14.211,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › links.spec.ts:24:1 › the link opens our app, not another one (2.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [ios] › links.spec.ts:13:1 › a link fills the cart (7.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › links.spec.ts:13:1 › a link fills the cart (7.7s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › links.spec.ts:24:1 › the link opens our app, not another one (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected element to have text \"Small Butter Croissant\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Small Butter Croissant\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  4 passed (31.7s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-02/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "13-02/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Testing the links",
+   "points": [
+    "Test what a link puts on screen, not only that it opens.",
+    "getForegroundApp tells you which app is in front.",
+    "Test a broken link too: it should land somewhere sensible."
+   ],
+   "audio": "13-02-code/audio/remember-c174046f9406.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.3  Dialogs: confirm, cancel and read",
+   "audio": "13-02-code/audio/outro-a23d960c1926.wav",
+   "duration": 11.61
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

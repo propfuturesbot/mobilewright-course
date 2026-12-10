@@ -1,0 +1,205 @@
+{
+ "title": "04-03",
+ "file": "env.ps1",
+ "code": "# Android Studio's setup wizard put the SDK here\n$sdk = \"$env:LOCALAPPDATA\\Android\\Sdk\"\n\n# 1. ANDROID_HOME, saved for your user\n[Environment]::SetEnvironmentVariable(\n  \"ANDROID_HOME\", $sdk, \"User\")\n\n# 2. adb (platform-tools) and emulator on your PATH\n$path = [Environment]::GetEnvironmentVariable(\"Path\", \"User\")\n[Environment]::SetEnvironmentVariable(\n  \"Path\", \"$path;$sdk\\platform-tools;$sdk\\emulator\", \"User\")\n\n# 3. JAVA_HOME: the folder above java's bin folder\n$java = (Get-Command java).Source\n[Environment]::SetEnvironmentVariable(\n  \"JAVA_HOME\", (Split-Path (Split-Path $java)), \"User\")\n\n# 4. Close EVERY PowerShell window, open a new one\necho $env:ANDROID_HOME\necho $env:JAVA_HOME\nadb version",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "04-03-code/audio/open-0044aa1bb6d6.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "run_before",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "04-03-code/audio/run_before-6c96e1aba4cb.wav",
+   "duration": 7.895,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> adb version",
+      "tone": "plain"
+     },
+     {
+      "text": "adb : The term 'adb' is not recognized as the name of a",
+      "tone": "bad"
+     },
+     {
+      "text": "cmdlet, function, script file, or operable program.",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sdk_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "04-03-code/audio/sdk_type-4405fcf68b1d.wav",
+   "duration": 18.576
+  },
+  {
+   "id": "home_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "audio": "04-03-code/audio/home_type-e73466b4eab5.wav",
+   "duration": 6.8
+  },
+  {
+   "id": "home_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "SetEnvironmentVariable"
+    }
+   ],
+   "method": {
+    "signature": "[Environment]::SetEnvironmentVariable(name, value, target)",
+    "text": "Saves a variable. Target \"User\" keeps it for your account, in every NEW window."
+   },
+   "audio": "04-03-code/audio/home_method-db5d640b1f50.wav",
+   "duration": 13.235
+  },
+  {
+   "id": "path_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 6,
+   "audio": "04-03-code/audio/path_type-dfc58395f887.wav",
+   "duration": 12.473
+  },
+  {
+   "id": "path_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "GetEnvironmentVariable",
+     "note": "read the current list"
+    },
+    {
+     "line": 11,
+     "text": "platform-tools",
+     "note": "adb lives here"
+    }
+   ],
+   "audio": "04-03-code/audio/path_why-a5cb701791f2.wav",
+   "duration": 17.043
+  },
+  {
+   "id": "java_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "audio": "04-03-code/audio/java_type-5d4ab403e10b.wav",
+   "duration": 10.618
+  },
+  {
+   "id": "java_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "Get-Command java",
+     "note": "where is java.exe?"
+    },
+    {
+     "line": 16,
+     "text": "Split-Path (Split-Path $java)",
+     "note": "up two folders"
+    }
+   ],
+   "audio": "04-03-code/audio/java_why-3ce4131d3130.wav",
+   "duration": 15.0
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "audio": "04-03-code/audio/check_type-c3fb815150a7.wav",
+   "duration": 6.641
+  },
+  {
+   "id": "run_after",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "04-03-code/audio/run_after-f9b5240f0641.wav",
+   "duration": 11.656,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> echo $env:ANDROID_HOME",
+      "tone": "plain"
+     },
+     {
+      "text": "C:\\Users\\you\\AppData\\Local\\Android\\Sdk"
+     },
+     {
+      "text": "PS> echo $env:JAVA_HOME",
+      "tone": "plain"
+     },
+     {
+      "text": "C:\\Program Files\\Microsoft\\jdk-17.0.21.103-hotspot"
+     },
+     {
+      "text": "PS> adb version",
+      "tone": "plain"
+     },
+     {
+      "text": "Android Debug Bridge version 1.0.41"
+     },
+     {
+      "text": "Version 37.0.3-16887417"
+     },
+     {
+      "text": "Installed as C:\\Users\\you\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Environment variables and PATH",
+   "points": [
+    "ANDROID_HOME points at the Android SDK folder.",
+    "Add platform-tools and emulator to PATH; never replace it.",
+    "After any change, open a NEW PowerShell window."
+   ],
+   "audio": "04-03-code/audio/remember-b41b5736c7db.wav",
+   "duration": 12.399
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.4  Emulator hardware acceleration",
+   "audio": "04-03-code/audio/outro-b3a1fc70e67b.wav",
+   "duration": 11.331
+  }
+ ],
+ "language": "powershell",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -193,40 +193,28 @@
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › signs in and sees the menu (4.9s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (4.0s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › test.spec.ts › signs in and sees the menu (7.3s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.2s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (13.5s)",
+    "text": "  2 passed (11.3s)",
     "tone": "ok"
    }
   ],
   "files": [
    {
-    "text": "$ ls mobilewright-report test-results && grep -o ...",
+    "text": "$ ls mobilewright-report test-results && grep -o '<testcase name=\"[^\"]*\"' test-results/junit.xml",
     "tone": "plain"
    },
    {
     "text": "mobilewright-report:"
    },
    {
-    "text": "data  index.html"
-   },
-   {
-    "text": ""
+    "text": "index.html"
    },
    {
     "text": "test-results:"
@@ -243,14 +231,18 @@
   ],
   "blob": [
    {
-    "text": "$ MW_BLOB=1 npx mobilewright test ... --project=android; ls blob-report",
+    "text": "$ MW_BLOB=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android; ls blob-report",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "report-1.zip",
+    "text": "  1 passed (5.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "report-android-d260abd.zip",
     "tone": "ok"
    }
   ]
@@ -276,5 +268,17 @@
    "expect": "pass",
    "show": "MW_BLOB=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android; ls blob-report"
   }
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "31-01/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "31-01/pass-android-t.mp4"
+   }
+  ]
  }
 }

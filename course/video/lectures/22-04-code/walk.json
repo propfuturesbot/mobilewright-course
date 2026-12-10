@@ -1,0 +1,146 @@
+{
+ "title": "22-04",
+ "file": "check.sh",
+ "code": "# We start signed in, on the menu.\n\n# 1. Something that IS on the screen\nmobilewright-cli expect visible \\\n  --text \"Hi Demo, what would you like?\"\necho \"exit code: $?\"\n\n# 2. Something that is NOT on the screen\nmobilewright-cli expect visible \\\n  --text \"Hi Tejasvi, what would you like?\"\necho \"exit code: $?\"",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "22-04/android-menu.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "22-04-code/audio/open-55ef961f266c.wav",
+   "duration": 10.356
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "22-04-code/audio/l6_type-22d86dd928c0.wav",
+   "duration": 15.557
+  },
+  {
+   "id": "l6_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    4,
+    6
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "expect visible",
+     "note": "a yes or no question"
+    },
+    {
+     "line": 6,
+     "text": "$?",
+     "note": "0 means yes"
+    }
+   ],
+   "audio": "22-04-code/audio/l6_why-b82198098c9d.wav",
+   "duration": 16.718
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 6,
+   "audio": "22-04-code/audio/l11_type-7a3c656f7e14.wav",
+   "duration": 9.52
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 11,
+   "audio": "22-04-code/audio/run_check-5637ab5d40c5.wav",
+   "duration": 28.653,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ bash check.sh",
+      "tone": "plain"
+     },
+     {
+      "text": "### Ran Mobilewright code"
+     },
+     {
+      "text": "await expect(screen.getByText('Hi Demo, what would you like?')).toBeVisible();"
+     },
+     {
+      "text": "### Result"
+     },
+     {
+      "text": "ok: visible",
+      "tone": "ok"
+     },
+     {
+      "text": "exit code: 0",
+      "tone": "ok"
+     },
+     {
+      "text": "error: Expected element to be visible, but it was not",
+      "tone": "bad"
+     },
+     {
+      "text": "exit code: 1",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "22-04/check-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "agent_use",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "Hi Tejasvi",
+     "note": "fails on purpose"
+    }
+   ],
+   "audio": "22-04-code/audio/agent_use-ba226fda7703.wav",
+   "duration": 25.031
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Assertions from the command line",
+   "points": [
+    "expect visible --text asks one yes or no question.",
+    "Exit code 0 means yes. Anything else means no.",
+    "Agents use it to prove a step happened.",
+    "Watch it fail once, like any check."
+   ],
+   "audio": "22-04-code/audio/remember-6ae705c1d5ae.wav",
+   "duration": 14.443
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.5  CLI or MCP: which and when",
+   "audio": "22-04-code/audio/outro-e6a490c0be76.wav",
+   "duration": 13.746
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -85,26 +85,31 @@
   {
    "id": "t_merge",
    "kind": "type",
-   "showLines": 17,
+   "showLines": 19,
    "typeFrom": 13,
-   "say": "Then the merge itself. npx mobilewright merge reports, reporter HTML, and the folder."
+   "say": "Then the merge itself. One environment variable, then npx mobilewright merge reports, reporter HTML, and the folder."
   },
   {
    "id": "why_merge",
    "kind": "method",
-   "showLines": 17,
+   "showLines": 19,
    "focus": [
     14,
-    17
+    19
    ],
    "marks": [
     {
      "line": 16,
+     "text": "PLAYWRIGHT_HTML_OUTPUT_DIR: mobilewright-report",
+     "note": "same folder as a test run"
+    },
+    {
+     "line": 18,
      "text": "merge-reports --reporter html",
      "note": "one HTML report"
     },
     {
-     "line": 17,
+     "line": 19,
      "text": "./all-blob-reports",
      "note": "every blob zip"
     }
@@ -113,20 +118,20 @@
     "signature": "npx mobilewright merge-reports [dir] --reporter html",
     "text": "Reads every blob report in dir and writes one combined report with the given reporter."
    },
-   "say": "Merge reports reads every blob zip in the folder, and writes one report from all of them. And here, dash dash reporter is exactly right. This isn't a test run. There's no list in the config to replace. We're just saying what kind of report to make from the blobs: HTML."
+   "say": "Merge reports reads every blob zip in the folder, and writes one report from all of them. And here, dash dash reporter is exactly right. This isn't a test run. There's no list in the config to replace. We're just saying what kind of report to make: HTML. Now, that environment variable. I found this one the hard way. Merge reports writes its HTML to a folder called playwright report, not mobilewright report. So show report couldn't find it, and the upload step would upload nothing. One line points it at the same folder as every other run."
   },
   {
    "id": "run_merge",
    "kind": "run",
    "run": "merge",
-   "showLines": 17,
+   "showLines": 19,
    "say": "Let's merge the two blobs I made a minute ago. Same command, pointed at the folder I copied them into."
   },
   {
    "id": "run_show",
    "kind": "run",
    "run": "show",
-   "showLines": 17,
+   "showLines": 19,
    "phones": [
     {
      "label": "REPORT",
@@ -138,26 +143,26 @@
   {
    "id": "t_upload",
    "kind": "type",
-   "showLines": 22,
-   "typeFrom": 17,
+   "showLines": 24,
+   "typeFrom": 19,
    "say": "Finally, upload the merged report, as nightly report, and keep it thirty days."
   },
   {
    "id": "why_thirty",
    "kind": "explain",
-   "showLines": 22,
+   "showLines": 24,
    "focus": [
-    20,
-    22
+    22,
+    24
    ],
    "marks": [
     {
-     "line": 20,
+     "line": 22,
      "text": "name: nightly-report",
      "note": "the one people read"
     },
     {
-     "line": 22,
+     "line": 24,
      "text": "retention-days: 30",
      "note": "kept a month"
     }
@@ -186,17 +191,29 @@
  "terminal": {
   "merge": [
    {
-    "text": "$ npx mobilewright merge-reports --reporter html ./all-blob-reports",
+    "text": "$ PLAYWRIGHT_HTML_OUTPUT_DIR=mobilewright-report npx mobilewright merge-reports --reporter html ./all-blob-reports",
     "tone": "plain"
-   },
-   {
-    "text": ""
    },
    {
     "text": "merging reports from ./all-blob-reports"
    },
    {
-    "text": "  …"
+    "text": "extracting: all-blob-reports/report-android-1a0b53d-1.zip"
+   },
+   {
+    "text": "extracting: all-blob-reports/report-android-1a0b53d-2.zip"
+   },
+   {
+    "text": "merging events"
+   },
+   {
+    "text": "processing test events"
+   },
+   {
+    "text": "building final report"
+   },
+   {
+    "text": "finished building report"
    }
   ],
   "show": [
@@ -214,8 +231,8 @@
  },
  "recordings": {
   "merge": {
-   "cmd": "npx mobilewright merge-reports --reporter html /tmp/mw-all-blob-reports",
-   "show": "npx mobilewright merge-reports --reporter html ./all-blob-reports",
+   "cmd": "PLAYWRIGHT_HTML_OUTPUT_DIR=mobilewright-report npx mobilewright merge-reports --reporter html /tmp/mw-all-blob-reports",
+   "show": "PLAYWRIGHT_HTML_OUTPUT_DIR=mobilewright-report npx mobilewright merge-reports --reporter html ./all-blob-reports",
    "platforms": [],
    "expect": "pass"
   },

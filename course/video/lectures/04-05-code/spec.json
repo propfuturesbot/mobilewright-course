@@ -42,7 +42,7 @@
    "kind": "run",
    "showLines": 7,
    "run": "doctor",
-   "say": "Read the Android lines first: Java, ANDROID HOME, A-D-B, the emulator. Those should all be green. If you see red under iOS, that's expected, because there's no Xcode on Windows. Anything red under Android, go back to lectures four point two to four point four."
+   "say": "Read the Android lines first: Java, ANDROID HOME, A-D-B, the emulator. Those should all be green. And notice there's no iOS section at all. That's expected: there's no Xcode on Windows, so the doctor doesn't check for it. Anything red under Android, go back to lectures four point two to four point four."
   },
   {
    "id": "devices_type",
@@ -106,7 +106,7 @@
    "kind": "run",
    "showLines": 19,
    "run": "smoke",
-   "say": "Each one opens Brew Stop and checks one thing that matters: sign-in, the menu, the cart, and so on. And they pass."
+   "say": "Each one opens Brew Stop and checks one thing that matters: sign-in, the menu, the cart, and so on. And they pass: seven green. The eighth, the nearest-store check, is skipped on Android, the same as on a Mac."
   },
   {
    "id": "report",
@@ -118,7 +118,7 @@
      "src": "04-05/report.png"
     }
    ],
-   "say": "And npm run report opens the H-T-M-L report in your browser. Every test, every step, green. The same report you'd get on a Mac."
+   "say": "And npm run report opens the H-T-M-L report in your browser. Every test that ran is green, and the skipped one is marked as skipped. The same report you'd get on a Mac."
   },
   {
    "id": "remember",
@@ -126,10 +126,10 @@
    "heading": "Android on Windows",
    "points": [
     "npm ci, then always npx: the project's own Mobilewright.",
-    "Red iOS checks in the doctor are expected on Windows.",
+    "No iOS section in the doctor: expected on Windows.",
     "Add --project=android to every test run on Windows."
    ],
-   "say": "So let's remember this. npm C-I, then always N P X, so you run the project's own Mobilewright. Red iOS lines in the doctor are expected on Windows. And every test run on Windows gets dash dash project equals android."
+   "say": "So let's remember this. npm C-I, then always N P X, so you run the project's own Mobilewright. No iOS section in the doctor is expected on Windows. And every test run on Windows gets dash dash project equals android."
   },
   {
    "id": "outro",
@@ -145,7 +145,26 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": ""
+   },
+   {
+    "text": "added 110 packages, and audited 111 packages in 13s"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "49 packages are looking for funding"
+   },
+   {
+    "text": "  run `npm fund` for details"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "found 0 vulnerabilities",
+    "tone": "ok"
    }
   ],
   "doctor": [
@@ -154,7 +173,30 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "  Android"
+   },
+   {
+    "text": "    ✓  Java (JDK)  17.0.21.1",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  JAVA_HOME  C:\\Program Files\\Microsoft\\jdk-17.0.21.103-hotspot",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  ANDROID_HOME  C:\\Users\\you\\AppData\\Local\\Android\\Sdk",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  ADB (Android Debug Bridge)  1.0.41",
+    "tone": "ok"
+   },
+   {
+    "text": "    ✓  Android Emulator  37.3.10.0",
+    "tone": "ok"
+   },
+   {
+    "text": "  Summary  15 ok · 2 warnings"
    }
   ],
   "devices": [
@@ -163,16 +205,48 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "ID              Name            Platform  Type      State"
+   },
+   {
+    "text": "---------------------------------------------------------"
+   },
+   {
+    "text": "Pixel_8_API_36  Pixel 8 API 36  android   emulator  online",
+    "tone": "ok"
    }
   ],
   "test": [
    {
-    "text": "PS> npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android",
+    "text": "PS> npx mobilewright test `",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": ">>   course/lessons/01-01-one-test-two-phones `",
+    "tone": "plain"
+   },
+   {
+    "text": ">>   --project=android",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Running 1 test using 1 worker"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ok 1 [android] > course\\lessons\\01-01-one-test-two-phones\\test.spec.ts:3:1 > signs in and sees the menu (8.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  1 passed (18.5s)",
+    "tone": "ok"
    }
   ],
   "smoke": [
@@ -181,7 +255,29 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "Running 8 tests using 2 workers"
+   },
+   {
+    "text": "  ok 3 [android] > tests\\auth\\login.spec.ts:4:3 > Sign in > a customer signs in and sees the menu @smoke (8.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ok 4 [android] > tests\\cart\\order.spec.ts:4:3 > Ordering > a customer orders a drink from the menu @smoke (11.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ok 5 [android] > tests\\menu\\menu.spec.ts:8:3 > Menu > shows the whole menu @smoke (2.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  -  8 [android] > tests\\stores\\nearest-store.spec.ts:15:5 > Nearest store > a customer in tokyo is sent to Brew Stop Shibuya @smoke"
+   },
+   {
+    "text": "  1 skipped"
+   },
+   {
+    "text": "  7 passed (1.4m)",
+    "tone": "ok"
    }
   ]
  },

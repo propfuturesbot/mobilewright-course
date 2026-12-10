@@ -207,8 +207,7 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 30 files follow the framework rules",
-    "tone": "ok"
+    "text": "✓ 30 files follow the framework rules"
    }
   ],
   "draft": [
@@ -217,24 +216,19 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:2  [T1] Tests import only from src/fixtures.",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:2  [T1] Tests import only from src/fixtures."
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:11  [T2] Tests do not locate elements. Add a locator",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:11  [T2] Tests do not locate elements. Add a locator"
    },
    {
-    "text": "  to a screen object.",
-    "tone": "bad"
+    "text": "  to a screen object."
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:8  [T7] Tests do not build screens or flows. Ask for",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:8  [T7] Tests do not build screens or flows. Ask for"
    },
    {
-    "text": "  the fixture.",
-    "tone": "bad"
+    "text": "  the fixture."
    },
    {
     "text": "3 rule violation(s) in 30 files"
@@ -246,24 +240,19 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:10  [T3] No fixed waits. Use an assertion that",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:10  [T3] No fixed waits. Use an assertion that"
    },
    {
-    "text": "  waits, or expect.poll.",
-    "tone": "bad"
+    "text": "  waits, or expect.poll."
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:9  [T4] No coordinates. Locate the element.",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:9  [T4] No coordinates. Locate the element."
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:7  [T6] No account literals in tests. Use",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:7  [T6] No account literals in tests. Use"
    },
    {
-    "text": "  users.<role> from the fixtures.",
-    "tone": "bad"
+    "text": "  users.<role> from the fixtures."
    },
    {
     "text": "3 rule violation(s) in 30 files"
@@ -275,28 +264,22 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:3  [T5] Remove .only before committing.",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:3  [T5] Remove .only before committing."
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:7  [C1] Only src/config reads environment variables.",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:7  [C1] Only src/config reads environment variables."
    },
    {
-    "text": "  Import `env`.",
-    "tone": "bad"
+    "text": "  Import `env`."
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:8  [C3] Open deep links with navigator.open(...). It",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:8  [C3] Open deep links with navigator.open(...). It"
    },
    {
-    "text": "  answers the iPhone's \"Open in app?\" prompt.",
-    "tone": "bad"
+    "text": "  answers the iPhone's \"Open in app?\" prompt."
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:8  [C2] Deep links live in src/utils/deeplinks.ts.",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:8  [C2] Deep links live in src/utils/deeplinks.ts."
    },
    {
     "text": "4 rule violation(s) in 30 files"
@@ -308,12 +291,10 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ tests/auth/practice.spec.ts:3  [T8] Every test needs a tag: @smoke or",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/practice.spec.ts:3  [T8] Every test needs a tag: @smoke or"
    },
    {
-    "text": "  @regression.",
-    "tone": "bad"
+    "text": "  @regression."
    },
    {
     "text": "1 rule violation(s) in 30 files"

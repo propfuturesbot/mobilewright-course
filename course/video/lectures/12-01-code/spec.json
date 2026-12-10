@@ -243,83 +243,71 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-01-beforeeach-and-aftereach",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 4 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › remember me keeps you signed in after a restart",
+    "text": "  ✓ [ios] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (14.4s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › remember me keeps you signed in after a restart",
+    "text": "  ✓ [android] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (10.1s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › without remember me, a restart signs you out",
+    "text": "  ✓ [ios] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (16.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › without remember me, a restart signs you out",
+    "text": "  ✓ [android] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (8.6s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  4 passed",
+    "text": "  4 passed (38.9s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-01-beforeeach-and-aftereach",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › remember me keeps you signed in after a restart",
+    "text": "  ✘ [ios] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (21.6s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › remember me keeps you signed in after a restart",
+    "text": "  ✘ [android] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (16.2s)",
     "tone": "bad"
    },
    {
-    "text": "    Expected: \"Hi Tejasvi, what would you like?\"",
+    "text": "  ✓ [ios] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (15.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  Expected element to have text \"Hi Tejasvi, what would you like?\", but got \"Hi Demo, what would you like?\"",
     "tone": "bad"
    },
    {
-    "text": "    Received: \"Hi Demo, what would you like?\"",
-    "tone": "ok"
-   },
-   {
-    "text": "  ✓ [ios] › without remember me, a restart signs you out",
-    "tone": "ok"
-   },
-   {
-    "text": "  ✓ [android] › without remember me, a restart signs you out",
-    "tone": "ok"
-   },
-   {
-    "text": ""
+    "text": "  Expected element to have text \"Hi Tejasvi, what would you like?\", but got \"Hi Demo, what would you like?\"",
+    "tone": "bad"
    },
    {
     "text": "  2 failed",
     "tone": "bad"
    },
    {
-    "text": "  2 passed",
+    "text": "  2 passed (55.3s)",
     "tone": "ok"
    }
   ]

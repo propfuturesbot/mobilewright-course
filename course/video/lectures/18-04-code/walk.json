@@ -1,0 +1,346 @@
+{
+ "title": "18-04",
+ "file": "order.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  menu,\n  money,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  test(\n    'a customer orders a drink from the menu',\n    { tag: ['@smoke'] },\n    async ({ auth, order, itemScreen, menuScreen, cartScreen }) => {\n      await auth.startSignedIn();\n\n      await menuScreen.openItem(menu.latte);\n      await itemScreen.choose('Large');\n      await expect(itemScreen.price).toHaveText(\n        priceOf(menu.latte, 'Large'),\n      );\n      await itemScreen.add();\n      await expect(itemScreen.addedMessage).toHaveText(\n        `Added Large ${menu.latte.name} to your cart`,\n      );\n\n      await order.openCart();\n      await expect(cartScreen.total).toHaveText(\n        priceOf(menu.latte, 'Large'),\n      );\n\n      const dialog = await cartScreen.placeOrderAnd('accept');\n      // Assert the message, not the title: Android reports this\n      // alert's title as empty.\n      expect(dialog.message).toBe(\n        `Your total is ${priceOf(menu.latte, 'Large')}.`,\n      );\n      await expect(cartScreen.orderNumber).toContainText('Order #');\n    },\n  );\n\n  test(\n    'changing the quantity changes the total',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([\n        menu.espresso,\n        menu.butterCroissant,\n      ]);\n      await expect(cartScreen.total).toHaveText(\n        money(menu.espresso.price + menu.butterCroissant.price),\n      );\n\n      await cartScreen.increase(menu.espresso);\n\n      await expect(cartScreen.quantity(menu.espresso)).toHaveText(\n        '2',\n      );\n      await expect(cartScreen.lineTotal(menu.espresso)).toHaveText(\n        priceOf(menu.espresso, 'Small', 2),\n      );\n      await expect(cartScreen.total).toHaveText(\n        money(menu.espresso.price * 2 + menu.butterCroissant.price),\n      );\n    },\n  );\n\n  test(\n    'taking the last one out removes the line',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([menu.espresso]);\n\n      await cartScreen.decrease(menu.espresso);\n\n      await expect(cartScreen.emptyMessage).toHaveText(\n        'Your cart is empty',\n      );\n    },\n  );\n\n  test(\n    'cancelling the confirmation keeps the cart',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([menu.espresso]);\n\n      await cartScreen.placeOrderAnd('dismiss');\n\n      await expect(cartScreen.total).toHaveText(\n        priceOf(menu.espresso),\n      );\n      await expect(cartScreen.orderNumber).toBeHidden();\n    },\n  );\n\n  // ... 'the same drink in two sizes makes two lines' (not shown)\n\n  test(\n    'the cart tab shows how many items are in it',\n    { tag: ['@regression'] },\n    async ({ auth, order, tabs }) => {\n      await auth.startSignedIn();\n\n      await order.addFromMenu(menu.espresso);\n      await order.addFromMenu(menu.masalaChai, 'Medium');\n\n      await expect(tabs.tab('cart')).toHaveText('Cart (2)');\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "18-04-code/audio/open-6e2303eae509.wav",
+   "duration": 16.254
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "18-04-code/audio/imp_type-db3a3b2b6830.wav",
+   "duration": 15.418
+  },
+  {
+   "id": "t1a_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 9,
+   "audio": "18-04-code/audio/t1a_type-b3bbdb2ead82.wav",
+   "duration": 20.655
+  },
+  {
+   "id": "t1_price",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "priceOf(menu.latte, 'Large')",
+     "note": "4.00 + 1.00"
+    }
+   ],
+   "audio": "18-04-code/audio/t1_price-f401b01a628f.wav",
+   "duration": 12.632
+  },
+  {
+   "id": "t1b_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 20,
+   "audio": "18-04-code/audio/t1b_type-6cf707f7c1c2.wav",
+   "duration": 8.927
+  },
+  {
+   "id": "t1c_type",
+   "kind": "type",
+   "showLines": 39,
+   "typeFrom": 24,
+   "audio": "18-04-code/audio/t1c_type-9b1d99d225d6.wav",
+   "duration": 26.491
+  },
+  {
+   "id": "t1_method",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    31,
+    36
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "placeOrderAnd('accept')"
+    },
+    {
+     "line": 34,
+     "text": "dialog.message",
+     "note": "not the title"
+    }
+   ],
+   "method": {
+    "signature": "placeOrderAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen>",
+    "text": "Starts listening for the dialog, taps Place order, answers it, and returns what the dialog said."
+   },
+   "audio": "18-04-code/audio/t1_method-adb7ce2c124e.wav",
+   "duration": 22.848
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 51,
+   "typeFrom": 39,
+   "audio": "18-04-code/audio/t2_type-4ed4cd00814f.wav",
+   "duration": 19.564
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 51,
+   "focus": [
+    45,
+    48
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "order.startWithCart([",
+     "note": "a deep link fills it"
+    }
+   ],
+   "audio": "18-04-code/audio/t2_why-58fa1c9b5c2b.wav",
+   "duration": 15.511
+  },
+  {
+   "id": "t2b_type",
+   "kind": "type",
+   "showLines": 65,
+   "typeFrom": 51,
+   "audio": "18-04-code/audio/t2b_type-c9617cdb4998.wav",
+   "duration": 22.509
+  },
+  {
+   "id": "t2b_why",
+   "kind": "explain",
+   "showLines": 65,
+   "focus": [
+    61,
+    63
+   ],
+   "marks": [
+    {
+     "line": 62,
+     "text": "money(menu.espresso.price * 2",
+     "note": "the sum, not $8.00"
+    }
+   ],
+   "audio": "18-04-code/audio/t2b_why-adf7518a91b2.wav",
+   "duration": 9.427
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 79,
+   "typeFrom": 65,
+   "audio": "18-04-code/audio/t3_type-033b8e2244f5.wav",
+   "duration": 18.909
+  },
+  {
+   "id": "t4_type",
+   "kind": "type",
+   "showLines": 94,
+   "typeFrom": 79,
+   "audio": "18-04-code/audio/t4_type-0c41df9b8ed4.wav",
+   "duration": 21.909
+  },
+  {
+   "id": "t4_why",
+   "kind": "explain",
+   "showLines": 94,
+   "focus": [
+    87,
+    92
+   ],
+   "marks": [
+    {
+     "line": 87,
+     "text": "placeOrderAnd('dismiss')"
+    },
+    {
+     "line": 92,
+     "text": "toBeHidden()",
+     "note": "nothing was ordered"
+    }
+   ],
+   "audio": "18-04-code/audio/t4_why-c63b9a739183.wav",
+   "duration": 11.378
+  },
+  {
+   "id": "t5_type",
+   "kind": "type",
+   "showLines": 110,
+   "typeFrom": 94,
+   "audio": "18-04-code/audio/t5_type-e5e38458f330.wav",
+   "duration": 23.327
+  },
+  {
+   "id": "t5_why",
+   "kind": "explain",
+   "showLines": 110,
+   "focus": [
+    104,
+    107
+   ],
+   "marks": [
+    {
+     "line": 104,
+     "text": "order.addFromMenu(menu.espresso)",
+     "note": "through the menu"
+    }
+   ],
+   "audio": "18-04-code/audio/t5_why-c518c55d594a.wav",
+   "duration": 17.136
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 110,
+   "audio": "18-04-code/audio/run_pass-a07b3a91a8ff.wav",
+   "duration": 15.929,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/cart --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (10.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:33:3 › Ordering › taking the last one out removes the line @regression (3.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:41:3 › Ordering › cancelling the confirmation keeps the cart @regression (4.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:50:3 › Ordering › the same drink in two sizes makes two lines @regression (14.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (2.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:33:3 › Ordering › taking the last one out removes the line @regression (1.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:41:3 › Ordering › cancelling the confirmation keeps the cart @regression (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:62:3 › Ordering › the cart tab shows how many items are in it @regression (18.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:50:3 › Ordering › the same drink in two sizes makes two lines @regression (11.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:62:3 › Ordering › the cart tab shows how many items are in it @regression (14.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  12 passed (1.6m)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "18-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "18-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "honest",
+   "kind": "explain",
+   "showLines": 110,
+   "focus": [
+    96,
+    96
+   ],
+   "audio": "18-04-code/audio/honest-cacba6146818.wav",
+   "duration": 18.483
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Ordering tests",
+   "points": [
+    "Expected prices come from priceOf and money.",
+    "Start in the cart with order.startWithCart([...]).",
+    "Test the cancel path, not only the happy one.",
+    "Assert what's true on both phones: the message, not the title."
+   ],
+   "audio": "18-04-code/audio/remember-098f1cf4d0e1.wav",
+   "duration": 16.625
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.5  Store finder tests",
+   "audio": "18-04-code/audio/outro-03d2689bdf60.wav",
+   "duration": 10.449
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

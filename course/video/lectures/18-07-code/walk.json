@@ -1,0 +1,213 @@
+{
+ "title": "18-07",
+ "file": "deep-links.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  links,\n  menu,\n  money,\n} from '../../src/fixtures';\n\ntest.describe('Deep links', () => {\n  test(\n    'a link opens one drink',\n    { tag: ['@regression'] },\n    async ({ navigator, itemScreen }) => {\n      await navigator.open(links.item(menu.masalaChai.id));\n\n      await expect(itemScreen.name).toHaveText(\n        menu.masalaChai.name,\n      );\n    },\n  );\n\n  test(\n    'a link fills the cart',\n    { tag: ['@smoke'] },\n    async ({ navigator, cartScreen }) => {\n      await navigator.open(\n        links.cart([menu.espresso.id, menu.butterCroissant.id]),\n      );\n\n      await expect(cartScreen.total).toHaveText(\n        money(menu.espresso.price + menu.butterCroissant.price),\n      );\n    },\n  );\n\n  test(\n    'the link opens our app, not another one',\n    { tag: ['@regression'] },\n    async ({ navigator, device, app }) => {\n      await navigator.open(links.menu);\n\n      const foreground = await device.getForegroundApp();\n      expect(foreground.bundleId).toBe(app.bundleId);\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "18-07-code/audio/open-83410dac5898.wav",
+   "duration": 18.576
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "18-07-code/audio/imp_type-5ce41ec31c2b.wav",
+   "duration": 7.236
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 9,
+   "audio": "18-07-code/audio/t1_type-73670463bec0.wav",
+   "duration": 15.582
+  },
+  {
+   "id": "t1_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "links.item(menu.masalaChai.id)",
+     "note": "brewstop://item/101"
+    }
+   ],
+   "audio": "18-07-code/audio/t1_why-69b378de927f.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 21,
+   "audio": "18-07-code/audio/t2_type-07622cd34bde.wav",
+   "duration": 19.509
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    22,
+    28
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "'@smoke'",
+     "note": "other tests depend on it"
+    }
+   ],
+   "audio": "18-07-code/audio/t2_why-9d812e2e27b4.wav",
+   "duration": 11.749
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 46,
+   "typeFrom": 35,
+   "audio": "18-07-code/audio/t3_type-304416851862.wav",
+   "duration": 17.0
+  },
+  {
+   "id": "t3_method",
+   "kind": "method",
+   "showLines": 46,
+   "focus": [
+    42,
+    43
+   ],
+   "marks": [
+    {
+     "line": 42,
+     "text": "device.getForegroundApp()"
+    },
+    {
+     "line": 43,
+     "text": "expect(foreground.bundleId)",
+     "note": "no await: a plain value"
+    }
+   ],
+   "method": {
+    "signature": "device.getForegroundApp(): Promise<AppInfo>",
+    "text": "Asks the phone which app is in the foreground right now."
+   },
+   "audio": "18-07-code/audio/t3_method-3cb5dd855b34.wav",
+   "duration": 19.412
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 46,
+   "audio": "18-07-code/audio/run_pass-6f89a861198f.wav",
+   "duration": 6.641,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/navigation --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:4:3 › Deep links › a link opens one drink @regression (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:4:3 › Deep links › a link opens one drink @regression (637ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (557ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:16:3 › Deep links › the link opens our app, not another one @regression (151ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:16:3 › Deep links › the link opens our app, not another one @regression (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (16.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "18-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "18-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Deep link tests",
+   "points": [
+    "A deep link is a feature: test it like one.",
+    "Build links with links.item() and links.cart().",
+    "Open them with navigator.open, never device.openUrl.",
+    "Plain values: expect without await."
+   ],
+   "audio": "18-07-code/audio/remember-b3c32a0885c7.wav",
+   "duration": 12.725
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.8  Running the suite on both phones and reading the report",
+   "audio": "18-07-code/audio/outro-d7cdc1e27160.wav",
+   "duration": 10.82
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▾ navigation",
+  "        deep-links.spec.ts",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

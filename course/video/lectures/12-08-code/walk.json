@@ -1,0 +1,304 @@
+{
+ "title": "12-08",
+ "file": "switches.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows the sign-in title', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest('the Back button closes a drink',\n  async ({ device, screen, platform }) => {\n  test.skip(platform === 'ios', 'iPhones have no Back button');\n\n  await device.openUrl('brewstop://item/5');\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n  await screen.goBack();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n});\n\ntest.fixme('the menu remembers the last search', async () => {\n  // Not built in the app yet. fixme: known not to work, so the\n  // runner skips it and the report says so.\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-08/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "12-08-code/audio/open-a9031ca5b889.wav",
+   "duration": 9.195
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "audio": "12-08-code/audio/l6_type-c5d02ad4d17e.wav",
+   "duration": 11.873
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "audio": "12-08-code/audio/l10_type-370f043aff69.wav",
+   "duration": 12.678
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "platform === 'ios'",
+     "note": "the condition"
+    },
+    {
+     "line": 10,
+     "text": "'iPhones have no Back button'",
+     "note": "the reason, in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.skip(condition: boolean, description?: string)",
+    "text": "Inside a test: stop here and mark the test skipped when condition is true. The reason appears in the report."
+   },
+   "audio": "12-08-code/audio/l10_method-f3dc719dc98d.wav",
+   "duration": 15.186
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 11,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-08/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-08/android-item.png"
+    }
+   ],
+   "audio": "12-08-code/audio/l16_type-c0d84fa1af38.wav",
+   "duration": 12.492
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 17,
+   "audio": "12-08-code/audio/l21_type-feb83ad01011.wav",
+   "duration": 10.345
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    18,
+    21
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "test.fixme",
+     "note": "known broken"
+    }
+   ],
+   "audio": "12-08-code/audio/l21_why-0ebbe473371b.wav",
+   "duration": 17.879
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 21,
+   "audio": "12-08-code/audio/bridge-203d08622925.wav",
+   "duration": 1.533
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "12-08-code/audio/run_pass-293ce44d2014.wav",
+   "duration": 14.768,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › switches.spec.ts:3:1 › shows the sign-in title (505ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › switches.spec.ts:3:1 › shows the sign-in title (270ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › switches.spec.ts:8:1 › the Back button closes a drink (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  3 skipped",
+      "tone": "ok"
+     },
+     {
+      "text": "  3 passed (7.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-08/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-08/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "only",
+   "kind": "edit",
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "test.only",
+     "note": "run ONLY this"
+    }
+   ],
+   "audio": "12-08-code/audio/only-416bccb5b24e.wav",
+   "duration": 7.245,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest.only('shows the sign-in title', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest('the Back button closes a drink',\n  async ({ device, screen, platform }) => {\n  test.skip(platform === 'ios', 'iPhones have no Back button');\n\n  await device.openUrl('brewstop://item/5');\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n  await screen.goBack();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n});\n\ntest.fixme('the menu remembers the last search', async () => {\n  // Not built in the app yet. fixme: known not to work, so the\n  // runner skips it and the report says so.\n});"
+  },
+  {
+   "id": "run_only",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "12-08-code/audio/run_only-9a55392892ac.wav",
+   "duration": 10.495,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › switches.spec.ts:3:6 › shows the sign-in title (466ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › switches.spec.ts:3:6 › shows the sign-in title (270ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (4.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-08/only-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-08/only-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_forbid",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "12-08-code/audio/run_forbid-00a80cc35ca3.wav",
+   "duration": 18.251,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --forbid-only; echo $?",
+      "tone": "plain"
+     },
+     {
+      "text": "Error: item focused with '.only' is not allowed due to the '--forbid-only' CLI flag:",
+      "tone": "bad"
+     },
+     {
+      "text": "  \"switches.spec.ts shows the sign-in title\"",
+      "tone": "bad"
+     },
+     {
+      "text": "   at switches.spec.ts:3"
+     },
+     {
+      "text": "  1 | import { test, expect } from '@mobilewright/test';"
+     },
+     {
+      "text": "  2 |"
+     },
+     {
+      "text": "> 3 | test.only('shows the sign-in title', async ({ screen }) => {"
+     },
+     {
+      "text": "    |      ^"
+     },
+     {
+      "text": "  4 |   await expect(screen.getByTestId('login-title'))"
+     },
+     {
+      "text": "  5 |     .toHaveText('Sign in to Brew Stop');"
+     },
+     {
+      "text": "1",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "unonly",
+   "kind": "edit",
+   "focus": [
+    3,
+    3
+   ],
+   "audio": "12-08-code/audio/unonly-97f1c859b1c4.wav",
+   "duration": 3.39,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('shows the sign-in title', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest('the Back button closes a drink',\n  async ({ device, screen, platform }) => {\n  test.skip(platform === 'ios', 'iPhones have no Back button');\n\n  await device.openUrl('brewstop://item/5');\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n  await screen.goBack();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n});\n\ntest.fixme('the menu remembers the last search', async () => {\n  // Not built in the app yet. fixme: known not to work, so the\n  // runner skips it and the report says so.\n});"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "skip, only, fixme",
+   "points": [
+    "skip(condition, reason): when a platform can't do it. Always a reason.",
+    "fixme: known broken. It stays visible in the report.",
+    "only: your laptop only. forbidOnly fails CI if one slips in."
+   ],
+   "audio": "12-08-code/audio/remember-0049afeaca0b.wav",
+   "duration": 14.814
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.9  Steps: test.step",
+   "audio": "12-08-code/audio/outro-169a259f5e49.wav",
+   "duration": 9.706
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

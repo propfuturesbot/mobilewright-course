@@ -1,0 +1,298 @@
+{
+ "title": "12-09",
+ "file": "cart-steps.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a second espresso updates the total',\n  { tag: '@smoke' },\n  async ({ device, screen }) => {\n    await test.step('open a cart with two items', async () => {\n      await device.openUrl('brewstop://cart?add=1,201');\n      const open = screen\n        .getByRole('button', { name: 'Open' })\n        .first();\n      if (await open.isVisible({ timeout: 2_000 }))\n        await open.tap();\n    });\n\n    await test.step('check the starting total', async () => {\n      await expect(screen.getByTestId('cart-total'))\n        .toHaveText('$5.00');\n    });\n\n    await test.step('add a second espresso', async () => {\n      await screen.getByTestId('cart-plus-1-small').tap();\n      await expect(screen.getByTestId('cart-qty-1-small'))\n        .toHaveText('2');\n    });\n\n    await test.step('check the new total', async () => {\n      await expect(screen.getByTestId('cart-total'))\n        .toHaveText('$8.00');\n    });\n  });",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-09/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-09/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "12-09-code/audio/open-6988a8137bc3.wav",
+   "duration": 9.009
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "12-09-code/audio/l5_type-be0be1dea3b1.wav",
+   "duration": 8.982
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 5,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-09/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-09/android-cart.png"
+    }
+   ],
+   "audio": "12-09-code/audio/l12_type-1e551b64c314.wav",
+   "duration": 17.055
+  },
+  {
+   "id": "l12_method",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    6,
+    13
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "test.step('open a cart with two items'",
+     "note": "a heading in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.step<T>(title: string, body: () => Promise<T>): Promise<T>",
+    "text": "Runs body as one named step. The report nests every action inside it, and shows which step failed."
+   },
+   "audio": "12-09-code/audio/l12_method-727b9e883da6.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 14,
+   "audio": "12-09-code/audio/l17_type-2ce6e23ba40e.wav",
+   "duration": 9.145
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-09/ios-two.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-09/android-two.png"
+    }
+   ],
+   "audio": "12-09-code/audio/l23_type-c18dfb150ef5.wav",
+   "duration": 12.309
+  },
+  {
+   "id": "l23_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    21,
+    23
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "cart-plus-1-small",
+     "note": "item 1, size small"
+    }
+   ],
+   "audio": "12-09-code/audio/l23_why-836632cf12b5.wav",
+   "duration": 13.56
+  },
+  {
+   "id": "l29_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 25,
+   "audio": "12-09-code/audio/l29_type-506c32b14675.wav",
+   "duration": 9.145
+  },
+  {
+   "id": "l29_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    6,
+    29
+   ],
+   "audio": "12-09-code/audio/l29_why-b4ea9173b5e8.wav",
+   "duration": 12.585
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 30,
+   "audio": "12-09-code/audio/run_pass-3b9ec8617b26.wav",
+   "duration": 9.752,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (3.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (8.0s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-09/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-09/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    28,
+    28
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "$9.00",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "12-09-code/audio/break-f1c4c5dfc13f.wav",
+   "duration": 6.13,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a second espresso updates the total',\n  { tag: '@smoke' },\n  async ({ device, screen }) => {\n    await test.step('open a cart with two items', async () => {\n      await device.openUrl('brewstop://cart?add=1,201');\n      const open = screen\n        .getByRole('button', { name: 'Open' })\n        .first();\n      if (await open.isVisible({ timeout: 2_000 }))\n        await open.tap();\n    });\n\n    await test.step('check the starting total', async () => {\n      await expect(screen.getByTestId('cart-total'))\n        .toHaveText('$5.00');\n    });\n\n    await test.step('add a second espresso', async () => {\n      await screen.getByTestId('cart-plus-1-small').tap();\n      await expect(screen.getByTestId('cart-qty-1-small'))\n        .toHaveText('2');\n    });\n\n    await test.step('check the new total', async () => {\n      await expect(screen.getByTestId('cart-total'))\n        .toHaveText('$9.00');\n    });\n  });"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "12-09-code/audio/run_fail-656e57ba2560.wav",
+   "duration": 6.177,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (8.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (9.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"$9.00\", but got \"$8.00\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"$9.00\", but got \"$8.00\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-09/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-09/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_report",
+   "kind": "run",
+   "audio": "12-09-code/audio/run_report-658d7923974e.wav",
+   "duration": 14.675,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright show-report",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit."
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "12-09/report-steps.png"
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "focus": [
+    28,
+    28
+   ],
+   "audio": "12-09-code/audio/fix-5c96e78d8bfc.wav",
+   "duration": 1.207,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a second espresso updates the total',\n  { tag: '@smoke' },\n  async ({ device, screen }) => {\n    await test.step('open a cart with two items', async () => {\n      await device.openUrl('brewstop://cart?add=1,201');\n      const open = screen\n        .getByRole('button', { name: 'Open' })\n        .first();\n      if (await open.isVisible({ timeout: 2_000 }))\n        await open.tap();\n    });\n\n    await test.step('check the starting total', async () => {\n      await expect(screen.getByTestId('cart-total'))\n        .toHaveText('$5.00');\n    });\n\n    await test.step('add a second espresso', async () => {\n      await screen.getByTestId('cart-plus-1-small').tap();\n      await expect(screen.getByTestId('cart-qty-1-small'))\n        .toHaveText('2');\n    });\n\n    await test.step('check the new total', async () => {\n      await expect(screen.getByTestId('cart-total'))\n        .toHaveText('$8.00');\n    });\n  });"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "test.step",
+   "points": [
+    "test.step(name, fn) runs fn and adds a heading to the report.",
+    "Name steps like sentences a non-tester understands.",
+    "A failure shows which step broke, before any locator."
+   ],
+   "audio": "12-09-code/audio/remember-c82a3b5e1e4d.wav",
+   "duration": 12.771
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.10  The command line, end to end",
+   "audio": "12-09-code/audio/outro-4c34925409c7.wav",
+   "duration": 12.214
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

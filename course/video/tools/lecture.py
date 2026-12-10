@@ -236,6 +236,12 @@ def terminal_lines(text: str, failing: bool) -> list:
                          "tone": "ok" if "✓" in l else "bad"})
         elif "ExpectError" in l and len([k for k in keep if "Expected" in k["text"]]) < 2:
             keep.append({"text": "  " + l.strip().replace("ExpectError: ", ""), "tone": "bad"})
+        elif re.match(r"^\s+(Expected|Received): ", l) and not any(k["text"].strip().startswith(l.strip().split(":")[0] + ":") for k in keep):
+            keep.append({"text": "  " + l.strip(), "tone": "bad"})  # web-locator expects print Expected:/Received:
+        elif re.match(r"^\s+Error: device allocation timed out", l) and not any("allocation" in k["text"] for k in keep):
+            keep.append({"text": "  " + l.strip(), "tone": "bad"})
+        elif re.match(r"^\s+TypeError: ", l) and not any("TypeError" in k["text"] for k in keep):
+            keep.append({"text": "  " + l.strip(), "tone": "bad"})
         elif re.match(r"^\s+\d+ (passed|failed|flaky|skipped)", l):
             keep.append({"text": "  " + l.strip(), "tone": "bad" if "failed" in l else "ok"})
     return [{"text": "$ npx mobilewright test", "tone": "plain"}, {"text": ""}] + keep

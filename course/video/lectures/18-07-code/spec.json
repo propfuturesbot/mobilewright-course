@@ -159,25 +159,31 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › navigation/deep-links.spec.ts › Deep links › a link opens one drink",
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:4:3 › Deep links › a link opens one drink @regression (2.4s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › navigation/deep-links.spec.ts › Deep links › a link opens one drink",
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (2.4s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
-   },
-   {
-    "text": "  ✓ [android] › navigation/deep-links.spec.ts › Deep links › the link opens our app, not another one",
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:4:3 › Deep links › a link opens one drink @regression (637ms)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (557ms)",
+    "tone": "ok"
    },
    {
-    "text": "  6 passed",
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:16:3 › Deep links › the link opens our app, not another one @regression (151ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:16:3 › Deep links › the link opens our app, not another one @regression (2.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (16.2s)",
     "tone": "ok"
    }
   ]

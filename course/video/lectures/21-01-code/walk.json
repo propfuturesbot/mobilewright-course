@@ -1,0 +1,212 @@
+{
+ "title": "21-01",
+ "file": ".mcp.json",
+ "code": "{\n  \"mcpServers\": {\n    \"mobile-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@mobilenext/mobile-mcp@latest\"]\n    }\n  }\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "21-01-code/audio/open-6b58f5afa9f7.wav",
+   "duration": 16.718
+  },
+  {
+   "id": "add",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "21-01-code/audio/add-5ee54e5be140.wav",
+   "duration": 18.622,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude mcp add --scope project mobile-mcp \\",
+      "tone": "plain"
+     },
+     {
+      "text": "    -- npx -y @mobilenext/mobile-mcp@latest",
+      "tone": "plain"
+     },
+     {
+      "text": "Added stdio MCP server mobile-mcp with command: npx -y"
+     },
+     {
+      "text": "  @mobilenext/mobile-mcp@latest to project config",
+      "tone": "ok"
+     },
+     {
+      "text": "File modified: .mcp.json"
+     },
+     {
+      "text": "$ cat .mcp.json",
+      "tone": "plain"
+     },
+     {
+      "text": "{ \"mcpServers\": { \"mobile-mcp\": { \"type\": \"stdio\","
+     },
+     {
+      "text": "  \"command\": \"npx\", \"args\": [\"-y\", \"@mobilenext/mobile-mcp@latest\"],"
+     },
+     {
+      "text": "  \"env\": {} } } }"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "21-01-code/audio/l3_type-eb0a0edd8f62.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "audio": "21-01-code/audio/l8_type-0ed92b44e557.wav",
+   "duration": 13.375
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "\"-y\"",
+     "note": "don't ask, just install"
+    },
+    {
+     "line": 5,
+     "text": "@latest",
+     "note": "newest release each start"
+    }
+   ],
+   "audio": "21-01-code/audio/l5_why-22fee2593adc.wav",
+   "duration": 21.084
+  },
+  {
+   "id": "l2_why",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "\"mobile-mcp\"",
+     "note": "tool names start with this"
+    }
+   ],
+   "audio": "21-01-code/audio/l2_why-4524358aa1e4.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "list",
+   "kind": "run",
+   "showLines": 8,
+   "audio": "21-01-code/audio/list-acdd568ee79e.wav",
+   "duration": 32.09,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude mcp list",
+      "tone": "plain"
+     },
+     {
+      "text": "Checking MCP server health…"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  … (my other servers) …"
+     },
+     {
+      "text": "mobile-mcp: npx -y @mobilenext/mobile-mcp@latest - ⏸ Pending approval"
+     },
+     {
+      "text": "  (run `claude` to approve)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 8,
+   "audio": "21-01-code/audio/bridge-6fce8b5d22d5.wav",
+   "duration": 6.316
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 8,
+   "audio": "21-01-code/audio/agent-33e1ed3ef932.wav",
+   "duration": 21.316,
+   "run": {
+    "terminal": [
+     {
+      "text": "● mobile_list_available_devices"
+     },
+     {
+      "text": "  Two local devices, both online:"
+     },
+     {
+      "text": "  Pixel 8 API 36   Android  Emulator   16    Pixel_8_API_36",
+      "tone": "ok"
+     },
+     {
+      "text": "  iPhone 18 Pro    iOS      Simulator  27.2  E3341496-…",
+      "tone": "ok"
+     },
+     {
+      "text": "  3 turns · 5 s · $0.22",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Mobile MCP in Claude Code",
+   "points": [
+    "claude mcp add, or a .mcp.json file in the repo.",
+    "Scope project: everyone on the team gets the server.",
+    "Check it with claude mcp list.",
+    "First prompt: list the available mobile devices."
+   ],
+   "audio": "21-01-code/audio/remember-d135b92ffb31.wav",
+   "duration": 18.715
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.2  The same server in Codex and Cursor",
+   "audio": "21-01-code/audio/outro-10914f453119.wav",
+   "duration": 9.474
+  }
+ ],
+ "language": "json",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "    .mcp.json",
+  "    CLAUDE.md",
+  "    package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -213,31 +213,22 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test 10-03",
+    "text": "$ npx mobilewright test course/lessons/10-03-cleaning-up-recorded-code/test.spec.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › a cart link signs Demo in and fills the cart (6.9s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › a cart link signs Demo in and fills the cart (3.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › test.spec.ts › a cart link signs Demo in and fills the cart (9.6s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › a cart link signs Demo in and fills the cart (3.5s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (11.3s)",
+    "text": "  2 passed (10.4s)",
     "tone": "ok"
    }
   ]

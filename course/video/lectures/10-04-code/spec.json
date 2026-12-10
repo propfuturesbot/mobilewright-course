@@ -231,64 +231,48 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test 10-04",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › cart-screenshots.spec.ts › the cart shows two items… (7.2s)",
+    "text": "  ✓ [android] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (2.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › cart-screenshots.spec.ts › the cart shows two items… (9.8s)",
+    "text": "  ✓ [ios] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (3.0s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (11.5s)",
+    "text": "  2 passed (7.3s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test 10-04",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › cart-screenshots.spec.ts › the cart shows… (11.9s)",
+    "text": "  ✘ [android] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (7.5s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › cart-screenshots.spec.ts › the cart shows… (14.4s)",
+    "text": "  ✘ [ios] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (8.0s)",
     "tone": "bad"
    },
    {
-    "text": "    Expected: \"$6.00\"",
+    "text": "  Expected element to have text \"$6.00\", but got \"$5.00\"",
     "tone": "bad"
    },
    {
-    "text": "    Received: \"$5.00\"",
-    "tone": "ok"
-   },
-   {
-    "text": "    attachment #1: screenshot-on-failure (image/png)",
-    "tone": "plain"
-   },
-   {
-    "text": ""
+    "text": "  Expected element to have text \"$6.00\", but got \"$5.00\"",
+    "tone": "bad"
    },
    {
     "text": "  2 failed",

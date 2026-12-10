@@ -260,31 +260,22 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test touch-and-type.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › touch-and-type.spec.ts › a synthetic click, a real tap, and two ways to type (9.6s)",
+    "text": "  ✓ [android] › touch-and-type.spec.ts:4:1 › a synthetic click, a real tap, and two ways to type (5.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › touch-and-type.spec.ts › a synthetic click, a real tap, and two ways to type (12.2s)",
+    "text": "  ✓ [ios] › touch-and-type.spec.ts:4:1 › a synthetic click, a real tap, and two ways to type (21.3s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (22.4s)",
+    "text": "  2 passed (25.5s)",
     "tone": "ok"
    }
   ]
@@ -303,12 +294,14 @@
  },
  "recordings": {
   "pass": {
-   "cmd": "npx mobilewright test {spec}",
+   "cmd": "adb shell am force-stop com.google.android.apps.messaging; npx mobilewright test {spec}",
    "platforms": [
     "ios",
     "android"
    ],
-   "expect": "pass"
+   "expect": "pass",
+   "show": "npx mobilewright test {spec}",
+   "note": "Messages is force-stopped first: a frozen Google Messages hangs the web-view list on Android (docs/VERIFIED.md issue 9)."
   }
  }
 }

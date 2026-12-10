@@ -19,7 +19,7 @@ guaranteed_scenes: [board_metaphor, board_comparison, diagram_moves, info_cards]
 
 8 (board steps timeline: 4.2 Node, Java, Android Studio -> 4.3 environment variables -> 4.4 hardware acceleration -> 4.5 first Android test -> 4.6 a cloud iPhone -> 4.7 PowerShell and Mac side by side): "Here's the plan. First, Node, Java and Android Studio, installed from PowerShell. Then the environment variables that tell your tools where things are. Then hardware acceleration, so the emulator is fast. Then your first Android test. Then the same test on a cloud iPhone. And finally, the few commands that differ from a Mac."
 
-9 (whiteboard note pinned to a monitor: 'Verify on device'): "One honest note. The Windows screens in this section are recorded on a real Windows eleven machine, and the cloud provider path needs an account. Cloud phones cost money once a trial ends, so always check the provider's current prices first."
+9 (whiteboard note pinned to a monitor: 'Verify on device'): "One honest note. The Windows terminal output and Android screens in this section are recorded on a real Windows machine, and the cloud provider path needs an account. Cloud phones cost money once a trial ends, so always check the provider's current prices first."
 
 10 (sticky notes titled 'Remember', three notes): "So let's remember this. On Windows, Android runs on your machine, and iOS runs on a cloud device, because the iPhone simulator needs macOS. The tests themselves don't change at all. And 'Unsupported platform' means an old Mobilewright: use the project's copy with N P X."
 

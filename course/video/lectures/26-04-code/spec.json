@@ -29,86 +29,159 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "It reads package dot json first, then the two config files, because that's where every environment variable is read. Then the example env file, so it can compare the two. And then the five workflows. Notice it never reads a secret's value. It can't: only their names are in the repo, which is exactly how it should be."
+   "say": "Off it goes. It reads the skill first, then package dot json, the two config files and the example env file. Then the CI doc, all five workflows, and the setup action. It even searched the whole repo for process dot env, to catch anything read outside the config. Notice it never reads a secret's value. It can't: only their names are in the repo, which is exactly how it should be. At the end it checked its own file for long lines, to keep my sixty-eight character rule. Twenty-four turns, about a minute, and sixty-seven cents."
   },
   {
-   "id": "t_pkgs",
-   "kind": "type",
-   "showLines": 14,
-   "typeFrom": 0,
-   "say": "First, packages, with their exact versions. Mobilewright and its test runner, both at one point oh point one. Playwright's test package, which we only need for the help page. TypeScript. Two cloud drivers. And Node twenty-two point twelve or newer."
-  },
-  {
-   "id": "why_pkgs",
+   "id": "s_pkgs",
    "kind": "explain",
-   "showLines": 14,
+   "showLines": 27,
    "focus": [
-    7,
-    14
+    6,
+    18
    ],
+   "say": "Here's what it wrote. It's longer than I expected, so let's walk it section by section. First, packages, as a table, with exact versions. Mobilewright and its test runner, both at one point oh point one. Playwright's test package, for the help page. Two cloud drivers, Allure, and TypeScript.",
    "marks": [
     {
-     "line": 5,
+     "line": 6,
      "text": "exact versions",
      "note": "pinned, no ^"
     },
     {
-     "line": 12,
-     "text": "loaded only for that MW_TARGET",
-     "note": "cloud only"
+     "line": 10,
+     "text": "| mobilewright | 1.0.1",
+     "note": "the runner"
     }
+   ]
+  },
+  {
+   "id": "why_pkgs",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    20,
+    27
    ],
-   "say": "Two things worth noticing. The versions are exact, no little hat in front of them. So everyone, and CI, runs the same Mobilewright. And the cloud drivers are installed, but only loaded when you choose that cloud. If you only test locally, they never run."
+   "say": "And underneath, the notes I'd never have thought to write down. The cloud drivers only load when you pick that cloud. Mobile Next's driver isn't in package dot json at all: it arrives with Mobilewright. And BrowserStack and TestMu are asked for by name, but not installed. That's the kind of thing a new joiner trips over.",
+   "marks": [
+    {
+     "line": 21,
+     "text": "Cloud drivers load only for their MW_TARGET",
+     "note": "cloud only"
+    },
+    {
+     "line": 23,
+     "text": "driver-mobilenext is not in package.json",
+     "note": "comes with mobilewright"
+    }
+   ]
   },
   {
-   "id": "t_phones",
-   "kind": "type",
-   "showLines": 22,
-   "typeFrom": 14,
-   "say": "Then the phones and the apps. And here's the one that gets every new joiner on day one: Mobilewright doesn't start the simulator or the emulator for you. They have to be running already."
+   "id": "s_phones",
+   "kind": "explain",
+   "showLines": 53,
+   "focus": [
+    29,
+    46
+   ],
+   "say": "Then the phones. And here's the one that gets every new joiner on day one: Mobilewright doesn't start the simulator or the emulator for you. They have to be running already. Then every cloud, and what phones it gives you. And one rule for all of them: a real iPhone only runs when there's a signed app.",
+   "marks": [
+    {
+     "line": 35,
+     "text": "Mobilewright starts neither",
+     "note": "start them yourself"
+    },
+    {
+     "line": 46,
+     "text": "only when a signed .ipa is set",
+     "note": "real iPhones"
+    }
+   ]
   },
   {
-   "id": "t_env",
-   "kind": "type",
-   "showLines": 31,
-   "typeFrom": 22,
-   "say": "Then the environment variables, grouped by job. Which phones, which apps, which accounts, which reports. Every one of them is read in the two config files, and nowhere else."
+   "id": "s_env",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    55,
+    96
+   ],
+   "say": "Then the environment variables, with the file each one is read in. Env dot T S has the apps, the accounts and the reports, each with its default. Targets dot T S has the workers and every provider's keys. And it found one more, outside the config folder: M W autofill, read by the simulator setup.",
+   "marks": [
+    {
+     "line": 57,
+     "text": "src/config/env.ts:",
+     "note": "most of them"
+    },
+    {
+     "line": 76,
+     "text": "src/config/targets.ts:",
+     "note": "the cloud keys"
+    },
+    {
+     "line": 94,
+     "text": "MW_AUTOFILL",
+     "note": "outside src/config"
+    }
+   ]
   },
   {
-   "id": "t_ci",
-   "kind": "type",
-   "showLines": 40,
-   "typeFrom": 31,
-   "say": "Then CI. Five workflows, when each one runs, and what it needs. The pull request workflow needs no secrets at all. The cloud run, the AI triage and the Datadog upload each need a key, and each one skips itself when its key isn't set."
+   "id": "s_ci",
+   "kind": "explain",
+   "showLines": 113,
+   "focus": [
+    98,
+    113
+   ],
+   "say": "Then CI. Five workflows, when each one runs, and which secrets it needs, by name only. The pull request workflow needs nothing but an optional Datadog key. The cloud run needs the providers' keys, and the AI triage needs the Anthropic key.",
+   "marks": [
+    {
+     "line": 102,
+     "text": "pull request; push to main",
+     "note": "no required secret"
+    },
+    {
+     "line": 105,
+     "text": "ANTHROPIC_API_KEY",
+     "note": "by name only"
+    }
+   ]
   },
   {
-   "id": "t_surprises",
-   "kind": "type",
-   "showLines": 46,
-   "typeFrom": 40,
-   "say": "And last, the surprises. This is the section I asked for, and it found two."
+   "id": "s_surprises",
+   "kind": "explain",
+   "showLines": 139,
+   "focus": [
+    115,
+    139
+   ],
+   "say": "And last, the section I really asked for: where the code and the docs don't match. I was hoping for one or two. It found nine."
   },
   {
    "id": "why_surprises",
    "kind": "explain",
-   "showLines": 46,
+   "showLines": 139,
    "focus": [
-    42,
-    46
+    117,
+    132
    ],
+   "say": "And I checked them. Three examples. The example env file leaves out four variables that env dot T S reads, so a new joiner copying it would never know they exist. The cloud workflow decides whether to skip a provider by looking at one key only, so with half a pair set, it runs and fails. And the nightly workflow's header promises an Allure report it never makes. None of these is a big bug. But each one would cost someone an afternoon.",
    "marks": [
     {
-     "line": 45,
-     "text": "missing from .env.example",
-     "note": "code and docs differ"
+     "line": 117,
+     "text": ".env.example leaves out MW_BUILD",
+     "note": "four missing"
     },
     {
-     "line": 46,
-     "text": "none of the workflows has run",
-     "note": "honest, and worth knowing"
+     "line": 127,
+     "text": "checking one key only",
+     "note": "half a pair fails"
+    },
+    {
+     "line": 130,
+     "text": "\"one Allure",
+     "note": "never made"
     }
-   ],
-   "say": "First: three variables that the code reads, the locked account's email and password, and the build name, aren't in the example env file. So a new joiner copying that file would never know they exist. That's a real gap, and a nice small fix for later. And second, the CI doc itself admits that none of the workflows has run on GitHub yet. That's an honest line, and it's exactly the kind of thing you want to know in week one."
+   ]
   },
   {
    "id": "remember",
@@ -174,8 +247,10 @@
   ],
   "agent": [
    {
-    "text": "● Read package.json",
-    "tone": "ok"
+    "text": "● Read .claude/skills/map-framework/SKILL.md"
+   },
+   {
+    "text": "● Read package.json"
    },
    {
     "text": "● Read src/config/env.ts"
@@ -187,14 +262,41 @@
     "text": "● Read .env.example"
    },
    {
-    "text": "● Glob .github/workflows/*.yml  → 5 files"
+    "text": "  … 16 more steps"
    },
    {
-    "text": "● Read docs/CI.md"
+    "text": "● Grep ^.{68,}$"
    },
    {
-    "text": "● Write maps/DEPENDENCIES.md",
+    "text": "  24 turns · 65 s · $0.67",
     "tone": "ok"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow map 4 in .claude/skills/map-framework/SKILL.md,"
+   },
+   {
+    "text": "  the dependency map. Read package.json,"
+   },
+   {
+    "text": "  src/config/env.ts, src/config/targets.ts, .env.example,"
+   },
+   {
+    "text": "  .github/workflows/ and docs/CI.md. List packages with"
+   },
+   {
+    "text": "  versions, phones and app files, every environment"
+   },
+   {
+    "text": "  variable the code reads, and each workflow with its"
+   },
+   {
+    "text": "  trigger and the secrets it needs, by name only. End with"
    }
   ]
  },

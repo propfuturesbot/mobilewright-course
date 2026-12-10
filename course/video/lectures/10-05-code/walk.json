@@ -1,0 +1,173 @@
+{
+ "title": "10-05",
+ "file": "mobilewright.config.ts",
+ "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testMatch: 'course/lessons/**/*.spec.ts',\n  bundleId: 'com.mwcourse.brewstop',\n  use: { screenshot: 'only-on-failure' },\n  projects: [\n    { name: 'ios', use: {\n      platform: 'ios', deviceName: /iPhone/,\n      installApps: 'apps/BrewStop-sim.zip' } },\n    { name: 'android', use: {\n      platform: 'android',\n      installApps: 'apps/BrewStop.apk' } },\n  ],\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "10-05/ios-cart.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "10-05/android-cart.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 15,
+   "audio": "10-05-code/audio/open-1837e3338eb1.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "use",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "screenshot: 'only-on-failure'",
+     "note": "from last lecture"
+    }
+   ],
+   "audio": "10-05-code/audio/use-96181c144f9e.wav",
+   "duration": 10.217
+  },
+  {
+   "id": "add",
+   "kind": "edit",
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "animations: 'off'",
+     "note": "one new setting"
+    }
+   ],
+   "audio": "10-05-code/audio/add-6b85b2040ebe.wav",
+   "duration": 4.551,
+   "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testMatch: 'course/lessons/**/*.spec.ts',\n  bundleId: 'com.mwcourse.brewstop',\n  use: { screenshot: 'only-on-failure', animations: 'off' },\n  projects: [\n    { name: 'ios', use: {\n      platform: 'ios', deviceName: /iPhone/,\n      installApps: 'apps/BrewStop-sim.zip' } },\n    { name: 'android', use: {\n      platform: 'android',\n      installApps: 'apps/BrewStop.apk' } },\n  ],\n});"
+  },
+  {
+   "id": "method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "animations: 'off'"
+    }
+   ],
+   "method": {
+    "signature": "animations?: 'on' | 'off'",
+    "text": "System animations on the device. If omitted, the device is left unchanged."
+   },
+   "audio": "10-05-code/audio/method-1e481dac1dd4.wav",
+   "duration": 13.421
+  },
+  {
+   "id": "sticky",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "audio": "10-05-code/audio/sticky-63655b176aa2.wav",
+   "duration": 17.136
+  },
+  {
+   "id": "where",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    13
+   ],
+   "audio": "10-05-code/audio/where-f0492d1daa92.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "10-05-code/audio/run_pass-bb4a5515e1cf.wav",
+   "duration": 16.811,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --workers=2 --config lesson.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › the cart shows two items and their total (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › the cart shows two items and their total (3.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (8.7s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "10-05/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "10-05/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Animations off",
+   "points": [
+    "animations: 'off' in the config's use.",
+    "It changes the phone, and stays changed.",
+    "Left out, the phone is left as it is."
+   ],
+   "audio": "10-05-code/audio/remember-87dd289eba0e.wav",
+   "duration": 10.263
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.1  The config file",
+   "audio": "10-05-code/audio/outro-563d4fe77587.wav",
+   "duration": 11.656
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

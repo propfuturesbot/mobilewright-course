@@ -1,0 +1,293 @@
+{
+ "title": "17-03",
+ "file": "targets.ts",
+ "code": "/**\n * LAYER 1: CONFIG. Turns \"where are the phones?\" (env.target) into\n * a driver and a list of projects. Tests never know which one is in\n * use. Changing the target is like changing the SIM card: same\n * phone, same tests, different network.\n *\n *   MW_TARGET=local        simulators and emulators on this machine\n *                          (default)\n *   MW_TARGET=testingbot   TestingBot: emulators, simulators and\n *                          real devices\n *   MW_TARGET=saucelabs    Sauce Labs real devices\n *                          (Enterprise plan)\n *   MW_TARGET=mobilenext   Mobile Next Cloud real devices\n *   MW_TARGET=browserstack BrowserStack App Automate real devices\n *   MW_TARGET=testmu       TestMu AI real devices\n */\nimport { env } from './env';\n\n// (excerpt: the Use and Project types are left out here)\n\nexport type ResolvedTarget = {\n  /** Undefined means Mobilewright's default local driver. */\n  driver?: unknown;\n  projects: Project[];\n  /** Cloud devices are slower to answer than a local simulator. */\n  actionTimeout: number;\n  expectTimeout: number;\n  workers: number;\n};\n\n// (excerpt: load(pkg) and realDeviceProjects() are left out here)\n\nfunction need(name: string): string {\n  const value = process.env[name];\n  if (!value) throw new Error(`MW_TARGET=${env.target} needs the ${\n    name} environment variable. See .env.example.`);\n  return value;\n}\n\nexport function resolveTarget(): ResolvedTarget {\n  const cloud = {\n    actionTimeout: 30_000,\n    expectTimeout: 30_000,\n    workers: Number(process.env.MW_WORKERS ?? 2),\n  };\n\n  switch (env.target) {\n    case 'local':\n      return {\n        projects: [\n          { name: 'ios', use: {\n            platform: 'ios', deviceType: 'simulator',\n            deviceName: /iPhone/,\n            installApps: env.apps.iosSimulator,\n          } },\n          { name: 'android', use: {\n            platform: 'android', deviceType: 'emulator',\n            installApps: env.apps.android,\n          } },\n        ],\n        actionTimeout: 5_000,\n        expectTimeout: 5_000,\n        // One worker per phone: with one worker the second platform\n        // never gets a device (docs/VERIFIED.md, issue 10).\n        workers: Number(process.env.MW_WORKERS ?? 2),\n      };\n\n    case 'testingbot': {\n      need('TESTINGBOT_KEY');\n      need('TESTINGBOT_SECRET');\n      const { TestingBotDriver } = load<\n        typeof import('@testingbot/mobilewright-driver')\n      >('@testingbot/mobilewright-driver');\n      return {\n        ...cloud,\n        driver: new TestingBotDriver({\n          apps: {\n            android: env.apps.android,\n            'ios-simulator': env.apps.iosSimulator,\n            ...(env.apps.iosReal\n              ? { 'ios-real': env.apps.iosReal } : {}),\n          },\n          build: env.buildName,\n        }),\n        // TestingBot has simulators, so the iOS half needs no\n        // signed .ipa.\n        projects: [\n          { name: 'android',\n            use: { platform: 'android', deviceType: 'emulator' } },\n          { name: 'ios',\n            use: { platform: 'ios', deviceType: 'simulator' } },\n        ],\n      };\n    }\n\n    // (excerpt: 'saucelabs', 'mobilenext', 'browserstack' and\n    // 'testmu' follow the same shape: need() the keys, load() the\n    // driver, return the cloud timeouts and the projects.)\n  }\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    17
+   ],
+   "audio": "17-03-code/audio/open-7061a904ead1.wav",
+   "duration": 20.944
+  },
+  {
+   "id": "import",
+   "kind": "explain",
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "from './env'",
+     "note": "the floor below"
+    }
+   ],
+   "audio": "17-03-code/audio/import-bc2adac848b5.wav",
+   "duration": 11.517
+  },
+  {
+   "id": "resolved",
+   "kind": "explain",
+   "focus": [
+    21,
+    29
+   ],
+   "audio": "17-03-code/audio/resolved-d40dd311b76c.wav",
+   "duration": 20.062
+  },
+  {
+   "id": "need",
+   "kind": "method",
+   "focus": [
+    33,
+    38
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "function need",
+     "note": "fail fast, say what"
+    }
+   ],
+   "method": {
+    "signature": "need(name: string): string",
+    "text": "Returns the variable's value, or stops the run with a message naming the variable and pointing to .env.example."
+   },
+   "audio": "17-03-code/audio/need-0ba0ef93875c.wav",
+   "duration": 19.04
+  },
+  {
+   "id": "local",
+   "kind": "explain",
+   "focus": [
+    40,
+    64
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "case 'local'",
+     "note": "the default"
+    },
+    {
+     "line": 54,
+     "text": "env.apps.iosSimulator",
+     "note": "install the app"
+    }
+   ],
+   "audio": "17-03-code/audio/local-0e3d1ec24f93.wav",
+   "duration": 26.842
+  },
+  {
+   "id": "projects",
+   "kind": "explain",
+   "focus": [
+    50,
+    60
+   ],
+   "marks": [
+    {
+     "line": 51,
+     "text": "name: 'ios'",
+     "note": "[ios] in the output"
+    },
+    {
+     "line": 56,
+     "text": "name: 'android'",
+     "note": "[android] in the output"
+    }
+   ],
+   "audio": "17-03-code/audio/projects-1a0aaec1e46d.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "cloud",
+   "kind": "explain",
+   "focus": [
+    66,
+    92
+   ],
+   "marks": [
+    {
+     "line": 67,
+     "text": "need('TESTINGBOT_KEY')",
+     "note": "keys first"
+    },
+    {
+     "line": 69,
+     "text": "load<",
+     "note": "package only if chosen"
+    },
+    {
+     "line": 73,
+     "text": "...cloud",
+     "note": "slower timeouts"
+    }
+   ],
+   "audio": "17-03-code/audio/cloud-47717580f7ff.wav",
+   "duration": 20.108
+  },
+  {
+   "id": "others",
+   "kind": "explain",
+   "focus": [
+    94,
+    96
+   ],
+   "audio": "17-03-code/audio/others-594594558f60.wav",
+   "duration": 7.291
+  },
+  {
+   "id": "config",
+   "kind": "explain",
+   "focus": [
+    40,
+    40
+   ],
+   "audio": "17-03-code/audio/config-1d6e8e1f4e4e.wav",
+   "duration": 13.746
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "audio": "17-03-code/audio/run_list-05bafb4e14b3.wav",
+   "duration": 12.028,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/auth/login.spec.ts --list",
+      "tone": "plain"
+     },
+     {
+      "text": "Listing tests:"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the"
+     },
+     {
+      "text": "  menu"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error",
+      "tone": "bad"
+     },
+     {
+      "text": "  and stays on the form",
+      "tone": "bad"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both"
+     },
+     {
+      "text": "  fields are filled"
+     },
+     {
+      "text": "  [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_cloud",
+   "kind": "run",
+   "audio": "17-03-code/audio/run_cloud-767aed3d6bbb.wav",
+   "duration": 15.418,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=testingbot TESTINGBOT_KEY= npx mobilewright test --list",
+      "tone": "plain"
+     },
+     {
+      "text": "src/config/targets.ts:31"
+     },
+     {
+      "text": "  if (!value) throw new Error(`MW_TARGET=${_env.env.target} needs the ${name}",
+      "tone": "bad"
+     },
+     {
+      "text": "  environment variable. See .env.example.`);",
+      "tone": "bad"
+     },
+     {
+      "text": "                    ^"
+     },
+     {
+      "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY environment variable. See",
+      "tone": "bad"
+     },
+     {
+      "text": "  .env.example.",
+      "tone": "bad"
+     },
+     {
+      "text": "    at need (src/config/targets.ts:50:21)"
+     },
+     {
+      "text": "    at resolveTarget (src/config/targets.ts:79:7)"
+     },
+     {
+      "text": "    at Object.<anonymous> (mobilewright.config.ts:9:16)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "focus": [
+    33,
+    38
+   ],
+   "audio": "17-03-code/audio/rule-87bb103b9605.wav",
+   "duration": 16.718
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 1: targets.ts",
+   "points": [
+    "MW_TARGET picks where the phones are.",
+    "resolveTarget() returns driver, projects, timeouts, workers.",
+    "Missing keys fail at start-up, naming the variable.",
+    "Tests never know which target is in use."
+   ],
+   "audio": "17-03-code/audio/remember-1d8fccfb79bc.wav",
+   "duration": 14.443
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.4  Layer 2: src/utils",
+   "audio": "17-03-code/audio/outro-4b4edd5960ae.wav",
+   "duration": 14.211
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▾ src",
+  "    ▾ config",
+  "        env.ts",
+  "        targets.ts",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

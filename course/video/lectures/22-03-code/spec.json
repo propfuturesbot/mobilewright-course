@@ -3,8 +3,14 @@
  "file": "from-cli.spec.ts",
  "code_from": "course/lessons/22-03-the-cli-prints-the-test-code/from-cli.spec.ts",
  "phones": [
-  {"label": "iPHONE", "src": "22-03/ios-login.png"},
-  {"label": "ANDROID", "src": "22-03/android-login.png"}
+  {
+   "label": "iPHONE",
+   "src": "22-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "22-03/android-login.png"
+  }
  ],
  "steps": [
   {
@@ -18,7 +24,7 @@
    "kind": "run",
    "run": "act",
    "showLines": 0,
-   "say": "Fill the email, fill the password, tap Sign in. And look under each command. After the fill, there's a line of Mobilewright code: await screen, get by test ID, login email, fill, and the email. After the tap, the same thing for the Sign in button. That's the stenographer. It took my throwaway reference, e7, and wrote it down as the test ID, which is the thing that lasts."
+   "say": "Fill the email, fill the password, tap Sign in. And look under each command. After the fill, there's a line of Mobilewright code: await screen, get by test ID, login email, fill, and the email. After the tap, the same thing for the Sign in button. That's the stenographer. It took my throwaway reference, e9, and wrote it down as the test ID, which is the thing that lasts."
   },
   {
    "id": "l4_type",
@@ -38,20 +44,38 @@
    "id": "l9_why",
    "kind": "explain",
    "showLines": 9,
-   "focus": [5, 9],
-   "marks": [
-    {"line": 5, "text": "getByTestId('login-email')", "note": "not e7"},
-    {"line": 9, "text": "getByTestId('login-submit')", "note": "not e9"}
+   "focus": [
+    5,
+    9
    ],
-   "say": "And here's the point of this lecture. On the command line, I said e7 and e9. In the code, those became get by test ID, login email, and get by test ID, login submit. The references stayed behind in the session. What came out is the stable locator, the same one we'd have written by hand."
+   "marks": [
+    {
+     "line": 5,
+     "text": "getByTestId('login-email')",
+     "note": "not e9"
+    },
+    {
+     "line": 9,
+     "text": "getByTestId('login-submit')",
+     "note": "not e13"
+    }
+   ],
+   "say": "And here's the point of this lecture. On the command line, I said e9 and e13. In the code, those became get by test ID, login email, and get by test ID, login submit. The references stayed behind in the session. What came out is the stable locator, the same one we'd have written by hand."
   },
   {
    "id": "l8_review",
    "kind": "method",
    "showLines": 9,
-   "focus": [7, 8],
+   "focus": [
+    7,
+    8
+   ],
    "marks": [
-    {"line": 8, "text": "{ mask: true }", "note": "added in review"}
+    {
+     "line": 8,
+     "text": "{ mask: true }",
+     "note": "added in review"
+    }
    ],
    "method": {
     "signature": "fill(text: string, options?: { mask?: boolean })",
@@ -94,40 +118,95 @@
  ],
  "terminal": {
   "act": [
-   {"text": "$ mobilewright-cli fill e7 \"demo@brewstop.app\"", "tone": "plain"},
-   {"text": "  await screen.getByTestId('login-email').fill('demo@brewstop.app');", "tone": "ok"},
-   {"text": "$ mobilewright-cli fill e8 \"coffee123\"", "tone": "plain"},
-   {"text": "  await screen.getByTestId('login-password').fill('coffee123');", "tone": "ok"},
-   {"text": "$ mobilewright-cli tap e9", "tone": "plain"},
-   {"text": "  await screen.getByTestId('login-submit').tap();", "tone": "ok"}
+   {
+    "text": "$ mobilewright-cli fill e9 \"demo@brewstop.app\"",
+    "tone": "plain"
+   },
+   {
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await screen.getByTestId('login-email').fill('demo@brewstop.app');",
+    "tone": "ok"
+   },
+   {
+    "text": "$ mobilewright-cli fill e10 \"coffee123\"",
+    "tone": "plain"
+   },
+   {
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await screen.getByTestId('login-password').fill('coffee123');",
+    "tone": "ok"
+   },
+   {
+    "text": "$ mobilewright-cli tap e13",
+    "tone": "plain"
+   },
+   {
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await screen.getByTestId('login-submit').tap();",
+    "tone": "ok"
+   }
   ],
   "pass": [
-   {"text": "$ npx mobilewright test", "tone": "plain"},
-   {"text": ""},
-   {"text": "  ✓ [android] › from-cli.spec.ts:4:1 › signs in with the demo account", "tone": "ok"},
-   {"text": "  ✓ [ios] › from-cli.spec.ts:4:1 › signs in with the demo account", "tone": "ok"},
-   {"text": "  2 passed", "tone": "ok"}
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › from-cli.spec.ts:4:1 › signs in with the demo account (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › from-cli.spec.ts:4:1 › signs in with the demo account (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (20.2s)",
+    "tone": "ok"
+   }
   ]
  },
  "videos": {
   "act": [
-   {"label": "ANDROID", "video": "22-03/act-android-t.mp4"}
+   {
+    "label": "ANDROID",
+    "video": "22-03/act-android-t.mp4"
+   }
   ],
   "pass": [
-   {"label": "iPHONE", "video": "22-03/pass-ios-t.mp4"},
-   {"label": "ANDROID", "video": "22-03/pass-android-t.mp4"}
+   {
+    "label": "iPHONE",
+    "video": "22-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "22-03/pass-android-t.mp4"
+   }
   ]
  },
  "recordings": {
   "act": {
-   "cmd": "mobilewright-cli --device emulator-5554 launch com.mwcourse.brewstop && mobilewright-cli snapshot > /dev/null && mobilewright-cli fill e7 \"demo@brewstop.app\" && mobilewright-cli fill e8 \"coffee123\" && mobilewright-cli tap e9",
-   "show": "mobilewright-cli fill ... && mobilewright-cli tap e9",
-   "platforms": ["android"],
+   "cmd": "adb shell pm clear com.mwcourse.brewstop >/dev/null; M=\"npx --yes @mobilewright/cli@1.0.1\"; $M --device Pixel_8_API_36 launch com.mwcourse.brewstop && $M snapshot > /dev/null && $M fill e9 \"demo@brewstop.app\" && $M fill e10 \"coffee123\" && $M tap e13 && sleep 3; s=$?; pkill -f mobilecli-darwin; exit $s",
+   "show": "mobilewright-cli fill ... && mobilewright-cli tap e13",
+   "platforms": [
+    "android"
+   ],
    "expect": "pass"
   },
   "pass": {
    "cmd": "npx mobilewright test {spec}",
-   "platforms": ["ios", "android"],
+   "platforms": [
+    "ios",
+    "android"
+   ],
    "expect": "pass"
   }
  }

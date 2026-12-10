@@ -1,0 +1,211 @@
+{
+ "title": "03-07",
+ "file": "test.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('opens on the sign-in screen', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "03-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "03-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "03-07-code/audio/open-265063bacf5d.wav",
+   "duration": 24.335
+  },
+  {
+   "id": "import_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "audio": "03-07-code/audio/import_type-ba8a5a474ea2.wav",
+   "duration": 5.666
+  },
+  {
+   "id": "test_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 1,
+   "audio": "03-07-code/audio/test_type-dc0a1a20013d.wav",
+   "duration": 6.362
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 3,
+   "audio": "03-07-code/audio/body_type-0190b2313ae8.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "hover",
+   "kind": "method",
+   "showLines": 5,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId"
+    }
+   ],
+   "method": {
+    "signature": "(method) Screen.getByTestId(testId: string): Locator",
+    "text": "Takes a test ID and returns a Locator: how to find that element."
+   },
+   "audio": "03-07-code/audio/hover-e4e455c8fe2c.wav",
+   "duration": 15.929
+  },
+  {
+   "id": "close_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 5,
+   "audio": "03-07-code/audio/close_type-6e05ff4ab054.wav",
+   "duration": 2.415
+  },
+  {
+   "id": "typo",
+   "kind": "edit",
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestID",
+     "note": "one wrong capital"
+    }
+   ],
+   "audio": "03-07-code/audio/typo-edeb915aaad4.wav",
+   "duration": 11.982,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('opens on the sign-in screen', async ({ screen }) => {\n  await expect(screen.getByTestID('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});"
+  },
+  {
+   "id": "run_typo",
+   "kind": "run",
+   "audio": "03-07-code/audio/run_typo-3f54387ff0ff.wav",
+   "duration": 17.554,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run typecheck",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 typecheck"
+     },
+     {
+      "text": "> tsc --noEmit -p ."
+     },
+     {
+      "text": "test.spec.ts(4,23): error TS2551: Property 'getByTestID' does not exist on type",
+      "tone": "bad"
+     },
+     {
+      "text": "  'Screen'. Did you mean 'getByTestId'?",
+      "tone": "bad"
+     },
+     {
+      "text": "test.spec.ts(5,6): error TS2339: Property 'toHaveText' does not exist on type",
+      "tone": "bad"
+     },
+     {
+      "text": "  'ValueAssertions<any>'.",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId",
+     "note": "fixed"
+    }
+   ],
+   "audio": "03-07-code/audio/fix-394890472d27.wav",
+   "duration": 2.601,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('opens on the sign-in screen', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});"
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 6,
+   "audio": "03-07-code/audio/run_pass-0d1c98938c2b.wav",
+   "duration": 14.071,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › opens on the sign-in screen (324ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › opens on the sign-in screen (361ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (5.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "03-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "03-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Your editor",
+   "points": [
+    "Open the whole project folder in VS Code.",
+    "Hints and hovers come from TypeScript: no extension needed.",
+    "npm run typecheck finds typos without a phone.",
+    "Run tests from the built-in terminal."
+   ],
+   "audio": "03-07-code/audio/remember-d5fbc18c9212.wav",
+   "duration": 13.932
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.1  What works on Windows and what does not",
+   "audio": "03-07-code/audio/outro-639a9313d410.wav",
+   "duration": 13.978
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

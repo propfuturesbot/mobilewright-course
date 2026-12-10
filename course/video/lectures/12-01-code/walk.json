@@ -1,0 +1,352 @@
+{
+ "title": "12-01",
+ "file": "remember-me.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest.beforeEach(async ({ screen }) => {\n  // Every test in this file starts on the sign-in form.\n  await expect(screen.getByTestId('login-title')).toBeVisible();\n});\n\ntest.afterEach(async ({ device, screen }) => {\n  // Sign out, so \"Remember me\" can't leak into the next test.\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const signOut = screen.getByTestId('settings-signout');\n  await signOut.scrollIntoViewIfNeeded();\n  const asked = screen.waitForEvent('dialog');\n  await signOut.tap();\n  await (await asked).accept();\n  await expect(screen.getByTestId('login-title')).toBeVisible();\n});\n\ntest('remember me keeps you signed in after a restart',\n  async ({ device, app, screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-remember').check();\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n  await device.terminateApp(app.bundleId);\n  await device.launchApp(app.bundleId);\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});\n\ntest('without remember me, a restart signs you out',\n  async ({ device, app, screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n  await device.terminateApp(app.bundleId);\n  await device.launchApp(app.bundleId);\n  await expect(screen.getByTestId('login-title')).toBeVisible();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "12-01-code/audio/open-6e2409f5223d.wav",
+   "duration": 13.886
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "12-01-code/audio/l1_type-2b6619183372.wav",
+   "duration": 4.551
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 2,
+   "audio": "12-01-code/audio/l6_type-3576dfd1f76a.wav",
+   "duration": 10.403
+  },
+  {
+   "id": "l6_why",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    3,
+    6
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "test.beforeEach",
+     "note": "runs before every test"
+    },
+    {
+     "line": 3,
+     "text": "{ screen }",
+     "note": "same fixtures as a test"
+    }
+   ],
+   "method": {
+    "signature": "test.beforeEach(fn: (fixtures, testInfo) => Promise<void>)",
+    "text": "Runs before each test in this file or describe block. Gets the same fixtures a test gets."
+   },
+   "audio": "12-01-code/audio/l6_why-352e1ed79791.wav",
+   "duration": 19.505
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 7,
+   "audio": "12-01-code/audio/l13_type-b65cf62d784f.wav",
+   "duration": 16.727
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-01/ios-settings.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-01/android-settings.png"
+    }
+   ],
+   "audio": "12-01-code/audio/l21_type-b367bf5a8f3f.wav",
+   "duration": 15.582
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "waitForEvent('dialog')",
+     "note": "start waiting first"
+    },
+    {
+     "line": 18,
+     "text": "accept()",
+     "note": "presses Sign out"
+    }
+   ],
+   "audio": "12-01-code/audio/l21_why-b0752b8cde57.wav",
+   "duration": 17.369
+  },
+  {
+   "id": "l21_aftereach",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    8,
+    20
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "test.afterEach",
+     "note": "runs even after a failure"
+    }
+   ],
+   "method": {
+    "signature": "test.afterEach(fn: (fixtures, testInfo) => Promise<void>)",
+    "text": "Runs after each test, whether it passed or failed. Put clean-up here, never at the end of the test."
+   },
+   "audio": "12-01-code/audio/l21_aftereach-1a6ef992c901.wav",
+   "duration": 13.793
+  },
+  {
+   "id": "l30_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 21,
+   "audio": "12-01-code/audio/l30_type-6850fdef0fa1.wav",
+   "duration": 23.545
+  },
+  {
+   "id": "l36_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 30,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-01/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-01/android-menu.png"
+    }
+   ],
+   "audio": "12-01-code/audio/l36_type-0cc09c0bfb4a.wav",
+   "duration": 10.945
+  },
+  {
+   "id": "l36_why",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    31,
+    32
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "terminateApp",
+     "note": "close the app"
+    },
+    {
+     "line": 32,
+     "text": "launchApp",
+     "note": "open it again"
+    }
+   ],
+   "audio": "12-01-code/audio/l36_why-a41faf032434.wav",
+   "duration": 15.557
+  },
+  {
+   "id": "l48_type",
+   "kind": "type",
+   "showLines": 48,
+   "typeFrom": 36,
+   "audio": "12-01-code/audio/l48_type-4aace15e57a0.wav",
+   "duration": 28.727
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 48,
+   "focus": [
+    3,
+    20
+   ],
+   "audio": "12-01-code/audio/bridge-cb847be04943.wav",
+   "duration": 10.774
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 48,
+   "audio": "12-01-code/audio/run_pass-19dfbf97ef27.wav",
+   "duration": 18.947,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (14.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (10.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (16.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (8.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (38.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-01/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-01/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    34,
+    34
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "Hi Tejasvi",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "12-01-code/audio/break-94ece8e4ff39.wav",
+   "duration": 9.659,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest.beforeEach(async ({ screen }) => {\n  // Every test in this file starts on the sign-in form.\n  await expect(screen.getByTestId('login-title')).toBeVisible();\n});\n\ntest.afterEach(async ({ device, screen }) => {\n  // Sign out, so \"Remember me\" can't leak into the next test.\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  const signOut = screen.getByTestId('settings-signout');\n  await signOut.scrollIntoViewIfNeeded();\n  const asked = screen.waitForEvent('dialog');\n  await signOut.tap();\n  await (await asked).accept();\n  await expect(screen.getByTestId('login-title')).toBeVisible();\n});\n\ntest('remember me keeps you signed in after a restart',\n  async ({ device, app, screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-remember').check();\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n  await device.terminateApp(app.bundleId);\n  await device.launchApp(app.bundleId);\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Tejasvi, what would you like?');\n});\n\ntest('without remember me, a restart signs you out',\n  async ({ device, app, screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n  await device.terminateApp(app.bundleId);\n  await device.launchApp(app.bundleId);\n  await expect(screen.getByTestId('login-title')).toBeVisible();\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "12-01-code/audio/run_fail-c55784377441.wav",
+   "duration": 15.186,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [ios] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (21.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › remember-me.spec.ts:22:1 › remember me keeps you signed in after a restart (16.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (15.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › remember-me.spec.ts:37:1 › without remember me, a restart signs you out (9.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected element to have text \"Hi Tejasvi, what would you like?\", but got \"Hi Demo, what would you like?\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Hi Tejasvi, what would you like?\", but got \"Hi Demo, what would you like?\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 passed (55.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-01/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-01/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "beforeEach and afterEach",
+   "points": [
+    "beforeEach: where every test starts. Check it, so a bad start fails early.",
+    "afterEach: clean-up. It runs even when the test fails.",
+    "The app restarts before each test. Clean up what survives a restart."
+   ],
+   "audio": "12-01-code/audio/remember-db36bbaafdd6.wav",
+   "duration": 20.573
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.2  beforeAll, afterAll and why to use them rarely",
+   "audio": "12-01-code/audio/outro-0ec54383bebb.wav",
+   "duration": 11.424
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,145 @@
+{
+ "title": "19-04b",
+ "file": "stores.screen.ts",
+ "code": "import { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() { return this.id('stores-find'); }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n  }\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 19,
+   "audio": "19-04b-code/audio/open-b83202772eec.wav",
+   "duration": 11.006
+  },
+  {
+   "id": "draft",
+   "kind": "edit",
+   "focus": [
+    7,
+    22
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "getByText('Find my nearest store')",
+     "note": "found by its text"
+    },
+    {
+     "line": 21,
+     "text": "await expect(this.nearestName)",
+     "note": "a check, in a screen"
+    }
+   ],
+   "audio": "19-04b-code/audio/draft-83b296fe7b75.wav",
+   "duration": 14.35,
+   "code": "import { expect } from '@mobilewright/test';\nimport { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() {\n    return this.screen.getByText('Find my nearest store');\n  }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n    await expect(this.nearestName).toBeVisible();\n  }\n}"
+  },
+  {
+   "id": "compiles",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    1,
+    1
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "expect",
+     "note": "compiles fine"
+    }
+   ],
+   "audio": "19-04b-code/audio/compiles-1fb288c666fe.wav",
+   "duration": 5.991
+  },
+  {
+   "id": "run_screen",
+   "kind": "run",
+   "showLines": 23,
+   "audio": "19-04b-code/audio/run_screen-68696a0f591b.wav",
+   "duration": 16.393,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✗ src/screens/stores.screen.ts:21  [S1] Screen objects do not assert. Return a"
+     },
+     {
+      "text": "  locator and let the test assert."
+     },
+     {
+      "text": "  ✗ src/screens/stores.screen.ts:8  [S2] Screens locate by test ID (this.id). Text"
+     },
+     {
+      "text": "  changes with wording and language."
+     },
+     {
+      "text": "2 rule violation(s) in 29 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f1",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    20,
+    22
+   ],
+   "audio": "19-04b-code/audio/f1-712a259cc185.wav",
+   "duration": 16.208
+  },
+  {
+   "id": "restore",
+   "kind": "edit",
+   "focus": [
+    6,
+    18
+   ],
+   "audio": "19-04b-code/audio/restore-0368ddb5a0e8.wav",
+   "duration": 4.783,
+   "code": "import { BaseScreen } from './base.screen';\n\nexport class StoresScreen extends BaseScreen {\n  protected readonly loadedMarker = 'stores-title';\n\n  get findNearest() { return this.id('stores-find'); }\n  get nearestName() { return this.id('stores-nearest-name'); }\n  get nearestCity() { return this.id('stores-nearest-city'); }\n  get nearestDistance() {\n    return this.id('stores-nearest-distance');\n  }\n  get coordinates() { return this.id('stores-coordinates'); }\n  get deniedMessage() { return this.id('stores-denied'); }\n  get errorMessage() { return this.id('stores-error'); }\n\n  async findNearestStore(): Promise<void> {\n    await this.findNearest.tap();\n  }\n}"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Fourteen rules",
+   "points": [
+    "T1–T8: what a test may and may not do.",
+    "S1, S2, F1: screens and flows find and act. No asserts.",
+    "C1–C3: env in src/config, links in deeplinks.ts.",
+    "Fix what the message says. Don't dodge the rule."
+   ],
+   "audio": "19-04b-code/audio/remember-7560f7d030e3.wav",
+   "duration": 21.084
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.5  A reviewed exception",
+   "audio": "19-04b-code/audio/outro-d2aa55e18d5f.wav",
+   "duration": 12.585
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▾ src",
+  "    ▾ screens",
+  "        login.screen.ts",
+  "        menu.screen.ts",
+  "        settings.screen.ts",
+  "        stores.screen.ts",
+  "        ...",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

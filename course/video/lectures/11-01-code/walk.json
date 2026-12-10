@@ -1,0 +1,269 @@
+{
+ "title": "11-01",
+ "file": "mobilewright.config.ts",
+ "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testDir: '.',\n  testMatch: 'course/lessons/**/*.spec.ts',\n  platform: 'ios',\n  bundleId: 'com.mwcourse.brewstop',\n  timeout: 60_000,\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "11-01-code/audio/open-629cbafab9b0.wav",
+   "duration": 21.78
+  },
+  {
+   "id": "import_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "audio": "11-01-code/audio/import_type-97c5f414648e.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "export_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 1,
+   "audio": "11-01-code/audio/export_type-a2fecc5ddc0d.wav",
+   "duration": 5.666
+  },
+  {
+   "id": "define_method",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "defineConfig",
+     "note": "checks every option"
+    }
+   ],
+   "method": {
+    "signature": "defineConfig(config: MobilewrightConfig): MobilewrightConfig",
+    "text": "Type-safe config helper for mobilewright.config.ts files."
+   },
+   "audio": "11-01-code/audio/define_method-59e16ebfd464.wav",
+   "duration": 19.691
+  },
+  {
+   "id": "where_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 3,
+   "audio": "11-01-code/audio/where_type-ae6c209ad155.wav",
+   "duration": 7.245
+  },
+  {
+   "id": "where_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "'.'",
+     "note": "the config's own folder"
+    },
+    {
+     "line": 5,
+     "text": "'course/lessons/**/*.spec.ts'",
+     "note": "only these files"
+    }
+   ],
+   "audio": "11-01-code/audio/where_why-3d42f4df82fc.wav",
+   "duration": 23.824
+  },
+  {
+   "id": "app_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 5,
+   "audio": "11-01-code/audio/app_type-0c2c9c446bb3.wav",
+   "duration": 7.198
+  },
+  {
+   "id": "app_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "'ios'",
+     "note": "or 'android'"
+    },
+    {
+     "line": 7,
+     "text": "'com.mwcourse.brewstop'",
+     "note": "the app's unique name"
+    }
+   ],
+   "audio": "11-01-code/audio/app_why-638438728755.wav",
+   "duration": 21.084
+  },
+  {
+   "id": "timeout_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 7,
+   "audio": "11-01-code/audio/timeout_type-2e3834739a1b.wav",
+   "duration": 4.04
+  },
+  {
+   "id": "timeout_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "60_000",
+     "note": "a minute per test"
+    }
+   ],
+   "audio": "11-01-code/audio/timeout_why-80ea16fad397.wav",
+   "duration": 15.418
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 9,
+   "audio": "11-01-code/audio/bridge-4ff27680f212.wav",
+   "duration": 8.498
+  },
+  {
+   "id": "run_ios",
+   "kind": "run",
+   "showLines": 9,
+   "audio": "11-01-code/audio/run_ios-295191be3b76.wav",
+   "duration": 13.189,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ cp mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-01; rm lesson.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ test.spec.ts:3:1 › the app opens on the sign-in screen (288ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (3.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "11-01/ios-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "switch",
+   "kind": "edit",
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "'android'",
+     "note": "one word changed"
+    }
+   ],
+   "audio": "11-01-code/audio/switch-e3cfc0405e95.wav",
+   "duration": 5.573,
+   "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testDir: '.',\n  testMatch: 'course/lessons/**/*.spec.ts',\n  platform: 'android',\n  bundleId: 'com.mwcourse.brewstop',\n  timeout: 60_000,\n});"
+  },
+  {
+   "id": "run_android",
+   "kind": "run",
+   "audio": "11-01-code/audio/run_android-517a566b1108.wav",
+   "duration": 18.251,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ cp mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-01; rm lesson.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ test.spec.ts:3:1 › the app opens on the sign-in screen (468ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (2.0s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "11-01/android-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The config file",
+   "points": [
+    "mobilewright.config.ts, exported with defineConfig.",
+    "testDir and testMatch: which files are tests.",
+    "platform and bundleId: which phone, which app.",
+    "Tests say what to check. The config says where."
+   ],
+   "audio": "11-01-code/audio/remember-534a612445b5.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.2  Choosing a device",
+   "audio": "11-01-code/audio/outro-449744aceb9f.wav",
+   "duration": 12.817
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

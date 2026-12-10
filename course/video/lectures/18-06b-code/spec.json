@@ -161,22 +161,19 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › help/help-webview.spec.ts › Help page (a web page inside the app) › the page loads inside the app",
+    "text": "  ✓ [ios] › tests/help/help-webview.spec.ts:21:3 › Help page (a web page inside the app) › sending feedback reaches the app @regression (7.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › help/help-webview.spec.ts › Help page (a web page inside the app) › sending feedback reaches the app",
+    "text": "  ✓ [ios] › tests/help/help-webview.spec.ts:15:3 › Help page (a web page inside the app) › the page loads inside the app @regression (5.1s)",
     "tone": "ok"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 skipped",
     "tone": "ok"
    },
    {
-    "text": "  2 passed",
+    "text": "  2 passed (19.8s)",
     "tone": "ok"
    }
   ]

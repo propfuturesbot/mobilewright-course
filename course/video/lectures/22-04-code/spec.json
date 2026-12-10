@@ -57,7 +57,7 @@
    "kind": "run",
    "run": "check",
    "showLines": 11,
-   "say": "Let's run the file. The first check: the greeting is there, and the exit code is zero. The second: it looks for Hi Tejasvi, doesn't find it, says so, and the exit code is not zero. That's all an agent needs. It doesn't have to re-read the whole screen and reason about it. It asks one question and gets one number."
+   "say": "Let's run the file. The first check: the greeting is there, the result says ok, visible, and the exit code is zero. And notice the line above it: the CLI shows the very assertion it ran, in test code. The second check looks for Hi Tejasvi. It doesn't give up at once: like a test, it waits up to five seconds for it to appear. Then it says it wasn't visible, and the exit code is one. That's all an agent needs. It doesn't have to re-read the whole screen and reason about it. It asks one question and gets one number."
   },
   {
    "id": "agent_use",
@@ -102,7 +102,16 @@
     "tone": "plain"
    },
    {
-    "text": "✓ visible: text \"Hi Demo, what would you like?\"",
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await expect(screen.getByText('Hi Demo, what would you like?')).toBeVisible();"
+   },
+   {
+    "text": "### Result"
+   },
+   {
+    "text": "ok: visible",
     "tone": "ok"
    },
    {
@@ -110,7 +119,7 @@
     "tone": "ok"
    },
    {
-    "text": "✘ not visible: text \"Hi Tejasvi, what would you like?\"",
+    "text": "error: Expected element to be visible, but it was not",
     "tone": "bad"
    },
    {

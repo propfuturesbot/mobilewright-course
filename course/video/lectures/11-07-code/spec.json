@@ -101,7 +101,7 @@
    "kind": "run",
    "showLines": 15,
    "run": "pass",
-   "say": "Same command again. And this time both phones restart the app at the same moment. Running two tests using two workers. Two passed, in about thirteen seconds. From fifteen minutes and a failure, to thirteen seconds and green, with one line."
+   "say": "Same command again. And this time both phones restart the app at the same moment. Running two tests using two workers. Two passed, in about five seconds. From fifteen minutes and a failure, to five seconds and green, with one line."
   },
   {
    "id": "course",
@@ -142,24 +142,15 @@
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › the app opens on the sign-in screen (2.8s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › the app opens on the sign-in screen (479ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › test.spec.ts › the app opens on the sign-in screen (3.5s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › the app opens on the sign-in screen (250ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (13.2s)",
+    "text": "  2 passed (5.4s)",
     "tone": "ok"
    }
   ],
@@ -172,39 +163,23 @@
     "text": ""
    },
    {
-    "text": "Running 2 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › test.spec.ts › the app opens on the sign-in screen (3.4s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › the app opens on the sign-in screen (257ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✘ [android] › test.spec.ts › the app opens on the sign-in… (15.0m)",
+    "text": "  ✘ [android] › test.spec.ts:3:1 › the app opens on the sign-in screen (1ms)",
     "tone": "bad"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "    Error: device allocation timed out after 900000ms",
+    "text": "  Error: device allocation timed out after 900000ms (use.allocationTimeout)",
     "tone": "bad"
-   },
-   {
-    "text": "    (use.allocationTimeout)",
-    "tone": "bad"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  1 failed",
     "tone": "bad"
    },
    {
-    "text": "  1 passed",
+    "text": "  1 passed (15.1m)",
     "tone": "ok"
    }
   ]
@@ -233,20 +208,24 @@
  },
  "recordings": {
   "fail": {
-   "cmd": "cp course/lessons/11-04-projects-ios-and-android-in-one-config/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-07; rm lesson.config.ts",
+   "cmd": "cp course/lessons/11-04-projects-ios-and-android-in-one-config/mobilewright.config.ts lesson.config.ts && npx mobilewright test --workers=1 --config lesson.config.ts 11-07; s=$?; rm lesson.config.ts; exit $s",
    "platforms": [
     "ios",
     "android"
    ],
-   "expect": "fail (Android waits 15 min, then 'device allocation timed out'; trim the wait)"
+   "expect": "fail",
+   "show": "npx mobilewright test 11-07",
+   "timeout": 1200,
+   "note": "Deliberately --workers=1 (the defineConfig default this config gets; record.py would otherwise insert --workers=2). Android waits the full 15-minute allocationTimeout: trim the wait in the edit."
   },
   "pass": {
-   "cmd": "cp course/lessons/11-07-both-phones-at-the-same-time/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-07; rm lesson.config.ts",
+   "cmd": "cp course/lessons/11-07-both-phones-at-the-same-time/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-07; s=$?; rm lesson.config.ts; exit $s",
    "platforms": [
     "ios",
     "android"
    ],
-   "expect": "pass"
+   "expect": "pass",
+   "show": "npx mobilewright test 11-07"
   }
  }
 }

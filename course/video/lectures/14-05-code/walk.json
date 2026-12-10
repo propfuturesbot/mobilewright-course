@@ -1,0 +1,279 @@
+{
+ "title": "14-05",
+ "file": "send-feedback.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport { expect as webExpect } from '@playwright/test';\n\ntest('feedback sent from the web page reaches the app',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n\n  await page.locator('#fb-name').fill('Asha');\n  await page.locator('#fb-message')\n    .fill('The menu is easy to use.');\n  await page.locator('#fb-send').tap();\n\n  // Inside the web page:\n  await webExpect(page.locator('#thanks'))\n    .toHaveText('Thanks, Asha! We got your feedback.');\n  // Outside it, in the native app:\n  await expect(screen.getByTestId('help-received'))\n    .toHaveText('Feedback received from Asha about order');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "14-05-code/audio/open-bcee3acf7ac4.wav",
+   "duration": 14.211
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-05/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-05/android-help.png"
+    }
+   ],
+   "audio": "14-05-code/audio/l10_type-e15b5a8f594c.wav",
+   "duration": 27.964
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-05/ios-filled.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-05/android-filled.png"
+    }
+   ],
+   "audio": "14-05-code/audio/l15_type-c92eb6034cfa.wav",
+   "duration": 9.636
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    12,
+    15
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "fill",
+     "note": "quick and steady"
+    },
+    {
+     "line": 15,
+     "text": "tap()",
+     "note": "the user's real press"
+    }
+   ],
+   "audio": "14-05-code/audio/l15_why-ab3db575dc6f.wav",
+   "duration": 13.793
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "audio": "14-05-code/audio/l19_type-89a5449ea621.wav",
+   "duration": 9.056
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "webExpect",
+     "note": "orange: inside"
+    }
+   ],
+   "audio": "14-05-code/audio/l19_why-61020a630845.wav",
+   "duration": 8.591
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-05/ios-received.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-05/android-received.png"
+    }
+   ],
+   "audio": "14-05-code/audio/l22_type-2c5dc5fdaec3.wav",
+   "duration": 12.26
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "screen.getByTestId('help-received')",
+     "note": "blue: native"
+    },
+    {
+     "line": 22,
+     "text": "about order",
+     "note": "the default topic"
+    }
+   ],
+   "audio": "14-05-code/audio/l22_why-5b3fd4d5f93a.wav",
+   "duration": 21.92
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 23,
+   "audio": "14-05-code/audio/bridge-84c448322547.wav",
+   "duration": 1.393
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "audio": "14-05-code/audio/run_pass-9073734b67b3.wav",
+   "duration": 15.232,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (4.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (7.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (11.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "14-05/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "14-05/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "selectOption('app')",
+     "note": "compiles fine"
+    }
+   ],
+   "audio": "14-05-code/audio/break-230a7fa5367e.wav",
+   "duration": 10.96,
+   "code": "import { test, expect } from '@mobilewright/test';\nimport { expect as webExpect } from '@playwright/test';\n\ntest('feedback sent from the web page reaches the app',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n\n  await page.locator('#fb-name').fill('Asha');\n  await page.locator('#fb-message')\n    .fill('The menu is easy to use.');\n  await page.locator('#fb-topic').selectOption('app');\n  await page.locator('#fb-send').tap();\n\n  // Inside the web page:\n  await webExpect(page.locator('#thanks'))\n    .toHaveText('Thanks, Asha! We got your feedback.');\n  // Outside it, in the native app:\n  await expect(screen.getByTestId('help-received'))\n    .toHaveText('Feedback received from Asha about order');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "14-05-code/audio/run_fail-dcb181aca50e.wav",
+   "duration": 23.174,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (3.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (6.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  TypeError: page.locator(...).selectOption is not a function",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "14-05/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "14-05/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "From web back to native",
+   "points": [
+    "Check both sides: the web page and the native app.",
+    "webExpect inside the page, expect outside it.",
+    "selectOption() compiles but throws at run time."
+   ],
+   "audio": "14-05-code/audio/remember-a72dbd7e3c58.wav",
+   "duration": 17.601
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.6  One spec for the web browser and the phone",
+   "audio": "14-05-code/audio/outro-263aa5bfef0b.wav",
+   "duration": 14.071
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

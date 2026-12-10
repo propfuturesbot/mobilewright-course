@@ -1,0 +1,250 @@
+{
+ "title": "17-06",
+ "file": "base.screen.ts",
+ "code": "/**\n * LAYER 4: SCREEN OBJECTS. One class per screen. A screen object\n * knows WHERE things are (locators) and HOW to do one thing on that\n * screen (actions).\n *\n * Rules for this layer:\n *   1. Locators are getters that return a Locator. They never wait\n *      and never assert.\n *   2. Actions do one user action and return nothing.\n *   3. No assertions here except `expectLoaded()`. Tests decide\n *      what \"correct\" means.\n *   4. Locators use test IDs. Text is for assertions in tests, not\n *      for finding things.\n */\nimport { expect } from '@mobilewright/test';\nimport type { Locator, Screen } from '@mobilewright/core';\nimport type { Platform } from '../utils/platform';\n\nexport abstract class BaseScreen {\n  /** The test ID of an element that is on screen exactly when this\n   *  screen is ready. */\n  protected abstract readonly loadedMarker: string;\n\n  constructor(\n    protected readonly screen: Screen,\n    protected readonly os: Platform,\n  ) {}\n\n  /** Shorthand for \"find by test ID\", the only way screens locate\n   *  elements. */\n  protected id(testId: string): Locator {\n    return this.screen.getByTestId(testId);\n  }\n\n  /** Waits until this screen is showing. Call it after any step\n   *  that changes screens. */\n  async expectLoaded(): Promise<void> {\n    await expect(this.id(this.loadedMarker)).toBeVisible();\n  }\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    5
+   ],
+   "audio": "17-06-code/audio/open-630a30a61187.wav",
+   "duration": 18.808
+  },
+  {
+   "id": "rules",
+   "kind": "explain",
+   "focus": [
+    6,
+    13
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "Locators are getters",
+     "note": "never wait, never assert"
+    },
+    {
+     "line": 9,
+     "text": "Actions do one user action",
+     "note": "one thing"
+    },
+    {
+     "line": 10,
+     "text": "No assertions here",
+     "note": "tests decide"
+    },
+    {
+     "line": 12,
+     "text": "Locators use test IDs",
+     "note": "not text"
+    }
+   ],
+   "audio": "17-06-code/audio/rules-fd0c565abdef.wav",
+   "duration": 25.867
+  },
+  {
+   "id": "imports",
+   "kind": "explain",
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "'../utils/platform'",
+     "note": "a floor below"
+    }
+   ],
+   "audio": "17-06-code/audio/imports-6b1d5e6b6835.wav",
+   "duration": 9.242
+  },
+  {
+   "id": "marker",
+   "kind": "explain",
+   "focus": [
+    19,
+    22
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "abstract class",
+     "note": "never used directly"
+    },
+    {
+     "line": 22,
+     "text": "loadedMarker",
+     "note": "each screen sets it"
+    }
+   ],
+   "audio": "17-06-code/audio/marker-4dd1859cbd55.wav",
+   "duration": 17.322
+  },
+  {
+   "id": "ctor",
+   "kind": "explain",
+   "focus": [
+    24,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "os: Platform",
+     "note": "for the rare difference"
+    }
+   ],
+   "audio": "17-06-code/audio/ctor-f30175bd3f61.wav",
+   "duration": 22.198
+  },
+  {
+   "id": "id",
+   "kind": "method",
+   "focus": [
+    29,
+    33
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "protected id(testId: string): Locator",
+     "note": "the only way to find"
+    }
+   ],
+   "method": {
+    "signature": "protected id(testId: string): Locator",
+    "text": "Finds an element by test ID. The only way screen objects locate elements."
+   },
+   "audio": "17-06-code/audio/id-1d2822f74c4c.wav",
+   "duration": 20.991
+  },
+  {
+   "id": "expectloaded",
+   "kind": "method",
+   "focus": [
+    35,
+    39
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "toBeVisible()",
+     "note": "waits, up to the timeout"
+    }
+   ],
+   "method": {
+    "signature": "expectLoaded(): Promise<void>",
+    "text": "Waits until this screen's loaded marker is visible. Fails with a clear message if it never appears."
+   },
+   "audio": "17-06-code/audio/expectloaded-ed0e0af80404.wav",
+   "duration": 21.13
+  },
+  {
+   "id": "rules_check",
+   "kind": "explain",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "import { expect }",
+     "note": "allowed only here"
+    }
+   ],
+   "audio": "17-06-code/audio/rules_check-b245295426d0.wav",
+   "duration": 17.787
+  },
+  {
+   "id": "run_expect",
+   "kind": "run",
+   "audio": "17-06-code/audio/run_expect-0a82e7d92a89.wav",
+   "duration": 10.96,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rn \"expect(\" src",
+      "tone": "plain"
+     },
+     {
+      "text": "src/screens/base.screen.ts:31:    await"
+     },
+     {
+      "text": "  expect(this.id(this.loadedMarker)).toBeVisible();"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "audio": "17-06-code/audio/run_lint-782c10026eaa.wav",
+   "duration": 4.505,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:framework"
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 4: BaseScreen",
+   "points": [
+    "Every screen extends BaseScreen.",
+    "id() is the only way screens find things (S2).",
+    "loadedMarker + expectLoaded() say 'ready'.",
+    "The one expect in src lives here (S1)."
+   ],
+   "audio": "17-06-code/audio/remember-45dc4452a20f.wav",
+   "duration": 15.697
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.7  Layer 4: writing a screen object",
+   "audio": "17-06-code/audio/outro-3054cd79031d.wav",
+   "duration": 10.495
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▾ screens",
+  "        base.screen.ts",
+  "        cart.screen.ts",
+  "        help.screen.ts",
+  "        item.screen.ts",
+  "        login.screen.ts",
+  "        menu.screen.ts",
+  "        settings.screen.ts",
+  "        stores.screen.ts",
+  "        tab-bar.ts",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

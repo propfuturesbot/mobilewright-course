@@ -181,101 +181,87 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-08-skip-only-fixme-forbidonly",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › shows the sign-in title",
+    "text": "  ✓ [android] › switches.spec.ts:3:1 › shows the sign-in title (505ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › shows the sign-in title",
+    "text": "  ✓ [ios] › switches.spec.ts:3:1 › shows the sign-in title (270ms)",
     "tone": "ok"
    },
    {
-    "text": "  - [ios] › the Back button closes a drink",
-    "tone": "plain"
-   },
-   {
-    "text": "  ✓ [android] › the Back button closes a drink",
+    "text": "  ✓ [android] › switches.spec.ts:8:1 › the Back button closes a drink (1.2s)",
     "tone": "ok"
    },
    {
-    "text": "  - [ios] › the menu remembers the last search",
-    "tone": "plain"
+    "text": "  3 skipped",
+    "tone": "ok"
    },
    {
-    "text": "  - [android] › the menu remembers the last search",
-    "tone": "plain"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  3 skipped"
-   },
-   {
-    "text": "  3 passed",
+    "text": "  3 passed (7.5s)",
     "tone": "ok"
    }
   ],
   "only": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-08-skip-only-fixme-forbidonly",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › shows the sign-in title",
+    "text": "  ✓ [android] › switches.spec.ts:3:6 › shows the sign-in title (466ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › shows the sign-in title",
+    "text": "  ✓ [ios] › switches.spec.ts:3:6 › shows the sign-in title (270ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed",
+    "text": "  2 passed (4.3s)",
     "tone": "ok"
    }
   ],
   "forbid": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-08-skip-only-fixme-forbidonly --forbid-only",
+    "text": "$ npx mobilewright test --forbid-only; echo $?",
     "tone": "plain"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "Error: item focused with '.only' is not allowed due to the '--forbid-only' CLI flag: \"shows the sign-in title\"",
+    "text": "Error: item focused with '.only' is not allowed due to the '--forbid-only' CLI flag:",
     "tone": "bad"
    },
    {
-    "text": ""
+    "text": "  \"switches.spec.ts shows the sign-in title\"",
+    "tone": "bad"
    },
    {
-    "text": "$ echo $?",
-    "tone": "plain"
+    "text": "   at switches.spec.ts:3"
+   },
+   {
+    "text": "  1 | import { test, expect } from '@mobilewright/test';"
+   },
+   {
+    "text": "  2 |"
+   },
+   {
+    "text": "> 3 | test.only('shows the sign-in title', async ({ screen }) => {"
+   },
+   {
+    "text": "    |      ^"
+   },
+   {
+    "text": "  4 |   await expect(screen.getByTestId('login-title'))"
+   },
+   {
+    "text": "  5 |     .toHaveText('Sign in to Brew Stop');"
    },
    {
     "text": "1",
@@ -327,13 +313,14 @@
    ]
   },
   "forbid": {
-   "cmd": "npx mobilewright test {spec} --forbid-only; echo $?",
+   "cmd": "npx mobilewright test {spec} --forbid-only; s=$?; echo $s; exit $s",
    "edit": [
     "test('shows the sign-in title'",
     "test.only('shows the sign-in title'"
    ],
    "platforms": [],
-   "expect": "fail"
+   "expect": "fail",
+   "show": "npx mobilewright test {spec} --forbid-only; echo $?"
   }
  }
 }

@@ -211,25 +211,39 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (7.7s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (10.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
-   },
-   {
-    "text": "  ✓ [android] › auth/login.spec.ts › Sign in › the button stays off until both fields are filled",
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (7.6s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (4.0s)",
+    "tone": "ok"
    },
    {
-    "text": "  8 passed",
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (5.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (2.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  8 passed (51.5s)",
     "tone": "ok"
    }
   ]

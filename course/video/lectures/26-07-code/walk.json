@@ -1,0 +1,207 @@
+{
+ "title": "26-07",
+ "file": "CHECKS.md",
+ "code": "# Checking the maps: three claims\n\n## 1. \"env.ts is the only file that reads process.env\"\n\nWhere: docs/ARCHITECTURE.md, Layer 1\nCheck: grep -rl \"process.env\" src tests\nResult: two files, env.ts and targets.ts. Rule C1 is\nabout the folder, src/config. The sentence is too strict.\n\n## 2. \"Six @smoke tests, one per feature file\"\n\nWhere: maps/COVERAGE.md (lecture 26.5)\nCheck: grep -rc \"@smoke\" tests\nResult: one in six files, none in two. Confirmed. In the\nstores file it's a ternary: only tokyo is @smoke.\n\n## 3. \"startSignedIn opens the link with device.openUrl\"\n\nWhere: docs/ARCHITECTURE.md, \"One test, layer by layer\"\nCheck: grep -rn \"openUrl\" src tests\nResult: only src/utils/navigator.ts calls it. The flows\ncall navigator.open. The doc is out of date.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "26-07-code/audio/open-cffab7880628.wav",
+   "duration": 11.61
+  },
+  {
+   "id": "t_c1",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "26-07-code/audio/t_c1-ec2613edb70e.wav",
+   "duration": 14.211
+  },
+  {
+   "id": "run_env",
+   "kind": "run",
+   "showLines": 6,
+   "audio": "26-07-code/audio/run_env-334a0c768643.wav",
+   "duration": 6.734,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rl \"process.env\" src tests",
+      "tone": "plain"
+     },
+     {
+      "text": "src/config/env.ts"
+     },
+     {
+      "text": "src/config/targets.ts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_r1",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "audio": "26-07-code/audio/t_r1-8d591aef996e.wav",
+   "duration": 11.517
+  },
+  {
+   "id": "t_c2",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "audio": "26-07-code/audio/t_c2-8fa3271ddc82.wav",
+   "duration": 7.848
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "26-07-code/audio/run_smoke-56d740460cd5.wav",
+   "duration": 5.573,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rc \"@smoke\" tests",
+      "tone": "plain"
+     },
+     {
+      "text": "tests/settings/settings.spec.ts:1"
+     },
+     {
+      "text": "tests/auth/first-launch.spec.ts:0"
+     },
+     {
+      "text": "tests/auth/login.spec.ts:1"
+     },
+     {
+      "text": "tests/navigation/deep-links.spec.ts:1"
+     },
+     {
+      "text": "tests/stores/nearest-store.spec.ts:1"
+     },
+     {
+      "text": "tests/menu/menu.spec.ts:1"
+     },
+     {
+      "text": "tests/cart/order.spec.ts:1"
+     },
+     {
+      "text": "tests/help/help-webview.spec.ts:0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_r2",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "audio": "26-07-code/audio/t_r2-aa287764b47b.wav",
+   "duration": 12.539
+  },
+  {
+   "id": "t_c3",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 16,
+   "audio": "26-07-code/audio/t_c3-b1544a91348f.wav",
+   "duration": 12.167
+  },
+  {
+   "id": "run_openurl",
+   "kind": "run",
+   "showLines": 20,
+   "audio": "26-07-code/audio/run_openurl-03473c5ff792.wav",
+   "duration": 8.127,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rn \"openUrl\" src tests",
+      "tone": "plain"
+     },
+     {
+      "text": "src/utils/navigator.ts:6: * Opens a deep link. Always use this instead of"
+     },
+     {
+      "text": "  `device.openUrl`."
+     },
+     {
+      "text": "src/utils/navigator.ts:21:    await this.device.openUrl(url);"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_r3",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 20,
+   "audio": "26-07-code/audio/t_r3-c9f7d9304da6.wav",
+   "duration": 9.845
+  },
+  {
+   "id": "lesson",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    3,
+    22
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "The sentence is too strict.",
+     "note": "doc wrong"
+    },
+    {
+     "line": 14,
+     "text": "Confirmed.",
+     "note": "map right"
+    },
+    {
+     "line": 22,
+     "text": "The doc is out of date.",
+     "note": "doc wrong"
+    }
+   ],
+   "audio": "26-07-code/audio/lesson-a0e354ca829a.wav",
+   "duration": 19.923
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Checking the maps",
+   "points": [
+    "Pick a claim, open its file, run one command.",
+    "Docs drift too. Code is the tie-breaker.",
+    "A grep counts lines, not tests.",
+    "Write down what you found, and where."
+   ],
+   "audio": "26-07-code/audio/remember-823ea1215891.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.8  Keeping the maps in the repo",
+   "audio": "26-07-code/audio/outro-b32c9be1a71d.wav",
+   "duration": 10.867
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 26-07-checking-the-maps",
+  "        CHECKS.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

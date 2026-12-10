@@ -153,33 +153,11 @@
     "text": ""
    },
    {
-    "text": "  mw:test:fixtures connecting to device ...",
-    "tone": "plain"
-   },
-   {
-    "text": "  mw:driver-mobilecli launching app com.mwcourse.brewstop ...",
-    "tone": "plain"
-   },
-   {
-    "text": "  mw:device openUrl brewstop://login?as=demo",
-    "tone": "plain"
-   },
-   {
-    "text": "  mw:driver-mobilecli dump ui ...",
-    "tone": "plain"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › the menu greets the demo user (4.6s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › the menu greets the demo user (2.3s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed (6.0s)",
+    "text": "  1 passed (4.3s)",
     "tone": "ok"
    }
   ],
@@ -192,29 +170,11 @@
     "text": ""
    },
    {
-    "text": "  mw:driver-mobilecli selected device emulator-5554 ...",
-    "tone": "plain"
-   },
-   {
-    "text": "  mw:driver-mobilecli launching app com.mwcourse.brewstop ...",
-    "tone": "plain"
-   },
-   {
-    "text": "  mw:driver-mobilecli dump ui ...",
-    "tone": "plain"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › the menu greets the demo user (4.4s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › the menu greets the demo user (2.3s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed (5.8s)",
+    "text": "  1 passed (4.1s)",
     "tone": "ok"
    }
   ]

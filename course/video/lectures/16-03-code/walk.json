@@ -1,0 +1,273 @@
+{
+ "title": "16-03",
+ "file": "screen-objects.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport type { Screen } from '@mobilewright/core';\n\ntype Os = 'ios' | 'android' | undefined;\n\n// Every screen object finds things the same way: by test ID.\nclass ScreenObject {\n  constructor(\n    protected readonly screen: Screen,\n    protected readonly os: Os,\n  ) {}\n\n  protected id(testId: string) {\n    return this.screen.getByTestId(testId);\n  }\n}\n\nclass LoginScreen extends ScreenObject {\n  get email() { return this.id('login-email'); }\n  get password() { return this.id('login-password'); }\n  get submit() { return this.id('login-submit'); }\n\n  async signIn(email: string, password: string) {\n    await this.email.fill(email);\n    await this.password.fill(password, { mask: true });\n    await this.submit.tap();\n  }\n}\n\nclass MenuScreen extends ScreenObject {\n  get title() { return this.id('menu-title'); }\n  item(id: number) { return this.id(`menu-item-${id}`); }\n\n  async openItem(id: number) {\n    await this.id('menu-spinner').waitFor({ state: 'hidden' });\n    await this.item(id).scrollIntoViewIfNeeded();\n    await this.item(id).tap();\n  }\n}\n\nclass ItemScreen extends ScreenObject {\n  get addedMessage() { return this.id('item-added'); }\n\n  async choose(size: string) {\n    await this.id(`item-size-${size.toLowerCase()}`).tap();\n  }\n\n  async add() {\n    await this.id('item-add').tap();\n  }\n\n  async goBack() {\n    if (this.os === 'android') await this.screen.goBack();\n    else await this.id('item-back').tap();\n  }\n}\n\nclass CartScreen extends ScreenObject {\n  get total() { return this.id('cart-total'); }\n  lineName(id: number, size: string) {\n    return this.id(`cart-line-name-${id}-${size.toLowerCase()}`);\n  }\n}\n\ntest('signs in and adds a large latte to the cart',\n  async ({ screen, platform }) => {\n  const login = new LoginScreen(screen, platform);\n  const menu = new MenuScreen(screen, platform);\n  const item = new ItemScreen(screen, platform);\n  const cart = new CartScreen(screen, platform);\n\n  await login.signIn('demo@brewstop.app', 'coffee123');\n  await expect(menu.title).toBeVisible();\n\n  await menu.openItem(5);\n  await item.choose('Large');\n  await item.add();\n  await expect(item.addedMessage)\n    .toHaveText('Added Large Latte to your cart');\n  await item.goBack();\n\n  await screen.getByTestId('tab-cart').tap();\n  await expect(cart.lineName(5, 'Large')).toHaveText('Large Latte');\n  await expect(cart.total).toHaveText('$5.00');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "16-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "16-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "16-03-code/audio/open-3ea094954d23.wav",
+   "duration": 17.508
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "16-03-code/audio/l4_type-5b961e200e7e.wav",
+   "duration": 14.721
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 4,
+   "audio": "16-03-code/audio/l16_type-c5a586bddebf.wav",
+   "duration": 14.927
+  },
+  {
+   "id": "l16_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "protected id(testId: string)",
+     "note": "the one way to find"
+    }
+   ],
+   "method": {
+    "signature": "protected id(testId: string): Locator",
+    "text": "Finds an element by test ID. Screens use this and nothing else, so every lookup works the same way."
+   },
+   "audio": "16-03-code/audio/l16_method-dc1ba50a0072.wav",
+   "duration": 18.715
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 16,
+   "audio": "16-03-code/audio/l28_type-c7ac3903a970.wav",
+   "duration": 21.091
+  },
+  {
+   "id": "l28_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    18,
+    28
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'login-submit'",
+     "note": "the only copy"
+    },
+    {
+     "line": 23,
+     "text": "async signIn",
+     "note": "one user action"
+    }
+   ],
+   "audio": "16-03-code/audio/l28_why-33199b223f6f.wav",
+   "duration": 18.39
+  },
+  {
+   "id": "l38_type",
+   "kind": "type",
+   "showLines": 39,
+   "typeFrom": 28,
+   "audio": "16-03-code/audio/l38_type-a78ba7664b1e.wav",
+   "duration": 19.969
+  },
+  {
+   "id": "l55_type",
+   "kind": "type",
+   "showLines": 56,
+   "typeFrom": 39,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-03/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-03/android-item.png"
+    }
+   ],
+   "audio": "16-03-code/audio/l55_type-43d9a1176be7.wav",
+   "duration": 21.364
+  },
+  {
+   "id": "l55_why",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    52,
+    55
+   ],
+   "marks": [
+    {
+     "line": 53,
+     "text": "this.os === 'android'",
+     "note": "lives here now"
+    }
+   ],
+   "audio": "16-03-code/audio/l55_why-3d4c6d60d9b1.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "l62_type",
+   "kind": "type",
+   "showLines": 63,
+   "typeFrom": 56,
+   "audio": "16-03-code/audio/l62_type-284de824579c.wav",
+   "duration": 11.655
+  },
+  {
+   "id": "l84_type",
+   "kind": "type",
+   "showLines": 85,
+   "typeFrom": 63,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-03/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-03/android-cart.png"
+    }
+   ],
+   "audio": "16-03-code/audio/l84_type-4af2506b5d96.wav",
+   "duration": 41.055
+  },
+  {
+   "id": "l84_why",
+   "kind": "explain",
+   "showLines": 85,
+   "focus": [
+    72,
+    84
+   ],
+   "marks": [
+    {
+     "line": 75,
+     "text": "menu.openItem(5)",
+     "note": "reads like the task"
+    },
+    {
+     "line": 82,
+     "text": "'tab-cart'",
+     "note": "no home yet"
+    }
+   ],
+   "audio": "16-03-code/audio/l84_why-c91e40965fa1.wav",
+   "duration": 18.622
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 85,
+   "audio": "16-03-code/audio/bridge-1a061ada5fd2.wav",
+   "duration": 3.437
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 85,
+   "audio": "16-03-code/audio/run_pass-fdfe423d3f14.wav",
+   "duration": 9.659,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › screen-objects.spec.ts:65:1 › signs in and adds a large latte to the cart (10.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › screen-objects.spec.ts:65:1 › signs in and adds a large latte to the cart (13.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (17.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "16-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "16-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "kind": "explain",
+   "showLines": 85,
+   "focus": [
+    65,
+    70
+   ],
+   "marks": [
+    {
+     "line": 67,
+     "text": "new LoginScreen(screen, platform)",
+     "note": "setup in every test"
+    }
+   ],
+   "audio": "16-03-code/audio/cost-7c4042e7bee2.wav",
+   "duration": 17.972
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Architecture 2: screen objects",
+   "points": [
+    "One class per screen: getters and actions.",
+    "A test ID lives in one getter.",
+    "Platform differences hide inside actions.",
+    "No expect in a screen object: tests decide."
+   ],
+   "audio": "16-03-code/audio/remember-c111636faa2b.wav",
+   "duration": 16.068
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.4  Architecture 3: flows on top of screens",
+   "audio": "16-03-code/audio/outro-8da728d57ac0.wav",
+   "duration": 14.071
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

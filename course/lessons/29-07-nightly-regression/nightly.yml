@@ -27,7 +27,7 @@ jobs:
                 | last | .udid')
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
-      - run: npx mobilewright test tests --project=ios
+      - run: npx mobilewright test ./tests --project=ios
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

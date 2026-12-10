@@ -102,7 +102,7 @@
      "src": "18-08/report.png"
     }
    ],
-   "say": "Here it is. Every test, on both phones, with how long each one took. You can filter by passed or skipped, by phone, or search by name or by tag, like at smoke. Click into a test, and you see its steps. This is where the flows pay off: the steps have names, like start signed in, deep link. When a test fails, you can read what it was doing in plain English."
+   "say": "Here it is. Every test, on both phones, with how long each one took. You can filter by passed or skipped, by phone, or search by name or by tag. Here I've searched for at smoke: eleven tests, each one with its phone and its tags."
   },
   {
    "id": "report_steps",
@@ -118,14 +118,24 @@
      "src": "18-08/report-steps.png"
     }
    ],
-   "say": "And when a test does fail, the same page holds the evidence: the error, a screenshot of the phone at that moment, and the view tree, because our config saves it on every failure. That's where we go next."
+   "say": "Click into a test, and you see its steps. This is where the flows pay off: the steps have names, like start with Espresso, Butter Croissant in the cart. And when a test does fail, the same page holds the evidence: the error, a screenshot of the phone at that moment, and the view tree, because our config saves it on every failure. That's where we go next."
   },
   {
    "id": "fail_type",
    "kind": "type",
    "showLines": 17,
    "typeFrom": 12,
-   "say": "So, the day something goes red. Say it's the two-sizes test on the iPhone, the one that failed once while scrolling. The first move is not to change any code. It's to run that one test, alone, on that phone, five times in a row, with retries off."
+   "say": "So, the day something goes red. Say it's the two-sizes test on the iPhone, the one that failed once while scrolling. The first move is not to change any code. It's to run that one test, alone, on that phone, five times in a row, with retries off.",
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "18-08/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "18-08/android-login.png"
+    }
+   ]
   },
   {
    "id": "fail_why",
@@ -184,29 +194,55 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (10.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › auth/login.spec.ts › Sign in › a customer signs in and sees the menu",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (9.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
-   },
-   {
-    "text": "  ✓ [ios] › stores/nearest-store.spec.ts › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya",
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (2.9s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (2.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (2.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (5.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya @smoke (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (596ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (753ms)",
+    "tone": "ok"
    },
    {
     "text": "  1 skipped",
     "tone": "ok"
    },
    {
-    "text": "  11 passed",
+    "text": "  11 passed (1.0m)",
     "tone": "ok"
    }
   ],
@@ -219,17 +255,235 @@
     "text": ""
    },
    {
-    "text": "  ..."
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (10.3s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/auth/first-launch.spec.ts:9:3 › First launch › the welcome banner shows once, then never again @regression (6.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (7.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (6.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:33:3 › Ordering › taking the last one out removes the line @regression (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:41:3 › Ordering › cancelling the confirmation keeps the cart @regression (4.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:50:3 › Ordering › the same drink in two sizes makes two lines @regression (14.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:62:3 › Ordering › the cart tab shows how many items are in it @regression (18.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/help/help-webview.spec.ts:15:3 › Help page (a web page inside the app) › the page loads inside the app @regression (5.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/help/help-webview.spec.ts:21:3 › Help page (a web page inside the app) › sending feedback reaches the app @regression (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (3.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (5.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (5.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (7.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:4:3 › Deep links › a link opens one drink @regression (2.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (2.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:16:3 › Deep links › the link opens our app, not another one @regression (2.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:13:3 › Settings › a new display name shows on the menu @regression (7.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:21:3 › Settings › switches turn on and off @regression (5.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:32:3 › Settings › signing out returns to the sign-in form @regression (5.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:40:3 › Settings › cancelling sign-out stays signed in @regression (4.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya @smoke (4.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in london is sent to Brew Stop Covent Garden @regression (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in bengaluru is sent to Brew Stop Indiranagar @regression (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/first-launch.spec.ts:9:3 › First launch › the welcome banner shows once, then never again @regression (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in reykjavik is sent to Brew Stop Covent Garden @regression (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (4.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (4.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (2.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (2.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:33:3 › Ordering › taking the last one out removes the line @regression (1.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:41:3 › Ordering › cancelling the confirmation keeps the cart @regression (2.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:50:3 › Ordering › the same drink in two sizes makes two lines @regression (11.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:62:3 › Ordering › the cart tab shows how many items are in it @regression (15.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (3.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (2.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (14.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:4:3 › Deep links › a link opens one drink @regression (657ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (663ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:16:3 › Deep links › the link opens our app, not another one @regression (87ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (734ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:13:3 › Settings › a new display name shows on the menu @regression (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:21:3 › Settings › switches turn on and off @regression (3.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:32:3 › Settings › signing out returns to the sign-in form @regression (2.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:40:3 › Settings › cancelling sign-out stays signed in @regression (2.7s)",
+    "tone": "ok"
    },
    {
     "text": "  6 skipped",
     "tone": "ok"
    },
    {
-    "text": "  56 passed",
+    "text": "  56 passed (6.1m)",
     "tone": "ok"
    }
   ]
@@ -248,7 +502,7 @@
  },
  "recordings": {
   "smoke": {
-   "cmd": "npx mobilewright test tests --grep @smoke --workers=2",
+   "cmd": "npx mobilewright test ./tests --grep @smoke --workers=2",
    "platforms": [
     "ios",
     "android"
@@ -257,7 +511,7 @@
    "show": "npm run test:smoke -- --workers=2"
   },
   "full": {
-   "cmd": "npx mobilewright test tests --workers=2",
+   "cmd": "npx mobilewright test ./tests --workers=2",
    "platforms": [],
    "expect": "pass",
    "show": "npm test -- --workers=2"

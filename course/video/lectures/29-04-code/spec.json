@@ -179,7 +179,7 @@
  "terminal": {
   "gh_android": [
    {
-    "text": "$ npx mobilewright test tests --project=android --grep @smoke",
+    "text": "$ npx mobilewright test ./tests --project=android --grep @smoke",
     "tone": "plain"
    },
    {

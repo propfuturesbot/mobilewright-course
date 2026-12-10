@@ -210,32 +210,30 @@
     "text": "Listing tests:"
    },
    {
-    "text": "  [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu"
+    "text": "  [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the"
    },
    {
-    "text": "  [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error ..."
+    "text": "  menu"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error",
+    "tone": "bad"
+   },
+   {
+    "text": "  and stays on the form",
+    "tone": "bad"
    },
    {
     "text": "  [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in"
    },
    {
-    "text": "  [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both ..."
+    "text": "  [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both"
    },
    {
-    "text": "  [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu"
+    "text": "  fields are filled"
    },
    {
-    "text": "  [android] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error ..."
-   },
-   {
-    "text": "  [android] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in"
-   },
-   {
-    "text": "  [android] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both ..."
-   },
-   {
-    "text": "Total: 8 tests in 1 file",
-    "tone": "ok"
+    "text": "  [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees"
    }
   ],
   "cloud": [
@@ -244,15 +242,35 @@
     "tone": "plain"
    },
    {
-    "text": ""
+    "text": "src/config/targets.ts:31"
    },
    {
-    "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY environment",
+    "text": "  if (!value) throw new Error(`MW_TARGET=${_env.env.target} needs the ${name}",
     "tone": "bad"
    },
    {
-    "text": "variable. See .env.example.",
+    "text": "  environment variable. See .env.example.`);",
     "tone": "bad"
+   },
+   {
+    "text": "                    ^"
+   },
+   {
+    "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY environment variable. See",
+    "tone": "bad"
+   },
+   {
+    "text": "  .env.example.",
+    "tone": "bad"
+   },
+   {
+    "text": "    at need (src/config/targets.ts:50:21)"
+   },
+   {
+    "text": "    at resolveTarget (src/config/targets.ts:79:7)"
+   },
+   {
+    "text": "    at Object.<anonymous> (mobilewright.config.ts:9:16)"
    }
   ]
  },

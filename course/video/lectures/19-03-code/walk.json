@@ -1,0 +1,225 @@
+{
+ "title": "19-03",
+ "file": "check-framework.mjs",
+ "code": "#!/usr/bin/env node\n// The framework's rules, checked by a machine so people and AI\n// agents cannot drift.\n// Each rule has an id. docs/BEST-PRACTICES.md explains the reasons.\n// Run: npm run lint:framework\n\nconst lineRules = [\n  {\n    id: 'T1',\n    where: /^tests\\//,\n    bad: /from ['\"](?!(\\.\\.\\/)+src\\/fixtures['\"])/,\n    message: 'Tests import only from src/fixtures.',\n  },\n  {\n    id: 'T4',\n    where: /^(tests|src)\\//,\n    bad: /\\bscreen\\.(tap|doubleTap|longPress)\\(\\s*\\d/,\n    message: 'No coordinates. Locate the element.',\n  },\n  {\n    id: 'C2',\n    where: /^(src|tests)\\//,\n    bad: /['\"`]brewstop:\\/\\//,\n    except: /^src\\/utils\\/deeplinks\\.ts$/,\n    message: 'Deep links live in src/utils/deeplinks.ts.',\n  },\n  // ... and T2, T3, T5, T6, T7, S1, S2, F1, C1, C3: same shape\n];\n\nconst files = [\n  ...walk(join(root, 'src')),\n  ...walk(join(root, 'tests')),\n];\nfor (const path of files) {\n  const file = relative(root, path);\n  const text = readFileSync(path, 'utf8');\n  const lines = text.split('\\n');\n\n  for (const rule of lineRules) {\n    if (!rule.where.test(file) || rule.except?.test(file)) continue;\n    lines.forEach((line, i) => {\n      if (\n        line.trim().startsWith('//') ||\n        line.trim().startsWith('*')\n      )\n        return;\n      // a reviewed, explained exception\n      if (line.includes('framework-allow ' + rule.id)) return;\n      if (rule.bad.test(line)) report(file, i + 1, rule);\n    });\n  }\n\n  // T8: every test carries @smoke or @regression, so CI knows\n  // when to run it.\n  if (/^tests\\//.test(file)) {\n    lines.forEach((line, i) => {\n      if (!/^\\s*test\\(/.test(line)) return;\n      const head = lines.slice(i, i + 3).join(' ');\n      if (!/@smoke|@regression/.test(head)) {\n        report(file, i + 1, {\n          id: 'T8',\n          message: 'Every test needs a tag: @smoke or @regression.',\n        });\n      }\n    });\n  }\n}\n\nconsole.log(\n  problems\n    ? `\\n${problems} rule violation(s) in ${files.length} files`\n    : `✓ ${files.length} files follow the framework rules`,\n);\nprocess.exit(problems ? 1 : 0);",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 74,
+   "audio": "19-03-code/audio/open-aa9f7ff83fd4.wav",
+   "duration": 19.969
+  },
+  {
+   "id": "header",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    1,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "Each rule has an id"
+    },
+    {
+     "line": 4,
+     "text": "BEST-PRACTICES.md",
+     "note": "the why"
+    }
+   ],
+   "audio": "19-03-code/audio/header-77f77ca94301.wav",
+   "duration": 12.074
+  },
+  {
+   "id": "shape",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    8,
+    13
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "id: 'T1'",
+     "note": "the name you'll see"
+    },
+    {
+     "line": 10,
+     "text": "where: /^tests\\//",
+     "note": "which files"
+    },
+    {
+     "line": 11,
+     "text": "bad:",
+     "note": "the forbidden pattern"
+    },
+    {
+     "line": 12,
+     "text": "message:",
+     "note": "what to do instead"
+    }
+   ],
+   "audio": "19-03-code/audio/shape-809549545222.wav",
+   "duration": 18.483
+  },
+  {
+   "id": "except",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    20,
+    26
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "except:",
+     "note": "the one file allowed"
+    }
+   ],
+   "audio": "19-03-code/audio/except-e4e091194690.wav",
+   "duration": 9.845
+  },
+  {
+   "id": "folded",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    27,
+    27
+   ],
+   "audio": "19-03-code/audio/folded-52e0e00332ec.wav",
+   "duration": 15.79
+  },
+  {
+   "id": "loop",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    34,
+    51
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "rule.where.test(file)",
+     "note": "does it apply here?"
+    },
+    {
+     "line": 43,
+     "text": "startsWith('//')",
+     "note": "comments skipped"
+    },
+    {
+     "line": 48,
+     "text": "framework-allow",
+     "note": "lecture 19.5"
+    },
+    {
+     "line": 49,
+     "text": "report(file, i + 1, rule)",
+     "note": "file, line, rule"
+    }
+   ],
+   "audio": "19-03-code/audio/loop-8d6615fc85d1.wav",
+   "duration": 24.102
+  },
+  {
+   "id": "t8",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    53,
+    66
+   ],
+   "marks": [
+    {
+     "line": 58,
+     "text": "lines.slice(i, i + 3)",
+     "note": "this line + the next two"
+    }
+   ],
+   "audio": "19-03-code/audio/t8-5d6f49b7cad5.wav",
+   "duration": 13.653
+  },
+  {
+   "id": "exit",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    69,
+    74
+   ],
+   "marks": [
+    {
+     "line": 74,
+     "text": "process.exit(problems ? 1 : 0)",
+     "note": "1 means stop"
+    }
+   ],
+   "audio": "19-03-code/audio/exit-8585d004f808.wav",
+   "duration": 10.124
+  },
+  {
+   "id": "run_clean",
+   "kind": "run",
+   "showLines": 74,
+   "audio": "19-03-code/audio/run_clean-f125e3276e1f.wav",
+   "duration": 12.91,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent; echo \"exit code $?\"",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     },
+     {
+      "text": "exit code 0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The rule checker",
+   "points": [
+    "npm run lint:framework runs tools/check-framework.mjs.",
+    "A rule: id, where, bad pattern, message (and except).",
+    "The why for each rule: docs/BEST-PRACTICES.md.",
+    "Exit code 1 stops npm run check, and CI."
+   ],
+   "audio": "19-03-code/audio/remember-ed6d6a68d3b7.wav",
+   "duration": 19.226
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.4  Reading the rules one by one",
+   "audio": "19-03-code/audio/outro-753e9e31761a.wav",
+   "duration": 11.842
+  }
+ ],
+ "language": "javascript",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▾ tools",
+  "      build-apps.sh",
+  "      check-framework.mjs",
+  "      env.sh",
+  "      ▸ simulator-setup",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

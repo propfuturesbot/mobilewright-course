@@ -106,7 +106,13 @@
     "tone": "plain"
    },
    {
-    "text": "README.md\tordering.md\tsign-in.md"
+    "text": "README.md"
+   },
+   {
+    "text": "ordering.md"
+   },
+   {
+    "text": "sign-in.md"
    }
   ]
  },

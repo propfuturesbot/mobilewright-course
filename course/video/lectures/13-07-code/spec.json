@@ -65,7 +65,7 @@
   {
    "id": "l20_type",
    "kind": "type",
-   "showLines": 23,
+   "showLines": 27,
    "typeFrom": 19,
    "phones": [
     {
@@ -77,15 +77,15 @@
      "src": "13-07/android-fold-folded.png"
     }
    ],
-   "say": "Then we fold it. Set fold state, folded. We read the screen size, and check the menu title is still there."
+   "say": "Then we fold it. Set fold state, folded. And here's something I only found out on the device: Android doesn't keep our app on the small outer screen. It shows the lock screen, with swipe up to continue. That's Android's default for continuing apps on fold. So we wait for that text, by its words, because it's Android's screen, not ours, and there's no test ID. Swipe too early, while the outer screen is still waking up, and Android refuses the gesture. Then we swipe up, like a person would, check the menu title is back, and read the screen size."
   },
   {
    "id": "l20_method",
    "kind": "method",
-   "showLines": 23,
+   "showLines": 27,
    "focus": [
     20,
-    21
+    26
    ],
    "marks": [
     {
@@ -94,7 +94,7 @@
      "note": "close the hinge"
     },
     {
-     "line": 21,
+     "line": 26,
      "text": "device.screenSize()",
      "note": "width, height, scale"
     }
@@ -103,13 +103,13 @@
     "signature": "device.setFoldState(state: 'folded' | 'half-open' | 'open' | number): Promise<void>",
     "text": "Moves the hinge of a foldable: 0 to 180 degrees. Supported on foldable Android emulators and iOS simulators."
    },
-   "say": "Set fold state moves the hinge, and you can pass a word or an angle. Screen size gives us the width, height and scale of the screen we're now using. We keep the folded size, so we can compare it in a moment."
+   "say": "Set fold state moves the hinge, and you can pass a word or an angle. Screen size gives us the width, height and scale of the screen we're now using. Notice where we read it: after the outer screen is really showing. Straight after the fold, it can still report the big screen for a moment. We keep the folded size, so we can compare it in a moment."
   },
   {
    "id": "l26_type",
    "kind": "type",
-   "showLines": 28,
-   "typeFrom": 23,
+   "showLines": 32,
+   "typeFrom": 27,
    "phones": [
     {
      "label": "iPHONE",
@@ -120,19 +120,19 @@
      "src": "13-07/android-fold-open.png"
     }
    ],
-   "say": "And then we open it again. Read the size again, expect the open screen to be wider than the folded one, and the search box to still be there."
+   "say": "And then we open it again. We wait for the search box, read the size again, and expect the open screen to be wider than the folded one."
   },
   {
    "id": "l26_why",
    "kind": "explain",
-   "showLines": 28,
+   "showLines": 32,
    "focus": [
-    24,
-    27
+    28,
+    31
    ],
    "marks": [
     {
-     "line": 26,
+     "line": 31,
      "text": "toBeGreaterThan(folded.width)",
      "note": "proves the fold happened"
     }
@@ -142,15 +142,15 @@
   {
    "id": "bridge",
    "kind": "explain",
-   "showLines": 28,
+   "showLines": 32,
    "say": "Let's run it on the foldable."
   },
   {
    "id": "run_pass",
    "kind": "run",
-   "showLines": 28,
+   "showLines": 32,
    "run": "pass",
-   "say": "FOLDABLE equals one, N P X mobilewright test, project android. The menu loads, the phone folds down to the small outer screen, and the menu's still there. It opens up again, wider, and the search box is there too. One passed."
+   "say": "FOLDABLE equals one, N P X mobilewright test, project android. The menu loads, the phone folds down to the small outer screen, the lock screen asks us to swipe up, we do, and the menu's still there. It opens up again, wider, and the search box is there too. One passed."
   },
   {
    "id": "remember",
@@ -173,37 +173,24 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ FOLDABLE=1 npx mobilewright test course/lessons/13-07-foldable-devices --project=android",
+    "text": "$ FOLDABLE=1 npx mobilewright test --project=android",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 1 test using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › the menu works folded and unfolded",
+    "text": "  ✓ [android] › foldable.spec.ts:15:1 › the menu works folded and unfolded (5.1s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed",
+    "text": "  1 passed (7.7s)",
     "tone": "ok"
    }
   ]
  },
  "videos": {
   "pass": [
-   {
-    "label": "iPHONE",
-    "src": "13-07/ios-login.png"
-   },
    {
     "label": "ANDROID",
     "video": "13-07/pass-android-t.mp4"

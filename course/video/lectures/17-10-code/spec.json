@@ -2,60 +2,258 @@
  "lecture": "17-10",
  "file": "index.ts",
  "code_from": "course/lessons/17-10-layer-6-src-fixtures/index.ts.txt",
- "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▾ src", "    ▸ config", "    ▸ utils", "    ▸ data", "    ▸ screens", "    ▸ flows", "    ▾ fixtures", "        index.ts", "  ▸ tests"],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▾ fixtures",
+  "        index.ts",
+  "  ▸ tests"
+ ],
  "phones": [],
  "steps": [
-  {"id": "open", "kind": "explain", "focus": [1, 9],
-   "say": "Here's src fixtures index dot T S. It's an excerpt: I've folded the long import block into one comment, and re-wrapped the lines to fit. Everything else is exactly as it is in the repo. And the comment at the top says what it is: the one import every test uses. A fixture is something a test asks for by name. And tests never write new menu screen."},
-  {"id": "imports", "kind": "explain", "focus": [10, 13],
-   "marks": [{"line": 10, "text": "test as base", "note": "Mobilewright's test"}],
-   "say": "The first import is Mobilewright's own test, renamed to base, exactly like lecture 12.3. Then, in the folded part, eighteen more lines, reaching into every floor below: the data, both flows, all eight screen classes, links, the permission helper, the navigator and the platform type. This is the one file allowed to see everything."},
-  {"id": "type", "kind": "explain", "focus": [15, 31],
-   "marks": [{"line": 17, "text": "os: Platform", "note": "ios or android"}, {"line": 29, "text": "auth: AuthFlow", "note": "a flow, by name"}],
-   "say": "Then a type that lists every fixture we're adding. Os. Seven screens. The tab bar. The navigator. And the two flows, auth and order. These names are the menu a test can order from. And because they're typed, if a test asks for something that isn't on the list, it doesn't compile."},
-  {"id": "extend", "kind": "method", "focus": [33, 33],
-   "marks": [{"line": 33, "text": "base.extend<Fixtures>", "note": "a new test, with more"}],
-   "method": {"signature": "test.extend<T>(fixtures): TestType", "text": "Returns a new test function that also offers these fixtures. Each fixture can ask for other fixtures."},
-   "say": "And here's the line everything hangs on. Export const test equals base dot extend. A new test, which knows everything Mobilewright's test knows, screen, device, app, platform, plus everything on our list."},
-  {"id": "os", "kind": "explain", "focus": [34, 41],
-   "marks": [{"line": 34, "text": "{ platform }", "note": "Mobilewright's fixture"}, {"line": 40, "text": "await use(platform)", "note": "hand it over"}],
-   "say": "The first fixture is os. It asks for Mobilewright's platform fixture, and checks it's actually set. If a project in the config forgot to set a platform, every test stops here with a message that says exactly that. Otherwise it hands over iOS or Android. And from here on, nothing has to deal with undefined. Remember the guard we had to write by hand in 16.4? It lives here now, once."},
-  {"id": "screens", "kind": "explain", "focus": [43, 57],
-   "marks": [{"line": 43, "text": "{ screen, os }", "note": "fixtures using fixtures"}, {"line": 44, "text": "new LoginScreen(screen, os)", "note": "the only 'new'"}],
-   "say": "Then the screens, two lines each. The login screen asks for screen and os, and hands over a new login screen built from them. Same for the menu, the item, the cart, stores, settings, help, and the tab bar. Notice that a fixture asks for other fixtures, exactly the way a test does. That's how they stack."},
-  {"id": "navigator", "kind": "explain", "focus": [59, 60],
-   "say": "The navigator needs the device as well, because it opens URLs."},
-  {"id": "flows", "kind": "method", "focus": [62, 70],
-   "marks": [{"line": 62, "text": "{ navigator, loginScreen, menuScreen }", "note": "built from fixtures"}],
-   "method": {"signature": "(fixture) order: OrderFlow", "text": "Built from the navigator, menuScreen, itemScreen, cartScreen and tabs fixtures, which the runner builds first."},
-   "say": "And the flows. Auth asks for the navigator, the login screen and the menu screen. Order asks for five. And those are fixtures too, so the runner builds them first, and hands them in. This is where the wiring from 16.4 went. If the order flow needs one more screen tomorrow, this is the one line that changes. Not forty tests."},
-  {"id": "lazy", "kind": "explain", "focus": [43, 70],
-   "say": "And here's a detail that matters on a phone. Fixtures are lazy. A test that asks for the cart screen gets the cart screen, and whatever it depends on. The stores screen, the help screen, the order flow: if nobody asked, none of them is built for that test."},
-  {"id": "exports", "kind": "explain", "focus": [73, 79],
-   "marks": [{"line": 78, "text": "export { users, menu, places, links, money, priceOf, counts }", "note": "one import line"}],
-   "say": "And at the bottom, the exports. Expect. Web expect, for checks inside the help page's web view. And the data, re-exported, so a test needs one import line for everything: test, expect, users, menu, price of, and the rest."},
-  {"id": "rules", "kind": "explain", "focus": [1, 4],
-   "say": "Two checker rules make this file the front door. T1: tests import only from src fixtures. Not from at mobilewright slash test, not from a screen file. And T7: tests don't build screens or flows. If a test says new anything screen, the checker tells it to ask for the fixture."},
-  {"id": "run_imports", "kind": "run", "run": "imports",
-   "say": "So let's look at what every test in the repo actually imports. I'll pull out every from line in the tests folder and count them. Eight test files, and one import source: the fixtures. That's T1, in one line of output."},
-  {"id": "run_lint", "kind": "run", "run": "lint",
-   "say": "And the checker: twenty-nine files follow the rules, T1 and T7 included."},
-  {"id": "remember", "kind": "remember", "heading": "Layer 6: fixtures",
-   "points": ["test.extend hands tests os, screens, tabs, navigator, flows.", "Fixtures build from fixtures; only what's asked for is built.", "Tests import only from src/fixtures (T1).", "Tests never write new SomeScreen() (T7)."],
-   "say": "So, the sixth floor. Test dot extend hands every test os, the screens, the tab bar, the navigator and the flows. Fixtures are built from other fixtures, and only what a test asks for gets built. Tests import only from src fixtures, that's T1. And tests never write new some screen, that's T7."},
-  {"id": "outro", "kind": "outro", "next": "17.11  Secrets",
-   "say": "The building's up. But before anyone moves in, one more walk through it, looking for one thing: secrets. Where the passwords and keys live, and how they stay out of the repo and out of the report. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    9
+   ],
+   "say": "Here's src fixtures index dot T S. It's an excerpt: I've folded the long import block into one comment, and re-wrapped the lines to fit. Everything else is exactly as it is in the repo. And the comment at the top says what it is: the one import every test uses. A fixture is something a test asks for by name. And tests never write new menu screen."
+  },
+  {
+   "id": "imports",
+   "kind": "explain",
+   "focus": [
+    10,
+    13
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "test as base",
+     "note": "Mobilewright's test"
+    }
+   ],
+   "say": "The first import is Mobilewright's own test, renamed to base, exactly like lecture 12.3. Then, in the folded part, eighteen more lines, reaching into every floor below: the data, both flows, all eight screen classes, links, the permission helper, the navigator and the platform type. This is the one file allowed to see everything."
+  },
+  {
+   "id": "type",
+   "kind": "explain",
+   "focus": [
+    15,
+    31
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "os: Platform",
+     "note": "ios or android"
+    },
+    {
+     "line": 29,
+     "text": "auth: AuthFlow",
+     "note": "a flow, by name"
+    }
+   ],
+   "say": "Then a type that lists every fixture we're adding. Os. Seven screens. The tab bar. The navigator. And the two flows, auth and order. These names are the menu a test can order from. And because they're typed, if a test asks for something that isn't on the list, it doesn't compile."
+  },
+  {
+   "id": "extend",
+   "kind": "method",
+   "focus": [
+    33,
+    33
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "base.extend<Fixtures>",
+     "note": "a new test, with more"
+    }
+   ],
+   "method": {
+    "signature": "test.extend<T>(fixtures): TestType",
+    "text": "Returns a new test function that also offers these fixtures. Each fixture can ask for other fixtures."
+   },
+   "say": "And here's the line everything hangs on. Export const test equals base dot extend. A new test, which knows everything Mobilewright's test knows, screen, device, app, platform, plus everything on our list."
+  },
+  {
+   "id": "os",
+   "kind": "explain",
+   "focus": [
+    34,
+    41
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "{ platform }",
+     "note": "Mobilewright's fixture"
+    },
+    {
+     "line": 40,
+     "text": "await use(platform)",
+     "note": "hand it over"
+    }
+   ],
+   "say": "The first fixture is os. It asks for Mobilewright's platform fixture, and checks it's actually set. If a project in the config forgot to set a platform, every test stops here with a message that says exactly that. Otherwise it hands over iOS or Android. And from here on, nothing has to deal with undefined. Remember the guard we had to write by hand in 16.4? It lives here now, once."
+  },
+  {
+   "id": "screens",
+   "kind": "explain",
+   "focus": [
+    43,
+    57
+   ],
+   "marks": [
+    {
+     "line": 43,
+     "text": "{ screen, os }",
+     "note": "fixtures using fixtures"
+    },
+    {
+     "line": 44,
+     "text": "new LoginScreen(screen, os)",
+     "note": "the only 'new'"
+    }
+   ],
+   "say": "Then the screens, two lines each. The login screen asks for screen and os, and hands over a new login screen built from them. Same for the menu, the item, the cart, stores, settings, help, and the tab bar. Notice that a fixture asks for other fixtures, exactly the way a test does. That's how they stack."
+  },
+  {
+   "id": "navigator",
+   "kind": "explain",
+   "focus": [
+    59,
+    60
+   ],
+   "say": "The navigator needs the device as well, because it opens URLs."
+  },
+  {
+   "id": "flows",
+   "kind": "method",
+   "focus": [
+    62,
+    70
+   ],
+   "marks": [
+    {
+     "line": 62,
+     "text": "{ navigator, loginScreen, menuScreen }",
+     "note": "built from fixtures"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) order: OrderFlow",
+    "text": "Built from the navigator, menuScreen, itemScreen, cartScreen and tabs fixtures, which the runner builds first."
+   },
+   "say": "And the flows. Auth asks for the navigator, the login screen and the menu screen. Order asks for five. And those are fixtures too, so the runner builds them first, and hands them in. This is where the wiring from 16.4 went. If the order flow needs one more screen tomorrow, this is the one line that changes. Not forty tests."
+  },
+  {
+   "id": "lazy",
+   "kind": "explain",
+   "focus": [
+    43,
+    70
+   ],
+   "say": "And here's a detail that matters on a phone. Fixtures are lazy. A test that asks for the cart screen gets the cart screen, and whatever it depends on. The stores screen, the help screen, the order flow: if nobody asked, none of them is built for that test."
+  },
+  {
+   "id": "exports",
+   "kind": "explain",
+   "focus": [
+    73,
+    79
+   ],
+   "marks": [
+    {
+     "line": 78,
+     "text": "export { users, menu, places, links, money, priceOf, counts }",
+     "note": "one import line"
+    }
+   ],
+   "say": "And at the bottom, the exports. Expect. Web expect, for checks inside the help page's web view. And the data, re-exported, so a test needs one import line for everything: test, expect, users, menu, price of, and the rest."
+  },
+  {
+   "id": "rules",
+   "kind": "explain",
+   "focus": [
+    1,
+    4
+   ],
+   "say": "Two checker rules make this file the front door. T1: tests import only from src fixtures. Not from at mobilewright slash test, not from a screen file. And T7: tests don't build screens or flows. If a test says new anything screen, the checker tells it to ask for the fixture."
+  },
+  {
+   "id": "run_imports",
+   "kind": "run",
+   "run": "imports",
+   "say": "So let's look at what every test in the repo actually imports. I'll pull out every from line in the tests folder and count them. Eight test files, and one import source: the fixtures. That's T1, in one line of output."
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "run": "lint",
+   "say": "And the checker: twenty-nine files follow the rules, T1 and T7 included."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 6: fixtures",
+   "points": [
+    "test.extend hands tests os, screens, tabs, navigator, flows.",
+    "Fixtures build from fixtures; only what's asked for is built.",
+    "Tests import only from src/fixtures (T1).",
+    "Tests never write new SomeScreen() (T7)."
+   ],
+   "say": "So, the sixth floor. Test dot extend hands every test os, the screens, the tab bar, the navigator and the flows. Fixtures are built from other fixtures, and only what a test asks for gets built. Tests import only from src fixtures, that's T1. And tests never write new some screen, that's T7."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.11  Secrets",
+   "say": "The building's up. But before anyone moves in, one more walk through it, looking for one thing: secrets. Where the passwords and keys live, and how they stay out of the repo and out of the report. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "imports": [{"text": "$ grep -rho \"from '[^']*'\" tests | sort | uniq -c", "tone": "plain"},
-              {"text": "   8 from '../../src/fixtures'", "tone": "ok"}],
-  "lint": [{"text": "$ npm run lint:framework", "tone": "plain"}, {"text": ""},
-           {"text": "> mobilewright-framework@1.0.0 lint:framework"},
-           {"text": "> node tools/check-framework.mjs"}, {"text": ""},
-           {"text": "✓ 29 files follow the framework rules", "tone": "ok"}]
+  "imports": [
+   {
+    "text": "$ grep -rho \"from '[^']*'\" tests | sort | uniq -c",
+    "tone": "plain"
+   },
+   {
+    "text": "   8 from '../../src/fixtures'"
+   }
+  ],
+  "lint": [
+   {
+    "text": "$ npm run lint:framework",
+    "tone": "plain"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
+   },
+   {
+    "text": "> node tools/check-framework.mjs"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules"
+   }
+  ]
  },
  "recordings": {
-  "imports": {"cmd": "grep -rho \"from '[^']*'\" tests | sort | uniq -c", "platforms": [], "expect": "pass"},
-  "lint": {"cmd": "npm run lint:framework", "platforms": [], "expect": "pass"}
+  "imports": {
+   "cmd": "grep -rho \"from '[^']*'\" tests | sort | uniq -c",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "lint": {
+   "cmd": "npm run lint:framework",
+   "platforms": [],
+   "expect": "pass"
+  }
  }
 }

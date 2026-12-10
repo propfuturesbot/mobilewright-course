@@ -22,3 +22,18 @@
 - No deliberate failure in this lecture.
 - TODO(verify): that the fold state persists into the next test when not reset (opener scene 2 and the afterEach
   comment say so).
+
+## Verified 2026-12-09
+
+- Foldable created with `avdmanager create avd -n Pixel_9_Pro_Fold_API_36 -k "system-images;android-36;google_apis;arm64-v8a"
+  -d pixel_9_pro_fold` (no download: the image was installed). Recorded with the Pixel 8 shut down, so the lane's
+  `adb` commands reach the foldable; afterwards the Pixel 8 was cold-booted again.
+- The first lane run failed (only "Pixel 8 API 36" was online). On the foldable, the original code failed too: folding
+  shows Android's lock screen ("Swipe up to continue") on the outer screen. Lines 21-25 now wait for that text, swipe
+  up and wait for the menu title; the screen sizes are read after the screen has changed (an immediate read can be
+  stale). Passed 3 of 3 by hand, then recorded (1 passed, 7.7 s). docs/VERIFIED.md issue 14.
+- The fold state does persist: a run that failed while folded left the next run on a locked, folded phone.
+- record.py's trim starts after the LAST dark frame, which for this lecture is the lock screen: `pass-android-t.mp4` was
+  re-cut by hand from 4.9 s, and `android-fold-folded.png` (8.6 s) / `android-fold-open.png` (last frame) taken by hand.
+  `ios-login.png` copied from 11-07 (same simulator, sign-in screen).
+

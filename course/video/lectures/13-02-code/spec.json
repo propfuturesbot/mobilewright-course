@@ -182,87 +182,87 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-02-testing-the-links-themselves",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › a link fills the cart",
+    "text": "  ✓ [ios] › links.spec.ts:24:1 › the link opens our app, not another one (2.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a link fills the cart",
+    "text": "  ✓ [ios] › links.spec.ts:13:1 › a link fills the cart (2.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › the link opens our app, not another one",
+    "text": "  ✓ [android] › links.spec.ts:13:1 › a link fills the cart (2.7s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the link opens our app, not another one",
+    "text": "  ✓ [ios] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › a link to a missing drink lands on the menu",
+    "text": "  ✓ [android] › links.spec.ts:24:1 › the link opens our app, not another one (2.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a link to a missing drink lands on the menu",
+    "text": "  ✓ [android] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.8s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  6 passed",
+    "text": "  6 passed (25.7s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-02-testing-the-links-themselves",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › a link fills the cart",
-    "tone": "bad"
-   },
-   {
-    "text": "  ✘ [android] › a link fills the cart",
-    "tone": "bad"
-   },
-   {
-    "text": "    Locator: getByTestId('cart-line-name-201-small')",
-    "tone": "bad"
-   },
-   {
-    "text": "    Expected: \"Small Butter Croissant\"",
-    "tone": "bad"
-   },
-   {
-    "text": "    Received: element not found",
+    "text": "  ✓ [ios] › links.spec.ts:24:1 › the link opens our app, not another one (2.7s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✘ [ios] › links.spec.ts:13:1 › a link fills the cart (7.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [android] › links.spec.ts:13:1 › a link fills the cart (7.7s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [android] › links.spec.ts:24:1 › the link opens our app, not another one (2.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › links.spec.ts:33:1 › a link to a missing drink lands on the menu (2.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  Expected element to have text \"Small Butter Croissant\", but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Small Butter Croissant\", but no matching element was found",
+    "tone": "bad"
    },
    {
     "text": "  2 failed",
     "tone": "bad"
    },
    {
-    "text": "  4 passed",
+    "text": "  4 passed (31.7s)",
     "tone": "ok"
    }
   ]

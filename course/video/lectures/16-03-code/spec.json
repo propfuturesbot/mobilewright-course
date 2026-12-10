@@ -3,65 +3,265 @@
  "file": "screen-objects.spec.ts",
  "code_from": "course/lessons/16-03-architecture-2-the-screen-object-model/test.spec.ts",
  "phones": [
-  {"label": "iPHONE", "src": "16-03/ios-login.png"},
-  {"label": "ANDROID", "src": "16-03/android-login.png"}
+  {
+   "label": "iPHONE",
+   "src": "16-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "16-03/android-login.png"
+  }
  ],
  "steps": [
-  {"id": "open", "kind": "explain", "showLines": 0,
-   "say": "Same test as last time: sign in, add a large latte, check the cart. New file, screen objects dot spec dot T S. And to keep everything on one screen for you, I'll write the screen classes at the top of this file. In a real project each one gets its own file, and we'll see exactly that in section 17."},
-  {"id": "l4_type", "kind": "type", "showLines": 4, "typeFrom": 0,
-   "say": "Imports first. Test and expect as usual, plus the Screen type from at mobilewright slash core, because our classes will hold on to the screen. And a little type called O S: iOS, Android, or undefined. That's exactly the type Mobilewright gives the platform fixture."},
-  {"id": "l16_type", "kind": "type", "showLines": 16, "typeFrom": 4,
-   "say": "Now a small base class that every screen will extend. It keeps the screen and the platform, and it has one helper, called id."},
-  {"id": "l16_method", "kind": "method", "showLines": 16, "focus": [13, 15],
-   "marks": [{"line": 13, "text": "protected id(testId: string)", "note": "the one way to find"}],
-   "method": {"signature": "protected id(testId: string): Locator", "text": "Finds an element by test ID. Screens use this and nothing else, so every lookup works the same way."},
-   "say": "Id is just get by test ID with a shorter name. But here's why it matters. If every screen finds things through this one method, then every screen finds things the same way. By test ID. Never by text, never by position. Hold on to that idea. The real framework's base class is built around it."},
-  {"id": "l28_type", "kind": "type", "showLines": 28, "typeFrom": 16,
-   "say": "The first real screen object: the login screen. Three getters for the email, the password, and the submit button. Then one action, sign in, which fills both fields and taps."},
-  {"id": "l28_why", "kind": "explain", "showLines": 28, "focus": [18, 28],
-   "marks": [{"line": 21, "text": "'login-submit'", "note": "the only copy"}, {"line": 23, "text": "async signIn", "note": "one user action"}],
-   "say": "Two rules are already hiding in here. A getter only says where something is. It doesn't tap, it doesn't wait, it just hands back a locator. And an action does one thing a user would do, like sign in. Notice what's not in sign in: there's no expect. The screen object doesn't decide whether signing in worked. The test does."},
-  {"id": "l38_type", "kind": "type", "showLines": 38, "typeFrom": 28,
-   "say": "The menu screen. A getter for the title, and a method that finds any menu item by its number. Then open item: scroll it into view and tap it."},
-  {"id": "l55_type", "kind": "type", "showLines": 55, "typeFrom": 38,
-   "phones": [{"label": "iPHONE", "src": "16-03/ios-item.png"}, {"label": "ANDROID", "src": "16-03/android-item.png"}],
-   "say": "The item screen. The added message, then three actions: choose a size, add to cart, and go back."},
-  {"id": "l55_why", "kind": "explain", "showLines": 55, "focus": [51, 54],
-   "marks": [{"line": 52, "text": "this.os === 'android'", "note": "lives here now"}],
-   "say": "And look where the platform difference went. Last time that if sat in the middle of the test. Now it's inside go back, on the item screen, written once. Every test that leaves the item screen just calls go back and never knows there was a difference."},
-  {"id": "l62_type", "kind": "type", "showLines": 62, "typeFrom": 55,
-   "say": "And the cart screen. The total, and the name on a cart line. A line's ID is built from the item number and the size, so we build it here, in one place."},
-  {"id": "l84_type", "kind": "type", "showLines": 84, "typeFrom": 62,
-   "phones": [{"label": "iPHONE", "src": "16-03/ios-cart.png"}, {"label": "ANDROID", "src": "16-03/android-cart.png"}],
-   "say": "Now the test itself. We make the four screen objects, then sign in, open item five, choose Large, add it, go back, open the cart, and check the line and the total."},
-  {"id": "l84_why", "kind": "explain", "showLines": 84, "focus": [71, 83],
-   "marks": [{"line": 74, "text": "menu.openItem(5)", "note": "reads like the task"}, {"line": 81, "text": "'tab-cart'", "note": "no home yet"}],
-   "say": "Read the test now. It reads like the task: sign in, open an item, choose, add, go back. But be honest about what's left. The tab bar isn't on any one screen, so tab cart is still typed in the test. The email, the password, the number five and the price are still typed in the test too. Hold on to those. They're the next problems."},
-  {"id": "bridge", "kind": "explain", "showLines": 84,
-   "say": "Different shape, same behaviour. Let's prove it on both phones."},
-  {"id": "run_pass", "kind": "run", "showLines": 84, "run": "pass",
-   "say": "Sign in, the latte, Large, added, back, the cart. Large Latte, five dollars, on both. Two passed. Exactly what the flat script did."},
-  {"id": "cost", "kind": "explain", "showLines": 84, "focus": [64, 69],
-   "marks": [{"line": 66, "text": "new LoginScreen(screen, platform)", "note": "setup in every test"}],
-   "say": "So what did we win? If login submit is renamed, we change one getter, and every test that signs in follows. That's the big one. But see these four lines. Every test now starts by building its screen objects. That's new boilerplate, in every file. Keep it in mind, because architecture five makes it disappear."},
-  {"id": "remember", "kind": "remember", "heading": "Architecture 2: screen objects",
-   "points": ["One class per screen: getters and actions.", "A test ID lives in one getter.", "Platform differences hide inside actions.", "No expect in a screen object: tests decide."],
-   "say": "So, screen objects. One class per screen, with getters for where things are and actions for what you can do. A test ID lives in exactly one getter. Platform differences hide inside the actions. And a screen object never calls expect: the test decides what correct means."},
-  {"id": "outro", "kind": "outro", "next": "16.4  Architecture 3: flows on top of screens",
-   "say": "Next, the steps themselves. Sign in, then add to cart: those are tasks that cross several screens, and every test repeats them. In the next lecture we give them a home of their own, called a flow. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Same test as last time: sign in, add a large latte, check the cart. New file, screen objects dot spec dot T S. And to keep everything on one screen for you, I'll write the screen classes at the top of this file. In a real project each one gets its own file, and we'll see exactly that in section 17."
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "say": "Imports first. Test and expect as usual, plus the Screen type from at mobilewright slash core, because our classes will hold on to the screen. And a little type called O S: iOS, Android, or undefined. That's exactly the type Mobilewright gives the platform fixture."
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 4,
+   "say": "Now a small base class that every screen will extend. It keeps the screen and the platform, and it has one helper, called id."
+  },
+  {
+   "id": "l16_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "protected id(testId: string)",
+     "note": "the one way to find"
+    }
+   ],
+   "method": {
+    "signature": "protected id(testId: string): Locator",
+    "text": "Finds an element by test ID. Screens use this and nothing else, so every lookup works the same way."
+   },
+   "say": "Id is just get by test ID with a shorter name. But here's why it matters. If every screen finds things through this one method, then every screen finds things the same way. By test ID. Never by text, never by position. Hold on to that idea. The real framework's base class is built around it."
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 16,
+   "say": "The first real screen object: the login screen. Three getters for the email, the password, and the submit button. Then one action, sign in, which fills both fields and taps."
+  },
+  {
+   "id": "l28_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    18,
+    28
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'login-submit'",
+     "note": "the only copy"
+    },
+    {
+     "line": 23,
+     "text": "async signIn",
+     "note": "one user action"
+    }
+   ],
+   "say": "Two rules are already hiding in here. A getter only says where something is. It doesn't tap, it doesn't wait, it just hands back a locator. And an action does one thing a user would do, like sign in. Notice what's not in sign in: there's no expect. The screen object doesn't decide whether signing in worked. The test does."
+  },
+  {
+   "id": "l38_type",
+   "kind": "type",
+   "showLines": 39,
+   "typeFrom": 28,
+   "say": "The menu screen. A getter for the title, and a method that finds any menu item by its number. Then open item. It first waits for the menu's loading spinner to go, because the list arrives a moment after the title. Then it scrolls the item into view and taps it. And that wait now lives here, once, instead of in every test that opens an item."
+  },
+  {
+   "id": "l55_type",
+   "kind": "type",
+   "showLines": 56,
+   "typeFrom": 39,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-03/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-03/android-item.png"
+    }
+   ],
+   "say": "The item screen. The added message, then three actions: choose a size, add to cart, and go back."
+  },
+  {
+   "id": "l55_why",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    52,
+    55
+   ],
+   "marks": [
+    {
+     "line": 53,
+     "text": "this.os === 'android'",
+     "note": "lives here now"
+    }
+   ],
+   "say": "And look where the platform difference went. Last time that if sat in the middle of the test. Now it's inside go back, on the item screen, written once. Every test that leaves the item screen just calls go back and never knows there was a difference."
+  },
+  {
+   "id": "l62_type",
+   "kind": "type",
+   "showLines": 63,
+   "typeFrom": 56,
+   "say": "And the cart screen. The total, and the name on a cart line. A line's ID is built from the item number and the size, so we build it here, in one place."
+  },
+  {
+   "id": "l84_type",
+   "kind": "type",
+   "showLines": 85,
+   "typeFrom": 63,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-03/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-03/android-cart.png"
+    }
+   ],
+   "say": "Now the test itself. We make the four screen objects, then sign in, open item five, choose Large, add it, go back, open the cart, and check the line and the total."
+  },
+  {
+   "id": "l84_why",
+   "kind": "explain",
+   "showLines": 85,
+   "focus": [
+    72,
+    84
+   ],
+   "marks": [
+    {
+     "line": 75,
+     "text": "menu.openItem(5)",
+     "note": "reads like the task"
+    },
+    {
+     "line": 82,
+     "text": "'tab-cart'",
+     "note": "no home yet"
+    }
+   ],
+   "say": "Read the test now. It reads like the task: sign in, open an item, choose, add, go back. But be honest about what's left. The tab bar isn't on any one screen, so tab cart is still typed in the test. The email, the password, the number five and the price are still typed in the test too. Hold on to those. They're the next problems."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 85,
+   "say": "Different shape, same behaviour. Let's prove it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 85,
+   "run": "pass",
+   "say": "Sign in, the latte, Large, added, back, the cart. Large Latte, five dollars, on both. Two passed. Exactly what the flat script did."
+  },
+  {
+   "id": "cost",
+   "kind": "explain",
+   "showLines": 85,
+   "focus": [
+    65,
+    70
+   ],
+   "marks": [
+    {
+     "line": 67,
+     "text": "new LoginScreen(screen, platform)",
+     "note": "setup in every test"
+    }
+   ],
+   "say": "So what did we win? If login submit is renamed, we change one getter, and every test that signs in follows. That's the big one. But see these four lines. Every test now starts by building its screen objects. That's new boilerplate, in every file. Keep it in mind, because architecture five makes it disappear."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Architecture 2: screen objects",
+   "points": [
+    "One class per screen: getters and actions.",
+    "A test ID lives in one getter.",
+    "Platform differences hide inside actions.",
+    "No expect in a screen object: tests decide."
+   ],
+   "say": "So, screen objects. One class per screen, with getters for where things are and actions for what you can do. A test ID lives in exactly one getter. Platform differences hide inside the actions. And a screen object never calls expect: the test decides what correct means."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.4  Architecture 3: flows on top of screens",
+   "say": "Next, the steps themselves. Sign in, then add to cart: those are tasks that cross several screens, and every test repeats them. In the next lecture we give them a home of their own, called a flow. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "pass": [{"text": "$ npx mobilewright test course/lessons/16-03-architecture-2-the-screen-object-model", "tone": "plain"}, {"text": ""},
-           {"text": "Running 2 tests using 1 worker"}, {"text": ""},
-           {"text": "  ✓ [ios] › test.spec.ts › signs in and adds a large latte to the cart (14.0s)", "tone": "ok"},
-           {"text": "  ✓ [android] › test.spec.ts › signs in and adds a large latte to the cart (9.6s)", "tone": "ok"},
-           {"text": ""}, {"text": "  2 passed (24.8s)", "tone": "ok"}]
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › screen-objects.spec.ts:65:1 › signs in and adds a large latte to the cart (10.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › screen-objects.spec.ts:65:1 › signs in and adds a large latte to the cart (13.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (17.9s)",
+    "tone": "ok"
+   }
+  ]
  },
  "videos": {
-  "pass": [{"label": "iPHONE", "video": "16-03/pass-ios-t.mp4"}, {"label": "ANDROID", "video": "16-03/pass-android-t.mp4"}]
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "16-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "16-03/pass-android-t.mp4"
+   }
+  ]
  },
  "recordings": {
-  "pass": {"cmd": "npx mobilewright test {spec}", "platforms": ["ios", "android"], "expect": "pass"}
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
  }
 }

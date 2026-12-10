@@ -132,7 +132,17 @@
      "note": "inside a describe"
     }
    ],
-   "say": "Now here's the catch, and it's worth seeing once. Say we don't want screenshots for the button test. So inside the describe, I set screenshot to off. That looks perfectly reasonable. Let's run it."
+   "say": "Now here's the catch, and it's worth seeing once. Say we don't want screenshots for the button test. So inside the describe, I set screenshot to off. That looks perfectly reasonable. Let's run it.",
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "11-05/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "11-05/android-login.png"
+    }
+   ]
   },
   {
    "id": "run_fail",
@@ -162,72 +172,40 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test 11-05",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 4 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › shows the sign-in screen (2.9s)",
+    "text": "  ✓ [ios] › sign-in-options.spec.ts:5:1 › shows the sign-in screen (408ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the sign-in button › starts switched off (2.4s)",
+    "text": "  ✓ [android] › sign-in-options.spec.ts:5:1 › shows the sign-in screen (845ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › shows the sign-in screen (3.6s)",
+    "text": "  ✓ [ios] › sign-in-options.spec.ts:12:3 › the sign-in button › starts switched off (496ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › the sign-in button › starts switched off (3.1s)",
+    "text": "  ✓ [android] › sign-in-options.spec.ts:12:3 › the sign-in button › starts switched off (611ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  4 passed (9.8s)",
+    "text": "  4 passed (9.1s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test 11-05",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
-   },
-   {
-    "text": "Error: Cannot use({ screenshot }) in a describe group,",
-    "tone": "bad"
-   },
-   {
-    "text": "because it forces a new worker.",
-    "tone": "bad"
-   },
-   {
-    "text": "Make it top-level in the test file or put in the",
-    "tone": "bad"
-   },
-   {
-    "text": "configuration file.",
-    "tone": "bad"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  sign-in-options.spec.ts:11",
-    "tone": "plain"
    }
   ]
  },

@@ -23,3 +23,6 @@ Run on both phones before recording; drop any line that fails and its narration 
 - The real `fail` message wording (Playwright's expect on a Mobilewright web locator); replace the terminal lines.
 - Narration says `toContainText` exists for partial matches: it is a Playwright web matcher; confirm Mobilewright's web
   locator supports it (`web-expect-matcher`) or drop that sentence.
+- 2026-12-09: the Android hang (VERIFIED.md issue 9) is caused by a frozen Google Messages app, not by a second
+  web-view session. The recording commands force-stop Messages first (`adb shell am force-stop
+  com.google.android.apps.messaging`); with that, 14.3, 14.4 and 14.5 also pass together in one run.

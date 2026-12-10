@@ -2,66 +2,293 @@
  "lecture": "17-04",
  "file": "src/utils (4 files)",
  "code_from": "course/lessons/17-04-layer-2-src-utils/utils.ts.txt",
- "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▾ src", "    ▸ config", "    ▾ utils", "        deeplinks.ts", "        dialogs.ts", "        navigator.ts", "        platform.ts", "    ▸ data", "    ▸ screens", "    ▸ flows", "    ▸ fixtures", "  ▸ tests"],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▾ utils",
+  "        deeplinks.ts",
+  "        dialogs.ts",
+  "        navigator.ts",
+  "        platform.ts",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests"
+ ],
  "phones": [],
  "steps": [
-  {"id": "open", "kind": "explain", "focus": [1, 3],
-   "say": "The utils folder has four small files, so I've put all four in one tab, one after the other, with a comment line before each one saying which file it is. They're re-wrapped to fit, and otherwise exactly as they are in the repo. We'll start with deep links."},
-  {"id": "links", "kind": "explain", "focus": [4, 22],
-   "marks": [{"line": 4, "text": "'brewstop://'", "note": "the only copy"}, {"line": 10, "text": "signedIn", "note": "skips the form"}],
-   "say": "Links is one object with every deep link the app understands. The scheme, brewstop colon slash slash, is typed exactly once. Login. Signed in, which logs in the demo user and skips the form. The menu, an item by its number, the cart, stores, settings and help."},
-  {"id": "cart_link", "kind": "method", "focus": [13, 18],
-   "marks": [{"line": 15, "text": "cart: (itemIds: number[] = [])", "note": "a link that takes data"}],
-   "method": {"signature": "links.cart(itemIds?: number[]): string", "text": "brewstop://cart, or brewstop://cart?add=1,201 to start with those items in the cart."},
-   "say": "Some links take data. Item takes an ID. And cart takes a list of IDs, and builds a link that opens the cart with those items already in it. Starting a test in the right state with one link is much faster than tapping through the menu, and you'll see flows use exactly this in lecture 17.9."},
-  {"id": "c2", "kind": "explain", "focus": [1, 4],
-   "say": "And here's the rule that protects it. C2: deep links live in src utils deeplinks dot T S. If any other file in src or tests types brewstop colon slash slash, the checker fails. So if the app ever changes a link, there's one file to edit."},
-  {"id": "navigator", "kind": "explain", "focus": [24, 38],
-   "say": "Next file: navigator. Read the comment, because it's the story from the opener. On an iPhone, a link opened from outside the app makes iOS ask: open in Brew Stop? Until someone taps Open, the app stays in the background, and every next step fails."},
-  {"id": "open_method", "kind": "method", "focus": [46, 57],
-   "marks": [{"line": 47, "text": "this.device.openUrl(url)", "note": "the only call"}, {"line": 53, "text": "timeout: 2_000", "note": "waits for a prompt"}],
-   "method": {"signature": "navigator.open(url: string): Promise<void>", "text": "Opens the link; on iOS, taps the system's Open button if it appears within 2 seconds."},
-   "say": "So open does three things. It opens the URL. On Android, that's it, it returns. On the iPhone, it waits up to two seconds for an Open button, and taps it if it shows up. Notice that's not a sleep. Wait for returns the moment the button appears. And if it never appears, we just carry on."},
-  {"id": "c3", "kind": "explain", "focus": [47, 47],
-   "marks": [{"line": 47, "text": "openUrl", "note": "rule C3"}],
-   "say": "And rule C3 makes this the only door. Open URL may only be called in src utils navigator dot T S. Anywhere else, the checker fails with: open deep links with navigator dot open. That rule exists because of a real bug, and now nobody can bring it back by accident."},
-  {"id": "dialogs", "kind": "explain", "focus": [60, 68],
-   "say": "Third file: dialogs. Two types first. Dialog answer is accept, dismiss, or tap a button by name. And dialog seen is what we read off the dialog: its type, title, message and buttons."},
-  {"id": "answer_dialog", "kind": "method", "focus": [76, 94],
-   "marks": [{"line": 81, "text": "screen.waitForEvent('dialog')", "note": "listen first"}, {"line": 82, "text": "await trigger()", "note": "then tap"}],
-   "method": {"signature": "answerDialog(screen, trigger, answer): Promise<DialogSeen>", "text": "Starts listening, runs the tap that opens the dialog, answers it, and returns what it said."},
-   "say": "Answer dialog is the important one, and the order is everything. First we start waiting for a dialog. Then we run the trigger, the tap that opens it. If we did it the other way round, the dialog could appear before we were listening, and we'd miss it. Then we read what it said, answer it, and return what we read, so the test can check it."},
-  {"id": "permissions", "kind": "explain", "focus": [96, 112],
-   "marks": [{"line": 110, "text": "screen.on('dialog', handler)", "note": "for the rest of the test"}],
-   "say": "And answer permission prompts is for prompts that can pop up at any moment, like location. It listens for the rest of the test and answers only permission dialogs. It gives you back a function that stops listening, if you need it. The store finder tests in section 18 use this."},
-  {"id": "platform", "kind": "method", "focus": [114, 126],
-   "marks": [{"line": 121, "text": "byPlatform<T>", "note": "values, not steps"}],
-   "method": {"signature": "byPlatform<T>(os: Platform, choices: { ios: T; android: T }): T", "text": "Returns the iOS or the Android value. For when only a value differs between platforms."},
-   "say": "And the last file, platform. The platform type, iOS or Android, which every screen object will use. And by platform: give it the two values, and it hands back the right one. Use it when only a value is different on each phone, like the wording of a system button. When the steps are different, that goes inside a screen object, as you'll see in lecture 17.6."},
-  {"id": "no_app", "kind": "explain", "focus": [27, 28],
-   "marks": [{"line": 27, "text": "'@mobilewright/core'", "note": "Mobilewright types only"}, {"line": 28, "text": "'./platform'", "note": "a sibling util"}],
-   "say": "Now look at what the utils import. Mobilewright's own types, and each other. Not a single screen, flow or test. That's the floor rule: utils know nothing about Brew Stop's screens. They'd work in any app's test suite."},
-  {"id": "run_grep", "kind": "run", "run": "doors",
-   "say": "Let's check both doors. I'll search src and tests for brewstop colon slash slash, and for open URL with a bracket. Exactly two hits. The scheme, in deep links. And the one open URL call, in navigator."},
-  {"id": "run_lint", "kind": "run", "run": "lint",
-   "say": "And the checker agrees. Twenty-nine files follow the framework rules, C2 and C3 included."},
-  {"id": "remember", "kind": "remember", "heading": "Layer 2: utils",
-   "points": ["Every deep link lives in deeplinks.ts (rule C2).", "Open links with navigator.open, never openUrl (C3).", "answerDialog listens first, then taps.", "Utils know nothing about Brew Stop's screens."],
-   "say": "So, the second floor. Every deep link lives in deeplinks dot T S, and rule C2 keeps it there. Links are opened with navigator dot open, never with open URL, and that's rule C3. Answer dialog starts listening before it taps. And utils know nothing about Brew Stop's screens."},
-  {"id": "outro", "kind": "outro", "next": "17.5  Layer 3: src/data",
-   "say": "Up one more floor in the next lecture: the data. Users, drinks and prices, so that no test ever types an email address or works out a price in its head. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    3
+   ],
+   "say": "The utils folder has four small files, so I've put all four in one tab, one after the other, with a comment line before each one saying which file it is. They're re-wrapped to fit, and otherwise exactly as they are in the repo. We'll start with deep links."
+  },
+  {
+   "id": "links",
+   "kind": "explain",
+   "focus": [
+    4,
+    22
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "'brewstop://'",
+     "note": "the only copy"
+    },
+    {
+     "line": 10,
+     "text": "signedIn",
+     "note": "skips the form"
+    }
+   ],
+   "say": "Links is one object with every deep link the app understands. The scheme, brewstop colon slash slash, is typed exactly once. Login. Signed in, which logs in the demo user and skips the form. The menu, an item by its number, the cart, stores, settings and help."
+  },
+  {
+   "id": "cart_link",
+   "kind": "method",
+   "focus": [
+    13,
+    18
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "cart: (itemIds: number[] = [])",
+     "note": "a link that takes data"
+    }
+   ],
+   "method": {
+    "signature": "links.cart(itemIds?: number[]): string",
+    "text": "brewstop://cart, or brewstop://cart?add=1,201 to start with those items in the cart."
+   },
+   "say": "Some links take data. Item takes an ID. And cart takes a list of IDs, and builds a link that opens the cart with those items already in it. Starting a test in the right state with one link is much faster than tapping through the menu, and you'll see flows use exactly this in lecture 17.9."
+  },
+  {
+   "id": "c2",
+   "kind": "explain",
+   "focus": [
+    1,
+    4
+   ],
+   "say": "And here's the rule that protects it. C2: deep links live in src utils deeplinks dot T S. If any other file in src or tests types brewstop colon slash slash, the checker fails. So if the app ever changes a link, there's one file to edit."
+  },
+  {
+   "id": "navigator",
+   "kind": "explain",
+   "focus": [
+    24,
+    38
+   ],
+   "say": "Next file: navigator. Read the comment, because it's the story from the opener. On an iPhone, a link opened from outside the app makes iOS ask: open in Brew Stop? Until someone taps Open, the app stays in the background, and every next step fails."
+  },
+  {
+   "id": "open_method",
+   "kind": "method",
+   "focus": [
+    46,
+    57
+   ],
+   "marks": [
+    {
+     "line": 47,
+     "text": "this.device.openUrl(url)",
+     "note": "the only call"
+    },
+    {
+     "line": 53,
+     "text": "timeout: 2_000",
+     "note": "waits for a prompt"
+    }
+   ],
+   "method": {
+    "signature": "navigator.open(url: string): Promise<void>",
+    "text": "Opens the link; on iOS, taps the system's Open button if it appears within 2 seconds."
+   },
+   "say": "So open does three things. It opens the URL. On Android, that's it, it returns. On the iPhone, it waits up to two seconds for an Open button, and taps it if it shows up. Notice that's not a sleep. Wait for returns the moment the button appears. And if it never appears, we just carry on."
+  },
+  {
+   "id": "c3",
+   "kind": "explain",
+   "focus": [
+    47,
+    47
+   ],
+   "marks": [
+    {
+     "line": 47,
+     "text": "openUrl",
+     "note": "rule C3"
+    }
+   ],
+   "say": "And rule C3 makes this the only door. Open URL may only be called in src utils navigator dot T S. Anywhere else, the checker fails with: open deep links with navigator dot open. That rule exists because of a real bug, and now nobody can bring it back by accident."
+  },
+  {
+   "id": "dialogs",
+   "kind": "explain",
+   "focus": [
+    60,
+    68
+   ],
+   "say": "Third file: dialogs. Two types first. Dialog answer is accept, dismiss, or tap a button by name. And dialog seen is what we read off the dialog: its type, title, message and buttons."
+  },
+  {
+   "id": "answer_dialog",
+   "kind": "method",
+   "focus": [
+    76,
+    94
+   ],
+   "marks": [
+    {
+     "line": 81,
+     "text": "screen.waitForEvent('dialog')",
+     "note": "listen first"
+    },
+    {
+     "line": 82,
+     "text": "await trigger()",
+     "note": "then tap"
+    }
+   ],
+   "method": {
+    "signature": "answerDialog(screen, trigger, answer): Promise<DialogSeen>",
+    "text": "Starts listening, runs the tap that opens the dialog, answers it, and returns what it said."
+   },
+   "say": "Answer dialog is the important one, and the order is everything. First we start waiting for a dialog. Then we run the trigger, the tap that opens it. If we did it the other way round, the dialog could appear before we were listening, and we'd miss it. Then we read what it said, answer it, and return what we read, so the test can check it."
+  },
+  {
+   "id": "permissions",
+   "kind": "explain",
+   "focus": [
+    96,
+    112
+   ],
+   "marks": [
+    {
+     "line": 110,
+     "text": "screen.on('dialog', handler)",
+     "note": "for the rest of the test"
+    }
+   ],
+   "say": "And answer permission prompts is for prompts that can pop up at any moment, like location. It listens for the rest of the test and answers only permission dialogs. It gives you back a function that stops listening, if you need it. The store finder tests in section 18 use this."
+  },
+  {
+   "id": "platform",
+   "kind": "method",
+   "focus": [
+    114,
+    126
+   ],
+   "marks": [
+    {
+     "line": 121,
+     "text": "byPlatform<T>",
+     "note": "values, not steps"
+    }
+   ],
+   "method": {
+    "signature": "byPlatform<T>(os: Platform, choices: { ios: T; android: T }): T",
+    "text": "Returns the iOS or the Android value. For when only a value differs between platforms."
+   },
+   "say": "And the last file, platform. The platform type, iOS or Android, which every screen object will use. And by platform: give it the two values, and it hands back the right one. Use it when only a value is different on each phone, like the wording of a system button. When the steps are different, that goes inside a screen object, as you'll see in lecture 17.6."
+  },
+  {
+   "id": "no_app",
+   "kind": "explain",
+   "focus": [
+    27,
+    28
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "'@mobilewright/core'",
+     "note": "Mobilewright types only"
+    },
+    {
+     "line": 28,
+     "text": "'./platform'",
+     "note": "a sibling util"
+    }
+   ],
+   "say": "Now look at what the utils import. Mobilewright's own types, and each other. Not a single screen, flow or test. That's the floor rule: utils know nothing about Brew Stop's screens. They'd work in any app's test suite."
+  },
+  {
+   "id": "run_grep",
+   "kind": "run",
+   "run": "doors",
+   "say": "Let's check both doors. I'll search src and tests for brewstop colon slash slash, and for open URL with a bracket. Exactly two hits. The scheme, in deep links. And the one open URL call, in navigator."
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "run": "lint",
+   "say": "And the checker agrees. Twenty-nine files follow the framework rules, C2 and C3 included."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 2: utils",
+   "points": [
+    "Every deep link lives in deeplinks.ts (rule C2).",
+    "Open links with navigator.open, never openUrl (C3).",
+    "answerDialog listens first, then taps.",
+    "Utils know nothing about Brew Stop's screens."
+   ],
+   "say": "So, the second floor. Every deep link lives in deeplinks dot T S, and rule C2 keeps it there. Links are opened with navigator dot open, never with open URL, and that's rule C3. Answer dialog starts listening before it taps. And utils know nothing about Brew Stop's screens."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.5  Layer 3: src/data",
+   "say": "Up one more floor in the next lecture: the data. Users, drinks and prices, so that no test ever types an email address or works out a price in its head. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "doors": [{"text": "$ grep -rn \"brewstop://\\|openUrl(\" src tests | cut -d: -f1,2", "tone": "plain"},
-            {"text": "src/utils/navigator.ts:21", "tone": "ok"},
-            {"text": "src/utils/deeplinks.ts:2", "tone": "ok"}],
-  "lint": [{"text": "$ npm run lint:framework", "tone": "plain"}, {"text": ""},
-           {"text": "> mobilewright-framework@1.0.0 lint:framework"},
-           {"text": "> node tools/check-framework.mjs"}, {"text": ""},
-           {"text": "✓ 29 files follow the framework rules", "tone": "ok"}]
+  "doors": [
+   {
+    "text": "$ grep -rn \"brewstop://\\|openUrl(\" src tests | cut -d: -f1,2",
+    "tone": "plain"
+   },
+   {
+    "text": "src/utils/navigator.ts:21"
+   },
+   {
+    "text": "src/utils/deeplinks.ts:2"
+   }
+  ],
+  "lint": [
+   {
+    "text": "$ npm run lint:framework",
+    "tone": "plain"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
+   },
+   {
+    "text": "> node tools/check-framework.mjs"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules"
+   }
+  ]
  },
  "recordings": {
-  "doors": {"cmd": "grep -rn \"brewstop://\\|openUrl(\" src tests | cut -d: -f1,2", "platforms": [], "expect": "pass"},
-  "lint": {"cmd": "npm run lint:framework", "platforms": [], "expect": "pass"}
+  "doors": {
+   "cmd": "grep -rn \"brewstop://\\|openUrl(\" src tests | cut -d: -f1,2",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "lint": {
+   "cmd": "npm run lint:framework",
+   "platforms": [],
+   "expect": "pass"
+  }
  }
 }

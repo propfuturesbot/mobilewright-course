@@ -9,7 +9,7 @@
    "id": "open",
    "kind": "explain",
    "showLines": 0,
-   "say": "This is PowerShell on Windows eleven, next to a small script, setup dot P S 1. Four installs, then the checks. Every command is in the course files, so you can copy them instead of typing."
+   "say": "This is PowerShell on Windows, next to a small script, setup dot P S 1. Four installs, then the checks. Every command is in the course files, so you can copy them instead of typing."
   },
   {
    "id": "node_type",
@@ -40,7 +40,7 @@
    "kind": "run",
    "showLines": 4,
    "run": "node",
-   "say": "Winget finds the package, downloads the installer, checks it, and installs it. If Windows asks whether to allow the change, say yes."
+   "say": "The very first time, winget asks you to accept its source agreements: type Y. Then it finds the package, downloads the installer, checks its hash, and installs it. If Windows asks whether to allow the change, say yes."
   },
   {
    "id": "java_type",
@@ -68,7 +68,7 @@
    "kind": "run",
    "showLines": 13,
    "run": "installs",
-   "say": "Same pattern each time. Java and Android Studio are bigger downloads, so this part takes a few minutes."
+   "say": "Same pattern each time. Android Studio also asks you to accept Google's license terms, so type Y again. It's the biggest download, so this part takes a few minutes."
   },
   {
    "id": "wizard",
@@ -121,7 +121,26 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "Do you agree to all the source agreements terms?"
+   },
+   {
+    "text": "[Y] Yes  [N] No: Y"
+   },
+   {
+    "text": "Found Node.js (LTS) [OpenJS.NodeJS.LTS] Version 26.15.0"
+   },
+   {
+    "text": "Downloading https://nodejs.org/dist/v26.15.0/node-v26.15.0-x64.msi"
+   },
+   {
+    "text": "Successfully verified installer hash"
+   },
+   {
+    "text": "Starting package install..."
+   },
+   {
+    "text": "Successfully installed",
+    "tone": "ok"
    }
   ],
   "installs": [
@@ -130,21 +149,30 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "Found Microsoft Build of OpenJDK with Hotspot 17 ... 17.0.21.103"
+   },
+   {
+    "text": "Successfully installed",
+    "tone": "ok"
    },
    {
     "text": "PS> winget install Google.AndroidStudio",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "Do you agree to the terms? [Y] Yes  [N] No: Y"
+   },
+   {
+    "text": "Successfully installed",
+    "tone": "ok"
    },
    {
     "text": "PS> winget install --id Git.Git -e --source winget",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "Successfully installed",
+    "tone": "ok"
    }
   ],
   "checks": [
@@ -153,28 +181,28 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "v26.15.0"
    },
    {
     "text": "PS> npm -v",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "11.21.3"
    },
    {
     "text": "PS> java -version",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "openjdk version \"17.0.21.1\" 2026-11-17 LTS"
    },
    {
     "text": "PS> git --version",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "git version 2.56.1.windows.2"
    }
   ]
  },

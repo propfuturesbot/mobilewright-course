@@ -111,7 +111,7 @@
    "kind": "run",
    "showLines": 13,
    "run": "ios_install",
-   "say": "And there's Brew Stop on the iPhone's home screen."
+   "say": "Unzip lists every file it unpacks, a couple of hundred lines, so I've cut the middle. Then simctl install prints nothing at all, and that silence means it worked. And there's Brew Stop on the iPhone's home screen."
   },
   {
    "id": "check_type",
@@ -164,7 +164,11 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify): real adb install output"
+    "text": "Performing Streamed Install"
+   },
+   {
+    "text": "Success",
+    "tone": "ok"
    }
   ],
   "ios_install": [
@@ -173,7 +177,19 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify): unzip output (long: show the last lines)"
+    "text": "Archive:  apps/BrewStop-sim.zip"
+   },
+   {
+    "text": "   creating: /tmp/brewstop/BrewStop.app"
+   },
+   {
+    "text": "   creating: /tmp/brewstop/BrewStop.app/React-timing_privacy.bundle"
+   },
+   {
+    "text": "  … 228 more lines …"
+   },
+   {
+    "text": " extracting: /tmp/brewstop/BrewStop.app/PkgInfo"
    },
    {
     "text": "$ xcrun simctl install booted /tmp/brewstop/BrewStop.app",
@@ -182,24 +198,17 @@
   ],
   "check": [
    {
-    "text": "$ adb shell pm list packages | grep brewstop",
+    "text": "$ adb shell pm list packages | grep brewstop; xcrun simctl listapps booted | grep brewstop",
     "tone": "plain"
    },
    {
-    "text": "package:com.mwcourse.brewstop",
-    "tone": "ok"
+    "text": "package:com.mwcourse.brewstop"
    },
    {
-    "text": "$ xcrun simctl listapps booted | grep brewstop",
-    "tone": "plain"
+    "text": "    \"com.mwcourse.brewstop\" =     {"
    },
    {
-    "text": "    \"com.mwcourse.brewstop\" =     {",
-    "tone": "ok"
-   },
-   {
-    "text": "        CFBundleIdentifier = \"com.mwcourse.brewstop\";",
-    "tone": "ok"
+    "text": "        CFBundleIdentifier = \"com.mwcourse.brewstop\";"
    }
   ]
  },

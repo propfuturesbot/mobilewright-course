@@ -247,10 +247,12 @@
  },
  "recordings": {
   "smoke": {
-   "cmd": "MANUAL",
+   "cmd": "MW_TARGET=testingbot MW_BUILD=brew-stop-smoke npx mobilewright test ./tests --grep @smoke",
    "platforms": [],
    "expect": "pass",
-   "what": "Needs a TestingBot account (trial is fine). Put MW_TARGET=testingbot, TESTINGBOT_KEY and TESTINGBOT_SECRET in .env (do not show the file). Run `MW_TARGET=testingbot npm run test:smoke` from the repo root and capture the full terminal output for terminal.smoke (replace the placeholder). If the iOS tests wait for a device, re-run with MW_WORKERS=3 and tell the writer (narration step `caution` covers it). Then capture: public/30-04/testingbot-dashboard.png = TestingBot dashboard, the build named after this run, sessions listed with device, pass/fail and a video thumbnail; public/30-04/report-testingbot-link.png = `npm run report`, one test open, showing its TestingBot annotation link. Blur account name and email."
+   "what": "Needs a TestingBot account (trial is fine). Put MW_TARGET=testingbot, TESTINGBOT_KEY and TESTINGBOT_SECRET in .env (do not show the file). Run `MW_TARGET=testingbot npm run test:smoke` from the repo root and capture the full terminal output for terminal.smoke (replace the placeholder). If the iOS tests wait for a device, re-run with MW_WORKERS=3 and tell the writer (narration step `caution` covers it). Then capture: public/30-04/testingbot-dashboard.png = TestingBot dashboard, the build named after this run, sessions listed with device, pass/fail and a video thumbnail; public/30-04/report-testingbot-link.png = `npm run report`, one test open, showing its TestingBot annotation link. Blur account name and email.",
+   "show": "MW_TARGET=testingbot npm run test:smoke",
+   "timeout": 1800
   },
   "stills": {
    "cmd": "MANUAL",

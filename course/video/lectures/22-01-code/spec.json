@@ -23,7 +23,7 @@
    "kind": "run",
    "run": "install",
    "showLines": 2,
-   "say": "And it's in. The package is at mobilewright slash CLI, but notice the command it gives you is called mobilewright dash CLI. That's different from the mobilewright command we've used all course to run tests. One runs your test suite. The other is for agents, and for you, to drive a phone one command at a time."
+   "say": "And it's in: ten packages, in about a second. The package is at mobilewright slash CLI, but notice the command it installs is called mobilewright dash CLI. That's different from the mobilewright command we've used all course to run tests. One runs your test suite. The other is for agents, and for you, to drive a phone one command at a time."
   },
   {
    "id": "l6_type",
@@ -44,7 +44,7 @@
    "kind": "run",
    "run": "devices",
    "showLines": 6,
-   "say": "And devices: there's our Android emulator, and our iPhone simulator, both online. Because two phones are running, we'll tell the CLI which one to use the first time we drive one. It remembers that choice for the commands after it."
+   "say": "And devices: there's our Android emulator, Pixel 8 API 36, and our iPhone simulator, both online. The first column is the ID the CLI wants. Because two phones are running, we'll tell the CLI which one to use the first time we drive one. It remembers that choice for the commands after it."
   },
   {
    "id": "l9_type",
@@ -81,27 +81,85 @@
  ],
  "terminal": {
   "install": [
-   {"text": "$ npm install -g @mobilewright/cli@latest", "tone": "plain"},
-   {"text": ""},
-   {"text": "added 1 package in 3s", "tone": "ok"}
+   {
+    "text": "$ npm install -g @mobilewright/cli@latest",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "added 10 packages in 1s",
+    "tone": "ok"
+   }
   ],
   "help": [
-   {"text": "$ mobilewright-cli --help", "tone": "plain"},
-   {"text": "Usage: mobilewright-cli [options] [command]"},
-   {"text": "Commands:"},
-   {"text": "  devices · launch · snapshot · tap · fill"},
-   {"text": "  expect · screenshot · app-install · install"}
+   {
+    "text": "$ mobilewright-cli --help",
+    "tone": "plain"
+   },
+   {
+    "text": "Usage: mobilewright-cli [options] [command]"
+   },
+   {
+    "text": "Commands:"
+   },
+   {
+    "text": "  install · devices · apps · app-install · launch · terminate · url"
+   },
+   {
+    "text": "  snapshot · find · tap · doubletap · longpress · fill · type"
+   },
+   {
+    "text": "  press · swipe · fold · screenshot · video-start · video-stop"
+   },
+   {
+    "text": "  logs · expect · help"
+   }
   ],
   "devices": [
-   {"text": "$ mobilewright-cli devices", "tone": "plain"},
-   {"text": "  emulator-5554   android  emulator   online", "tone": "ok"},
-   {"text": "  iPhone 18 Pro   ios      simulator  online", "tone": "ok"}
+   {
+    "text": "$ mobilewright-cli devices",
+    "tone": "plain"
+   },
+   {
+    "text": "### Result"
+   },
+   {
+    "text": "Pixel_8_API_36  android  emulator  online  Pixel 8 API 36",
+    "tone": "ok"
+   },
+   {
+    "text": "E3341496-F818-4B8F-AF0C-8EB88D462842  ios  simulator  online  iPhone 18 Pro",
+    "tone": "ok"
+   }
   ],
   "skill": [
-   {"text": "$ mobilewright-cli install", "tone": "plain"},
-   {"text": "Installed the mobilewright-cli skill for Claude Code", "tone": "ok"},
-   {"text": "$ git status --short"},
-   {"text": "?? .claude/skills/mobilewright-cli/"}
+   {
+    "text": "$ mobilewright-cli install",
+    "tone": "plain"
+   },
+   {
+    "text": "✅ Workspace initialized at `.`."
+   },
+   {
+    "text": "✅ Installed skill at `.claude/skills/mobilewright-cli`.",
+    "tone": "ok"
+   },
+   {
+    "text": "$ git status --short",
+    "tone": "plain"
+   },
+   {
+    "text": "?? .claude/skills/mobilewright-cli/"
+   },
+   {
+    "text": "$ ls .claude/skills/mobilewright-cli",
+    "tone": "plain"
+   },
+   {
+    "text": "SKILL.md"
+   }
   ]
  },
  "recordings": {

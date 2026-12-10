@@ -4,59 +4,222 @@
  "language": "bash",
  "code_from": "course/lessons/15-07-doctor-again-and-the-troubleshooting-list/troubleshooting.sh",
  "phones": [
-  {"label": "iPHONE", "src": "15-07/ios-home.png"},
-  {"label": "ANDROID", "src": "15-07/android-home.png"}
+  {
+   "label": "iPHONE",
+   "src": "15-07/ios-home.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-07/android-home.png"
+  }
  ],
  "steps": [
-  {"id": "open", "kind": "explain", "showLines": 0,
-   "say": "Last lecture of the section, and there's no test in it at all. Because looking back over section 15, a lot of our red tests had nothing to do with the test code. A shut-down simulator. A stuck prompt. Two runs fighting each other. So I'm making one file to keep in the project: troubleshooting dot S H. The commands I reach for when the problem might be the machine, not the test."},
-  {"id": "l2_type", "kind": "type", "showLines": 2, "typeFrom": 0,
-   "say": "Number one, an old friend from section 3. N P X mobilewright doctor. It checks your whole environment and gives you one report."},
-  {"id": "run_doctor", "kind": "run", "showLines": 2, "run": "doctor",
-   "say": "Here's the report, in three groups: system, iOS and Android. Under system: mac O S, Node, and mobile C L I, plus whether mobile C L I can see any devices. Under iOS: Xcode, its command line tools, and your simulators. Under Android: Java, Java home, Android home, A D B and its devices, the emulator, and the S D K. Each line is ok, a warning, or an error. And for anything that isn't ok, it tells you why, and the command to fix it."},
-  {"id": "doctor_why", "kind": "explain", "showLines": 2, "focus": [2, 2],
-   "say": "So when do you run it? Any time a failure smells like the machine. When every test fails at the start. When it worked yesterday and you've updated Xcode or Android Studio since. Or on a new laptop. It takes a few seconds, and it can save you an hour of reading test code that was never the problem."},
-  {"id": "l5_type", "kind": "type", "showLines": 5, "typeFrom": 2,
-   "marks": [{"line": 5, "text": "--category android", "note": "system, ios or android"}],
-   "say": "Number two narrows it down. Category takes system, i O S, or android. If only the Android tests are failing, there's no need to read about Xcode."},
-  {"id": "l8_type", "kind": "type", "showLines": 8, "typeFrom": 5,
-   "marks": [{"line": 8, "text": "--json", "note": "for scripts and agents"}],
-   "say": "And number three: the same report as JSON. Every check has an id, a status, the version it found, the details, and the fix commands. That's made for scripts, and for AI agents, which you'll meet in the agent sections of this course. An agent can read this and fix your setup for you."},
-  {"id": "l11_type", "kind": "type", "showLines": 11, "typeFrom": 8,
-   "say": "Number four. N P X mobilewright devices lists the phones Mobilewright can see right now. If your phone isn't on this list, no test will ever reach it. Remember error number one from lecture 15.4: no device matches. This is where you check."},
-  {"id": "run_devices", "kind": "run", "showLines": 11, "run": "devices",
-   "say": "Two devices, both online. The iPhone simulator, and the Android emulator. Good."},
-  {"id": "l15_type", "kind": "type", "showLines": 15, "typeFrom": 11,
-   "say": "Now the ones doctor can't spot, because they're not about what's installed. They're about what state a phone is in. Number five: when a system prompt gets stuck on the iPhone, like open in Brew Stop, restart the simulator. Shut down, then boot it again."},
-  {"id": "l15_why", "kind": "explain", "showLines": 15, "focus": [13, 15],
-   "say": "Why does that need its own line? Because of lecture 15.4. A stuck prompt made every later test fail in one millisecond, even in the next run. Doctor would have said everything was fine, and it was. The phone was healthy. It was just stuck. A restart clears it."},
-  {"id": "l19_type", "kind": "type", "showLines": 19, "typeFrom": 15,
-   "say": "And number six: when the Android emulator stops answering, kill it, and start it again with no snapshot load. That's a cold boot: a fresh start, instead of resuming from where it froze."},
-  {"id": "l19_why", "kind": "explain", "showLines": 19, "focus": [17, 19],
-   "say": "That one comes from section 14. When a second WebView session hung on the emulator, twice it stopped answering A D B completely. Nothing short of a cold boot brought it back."},
-  {"id": "list", "kind": "explain", "showLines": 19,
-   "say": "And to finish, here's the short list I keep in my head, every one of them from building this course. Websocket connection closed, code one oh oh six: two test runs at once on one Mac. Run one process with two workers instead. Every iPhone test failing in one millisecond at launch: a prompt is stuck, restart the simulator. No matching element right after sign-in on the iPhone: the Save Password sheet, run setup i O S simulator. Agent not installed, on a real iPhone: run N P X mobilewright install, with the device. And a location that never arrives on the Android emulator: that's a known emulator limit, not your test. All of these are written up in the repo's VERIFIED file, and in the setup guide's troubleshooting table."},
-  {"id": "remember", "kind": "remember", "heading": "doctor, and the troubleshooting list",
-   "points": ["When it smells like the machine, run doctor first.", "devices shows which phones Mobilewright can reach.", "A stuck phone needs a restart, not a code change.", "One mobilewright test process at a time."],
-   "say": "So, four things to keep. When a failure smells like the machine, run doctor before you read any test code. Devices shows you which phones Mobilewright can actually reach. A stuck phone needs a restart, not a code change. And only ever one mobilewright test process at a time on one Mac."},
-  {"id": "outro", "kind": "outro", "next": "16.1  Why structure matters: the 300-test problem",
-   "say": "And that wraps up debugging. You've probably noticed the same ten lines at the top of every WebView test, and the same Not Now guard creeping into sign-in tests. That's what happens without structure. So in the next section, we start building a framework, beginning with why it matters: the three hundred test problem. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Last lecture of the section, and there's no test in it at all. Because looking back over section 15, a lot of our red tests had nothing to do with the test code. A shut-down simulator. A stuck prompt. Two runs fighting each other. So I'm making one file to keep in the project: troubleshooting dot S H. The commands I reach for when the problem might be the machine, not the test."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "say": "Number one, an old friend from section 3. N P X mobilewright doctor. It checks your whole environment and gives you one report."
+  },
+  {
+   "id": "run_doctor",
+   "kind": "run",
+   "showLines": 2,
+   "run": "doctor",
+   "say": "Here's the report, in three groups: system, iOS and Android. Under system: mac O S, Node, and mobile C L I, plus whether mobile C L I can see any devices. Under iOS: Xcode, its command line tools, and your simulators. Under Android: Java, Java home, Android home, A D B and its devices, the emulator, and the S D K. Each line is ok, a warning, or an error. And for anything that isn't ok, it tells you why, and the command to fix it."
+  },
+  {
+   "id": "doctor_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "say": "So when do you run it? Any time a failure smells like the machine. When every test fails at the start. When it worked yesterday and you've updated Xcode or Android Studio since. Or on a new laptop. It takes a few seconds, and it can save you an hour of reading test code that was never the problem."
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "marks": [
+    {
+     "line": 5,
+     "text": "--category android",
+     "note": "system, ios or android"
+    }
+   ],
+   "say": "Number two narrows it down. Category takes system, i O S, or android. If only the Android tests are failing, there's no need to read about Xcode."
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 5,
+   "marks": [
+    {
+     "line": 8,
+     "text": "--json",
+     "note": "for scripts and agents"
+    }
+   ],
+   "say": "And number three: the same report as JSON. Every check has an id, a status, the version it found, the details, and the fix commands. That's made for scripts, and for AI agents, which you'll meet in the agent sections of this course. An agent can read this and fix your setup for you."
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "say": "Number four. N P X mobilewright devices lists the phones Mobilewright can see right now. If your phone isn't on this list, no test will ever reach it. Remember error number one from lecture 15.4: no device matches. This is where you check."
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 11,
+   "run": "devices",
+   "say": "Two devices, both online. The iPhone simulator, and the Android emulator. Good."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "say": "Now the ones doctor can't spot, because they're not about what's installed. They're about what state a phone is in. Number five: when a system prompt gets stuck on the iPhone, like open in Brew Stop, restart the simulator. Shut down, then boot it again."
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    13,
+    15
+   ],
+   "say": "Why does that need its own line? Because of lecture 15.4. A stuck prompt made every later test fail in one millisecond, even in the next run. Doctor would have said everything was fine, and it was. The phone was healthy. It was just stuck. A restart clears it."
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "say": "And number six: when the Android emulator stops answering, kill it, and start it again with no snapshot load. That's a cold boot: a fresh start, instead of resuming from where it froze."
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    19
+   ],
+   "say": "That one comes from section 14. When a second WebView session hung on the emulator, twice it stopped answering A D B completely. Nothing short of a cold boot brought it back."
+  },
+  {
+   "id": "list",
+   "kind": "explain",
+   "showLines": 19,
+   "say": "And to finish, here's the short list I keep in my head, every one of them from building this course. Websocket connection closed, code one oh oh six: two test runs at once on one Mac. Run one process with two workers instead. Every iPhone test failing in one millisecond at launch: a prompt is stuck, restart the simulator. No matching element right after sign-in on the iPhone: the Save Password sheet, run setup i O S simulator. Agent not installed, on a real iPhone: run N P X mobilewright install, with the device. And a location that never arrives on the Android emulator: that's a known emulator limit, not your test. All of these are written up in the repo's VERIFIED file, and in the setup guide's troubleshooting table."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "doctor, and the troubleshooting list",
+   "points": [
+    "When it smells like the machine, run doctor first.",
+    "devices shows which phones Mobilewright can reach.",
+    "A stuck phone needs a restart, not a code change.",
+    "One mobilewright test process at a time."
+   ],
+   "say": "So, four things to keep. When a failure smells like the machine, run doctor before you read any test code. Devices shows you which phones Mobilewright can actually reach. A stuck phone needs a restart, not a code change. And only ever one mobilewright test process at a time on one Mac."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.1  Why structure matters: the 300-test problem",
+   "say": "And that wraps up debugging. You've probably noticed the same ten lines at the top of every WebView test, and the same Not Now guard creeping into sign-in tests. That's what happens without structure. So in the next section, we start building a framework, beginning with why it matters: the three hundred test problem. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "doctor": [{"text": "$ npx mobilewright doctor", "tone": "plain"}, {"text": ""},
-             {"text": "  System", "tone": "plain"},
-             {"text": "    ✓ macOS", "tone": "ok"}, {"text": "    ✓ Node.js", "tone": "ok"}, {"text": "    ✓ mobilecli", "tone": "ok"}, {"text": "    ✓ mobilecli devices", "tone": "ok"},
-             {"text": "  iOS", "tone": "plain"},
-             {"text": "    ✓ Xcode", "tone": "ok"}, {"text": "    ✓ Xcode Command Line Tools", "tone": "ok"}, {"text": "    ✓ iOS Simulators", "tone": "ok"},
-             {"text": "  Android", "tone": "plain"},
-             {"text": "    ✓ Java (JDK)", "tone": "ok"}, {"text": "    ✓ JAVA_HOME", "tone": "ok"}, {"text": "    ✓ ANDROID_HOME", "tone": "ok"},
-             {"text": "    ✓ ADB (Android Debug Bridge)", "tone": "ok"}, {"text": "    ✓ ADB Devices", "tone": "ok"}, {"text": "    ✓ Android Emulator", "tone": "ok"}],
-  "devices": [{"text": "$ npx mobilewright devices", "tone": "plain"}, {"text": ""},
-              {"text": "  iPhone 18 Pro   ios       simulator   online", "tone": "plain"},
-              {"text": "  Pixel_8_API_36  android   emulator    online", "tone": "plain"}]
+  "doctor": [
+   {
+    "text": "$ npx mobilewright doctor",
+    "tone": "plain"
+   },
+   {
+    "text": "\u001b[1m\u001b[97mmobilewright doctor\u001b[0m  \u001b[2mv1.0.1\u001b[0m"
+   },
+   {
+    "text": "\u001b[2m────────────────────────────────────────────────────────────\u001b[0m"
+   },
+   {
+    "text": "  \u001b[1mSystem\u001b[0m"
+   },
+   {
+    "text": "    \u001b[32m✓\u001b[0m  \u001b[97mmacOS\u001b[0m  \u001b[2mmacOS 27.0  [Apple Silicon (arm64)]\u001b[0m"
+   },
+   {
+    "text": "    \u001b[32m✓\u001b[0m  \u001b[97mGit\u001b[0m  \u001b[2m2.56.1\u001b[0m"
+   },
+   {
+    "text": "    \u001b[32m✓\u001b[0m  \u001b[97mNode.js\u001b[0m  \u001b[2mv22.23.5\u001b[0m"
+   },
+   {
+    "text": "    \u001b[32m✓\u001b[0m  \u001b[97mnpm\u001b[0m  \u001b[2m10.9.9\u001b[0m"
+   },
+   {
+    "text": "    \u001b[32m✓\u001b[0m  \u001b[97mmobilecli\u001b[0m  \u001b[2mmobilecli version 1.0.26\u001b[0m"
+   },
+   {
+    "text": "    \u001b[32m✓\u001b[0m  \u001b[97mmobilecli devices\u001b[0m  \u001b[2m2 online devices\u001b[0m"
+   }
+  ],
+  "devices": [
+   {
+    "text": "$ npx mobilewright devices",
+    "tone": "plain"
+   },
+   {
+    "text": "ID                                      Name                     Platform  Type"
+   },
+   {
+    "text": "  State"
+   },
+   {
+    "text": "------------------------------------------------------------------------------------"
+   },
+   {
+    "text": "  -------------"
+   },
+   {
+    "text": "Pixel_8_API_36                          Pixel 8 API 36           android   emulator"
+   },
+   {
+    "text": "  online"
+   },
+   {
+    "text": "E3341496-F818-4B8F-AF0C-8EB88D462842    iPhone 18 Pro            ios       simulator"
+   },
+   {
+    "text": "  online"
+   }
+  ]
  },
  "recordings": {
-  "doctor": {"cmd": "npx mobilewright doctor", "platforms": [], "expect": "pass"},
-  "devices": {"cmd": "npx mobilewright devices", "platforms": [], "expect": "pass"}
+  "doctor": {
+   "cmd": "npx mobilewright doctor",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "devices": {
+   "cmd": "npx mobilewright devices",
+   "platforms": [],
+   "expect": "pass"
+  }
  }
 }

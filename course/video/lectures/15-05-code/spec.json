@@ -60,13 +60,13 @@
    "kind": "run",
    "showLines": 3,
    "run": "repeat",
-   "say": "Sign in, menu. Sign in, menu. And there. On the iPhone, right after Sign in, a grey sheet slides up: Save Password? And that run goes red. The next one is fine. Then another sheet. Now let's read the result at the bottom. Android: twenty out of twenty. The iPhone: some passed, some failed. Same test, same code, same app. And the last time we ran it once, it was green."
+   "say": "Sign in, menu. Sign in, menu. And there. On the iPhone, right after Sign in, a grey sheet slides up: Save Password? And that run goes red. And the next one. Then one goes through, and then more sheets. Now let's read the result at the bottom. Android: twenty out of twenty. The iPhone: seven passed, thirteen failed. Same test, same code, same app. And the last time we ran it once, it was green."
   },
   {
    "id": "run_repeat_why",
    "kind": "explain",
    "showLines": 3,
-   "say": "So, reading the result. If all forty pass, you can start to trust the test. If every run fails, it isn't flaky, it's just broken, and the last lecture covers that. But a mix, like we got on the iPhone, is the signature of a flaky test. And notice it's only on one phone. That's a big clue already: whatever it is, it's something about the iPhone."
+   "say": "So, reading the result. If all forty pass, you can start to trust the test. If every run fails, it isn't flaky, it's just broken, and the last lecture covers that. But a mix, like seven and thirteen on the iPhone, is the signature of a flaky test. And notice it's only on one phone. That's a big clue already: whatever it is, it's something about the iPhone. One more clue: look at the order. The failures came in streaks, four in a row, then seven in a row. Hold on to that."
   },
   {
    "id": "l7_type",
@@ -87,7 +87,7 @@
    "kind": "run",
    "showLines": 7,
    "run": "retry",
-   "say": "And look at the summary now. Some runs that failed the first time passed on their retry. Playwright doesn't count those as passed. It puts them in their own line: flaky. That's the runner telling you, out loud, that this test can't make up its mind."
+   "say": "And look at the summary now. One failed, nine passed. The iPhone run that failed got its second go, retry number one, and failed again. If a retry passes, Playwright doesn't count it as passed. It puts it on its own line: flaky. But that's not what happened here. I ran this three times for the course, and every retry after a failure failed too. Remember the streaks? A retry right after a failure isn't a fresh roll of the dice. Whatever broke the first try is usually still there."
   },
   {
    "id": "retry_why",
@@ -127,39 +127,179 @@
     "text": ""
    },
    {
-    "text": "Running 40 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › signs in and sees the menu (4.8s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✘ [ios] › test.spec.ts › signs in and sees the menu (11.9s)",
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.9s)",
     "tone": "bad"
    },
    {
-    "text": "    Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (12.1s)",
     "tone": "bad"
    },
    {
-    "text": "  ✓ [ios] › test.spec.ts › signs in and sees the menu (7.2s)",
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (12.2s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (12.1s)",
+    "tone": "bad"
    },
    {
-    "text": ""
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.7s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (12.4s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (12.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (12.2s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (12.0s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (4.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (4.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (4.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+    "tone": "bad"
    },
    {
     "text": "  13 failed",
     "tone": "bad"
    },
    {
-    "text": "  27 passed",
+    "text": "  27 passed (5.6m)",
     "tone": "ok"
    }
   ],
@@ -172,24 +312,63 @@
     "text": ""
    },
    {
-    "text": "Running 10 tests using 2 workers"
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
    },
    {
-    "text": "  ..."
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (11.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › test.spec.ts:3:1 › signs in and sees the menu (retry #1) (11.8s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+    "tone": "bad"
    },
    {
     "text": "  1 failed",
     "tone": "bad"
    },
    {
-    "text": "  3 flaky",
-    "tone": "bad"
-   },
-   {
-    "text": "  6 passed",
+    "text": "  9 passed (1.2m)",
     "tone": "ok"
    }
   ]

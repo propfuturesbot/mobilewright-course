@@ -1,0 +1,258 @@
+{
+ "title": "17-07",
+ "file": "login.screen.ts",
+ "code": "import type { User } from '../data/users';\nimport { BaseScreen } from './base.screen';\n\nexport class LoginScreen extends BaseScreen {\n  protected readonly loadedMarker = 'login-title';\n\n  get email() { return this.id('login-email'); }\n  get password() { return this.id('login-password'); }\n  get rememberMe() { return this.id('login-remember'); }\n  get submit() { return this.id('login-submit'); }\n  get error() { return this.id('login-error'); }\n  get spinner() { return this.id('login-spinner'); }\n  get welcomeBanner() { return this.id('welcome-banner'); }\n  get welcomeDismiss() { return this.id('welcome-dismiss'); }\n\n  /** Fills the form and submits it. Does not wait for the result:\n   *  the test decides what to expect. */\n  async signIn(user: User): Promise<void> {\n    await this.email.fill(user.email);\n    // mask keeps the password out of the report's step titles.\n    await this.password.fill(user.password, { mask: true });\n    await this.submit.tap();\n  }\n\n  /**\n   * iPhone only: after a successful sign-in iOS may show its own\n   * \"Save Password?\" sheet. While it is up, the app disappears from\n   * the accessibility tree and every next step fails with \"no\n   * matching element\". This taps \"Not Now\" if the sheet appears\n   * within `timeout` ms, and does nothing otherwise.\n   *\n   * It is iOS's sheet, not our app's, so it has no test ID: we find\n   * its button by role and name. Simulators can have the sheet\n   * switched off once with `npm run setup:ios-simulator`; cloud\n   * iPhones cannot, which is why this exists.\n   */\n  async dismissSavePasswordIfShown(\n    timeout = 3_000,\n  ): Promise<void> {\n    if (this.os !== 'ios') return;\n    const notNow = this.screen\n      .getByRole('button', { name: 'Not Now' })\n      .first();\n    const shown = await notNow\n      .waitFor({ state: 'visible', timeout })\n      .then(() => true)\n      .catch(() => false);\n    if (shown) await notNow.tap();\n  }\n}",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "17-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "17-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    5
+   ],
+   "audio": "17-07-code/audio/open-58ea60169460.wav",
+   "duration": 20.805
+  },
+  {
+   "id": "getters",
+   "kind": "explain",
+   "focus": [
+    7,
+    14
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "get email()",
+     "note": "where, not what"
+    },
+    {
+     "line": 11,
+     "text": "'login-error'",
+     "note": "the only copy"
+    }
+   ],
+   "audio": "17-07-code/audio/getters-cc6f4036414c.wav",
+   "duration": 19.412
+  },
+  {
+   "id": "getters_why",
+   "kind": "explain",
+   "focus": [
+    7,
+    14
+   ],
+   "audio": "17-07-code/audio/getters_why-479eed62f534.wav",
+   "duration": 18.065
+  },
+  {
+   "id": "signin",
+   "kind": "method",
+   "focus": [
+    16,
+    23
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "signIn(user: User)",
+     "note": "one user action"
+    },
+    {
+     "line": 21,
+     "text": "{ mask: true }",
+     "note": "hidden in the report"
+    }
+   ],
+   "method": {
+    "signature": "signIn(user: User): Promise<void>",
+    "text": "Fills the email and password and taps Sign in. Does not wait for the result."
+   },
+   "audio": "17-07-code/audio/signin-d3a31094385e.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "signin_why",
+   "kind": "explain",
+   "focus": [
+    16,
+    18
+   ],
+   "audio": "17-07-code/audio/signin_why-cb14fb74c5c3.wav",
+   "duration": 15.047
+  },
+  {
+   "id": "sheet",
+   "kind": "explain",
+   "focus": [
+    25,
+    36
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "17-07/ios-save-password.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "17-07/android-menu.png"
+    }
+   ],
+   "audio": "17-07-code/audio/sheet-f51f87db843b.wav",
+   "duration": 20.341
+  },
+  {
+   "id": "sheet_code",
+   "kind": "method",
+   "focus": [
+    37,
+    49
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "this.os !== 'ios'",
+     "note": "Android: nothing to do"
+    },
+    {
+     "line": 42,
+     "text": "getByRole('button', { name: 'Not Now' })",
+     "note": "iOS's button, no test ID"
+    }
+   ],
+   "method": {
+    "signature": "dismissSavePasswordIfShown(timeout = 3_000): Promise<void>",
+    "text": "On iOS, taps 'Not Now' if the Save Password sheet appears within the timeout. Otherwise does nothing."
+   },
+   "audio": "17-07-code/audio/sheet_code-f0542d05b9c4.wav",
+   "duration": 23.174
+  },
+  {
+   "id": "rules",
+   "kind": "explain",
+   "focus": [
+    4,
+    23
+   ],
+   "audio": "17-07-code/audio/rules-79b403a98638.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "focus": [
+    18,
+    18
+   ],
+   "audio": "17-07-code/audio/bridge-31bdbfaf6dd4.wav",
+   "duration": 9.752
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "audio": "17-07-code/audio/run_pass-00215479c0c9.wav",
+   "duration": 16.486,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/auth/login.spec.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (7.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (10.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (7.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (4.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (6.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (4.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  8 passed (50.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "17-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "17-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Writing a screen object",
+   "points": [
+    "Extend BaseScreen and set loadedMarker.",
+    "Getters say where things are, one test ID each.",
+    "Actions do one thing and don't wait for the result.",
+    "No expect, no text locators (S1, S2)."
+   ],
+   "audio": "17-07-code/audio/remember-06c31b8feb38.wav",
+   "duration": 17.601
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.8  Layer 4: the tab bar as a shared component",
+   "audio": "17-07-code/audio/outro-1f2b7d08266f.wav",
+   "duration": 13.375
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▾ screens",
+  "        base.screen.ts",
+  "        login.screen.ts",
+  "        menu.screen.ts",
+  "        ...",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        login.spec.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

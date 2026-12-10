@@ -146,125 +146,94 @@
  "terminal": {
   "one": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-06-workers-and-fullyparallel --project=android --workers=1",
+    "text": "$ npx mobilewright test --project=android --workers=1",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 3 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › shows the sign-in title",
+    "text": "  ✓ [android] › parallel.spec.ts:7:1 › shows the sign-in title (556ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the sign-in button starts switched off",
+    "text": "  ✓ [android] › parallel.spec.ts:12:1 › the sign-in button starts switched off (747ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a wrong password shows an error",
+    "text": "  ✓ [android] › parallel.spec.ts:17:1 › a wrong password shows an error (3.8s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  3 passed (20s)",
+    "text": "  3 passed (11.3s)",
     "tone": "ok"
    }
   ],
   "two": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-06-workers-and-fullyparallel --workers=2",
+    "text": "$ npx mobilewright test --workers=2",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › shows the sign-in title",
+    "text": "  ✓ [ios] › parallel.spec.ts:7:1 › shows the sign-in title (272ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › shows the sign-in title",
+    "text": "  ✓ [ios] › parallel.spec.ts:12:1 › the sign-in button starts switched off (274ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › the sign-in button starts switched off",
+    "text": "  ✓ [android] › parallel.spec.ts:7:1 › shows the sign-in title (455ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the sign-in button starts switched off",
+    "text": "  ✓ [android] › parallel.spec.ts:12:1 › the sign-in button starts switched off (491ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › a wrong password shows an error",
+    "text": "  ✓ [android] › parallel.spec.ts:17:1 › a wrong password shows an error (3.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a wrong password shows an error",
+    "text": "  ✓ [ios] › parallel.spec.ts:17:1 › a wrong password shows an error (7.5s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  6 passed (13s)",
+    "text": "  6 passed (18.2s)",
     "tone": "ok"
    }
   ],
   "queue": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-06-workers-and-fullyparallel --project=android --workers=2",
+    "text": "$ npx mobilewright test --project=android --workers=2",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 3 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › shows the sign-in title",
+    "text": "  ✓ [android] › parallel.spec.ts:12:1 › the sign-in button starts switched off (369ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the sign-in button starts switched off",
+    "text": "  ✓ [android] › parallel.spec.ts:7:1 › shows the sign-in title (398ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a wrong password shows an error",
+    "text": "  ✓ [android] › parallel.spec.ts:17:1 › a wrong password shows an error (3.7s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  3 passed (20s)",
+    "text": "  3 passed (7.6s)",
     "tone": "ok"
    }
   ]
  },
  "videos": {
   "one": [
-   {
-    "label": "iPHONE",
-    "src": "12-06/ios-login.png"
-   },
    {
     "label": "ANDROID",
     "video": "12-06/one-android-t.mp4"
@@ -281,10 +250,6 @@
    }
   ],
   "queue": [
-   {
-    "label": "iPHONE",
-    "src": "12-06/ios-login.png"
-   },
    {
     "label": "ANDROID",
     "video": "12-06/queue-android-t.mp4"

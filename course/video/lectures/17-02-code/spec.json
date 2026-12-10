@@ -2,61 +2,289 @@
  "lecture": "17-02",
  "file": "env.ts",
  "code_from": "course/lessons/17-02-layer-1-src-config-env-ts/env.ts.txt",
- "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▸ apps", "  ▾ src", "    ▾ config", "        env.ts", "        targets.ts", "    ▸ utils", "    ▸ data", "    ▸ screens", "    ▸ flows", "    ▸ fixtures", "  ▸ tests", "  .env.example", "  mobilewright.config.ts"],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▾ src",
+  "    ▾ config",
+  "        env.ts",
+  "        targets.ts",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
  "phones": [],
  "steps": [
-  {"id": "open", "kind": "explain", "focus": [1, 5],
-   "say": "Here's the real file, src config env dot T S. It's already written, so this time we're reading, not typing. One thing before we start: I've re-wrapped a few long lines so they fit on screen. The code is exactly the same as in the repo. And look at the comment at the top. It says what this file is, and its one rule: it's the only file that reads environment variables."},
-  {"id": "dotenv", "kind": "method", "focus": [6, 12],
-   "marks": [{"line": 9, "text": "process.loadEnvFile('.env')", "note": "built into Node 22"}],
-   "method": {"signature": "process.loadEnvFile(path?: string): void", "text": "Node's own loader: reads KEY=value lines from the file into process.env. Variables that are already set win."},
-   "say": "First, the dot env file. Node twenty-two can read one by itself, with load env file, so there's no extra package. If the file isn't there, that's fine: we catch the error and carry on. That's the normal case in CI, where the values come from secrets instead."},
-  {"id": "targets", "kind": "explain", "focus": [14, 29],
-   "marks": [{"line": 22, "text": "?? 'local'", "note": "default: this machine"}, {"line": 24, "text": "throw new Error(", "note": "fail at start-up"}],
-   "say": "Next, where the phones are. Target is one of six values: local, or one of five cloud providers. If you don't set M W target, it's local, your own simulator and emulator. And if you set it to something that isn't on the list, the run stops right here, at start-up, with a message that says which values are allowed. Not ten minutes later, in some test, with a confusing error."},
-  {"id": "env_obj", "kind": "explain", "focus": [31, 39],
-   "marks": [{"line": 31, "text": "export const env", "note": "the one object"}, {"line": 34, "text": "ci: !!process.env.CI", "note": "true on CI"}],
-   "say": "And then the one thing this file exports: env. The target. Whether we're running on CI, which the config uses to switch retries on. And a build name for cloud dashboards. On GitHub it's built from the run ID, and on your laptop it's just local."},
-  {"id": "apps", "kind": "explain", "focus": [41, 50],
-   "marks": [{"line": 43, "text": "'com.mwcourse.brewstop'", "note": "a default"}, {"line": 49, "text": "process.env.IOS_IPA", "note": "no default"}],
-   "say": "Then the apps. The bundle ID, the Android app, and the iPhone simulator app. Notice the pattern: read the variable, and if it's not set, use a sensible default. So on a fresh clone, everything works with zero setup. The only one with no default is the signed iPhone app, because that only exists if your company has one."},
-  {"id": "users", "kind": "explain", "focus": [52, 65],
-   "marks": [{"line": 56, "text": "process.env.TEST_USER_EMAIL", "note": "CI can swap it"}, {"line": 57, "text": "'coffee123'", "note": "demo default only"}],
-   "say": "The test accounts. Same pattern. The defaults are Brew Stop's built-in demo users, so the course works out of the box. But a real company's CI can set test user email and password as secrets, and no test changes. And notice, this is the only place in the whole repo where those addresses are typed. Tests never see them. They ask for users dot standard, and you'll see that in lecture 17.5."},
-  {"id": "reporting", "kind": "explain", "focus": [67, 73],
-   "say": "And last, two switches for reports. Allure, and blob, which the sharded CI jobs use so their reports can be merged afterwards. That's the whole panel."},
-  {"id": "why", "kind": "explain", "focus": [31, 31],
-   "marks": [{"line": 31, "text": "env", "note": "import this, not process.env"}],
-   "say": "So why go to this trouble? Because now there's one place to see everything that can be configured. A typo in a variable name happens once, here, not in some test. And anything that wants a setting imports env, and gets a typed value with a default."},
-  {"id": "run_where", "kind": "run", "run": "where",
-   "say": "Let's check that claim. I'll search src and tests for process dot env. Two files: env dot T S, and targets dot T S, which is the other half of the config layer, and that's the next lecture. Nothing else in the framework reads the environment."},
-  {"id": "rule", "kind": "explain", "focus": [22, 22],
-   "say": "And this isn't just luck. Rule C1 in the framework checker says: only src config reads environment variables. If a test or a screen object reads process dot env, the check fails, and the message tells you to import env instead."},
-  {"id": "run_lint", "kind": "run", "run": "lint",
-   "say": "N P M run lint colon framework. Twenty-nine files follow the framework rules, and C1 is one of them."},
-  {"id": "run_bad", "kind": "run", "run": "badtarget",
-   "say": "And one more, to see the start-up check. I'll set M W target to moon and ask Mobilewright to list the tests. It doesn't get as far as a single test. It stops straight away and tells us what the allowed values are."},
-  {"id": "remember", "kind": "remember", "heading": "Layer 1: env.ts",
-   "points": ["Only src/config reads process.env (rule C1).", "Everything else imports one typed env object.", "Every value has a default, except what needs one.", "A wrong value fails at start-up, with a clear message."],
-   "say": "So, the ground floor. Only src config reads process dot env, and rule C1 keeps it that way. Everything else imports one typed env object. Every value has a sensible default, so a fresh clone just works. And a wrong value fails at start-up, with a message that tells you how to fix it."},
-  {"id": "outro", "kind": "outro", "next": "17.3  Layer 1: src/config/targets.ts",
-   "say": "In the next lecture, we read the other half of the config layer. Targets dot T S, which takes that one target value and turns it into real phones, local or in the cloud. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    5
+   ],
+   "say": "Here's the real file, src config env dot T S. It's already written, so this time we're reading, not typing. One thing before we start: I've re-wrapped a few long lines so they fit on screen. The code is exactly the same as in the repo. And look at the comment at the top. It says what this file is, and its one rule: it's the only file that reads environment variables."
+  },
+  {
+   "id": "dotenv",
+   "kind": "method",
+   "focus": [
+    6,
+    12
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "process.loadEnvFile('.env')",
+     "note": "built into Node 22"
+    }
+   ],
+   "method": {
+    "signature": "process.loadEnvFile(path?: string): void",
+    "text": "Node's own loader: reads KEY=value lines from the file into process.env. Variables that are already set win."
+   },
+   "say": "First, the dot env file. Node twenty-two can read one by itself, with load env file, so there's no extra package. If the file isn't there, that's fine: we catch the error and carry on. That's the normal case in CI, where the values come from secrets instead."
+  },
+  {
+   "id": "targets",
+   "kind": "explain",
+   "focus": [
+    14,
+    29
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "?? 'local'",
+     "note": "default: this machine"
+    },
+    {
+     "line": 24,
+     "text": "throw new Error(",
+     "note": "fail at start-up"
+    }
+   ],
+   "say": "Next, where the phones are. Target is one of six values: local, or one of five cloud providers. If you don't set M W target, it's local, your own simulator and emulator. And if you set it to something that isn't on the list, the run stops right here, at start-up, with a message that says which values are allowed. Not ten minutes later, in some test, with a confusing error."
+  },
+  {
+   "id": "env_obj",
+   "kind": "explain",
+   "focus": [
+    31,
+    39
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "export const env",
+     "note": "the one object"
+    },
+    {
+     "line": 34,
+     "text": "ci: !!process.env.CI",
+     "note": "true on CI"
+    }
+   ],
+   "say": "And then the one thing this file exports: env. The target. Whether we're running on CI, which the config uses to switch retries on. And a build name for cloud dashboards. On GitHub it's built from the run ID, and on your laptop it's just local."
+  },
+  {
+   "id": "apps",
+   "kind": "explain",
+   "focus": [
+    41,
+    50
+   ],
+   "marks": [
+    {
+     "line": 43,
+     "text": "'com.mwcourse.brewstop'",
+     "note": "a default"
+    },
+    {
+     "line": 49,
+     "text": "process.env.IOS_IPA",
+     "note": "no default"
+    }
+   ],
+   "say": "Then the apps. The bundle ID, the Android app, and the iPhone simulator app. Notice the pattern: read the variable, and if it's not set, use a sensible default. So on a fresh clone, everything works with zero setup. The only one with no default is the signed iPhone app, because that only exists if your company has one."
+  },
+  {
+   "id": "users",
+   "kind": "explain",
+   "focus": [
+    52,
+    65
+   ],
+   "marks": [
+    {
+     "line": 56,
+     "text": "process.env.TEST_USER_EMAIL",
+     "note": "CI can swap it"
+    },
+    {
+     "line": 57,
+     "text": "'coffee123'",
+     "note": "demo default only"
+    }
+   ],
+   "say": "The test accounts. Same pattern. The defaults are Brew Stop's built-in demo users, so the course works out of the box. But a real company's CI can set test user email and password as secrets, and no test changes. And notice, this is the only place in the whole repo where those addresses are typed. Tests never see them. They ask for users dot standard, and you'll see that in lecture 17.5."
+  },
+  {
+   "id": "reporting",
+   "kind": "explain",
+   "focus": [
+    67,
+    73
+   ],
+   "say": "And last, two switches for reports. Allure, and blob, which the sharded CI jobs use so their reports can be merged afterwards. That's the whole panel."
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "focus": [
+    31,
+    31
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "env",
+     "note": "import this, not process.env"
+    }
+   ],
+   "say": "So why go to this trouble? Because now there's one place to see everything that can be configured. A typo in a variable name happens once, here, not in some test. And anything that wants a setting imports env, and gets a typed value with a default."
+  },
+  {
+   "id": "run_where",
+   "kind": "run",
+   "run": "where",
+   "say": "Let's check that claim. I'll search src and tests for process dot env. Two files: env dot T S, and targets dot T S, which is the other half of the config layer, and that's the next lecture. Nothing else in the framework reads the environment."
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "focus": [
+    22,
+    22
+   ],
+   "say": "And this isn't just luck. Rule C1 in the framework checker says: only src config reads environment variables. If a test or a screen object reads process dot env, the check fails, and the message tells you to import env instead."
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "run": "lint",
+   "say": "N P M run lint colon framework. Twenty-nine files follow the framework rules, and C1 is one of them."
+  },
+  {
+   "id": "run_bad",
+   "kind": "run",
+   "run": "badtarget",
+   "say": "And one more, to see the start-up check. I'll set M W target to moon and ask Mobilewright to list the tests. It doesn't get as far as a single test. It stops straight away and tells us what the allowed values are."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 1: env.ts",
+   "points": [
+    "Only src/config reads process.env (rule C1).",
+    "Everything else imports one typed env object.",
+    "Every value has a default, except what needs one.",
+    "A wrong value fails at start-up, with a clear message."
+   ],
+   "say": "So, the ground floor. Only src config reads process dot env, and rule C1 keeps it that way. Everything else imports one typed env object. Every value has a sensible default, so a fresh clone just works. And a wrong value fails at start-up, with a message that tells you how to fix it."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.3  Layer 1: src/config/targets.ts",
+   "say": "In the next lecture, we read the other half of the config layer. Targets dot T S, which takes that one target value and turns it into real phones, local or in the cloud. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "where": [{"text": "$ grep -rl \"process.env\" src tests", "tone": "plain"},
-            {"text": "src/config/targets.ts", "tone": "ok"},
-            {"text": "src/config/env.ts", "tone": "ok"}],
-  "lint": [{"text": "$ npm run lint:framework", "tone": "plain"}, {"text": ""},
-           {"text": "> mobilewright-framework@1.0.0 lint:framework"},
-           {"text": "> node tools/check-framework.mjs"}, {"text": ""},
-           {"text": "✓ 29 files follow the framework rules", "tone": "ok"}],
-  "badtarget": [{"text": "$ MW_TARGET=moon npx mobilewright test --list", "tone": "plain"}, {"text": ""},
-                {"text": "Error: MW_TARGET=\"moon\" is not valid. Use one of: local,", "tone": "bad"},
-                {"text": "testingbot, saucelabs, mobilenext, browserstack, testmu", "tone": "bad"}]
+  "where": [
+   {
+    "text": "$ grep -rl \"process.env\" src tests",
+    "tone": "plain"
+   },
+   {
+    "text": "src/config/env.ts"
+   },
+   {
+    "text": "src/config/targets.ts"
+   }
+  ],
+  "lint": [
+   {
+    "text": "$ npm run lint:framework",
+    "tone": "plain"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
+   },
+   {
+    "text": "> node tools/check-framework.mjs"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules"
+   }
+  ],
+  "badtarget": [
+   {
+    "text": "$ MW_TARGET=moon npx mobilewright test --list",
+    "tone": "plain"
+   },
+   {
+    "text": "src/config/env.ts:21"
+   },
+   {
+    "text": "  throw new Error(`MW_TARGET=\"${target}\" is not valid. Use one of: ${TARGETS.join(',",
+    "tone": "bad"
+   },
+   {
+    "text": "  ')}`);",
+    "tone": "bad"
+   },
+   {
+    "text": "        ^"
+   },
+   {
+    "text": "Error: MW_TARGET=\"moon\" is not valid. Use one of: local, testingbot, saucelabs,",
+    "tone": "bad"
+   },
+   {
+    "text": "  mobilenext, browserstack, testmu",
+    "tone": "bad"
+   },
+   {
+    "text": "    at Object.<anonymous> (src/config/env.ts:17:9)"
+   },
+   {
+    "text": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+   },
+   {
+    "text": "    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1913:10)"
+   }
+  ]
  },
  "recordings": {
-  "where": {"cmd": "grep -rl \"process.env\" src tests", "platforms": [], "expect": "pass"},
-  "lint": {"cmd": "npm run lint:framework", "platforms": [], "expect": "pass"},
-  "badtarget": {"cmd": "MW_TARGET=moon npx mobilewright test --list", "platforms": [], "expect": "fail"}
+  "where": {
+   "cmd": "grep -rl \"process.env\" src tests",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "lint": {
+   "cmd": "npm run lint:framework",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "badtarget": {
+   "cmd": "MW_TARGET=moon npx mobilewright test --list",
+   "platforms": [],
+   "expect": "fail"
+  }
  }
 }

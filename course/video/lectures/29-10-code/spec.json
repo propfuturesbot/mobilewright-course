@@ -118,7 +118,8 @@
     "text": ""
    },
    {
-    "text": ""
+    "text": "  3 passed (12.7s)",
+    "tone": "ok"
    }
   ],
   "blob2": [
@@ -130,7 +131,8 @@
     "text": ""
    },
    {
-    "text": ""
+    "text": "  3 passed (33.2s)",
+    "tone": "ok"
    }
   ]
  },

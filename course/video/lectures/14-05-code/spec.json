@@ -198,56 +198,44 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test send-feedback.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › send-feedback.spec.ts › feedback sent from the web page reaches the app (8.1s)",
+    "text": "  ✓ [android] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (4.4s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › send-feedback.spec.ts › feedback sent from the web page reaches the app (10.4s)",
+    "text": "  ✓ [ios] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (7.0s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (19.0s)",
+    "text": "  2 passed (11.3s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test send-feedback.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › send-feedback.spec.ts › feedback sent from the web page reaches the app",
+    "text": "  ✘ [android] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (3.5s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › send-feedback.spec.ts › feedback sent from the web page reaches the app",
+    "text": "  ✘ [ios] › send-feedback.spec.ts:4:1 › feedback sent from the web page reaches the app (6.2s)",
     "tone": "bad"
    },
    {
-    "text": "    TypeError: page.locator(...).selectOption is not a function",
+    "text": "  TypeError: page.locator(...).selectOption is not a function",
     "tone": "bad"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 failed",
@@ -279,15 +267,17 @@
  },
  "recordings": {
   "pass": {
-   "cmd": "npx mobilewright test {spec}",
+   "cmd": "adb shell am force-stop com.google.android.apps.messaging; npx mobilewright test {spec}",
    "platforms": [
     "ios",
     "android"
    ],
-   "expect": "pass"
+   "expect": "pass",
+   "show": "npx mobilewright test {spec}",
+   "note": "Messages is force-stopped first: a frozen Google Messages hangs the web-view list on Android (docs/VERIFIED.md issue 9)."
   },
   "fail": {
-   "cmd": "npx mobilewright test {spec}",
+   "cmd": "adb shell am force-stop com.google.android.apps.messaging; npx mobilewright test {spec}",
    "edit": [
     "  await page.locator('#fb-send').tap();",
     "  await page.locator('#fb-topic').selectOption('app');\n  await page.locator('#fb-send').tap();"
@@ -296,7 +286,9 @@
     "ios",
     "android"
    ],
-   "expect": "fail"
+   "expect": "fail",
+   "show": "npx mobilewright test {spec}",
+   "note": "Messages is force-stopped first: a frozen Google Messages hangs the web-view list on Android (docs/VERIFIED.md issue 9)."
   }
  }
 }

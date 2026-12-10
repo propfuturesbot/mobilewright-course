@@ -122,29 +122,43 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 30 files follow the framework rules",
-    "tone": "ok"
+    "text": "✓ 30 files follow the framework rules"
    }
   ],
   "sneaky_ci": [
    {
-    "text": "$ CI=1 npx mobilewright test tests --list",
+    "text": "$ CI=1 npx mobilewright test ./tests --list",
     "tone": "plain"
    },
    {
-    "text": ""
+    "text": "Listing tests:"
    },
    {
-    "text": "Error: item focused with '.only' is not allowed due to",
+    "text": "Total: 0 tests in 0 files"
+   },
+   {
+    "text": "Error: item focused with '.only' is not allowed due to the 'forbidOnly' option in",
     "tone": "bad"
    },
    {
-    "text": "the '--forbid-only' CLI flag: \"tests/cart/sneaky.spec.ts:4:3",
+    "text": "  'mobilewright.config.ts': \"tests/cart/sneaky.spec.ts Ordering clearing the cart",
     "tone": "bad"
    },
    {
-    "text": "› Ordering › clearing the cart empties it after confirmation\"",
+    "text": "  empties it after confirmation\"",
     "tone": "bad"
+   },
+   {
+    "text": "   at tests/cart/sneaky.spec.ts:5"
+   },
+   {
+    "text": "  3 | test.describe('Ordering', () => {"
+   },
+   {
+    "text": "  4 |   test"
+   },
+   {
+    "text": "> 5 |     .only("
    }
   ]
  },
@@ -156,8 +170,8 @@
    "expect": "pass"
   },
   "sneaky_ci": {
-   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh course/lessons/28-03-the-smoke-jobs-as-a-gate/sneaky.spec.ts.txt tests/cart/sneaky.spec.ts env CI=1 npx mobilewright test tests --list",
-   "show": "CI=1 npx mobilewright test tests --list",
+   "cmd": "bash course/lessons/19-02-typecheck-as-the-first-guardrail/sandbox.sh course/lessons/28-03-the-smoke-jobs-as-a-gate/sneaky.spec.ts.txt tests/cart/sneaky.spec.ts env CI=1 npx mobilewright test ./tests --list",
+   "show": "CI=1 npx mobilewright test ./tests --list",
    "platforms": [],
    "expect": "fail"
   }

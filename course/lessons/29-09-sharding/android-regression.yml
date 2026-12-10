@@ -21,7 +21,7 @@ jobs:
           profile: pixel_8
           disable-animations: true
           script: >-
-            npx mobilewright test tests --project=android
+            npx mobilewright test ./tests --project=android
             --shard=${{ matrix.shard }}/3
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

@@ -132,27 +132,35 @@
  "terminal": {
   "list": [
    {
-    "text": "$ npx mobilewright test tests --grep @smoke --list",
+    "text": "$ npx mobilewright test tests --grep @smoke --list; echo $?",
     "tone": "plain"
    },
    {
     "text": "Listing tests:"
    },
    {
-    "text": "  [ios] › auth/login.spec.ts › a customer signs in and sees the menu"
+    "text": "  [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the"
    },
    {
-    "text": "  [android] › auth/login.spec.ts › a customer signs in and sees the menu"
+    "text": "  menu"
    },
    {
-    "text": "  ..."
+    "text": "  [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from"
    },
    {
-    "text": "Total: 12 tests in 6 files"
+    "text": "  the menu"
    },
    {
-    "text": "$ echo $?",
-    "tone": "plain"
+    "text": "  [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu"
+   },
+   {
+    "text": "  [ios] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the"
+   },
+   {
+    "text": "  cart"
+   },
+   {
+    "text": "  [ios] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in"
    },
    {
     "text": "0",
@@ -161,20 +169,19 @@
   ],
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/06-04-running-tests --project=android -g \"wrong password\"",
+    "text": "$ npx mobilewright test course/lessons/06-04-running-tests --project=android -g \"wrong password\"; echo $?",
     "tone": "plain"
    },
    {
-    "text": "  ✓ [android] › shows an error for a wrong password",
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:17:1 › shows an error for a wrong password (3.7s)",
     "tone": "ok"
    },
    {
-    "text": "  1 passed",
+    "text": "  1 passed (5.6s)",
     "tone": "ok"
-   },
-   {
-    "text": "$ echo $?",
-    "tone": "plain"
    },
    {
     "text": "0",
@@ -183,7 +190,7 @@
   ],
   "none": [
    {
-    "text": "$ npx mobilewright test -g \"no such test\"",
+    "text": "$ npx mobilewright test -g \"no such test\"; echo $?",
     "tone": "plain"
    },
    {
@@ -191,8 +198,7 @@
     "tone": "bad"
    },
    {
-    "text": "$ echo $?",
-    "tone": "plain"
+    "text": "    at Command.<anonymous> (node_modules/mobilewright/src/cli.ts:88:20)"
    },
    {
     "text": "1",
@@ -201,16 +207,12 @@
   ],
   "unknown": [
    {
-    "text": "$ npx mobilewright test --ui",
+    "text": "$ npx mobilewright test --ui; echo $?",
     "tone": "plain"
    },
    {
     "text": "error: unknown option '--ui'",
     "tone": "bad"
-   },
-   {
-    "text": "$ echo $?",
-    "tone": "plain"
    },
    {
     "text": "1",
@@ -230,14 +232,16 @@
    "expect": "pass"
   },
   "none": {
-   "cmd": "npx mobilewright test -g \"no such test\"; echo $?",
+   "cmd": "npx mobilewright test -g \"no such test\"; s=$?; echo $s; exit $s",
    "platforms": [],
-   "expect": "fail"
+   "expect": "fail",
+   "show": "npx mobilewright test -g \"no such test\"; echo $?"
   },
   "unknown": {
-   "cmd": "npx mobilewright test --ui; echo $?",
+   "cmd": "npx mobilewright test --ui; s=$?; echo $s; exit $s",
    "platforms": [],
-   "expect": "fail"
+   "expect": "fail",
+   "show": "npx mobilewright test --ui; echo $?"
   }
  }
 }
