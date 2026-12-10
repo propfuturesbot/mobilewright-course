@@ -213,13 +213,7 @@
    "id": "secrets",
    "kind": "explain",
    "showLines": 72,
-   "phones": [
-    {
-     "label": "GITHUB",
-     "src": "30-08/github-secrets.png"
-    }
-   ],
-   "say": "So where do the secrets go? In your repository on GitHub: Settings, Secrets and variables, Actions, then New repository secret. Add only the ones for the provider you use, with exactly these names."
+   "say": "So where do the secrets go? In your repository on GitHub: Settings, Secrets and variables, Actions, then New repository secret. Add only the ones for the provider you use, with exactly these names. Now, in my course repository, I haven't added any cloud secrets at all. So let's see what this file does then, because that's exactly what happens in a fork, or before you sign up with anyone."
   },
   {
    "id": "run_noskip",
@@ -232,7 +226,7 @@
      "src": "30-08/github-cloud-run.png"
     }
    ],
-   "say": "Then Actions, Cloud devices, Run workflow, and leave grep at smoke. With only the TestingBot secrets set, you get three jobs. TestingBot runs the tests. Mobile Next and Sauce Labs each say skipping, and go green."
+   "say": "Actions, Cloud devices, Run workflow, and I left grep at smoke. Three jobs, one per row of the matrix, and all three green. Testing bot, mobile next and sauce labs. Green doesn't mean they tested anything. Let's open one."
   },
   {
    "id": "artifact",
@@ -241,10 +235,10 @@
    "phones": [
     {
      "label": "GITHUB",
-     "src": "30-08/github-cloud-artifact.png"
+     "src": "30-08/github-cloud-job.png"
     }
    ],
-   "say": "And at the bottom of the run, the artifact for TestingBot: the H T M L report, the Allure report and the test results. Download it, unzip it, and open it with npx mobilewright show report, just like in section 29."
+   "say": "Here's the testing bot job. The skip step ran, and printed: no secrets for testing bot, skipping. Every other step, checkout, setup, the tests, Allure and the upload, has the grey skipped icon. Five seconds, no phone, no cost, and no artifact. Add the two testing bot secrets, run it again, and this same job runs the tests and uploads its report, which you open with npx mobilewright show report, just like in section 29."
   },
   {
    "id": "remember",
@@ -268,23 +262,38 @@
  "terminal": {
   "dispatch": [
    {
-    "text": "Cloud devices #1: manually run by you",
+    "text": "$ gh workflow run cloud.yml -f grep=@smoke",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✓ cloud (testingbot)   4m 12s",
+    "text": "✓ cloud (testingbot, TESTINGBOT_KEY)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ cloud (mobilenext)   3s   No secrets for mobilenext; skipping.",
+    "text": "    No secrets for testingbot; skipping."
+   },
+   {
+    "text": "✓ cloud (mobilenext, MOBILENEXT_API_KEY)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ cloud (saucelabs)    3s   No secrets for saucelabs; skipping.",
+    "text": "    No secrets for mobilenext; skipping."
+   },
+   {
+    "text": "✓ cloud (saucelabs, SAUCE_ACCESS_KEY)",
     "tone": "ok"
+   },
+   {
+    "text": "    No secrets for saucelabs; skipping."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "Status: Success   Artifacts: –"
    }
   ]
  },
@@ -293,7 +302,7 @@
    "cmd": "MANUAL",
    "platforms": [],
    "expect": "pass",
-   "what": "Needs the repo pushed to GitHub (it has never run there) and a TestingBot account. Add repository secrets TESTINGBOT_KEY and TESTINGBOT_SECRET only. Screenshot Settings > Secrets and variables > Actions showing the two secret NAMES (values are never shown) -> public/30-08/github-secrets.png. Then Actions > Cloud devices > Run workflow (grep left at @smoke). When it finishes, screenshot the run summary with the three matrix jobs (testingbot ran, mobilenext and saucelabs green after 'No secrets ...; skipping.') -> public/30-08/github-cloud-run.png, and the Artifacts section showing cloud-report-testingbot -> public/30-08/github-cloud-artifact.png. Rewrite terminal.dispatch from the real job list and durations."
+   "what": "Recorded 2026-12-10: no cloud secrets in the repo (only the user can add them). Dispatched cloud.yml (run 48601500857, grep @smoke): 3 jobs green, each printed 'No secrets for <target>; skipping.', all other steps skipped, no artifact. Stills: github-cloud-run.png (summary, actor blurred), github-cloud-job.png (testingbot job). A run WITH secrets is still to record if the user adds them."
   },
   "secrets_page": {
    "cmd": "MANUAL",

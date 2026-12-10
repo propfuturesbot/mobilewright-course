@@ -62,7 +62,7 @@
    "id": "pr",
    "kind": "run",
    "run": "pr",
-   "say": "Here's the pull request on GitHub, in the test repository I pushed the course repo to. Rules, android smoke, and iOS smoke. All three green.",
+   "say": "Here's the pull request on GitHub, a real one on the course repository. Rules, android smoke, and iOS smoke, plus the optional Datadog job. All green. And notice the merge button is green too: nothing forces these checks yet. That's what branch protection is for, back in section 28.",
    "showLines": 7,
    "phones": [
     {
@@ -82,7 +82,7 @@
    "id": "cloud",
    "kind": "run",
    "run": "cloud",
-   "say": "And the cloud run. One job per provider in the matrix. The providers without secrets skip themselves, and the one with secrets runs on its devices, and uploads an HTML report and an Allure report.",
+   "say": "And the cloud run. Now, honestly: my course repository has no cloud secrets set, so here's what that run really looks like for me. One job per provider in the matrix, and every one says no secrets, skipping, and goes green in seconds. Add one provider's secrets, and that job runs this test on its devices, and uploads an HTML report and an Allure report. Everything else on this page, you've just seen for real.",
    "showLines": 10,
    "phones": [
     {
@@ -102,7 +102,7 @@
    "id": "run_allure",
    "kind": "run",
    "run": "allure",
-   "say": "Both phones, once each. Two passed. And then the report is generated from the results.",
+   "say": "Both phones, once each. Two passed, in twenty seconds. And then the report is generated from the results.",
    "showLines": 14,
    "phones": [
     {
@@ -119,7 +119,7 @@
    "id": "allure_report",
    "kind": "run",
    "run": "allure-report",
-   "say": "And in Allure: Settings, and our test, once for each phone, green, with every action it took listed under it. That's the page you'd send to the product owner who asked for this.",
+   "say": "And in Allure: Suites, android and iOS, Settings, and our test, once for each phone, green. Open the iPhone one, and every action it took is listed: open the link, clear the field, type a space, type Demo with spaces, type Asha, and the last check, to be enabled. That's the page you'd send to the product owner who asked for this.",
    "showLines": 14,
    "phones": [
     {
@@ -162,21 +162,15 @@
    "id": "agent",
    "kind": "run",
    "run": "agent",
-   "say": "And the triage failure skill, on my machine, with the same prompt as in lecture 32.3, plus where the scenario lives. It reads the JUnit file, the error context with the test's source, the view tree, and this time, SET-003 from the catalog.",
+   "say": "And the triage failure skill, on my machine, with the same prompt as in lecture 32.3, plus where the scenario lives. It reads the skill, the test, the JUnit file, the error context, and the scenario, and checks the app's own rule. Fourteen turns, forty-two seconds.",
    "showLines": 17
   },
   {
    "id": "diagnosis",
    "kind": "run",
    "run": "diagnosis",
-   "say": "Here's what it wrote. Test bug. The test expects save name to be disabled after a real new name, but the app enabled it, and SET-003 says it should be on. So the app is right, and the test owner should flip the assertion back. Exactly right. In CI, that would have been the comment on the pull request.",
-   "showLines": 17,
-   "phones": [
-    {
-     "label": "diagnosis.md",
-     "src": "33-04/diagnosis.png"
-    }
-   ]
+   "say": "Here's what it wrote. Most likely cause: a test bug, with high confidence. The screenshot shows Asha in the field and Save name in full colour, so it's enabled, which is exactly what SET-003 says, and what the app's own rule says. So the next step is for the test owner: put to be enabled back. It even says what it couldn't check: the view tree wasn't in the report, and it didn't rerun anything. In CI, that would have been the comment on the pull request.",
+   "showLines": 17
   },
   {
    "id": "remember",
@@ -203,12 +197,10 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 31 files follow the framework rules",
-    "tone": "ok"
+    "text": "✓ 29 files follow the framework rules"
    },
    {
-    "text": "✓ 250 lesson(s) follow the format",
-    "tone": "ok"
+    "text": "✓ 254 lesson(s) follow the format"
    }
   ],
   "pr": [
@@ -236,26 +228,22 @@
   ],
   "allure": [
    {
-    "text": "$ ALLURE=1 npx mobilewright test -g \"save name stays off\"",
+    "text": "$ ALLURE=1 npx mobilewright test -g \"save name waits\"",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✓ [android] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.9s)",
     "tone": "ok"
    },
    {
-    "text": "  2 passed",
-    "tone": "ok"
-   },
-   {
-    "text": "Report successfully generated to allure-report",
+    "text": "  2 passed (19.9s)",
     "tone": "ok"
    }
   ],
@@ -278,16 +266,12 @@
     "text": ""
    },
    {
-    "text": "  ✘ [android] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "text": "  ✘ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (10.0s)",
     "tone": "bad"
    },
    {
-    "text": "    Expected: disabled",
+    "text": "  Expected element to be disabled, but it was not",
     "tone": "bad"
-   },
-   {
-    "text": "    Received: enabled",
-    "tone": "ok"
    },
    {
     "text": "  1 failed",
@@ -296,24 +280,32 @@
   ],
   "agent": [
    {
-    "text": "● Read SKILL.md",
-    "tone": "ok"
+    "text": "● Read .claude/skills/triage-failure/SKILL.md"
+   },
+   {
+    "text": "● Read -part-3-ci-cloud-and-reports/settings-save.spec.ts"
+   },
+   {
+    "text": "● Glob {test-results,mobilewright-report}/**/*"
    },
    {
     "text": "● Read test-results/junit.xml"
    },
    {
-    "text": "● Read error-context.md"
+    "text": "● Read name-waits-for-a-new-name-android/error-context.md"
    },
    {
-    "text": "● Read settings.md (SET-003)"
+    "text": "● Read t/data/f6a4e86838914ed677bb0518d6a3ed9110c13e2f.md"
+   },
+   {
+    "text": "  … 6 more steps"
    },
    {
     "text": "● Write diagnosis.md",
     "tone": "ok"
    },
    {
-    "text": "  9 turns · 45 s · $0.24",
+    "text": "  14 turns · 42 s · $0.36",
     "tone": "ok"
    }
   ],
@@ -323,7 +315,88 @@
     "tone": "plain"
    },
    {
-    "text": "1 failed, 1 distinct problem, most likely a test bug."
+    "text": "# Diagnosis: settings-save.spec.ts on Android"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "1 failed, 1 distinct problem. Most likely cause: a test bug."
+   },
+   {
+    "text": "The last assertion expects the opposite of what SET-003 says."
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "**Expected and actual:** \"Expected element to be disabled, but"
+   },
+   {
+    "text": "it was not\". The screenshot shows \"Asha\" ... the button is enabled."
+   },
+   {
+    "text": "That is correct: SET-003 says Save name \"is enabled only when ...\""
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "**Class and confidence:** test bug, high.",
+    "tone": "ok"
+   },
+   {
+    "text": "**Next step:** test owner. Change line 31 to",
+    "tone": "ok"
+   },
+   {
+    "text": "`await expect(settingsScreen.saveName).toBeEnabled();`",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "## What I could not determine"
+   },
+   {
+    "text": "- The view-tree-on-failure attachment is not in the report data."
+   },
+   {
+    "text": "- I did not rerun the test, so the fix is not yet proven."
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Follow the skill in .claude/skills/triage-"
+   },
+   {
+    "text": "  failure/SKILL.md. A Mobilewright test run on this"
+   },
+   {
+    "text": "  machine just failed on the Android emulator. Its reports"
+   },
+   {
+    "text": "  are on disk: test-results/ (junit.xml, and one folder"
+   },
+   {
+    "text": "  per failed test with error-context.md) and mobilewright-"
+   },
+   {
+    "text": "  report/ (the HTML report; the screenshot and the view-"
+   },
+   {
+    "text": "  tree-on-failure attachment are in its data folder). The"
+   }
+  ],
+  "cleanup": [
+   {
+    "text": "$ rm -f course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/settings-save.spec.ts",
+    "tone": "plain"
    }
   ]
  },
@@ -336,22 +409,21 @@
   },
   "pr": {
    "cmd": "MANUAL",
-   "what": "BLOCKER: the repo has never run on GitHub. In the test repository (same one as 32.4), on a branch `settings-save-name`, add the capstone test as tests/settings/settings-save.spec.ts (import path ../../src/fixtures), push, `gh pr create --fill`, and capture 33-04/github-pr-checks.png: the PR's checks box with rules, android-smoke and ios-smoke green. Terminal block: the `gh pr create` output (URL).",
+   "what": "2026-12-10: PR #3 (settings-save-name) on the course repo, all checks green (main's still, author blurred).",
    "platforms": []
   },
   "cloud": {
    "cmd": "MANUAL",
-   "what": "BLOCKER: needs one cloud provider's secrets in the test repository (section 30). `gh workflow run cloud.yml -f grep=@regression`, wait for it, and capture 33-04/github-cloud-run.png: the run page with the matrix (providers without secrets skipped, one run green) and its artifacts (cloud-report-<provider>). Terminal block: the `gh workflow run` output.",
+   "what": "2026-12-10: no cloud secrets in the repo; still = cloud.yml run 48601500857 (all 3 providers skipped). Re-record with a real provider run once the user adds secrets.",
    "platforms": []
   },
   "allure": {
-   "cmd": "rm -rf allure-results && ALLURE=1 npx mobilewright test -g \"save name stays off\" --workers=2 && allure generate allure-results --clean -o allure-report",
+   "cmd": "rm -rf allure-results && ALLURE=1 npx mobilewright test -g \"save name waits\" --workers=2 && allure generate allure-results --clean -o allure-report",
    "platforms": [
     "ios",
     "android"
    ],
-   "expect": "pass",
-   "show": "ALLURE=1 npx mobilewright test -g \"save name stays off\""
+   "expect": "pass"
   },
   "allure-report": {
    "cmd": "MANUAL",
@@ -381,13 +453,32 @@
   },
   "diagnosis": {
    "cmd": "MANUAL",
-   "what": "After `agent`, open course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/diagnosis.md in the editor's Markdown preview (or the plain file, if short) and capture 33-04/diagnosis.png. Paste its text into notes.md so the narration can be checked.",
-   "platforms": []
+   "platforms": [],
+   "expect": "pass",
+   "what": "Shown as terminal text from the real diagnosis.md (agent 14 turns, 42 s, $0.36)."
   },
   "cleanup": {
    "cmd": "rm -f course/lessons/33-04-walkthrough-part-3-ci-cloud-and-reports/settings-save.spec.ts",
    "platforms": [],
    "expect": "pass"
   }
+ },
+ "videos": {
+  "allure": [
+   {
+    "label": "iPHONE",
+    "video": "33-04/allure-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "33-04/allure-android-t.mp4"
+   }
+  ],
+  "fail": [
+   {
+    "label": "ANDROID",
+    "video": "33-04/fail-android-t.mp4"
+   }
+  ]
  }
 }

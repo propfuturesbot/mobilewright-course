@@ -13,12 +13,14 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | ORD-005 | The cart tab shows how many items are in it | P2 | Automated |
 | ORD-006 | A link fills the cart | P1 | Automated |
 | ORD-007 | Clearing the cart empties it after confirmation | P2 | Automated |
-| ORD-008 | Keeping items when asked to clear leaves the cart unchanged | P3 | Not automated |
+| ORD-008 | Keeping items when asked to clear leaves the cart unchanged | P3 | Automated |
 | ORD-009 | The same drink in two sizes makes two lines | P2 | Automated |
-| ORD-010 | Adding the same drink and size twice raises the quantity | P2 | Not automated |
-| ORD-011 | An empty cart says so and offers no order button | P3 | Not automated |
-| ORD-012 | "Done" after an order returns to an empty cart | P3 | Not automated |
-| ORD-013 | Signing out empties the cart | P2 | Not automated |
+| ORD-010 | Adding the same drink and size twice raises the quantity | P2 | Automated |
+| ORD-011 | An empty cart says so and offers no order button | P3 | Automated |
+| ORD-012 | "Done" after an order returns to an empty cart | P3 | Automated |
+| ORD-013 | Signing out empties the cart | P2 | Automated |
+| ORD-014 | Placing an order shows the confirmation screen | P3 | Automated |
+| ORD-015 | Each order gets its own number | P2 | Automated (fails: probable app bug; marked test.fail on main) |
 
 ---
 
@@ -111,7 +113,7 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | Steps | 1. Tap "Clear cart". 2. Tap "Clear". |
 | Expected | The confirmation is titled "Clear cart?". Afterwards "Your cart is empty" is shown. |
 | Automated by | `tests/cart/order.spec.ts` › clearing the cart empties it after confirmation |
-| Status | Automated |
+| Status | Automated. Passed 3 runs in a row on the Android emulator and the iPhone simulator (2026-12-10). Asserts the alert's message ("This removes every item."), not its title: Android reports the title as empty. |
 
 ### ORD-008 Keeping items when asked to clear leaves the cart unchanged
 
@@ -123,8 +125,8 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | Preconditions | Signed in. One Espresso in the cart. |
 | Steps | 1. Tap "Clear cart". 2. Tap "Keep items". |
 | Expected | The total still shows $3.00. |
-| Automated by | — |
-| Status | Not automated |
+| Automated by | `tests/cart/order.spec.ts` › keeping items when asked to clear leaves the cart unchanged |
+| Status | Automated. Passed 3 runs in a row on the Android emulator and the iPhone simulator (2026-12-10). |
 
 ### ORD-009 The same drink in two sizes makes two lines
 
@@ -149,8 +151,8 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | Preconditions | Signed in, cart empty. |
 | Steps | 1. Open Espresso. 2. Tap "Add to cart" twice. 3. Open the cart. |
 | Expected | One Espresso line with quantity 2 and a total of $6.00. |
-| Automated by | — |
-| Status | Not automated |
+| Automated by | `tests/cart/order.spec.ts` › adding the same drink and size twice raises the quantity |
+| Status | Automated. Passed 3 runs in a row on the Android emulator and the iPhone simulator (2026-12-10). Waits for the tab to read "Cart (2)" before leaving the item screen, so the second add is not lost (docs/VERIFIED.md, 4). |
 
 ### ORD-011 An empty cart says so and offers no order button
 
@@ -162,8 +164,8 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | Preconditions | Signed in, cart empty. |
 | Steps | 1. Open the cart. |
 | Expected | "Your cart is empty" is shown. There is no "Place order" button. |
-| Automated by | — |
-| Status | Not automated |
+| Automated by | `tests/cart/order.spec.ts` › an empty cart says so and offers no order button |
+| Status | Automated. Passed 3 runs in a row on the Android emulator and the iPhone simulator (2026-12-10). |
 
 ### ORD-012 "Done" after an order returns to an empty cart
 
@@ -175,8 +177,8 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | Preconditions | An order has just been placed; the order number is on screen. |
 | Steps | 1. Tap "Done". |
 | Expected | "Your cart is empty" is shown. The cart tab reads "Cart". |
-| Automated by | — |
-| Status | Not automated |
+| Automated by | `tests/cart/order.spec.ts` › "Done" after an order returns to an empty cart |
+| Status | Automated. Passed 3 runs in a row on the Android emulator and the iPhone simulator (2026-12-10). The first batch failed once on Android: the "Place order?" dialog was not seen within the timeout (setup step, `placeOrderAnd`). Not reproduced in 33 later Android runs of tests that place an order (17 of them this test); cause unknown. |
 
 ### ORD-013 Signing out empties the cart
 
@@ -188,5 +190,31 @@ Prices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50, Butter Croiss
 | Preconditions | Signed in. One Espresso in the cart. |
 | Steps | 1. Open Settings. 2. Sign out and confirm. 3. Sign in again. 4. Open the cart. |
 | Expected | "Your cart is empty" is shown. |
-| Automated by | — |
-| Status | Not automated |
+| Automated by | `tests/cart/order.spec.ts` › signing out empties the cart |
+| Status | Automated. Passed 3 runs in a row on the Android emulator and the iPhone simulator (2026-12-10). Step 3 signs in with the deep link, not the form; the link does not change the cart. |
+
+### ORD-014 Placing an order shows the confirmation screen
+
+| Field | Value |
+| --- | --- |
+| Feature | Ordering |
+| Priority | P3 |
+| Type | Functional |
+| Preconditions | Signed in. One Espresso in the cart. |
+| Steps | 1. Tap "Place order". 2. Confirm. |
+| Expected | "Order placed" is shown, with "Order #… is being prepared". |
+| Automated by | `tests/cart/order.spec.ts` › placing an order shows the confirmation screen |
+| Status | Automated. Passed 3 runs in a row on the Android emulator and the iPhone simulator (2026-12-10). |
+
+### ORD-015 Each order gets its own number
+
+| Field | Value |
+| --- | --- |
+| Feature | Ordering |
+| Priority | P2 |
+| Type | Functional |
+| Preconditions | Signed in. One Espresso in the cart. |
+| Steps | 1. Place the order. 2. Tap "Done". 3. Put a Latte in the cart. 4. Place the order. |
+| Expected | The second order's number is different from the first. |
+| Automated by | `tests/cart/order.spec.ts` › each order gets its own number |
+| Status | Automated. Fails 3 of 3 runs on the Android emulator and the iPhone simulator (2026-12-10): both orders show "Order #1042". Probable app bug: `demo-app/src/screens/CartScreen.tsx` always calls `setOrderNumber(1042)`. |

@@ -1,0 +1,230 @@
+{
+ "title": "28-02",
+ "file": "pr.yml",
+ "code": "# Runs on every pull request. Fast feedback: the rules\n# first, then the @smoke tests on both phones.\nname: Pull request\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: pr-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  # 1. No phone needed: types, framework rules, lesson\n  #    format. Fails in about a minute.\n  rules:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      - run: npm run check",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "28-02-code/audio/open-5a0a5479ed50.wav",
+   "duration": 13.282
+  },
+  {
+   "id": "t_name",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "28-02-code/audio/t_name-49070368a278.wav",
+   "duration": 7.988
+  },
+  {
+   "id": "t_on",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "audio": "28-02-code/audio/t_on-f31165dda275.wav",
+   "duration": 4.087
+  },
+  {
+   "id": "why_on",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "pull_request:",
+     "note": "before the merge"
+    },
+    {
+     "line": 8,
+     "text": "branches: [main]",
+     "note": "after the merge"
+    }
+   ],
+   "audio": "28-02-code/audio/why_on-117113fe6d94.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "t_perm",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 8,
+   "audio": "28-02-code/audio/t_perm-85ce1ec26568.wav",
+   "duration": 7.941
+  },
+  {
+   "id": "why_perm",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    10,
+    15
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "contents: read",
+     "note": "can't write to the repo"
+    },
+    {
+     "line": 15,
+     "text": "cancel-in-progress: true",
+     "note": "old runs stop"
+    }
+   ],
+   "audio": "28-02-code/audio/why_perm-92f78c59c0e6.wav",
+   "duration": 16.811
+  },
+  {
+   "id": "t_rules",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 15,
+   "audio": "28-02-code/audio/t_rules-56214e8cbd31.wav",
+   "duration": 15.582
+  },
+  {
+   "id": "why_rules",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    20,
+    26
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "rules:",
+     "note": "the first job"
+    },
+    {
+     "line": 26,
+     "text": "npm run check",
+     "note": "same as your laptop"
+    }
+   ],
+   "method": {
+    "signature": "npm run check",
+    "text": "typecheck && lint:framework && lint:lessons. The first one that fails stops the rest."
+   },
+   "audio": "28-02-code/audio/why_rules-71ef23adb0e5.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 26,
+   "audio": "28-02-code/audio/run_check-e5bb152a4020.wav",
+   "duration": 12.353,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run check --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     },
+     {
+      "text": "✓ 254 lesson(s) follow the format"
+     }
+    ]
+   }
+  },
+  {
+   "id": "honest",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    26,
+    26
+   ],
+   "audio": "28-02-code/audio/honest-93ccf3338651.wav",
+   "duration": 16.115
+  },
+  {
+   "id": "setup_break",
+   "kind": "explain",
+   "showLines": 26,
+   "audio": "28-02-code/audio/setup_break-fe321dc28100.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "run_untagged",
+   "kind": "run",
+   "showLines": 26,
+   "audio": "28-02-code/audio/run_untagged-0f8595d9d8f2.wav",
+   "duration": 15.139,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run check --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✗ tests/cart/untagged.spec.ts:4  [T8] Every test needs a tag: @smoke or"
+     },
+     {
+      "text": "  @regression."
+     },
+     {
+      "text": "1 rule violation(s) in 30 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "github",
+   "kind": "explain",
+   "showLines": 26,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-02/github-rules-failed.png"
+    }
+   ],
+   "audio": "28-02-code/audio/github-5d552191b9c7.wav",
+   "duration": 17.879
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The rules job",
+   "points": [
+    "rules runs npm run check: no phone, about a minute.",
+    "It runs on pull requests and on pushes to main.",
+    "The smoke jobs need it to pass first.",
+    "Read-only permissions, and old runs are cancelled."
+   ],
+   "audio": "28-02-code/audio/remember-cfb945ac3a0f.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "28.3  The smoke jobs as a gate",
+   "audio": "28-02-code/audio/outro-f7c3ab9e1b2f.wav",
+   "duration": 9.659
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions/setup",
+  "    ▾ workflows",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

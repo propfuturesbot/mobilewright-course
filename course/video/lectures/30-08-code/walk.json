@@ -1,0 +1,319 @@
+{
+ "title": "30-08",
+ "file": "cloud.yml",
+ "code": "# The same tests on cloud devices. Nothing in the tests\n# changes: only MW_TARGET. A provider is skipped when its\n# secrets are not set, so this file is safe to keep even\n# if you use only one provider.\nname: Cloud devices\n\non:\n  workflow_dispatch:\n    inputs:\n      grep:\n        description: >-\n          Which tests to run (a tag or part of a test name)\n        default: '@smoke'\n  schedule:\n    - cron: '0 4 * * 1' # Mondays\n\npermissions:\n  contents: read\n\njobs:\n  cloud:\n    # no phone here: the phones are in the provider's\n    # data centre\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - target: testingbot\n            key: TESTINGBOT_KEY\n          - target: mobilenext\n            key: MOBILENEXT_API_KEY\n          - target: saucelabs\n            key: SAUCE_ACCESS_KEY\n    env:\n      MW_TARGET: ${{ matrix.target }}\n      MW_WORKERS: '2'\n      ALLURE: '1'\n      PROVIDER_KEY: ${{ secrets[matrix.key] }}\n      TESTINGBOT_KEY: ${{ secrets.TESTINGBOT_KEY }}\n      TESTINGBOT_SECRET: ${{ secrets.TESTINGBOT_SECRET }}\n      MOBILENEXT_API_KEY: ${{ secrets.MOBILENEXT_API_KEY }}\n      SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}\n      SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}\n    steps:\n      - name: Skip when this provider has no secrets\n        if: env.PROVIDER_KEY == ''\n        run: echo \"No secrets for ${{ matrix.target }}; skipping.\"\n      - uses: actions/checkout@v4\n        if: env.PROVIDER_KEY != ''\n      - uses: ./.github/actions/setup\n        if: env.PROVIDER_KEY != ''\n      - name: Run on ${{ matrix.target }}\n        if: env.PROVIDER_KEY != ''\n        run: >-\n          npx mobilewright test ./tests\n          --grep \"${{ inputs.grep || '@smoke' }}\"\n      - name: Build the Allure report\n        if: ${{ !cancelled() && env.PROVIDER_KEY != '' }}\n        run: >-\n          npx --yes allure-commandline generate allure-results\n          --clean -o allure-report\n      - uses: actions/upload-artifact@v4\n        if: ${{ !cancelled() && env.PROVIDER_KEY != '' }}\n        with:\n          name: cloud-report-${{ matrix.target }}\n          path: |\n            mobilewright-report/\n            allure-report/\n            test-results/\n          retention-days: 14",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-08-code/audio/open-38ada9d26838.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 0,
+   "audio": "30-08-code/audio/t_head-012d0da1db6c.wav",
+   "duration": 25.836
+  },
+  {
+   "id": "why_triggers",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    8,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "default: '@smoke'",
+     "note": "smoke unless you say"
+    },
+    {
+     "line": 15,
+     "text": "'0 4 * * 1'",
+     "note": "Mondays, 04:00 UTC"
+    }
+   ],
+   "audio": "30-08-code/audio/why_triggers-e27908b38e01.wav",
+   "duration": 15.604
+  },
+  {
+   "id": "t_matrix",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 18,
+   "audio": "30-08-code/audio/t_matrix-d8066d7879b5.wav",
+   "duration": 22.618
+  },
+  {
+   "id": "why_runner",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "ubuntu-latest",
+     "note": "no phone on the runner"
+    }
+   ],
+   "audio": "30-08-code/audio/why_runner-11707b5dc310.wav",
+   "duration": 10.495
+  },
+  {
+   "id": "why_matrix",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    27,
+    35
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "fail-fast: false",
+     "note": "others keep running"
+    },
+    {
+     "line": 30,
+     "text": "target: testingbot",
+     "note": "becomes MW_TARGET"
+    },
+    {
+     "line": 31,
+     "text": "key: TESTINGBOT_KEY",
+     "note": "this row's switch"
+    }
+   ],
+   "audio": "30-08-code/audio/why_matrix-0926465f5500.wav",
+   "duration": 12.214
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 35,
+   "audio": "30-08-code/audio/t_env-aa8ea3364c46.wav",
+   "duration": 23.218
+  },
+  {
+   "id": "m_secret",
+   "kind": "method",
+   "showLines": 45,
+   "focus": [
+    37,
+    40
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "secrets[matrix.key]"
+    },
+    {
+     "line": 37,
+     "text": "${{ matrix.target }}",
+     "note": "testingbot, mobilenext..."
+    }
+   ],
+   "method": {
+    "signature": "PROVIDER_KEY: ${{ secrets[matrix.key] }}",
+    "text": "Looks up the secret whose name is in this matrix row. Empty when that secret isn't set."
+   },
+   "audio": "30-08-code/audio/m_secret-5c4c7dd4fbfb.wav",
+   "duration": 12.446
+  },
+  {
+   "id": "t_skip",
+   "kind": "type",
+   "showLines": 53,
+   "typeFrom": 45,
+   "audio": "30-08-code/audio/t_skip-cbf9c351dca2.wav",
+   "duration": 17.545
+  },
+  {
+   "id": "why_skip",
+   "kind": "explain",
+   "showLines": 53,
+   "focus": [
+    47,
+    53
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "env.PROVIDER_KEY == ''",
+     "note": "no key: skip"
+    },
+    {
+     "line": 51,
+     "text": "env.PROVIDER_KEY != ''",
+     "note": "key: run"
+    }
+   ],
+   "audio": "30-08-code/audio/why_skip-8753c8b6868b.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 72,
+   "typeFrom": 53,
+   "audio": "30-08-code/audio/t_run-aab539223b26.wav",
+   "duration": 38.327
+  },
+  {
+   "id": "why_run",
+   "kind": "explain",
+   "showLines": 72,
+   "focus": [
+    54,
+    67
+   ],
+   "marks": [
+    {
+     "line": 58,
+     "text": "inputs.grep || '@smoke'",
+     "note": "@smoke by default"
+    },
+    {
+     "line": 67,
+     "text": "cloud-report-${{ matrix.target }}",
+     "note": "one report per provider"
+    }
+   ],
+   "audio": "30-08-code/audio/why_run-07eb3919dc0d.wav",
+   "duration": 14.257
+  },
+  {
+   "id": "caution",
+   "kind": "explain",
+   "showLines": 72,
+   "focus": [
+    37,
+    38
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "MW_WORKERS: '2'",
+     "note": "2 workers, 2 projects"
+    }
+   ],
+   "audio": "30-08-code/audio/caution-57e58173d39e.wav",
+   "duration": 24.056
+  },
+  {
+   "id": "secrets",
+   "kind": "explain",
+   "showLines": 72,
+   "audio": "30-08-code/audio/secrets-0bcf03e60caf.wav",
+   "duration": 21.641
+  },
+  {
+   "id": "run_noskip",
+   "kind": "run",
+   "showLines": 72,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "30-08/github-cloud-run.png"
+    }
+   ],
+   "audio": "30-08-code/audio/run_noskip-560a484219d7.wav",
+   "duration": 14.071,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ gh workflow run cloud.yml -f grep=@smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "✓ cloud (testingbot, TESTINGBOT_KEY)",
+      "tone": "ok"
+     },
+     {
+      "text": "    No secrets for testingbot; skipping."
+     },
+     {
+      "text": "✓ cloud (mobilenext, MOBILENEXT_API_KEY)",
+      "tone": "ok"
+     },
+     {
+      "text": "    No secrets for mobilenext; skipping."
+     },
+     {
+      "text": "✓ cloud (saucelabs, SAUCE_ACCESS_KEY)",
+      "tone": "ok"
+     },
+     {
+      "text": "    No secrets for saucelabs; skipping."
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Status: Success   Artifacts: –"
+     }
+    ]
+   }
+  },
+  {
+   "id": "artifact",
+   "kind": "explain",
+   "showLines": 72,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "30-08/github-cloud-job.png"
+    }
+   ],
+   "audio": "30-08-code/audio/artifact-b10eaeeb5a8f.wav",
+   "duration": 26.285
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The cloud workflow",
+   "points": [
+    "One job per provider from a matrix.",
+    "A provider with no secret is skipped, not failed.",
+    "The runner is plain Ubuntu: the phones are in the cloud.",
+    "@smoke by default, any tag from the Run workflow box."
+   ],
+   "audio": "30-08-code/audio/remember-71449b7d7f19.wav",
+   "duration": 14.025
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.9  Timeouts, parallel runs and test data on cloud",
+   "audio": "30-08-code/audio/outro-5a49115a5dd9.wav",
+   "duration": 9.706
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        cloud.yml",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

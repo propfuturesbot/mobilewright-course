@@ -17,3 +17,7 @@
   made by this writer.
 - Allure step uses `npx --yes allure-commandline` (needs Java; setup action installs Java 17). Confirm it builds.
 - Job display names in the run page ("cloud (testingbot)") and durations: replace from the real run.
+
+## Recorded 2026-12-10
+
+- No cloud secrets in the repo (only the user can add them). Dispatched cloud.yml (run 48601500857, @smoke): 3 jobs green, each 'No secrets for <target>; skipping.', all other steps skipped, no artifact. secrets/run/artifact steps re-narrated around that; stills github-cloud-run.png (actor blurred) + github-cloud-job.png. Re-record dispatch with TestingBot secrets once added.

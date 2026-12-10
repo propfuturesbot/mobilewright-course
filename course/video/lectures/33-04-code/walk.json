@@ -1,0 +1,396 @@
+{
+ "title": "33-04",
+ "file": "ship.sh",
+ "code": "# 1. The gate CI runs first, on my machine\nnpm run check\n\n# 2. A pull request: rules, then @smoke on both phones\ngit switch -c settings-save-name\ngit push -u origin settings-save-name\ngh pr create --fill\n\n# 3. The cloud run, started by hand, on the regression set\ngh workflow run cloud.yml -f grep=@regression\n\n# 4. An Allure report of the new test\nALLURE=1 npx mobilewright test -g \"save name waits\"\nnpm run allure\n\n# 5. A failure, triaged before anyone opens a laptop:\n#    ai-triage.yml in CI, the triage-failure skill locally",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "33-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "33-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "33-04-code/audio/open-03e1b5558e5c.wav",
+   "duration": 9.706
+  },
+  {
+   "id": "t_check",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "33-04-code/audio/t_check-59cf17d9f937.wav",
+   "duration": 7.152
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 2,
+   "audio": "33-04-code/audio/run_check-679885b6e5fc.wav",
+   "duration": 7.012,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run check",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     },
+     {
+      "text": "✓ 254 lesson(s) follow the format"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_pr",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 2,
+   "audio": "33-04-code/audio/t_pr-d6f1275fc8e7.wav",
+   "duration": 8.764
+  },
+  {
+   "id": "why_pr",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "gh pr create --fill",
+     "note": "CI takes over"
+    }
+   ],
+   "audio": "33-04-code/audio/why_pr-9d11e2fee9ef.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "pr",
+   "kind": "run",
+   "showLines": 7,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "33-04/github-pr-checks.png"
+    }
+   ],
+   "audio": "33-04-code/audio/pr-5113f1ad6408.wav",
+   "duration": 15.975,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ gh pr create --fill",
+      "tone": "plain"
+     },
+     {
+      "text": "Creating pull request for settings-save-name into main"
+     },
+     {
+      "text": "https://github.com/<you>/mobilewright-course/pull/3",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_cloud",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "audio": "33-04-code/audio/t_cloud-c6325956393b.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "cloud",
+   "kind": "run",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "33-04/github-cloud-run.png"
+    }
+   ],
+   "audio": "33-04-code/audio/cloud-dbbfea96a395.wav",
+   "duration": 23.591,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ gh workflow run cloud.yml -f grep=@regression",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ Created workflow_dispatch event for cloud.yml at main",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_allure",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 10,
+   "audio": "33-04-code/audio/t_allure-2a69624d044d.wav",
+   "duration": 6.527
+  },
+  {
+   "id": "run_allure",
+   "kind": "run",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "33-04/allure-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "33-04/allure-android-t.mp4"
+    }
+   ],
+   "audio": "33-04-code/audio/run_allure-f5cd55056083.wav",
+   "duration": 6.92,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ALLURE=1 npx mobilewright test -g \"save name waits\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (19.9s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "allure_report",
+   "kind": "run",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "33-04/allure-capstone.png"
+    }
+   ],
+   "audio": "33-04-code/audio/allure_report-0d25f5567d06.wav",
+   "duration": 20.108,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ allure open allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": "Server started at <http://127.0.0.1:52134/>. Press <Ctrl+C> to exit",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_triage",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 14,
+   "audio": "33-04-code/audio/t_triage-314d23b8c84f.wav",
+   "duration": 6.964
+  },
+  {
+   "id": "why_triage",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    16,
+    17
+   ],
+   "audio": "33-04-code/audio/why_triage-26e8945180b9.wav",
+   "duration": 10.031
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 17,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "33-04/fail-android-t.mp4"
+    }
+   ],
+   "audio": "33-04-code/audio/run_fail-382c02ef256d.wav",
+   "duration": 8.824,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test settings-save.spec.ts --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (10.0s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to be disabled, but it was not",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "33-04-code/audio/agent-0f61503efee7.wav",
+   "duration": 15.372,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read .claude/skills/triage-failure/SKILL.md"
+     },
+     {
+      "text": "● Read -part-3-ci-cloud-and-reports/settings-save.spec.ts"
+     },
+     {
+      "text": "● Glob {test-results,mobilewright-report}/**/*"
+     },
+     {
+      "text": "● Read test-results/junit.xml"
+     },
+     {
+      "text": "● Read name-waits-for-a-new-name-android/error-context.md"
+     },
+     {
+      "text": "● Read t/data/f6a4e86838914ed677bb0518d6a3ed9110c13e2f.md"
+     },
+     {
+      "text": "  … 6 more steps"
+     },
+     {
+      "text": "● Write diagnosis.md",
+      "tone": "ok"
+     },
+     {
+      "text": "  14 turns · 42 s · $0.36",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "diagnosis",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "33-04-code/audio/diagnosis-0d5aeaf3e220.wav",
+   "duration": 25.635,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ cat diagnosis.md",
+      "tone": "plain"
+     },
+     {
+      "text": "# Diagnosis: settings-save.spec.ts on Android"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "1 failed, 1 distinct problem. Most likely cause: a test bug."
+     },
+     {
+      "text": "The last assertion expects the opposite of what SET-003 says."
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "**Expected and actual:** \"Expected element to be disabled, but"
+     },
+     {
+      "text": "it was not\". The screenshot shows \"Asha\" ... the button is enabled."
+     },
+     {
+      "text": "That is correct: SET-003 says Save name \"is enabled only when ...\""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "**Class and confidence:** test bug, high.",
+      "tone": "ok"
+     },
+     {
+      "text": "**Next step:** test owner. Change line 31 to",
+      "tone": "ok"
+     },
+     {
+      "text": "`await expect(settingsScreen.saveName).toBeEnabled();`",
+      "tone": "ok"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "## What I could not determine"
+     },
+     {
+      "text": "- The view-tree-on-failure attachment is not in the report data."
+     },
+     {
+      "text": "- I did not rerun the test, so the fix is not yet proven."
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Part 3: CI, cloud and reports",
+   "points": [
+    "Run npm run check before you push.",
+    "PR checks, cloud run, Allure: one test, three views.",
+    "A red run is triaged before anyone fixes it."
+   ],
+   "audio": "33-04-code/audio/remember-5b39c8775854.wav",
+   "duration": 12.214
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "33.5  Putting it on your CV and GitHub",
+   "audio": "33-04-code/audio/outro-092b5f8a133f.wav",
+   "duration": 10.31
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -22,3 +22,7 @@
   against the real comment text.
 - Whether `pull_requests[0]` is empty for pull requests from forks with `workflow_run` (it is for forks in GitHub's
   docs); if so, mention it in 32.6 or here.
+
+## Recorded 2026-12-10
+
+- No ANTHROPIC_API_KEY secret. Real behaviour shown: 26 triage runs that day; skipped ones followed green/push runs, 'success' ones (e.g. 48579247872) followed failed PR runs and skipped every step in ~5 s. Stills github-actions.png (actor column blurred) + github-triage-job.png; no comment still. A real diagnosis comment needs the key.

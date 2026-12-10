@@ -10,7 +10,7 @@ gh pr create --fill
 gh workflow run cloud.yml -f grep=@regression
 
 # 4. An Allure report of the new test
-ALLURE=1 npx mobilewright test -g "save name stays off"
+ALLURE=1 npx mobilewright test -g "save name waits"
 npm run allure
 
 # 5. A failure, triaged before anyone opens a laptop:

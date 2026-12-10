@@ -117,7 +117,7 @@
    "kind": "run",
    "run": "list_ios",
    "showLines": 30,
-   "say": "So what does every test mean, exactly? Let's ask Mobilewright, with dash dash list. It doesn't touch a phone, it just prints what would run on the iPhone. That's the whole iOS suite, every night."
+   "say": "So what does every test mean, exactly? Let's ask Mobilewright, with dash dash list. It doesn't touch a phone, it just prints what would run on the iPhone. Thirty-two tests in eight files. That's the whole iOS suite, every night."
   },
   {
    "id": "t_upload",
@@ -193,22 +193,39 @@
     "tone": "plain"
    },
    {
-    "text": ""
-   },
-   {
     "text": "Listing tests:"
    },
    {
-    "text": "  [ios] › auth/first-launch.spec.ts:… › the welcome banner shows once …"
+    "text": "  [ios] › tests/auth/first-launch.spec.ts:9:3 › First launch › the welcome banner"
    },
    {
-    "text": "  [ios] › auth/login.spec.ts:… › a customer signs in and sees the menu"
+    "text": "  shows once, then never again"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the"
+   },
+   {
+    "text": "  menu"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error",
+    "tone": "bad"
+   },
+   {
+    "text": "  and stays on the form",
+    "tone": "bad"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in"
+   },
+   {
+    "text": "  [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both"
    },
    {
     "text": "  …"
    },
    {
-    "text": "Total: 31 tests in 9 files"
+    "text": "Total: 32 tests in 8 files"
    }
   ],
   "gh_dispatch": [

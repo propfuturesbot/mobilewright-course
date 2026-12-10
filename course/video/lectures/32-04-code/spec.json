@@ -166,14 +166,14 @@
   {
    "id": "honest",
    "kind": "explain",
-   "say": "Now, I have to be straight with you. This repo had never run on GitHub. So to show you the real thing, I pushed it to a test repository, opened a pull request with the broken espresso test from this section, and watched.",
+   "say": "Now, I have to be straight with you about what happens in my repository. I haven't added the Anthropic API key as a secret. That's a deliberate choice for this course repo: the agent costs money on every failure, and a course repo fails on purpose a lot. So let's look at what this file really did today, without the key.",
    "showLines": 52
   },
   {
    "id": "gh_runs",
    "kind": "run",
    "run": "github-runs",
-   "say": "On the pull request, the Pull request workflow went red. Rules passed, and android smoke failed. And a minute later, a second workflow appeared on its own: AI failure triage.",
+   "say": "Here's the AI failure triage workflow in the Actions tab. Twenty-six runs today, every one started by itself after the Pull request workflow finished. Most have the grey skipped icon: the run they followed was green, or came from a push to main, so the job's condition was false and no machine started. And a few are green: those followed a pull request run that really failed.",
    "showLines": 52,
    "phones": [
     {
@@ -185,12 +185,12 @@
   {
    "id": "gh_comment",
    "kind": "explain",
-   "say": "And here's its comment on the pull request. The summary line, the failed test, the class with its evidence, and the next step. The same shape as on my laptop in the last lecture, because it's the same skill. And this time it had the diff, so it could see that nothing in the app had changed.",
+   "say": "Open one of the green ones. The triage job started, because a pull request run had failed. And then: checkout, skipped. Download the reports, skipped. Claude code action, skipped. Five seconds, and done. That's every step checking for the key, exactly as we read it. No secret, no agent, no comment, no cost. Add the Anthropic API key secret, and the next failing pull request gets a diagnosis comment in the same shape as the one on my laptop in the last lecture.",
    "showLines": 52,
    "phones": [
     {
      "label": "GITHUB",
-     "src": "32-04/github-comment.png"
+     "src": "32-04/github-triage-job.png"
     }
    ]
   },
@@ -204,7 +204,7 @@
     "Read and comment tools only. 15 minutes at most.",
     "No ANTHROPIC_API_KEY: it does nothing."
    ],
-   "say": "So, four things. The triage starts only after the Pull request workflow fails on a pull request. It downloads that run's reports. It can only read and comment, for fifteen minutes at most. And without the Anthropic API key secret, it does nothing at all."
+   "say": "So, four things. The triage starts only after the Pull request workflow fails on a pull request. It downloads that run's reports. It can only read and comment, for fifteen minutes at most. And without the Anthropic API key secret, it starts, skips every step, and does nothing at all."
   },
   {
    "id": "outro",
@@ -216,28 +216,64 @@
  "terminal": {
   "github-runs": [
    {
-    "text": "$ gh run list --limit 2",
+    "text": "$ gh run list --workflow ai-triage.yml --limit 7",
     "tone": "plain"
    },
    {
-    "text": "X  Pull request        add size test   pull_request",
-    "tone": "bad"
+    "text": ""
    },
    {
-    "text": "✓  AI failure triage   Pull request    workflow_run",
+    "text": "-  AI failure triage  workflow_run  skipped  16:43 UTC"
+   },
+   {
+    "text": "-  AI failure triage  workflow_run  skipped  15:52 UTC"
+   },
+   {
+    "text": "-  AI failure triage  workflow_run  skipped  15:35 UTC"
+   },
+   {
+    "text": "-  AI failure triage  workflow_run  skipped  15:30 UTC"
+   },
+   {
+    "text": "-  AI failure triage  workflow_run  skipped  15:22 UTC"
+   },
+   {
+    "text": "✓  AI failure triage  workflow_run  success  15:21 UTC",
     "tone": "ok"
+   },
+   {
+    "text": "-  AI failure triage  workflow_run  skipped  15:21 UTC"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "$ gh run view 48579247872",
+    "tone": "plain"
+   },
+   {
+    "text": "  ✓ Set up job"
+   },
+   {
+    "text": "  - Run actions/checkout@v4            skipped"
+   },
+   {
+    "text": "  - Run actions/download-artifact@v4   skipped"
+   },
+   {
+    "text": "  - Run anthropics/claude-code-action  skipped"
    }
   ]
  },
  "recordings": {
   "github-runs": {
    "cmd": "MANUAL",
-   "what": "BLOCKER: the repo has never run on GitHub (docs/CI.md). Push it to a test repository, set the ANTHROPIC_API_KEY secret, open a pull request whose only change is 'item-size-small' -> 'item-size-short' in a @smoke test that uses the size buttons (e.g. a copy of course/lessons/01-02's cart test moved into tests/cart/ with a @smoke tag), and capture 32-04/github-actions.png: the Actions tab showing 'Pull request' failed (rules green, android-smoke red) and 'AI failure triage' started after it. Terminal block: none needed beyond the default.",
+   "what": "Recorded 2026-12-10 WITHOUT the ANTHROPIC_API_KEY secret (not set; only the user can add it): real triage runs on the repo, 26 that day; skipped ones followed green/push runs, 'success' ones followed failed PR runs and skipped every step (run 48579247872). Stills: github-actions.png (list, actor column blurred), github-triage-job.png. A real diagnosis comment needs the key.",
    "platforms": []
   },
   "gh-comment": {
    "cmd": "MANUAL",
-   "what": "Same pull request: capture 32-04/github-comment.png, the triage comment on the PR's conversation tab. Paste its text into notes.md so the `gh_comment` narration can be checked against it.",
+   "what": "Recorded 2026-12-10 WITHOUT the ANTHROPIC_API_KEY secret (not set; only the user can add it): real triage runs on the repo, 26 that day; skipped ones followed green/push runs, 'success' ones followed failed PR runs and skipped every step (run 48579247872). Stills: github-actions.png (list, actor column blurred), github-triage-job.png. A real diagnosis comment needs the key.",
    "platforms": []
   }
  }

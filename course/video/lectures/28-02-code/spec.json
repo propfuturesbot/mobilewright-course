@@ -160,7 +160,7 @@
      "src": "28-02/github-rules-failed.png"
     }
    ],
-   "say": "And this is the same thing on GitHub. The rules job has a red cross. And the two smoke jobs never even started, because they need rules to pass first."
+   "say": "And this is the same thing on GitHub, a real pull request that adds an untagged test. The rules job has a red cross, failing after eleven seconds. And the two smoke jobs say skipped: they never even started, because they need rules to pass first. No emulator booted, no Mac minute paid for."
   },
   {
    "id": "remember",
@@ -188,12 +188,10 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 29 files follow the framework rules",
-    "tone": "ok"
+    "text": "✓ 29 files follow the framework rules"
    },
    {
-    "text": "✓ 179 lesson(s) follow the format",
-    "tone": "ok"
+    "text": "✓ 254 lesson(s) follow the format"
    }
   ],
   "untagged": [
@@ -202,19 +200,13 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ tests/cart/untagged.spec.ts:4  [T8] Every test needs a tag:",
-    "tone": "bad"
+    "text": "  ✗ tests/cart/untagged.spec.ts:4  [T8] Every test needs a tag: @smoke or"
    },
    {
-    "text": "  @smoke or @regression.",
-    "tone": "bad"
+    "text": "  @regression."
    },
    {
-    "text": ""
-   },
-   {
-    "text": "1 rule violation(s) in 30 files",
-    "tone": "bad"
+    "text": "1 rule violation(s) in 30 files"
    }
   ]
  },

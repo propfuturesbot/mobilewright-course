@@ -19,3 +19,14 @@
 - `check` terminal: real counts on the day.
 - `diagnosis` narration predicts "test bug; app and SET-003 say enabled; flip the assertion back". Rewrite it from
   the real `diagnosis.md`.
+
+## Recorded 2026-12-10
+
+- `pr`: PR #3 on the course repo itself (all checks green; main's still, author blurred). Narration notes the
+  merge button is green because branch protection is not on.
+- `cloud`: BLOCKED for a real run: no cloud secrets in the repo (only the user can add them). Shown honestly with
+  the real cloud.yml run 48601500857, where all three providers skip. Re-record once secrets exist.
+- `allure`: the grep was wrong ("save name stays off"); the real test name is "save name waits for a new name".
+  ship.sh line 13 fixed. 2 passed (19.9 s); allure-capstone.png from the generated report (iOS result opened).
+- `fail` + `agent` (14 turns, 42 s, $0.36): diagnosis.md = test bug, high; flip back to toBeEnabled(); it notes
+  the view tree was not in the report data. Shown as terminal text (no diagnosis.png).

@@ -16,3 +16,7 @@
 - MANUAL still `28-02/github-rules-failed.png`: a pull request on GitHub with the untagged test, rules red, smoke jobs
   not started. BLOCKER: the repo has never run on GitHub (docs/CI.md). Push to a test repository first, or drop the
   `github` step.
+
+## Recorded 2026-12-10
+
+- check + untagged recorded (29 files; T8 on the untagged copy). Still = PR #2 (add-clear-cart-test, T8 on clear-cart.spec.ts; rules failed after 11 s, smoke jobs skipped); author name blurred.

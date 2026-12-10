@@ -1,0 +1,263 @@
+{
+ "title": "29-07",
+ "file": "nightly.yml",
+ "code": "name: Nightly regression\n\non:\n  schedule:\n    - cron: '0 2 * * *'\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  # android-regression: three shards (29.9)\n\n  ios-regression:\n    runs-on: macos-latest\n    timeout-minutes: 60\n    env:\n      MW_BLOB: '1'\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      - name: Boot the newest iPhone simulator\n        run: |\n          UDID=$(xcrun simctl list devices available --json \\\n            | jq -r '[.devices[][]\n                | select(.name | startswith(\"iPhone\"))]\n                | last | .udid')\n          xcrun simctl boot \"$UDID\"\n          xcrun simctl bootstatus \"$UDID\" -b\n      - run: npx mobilewright test ./tests --project=ios\n      - uses: actions/upload-artifact@v4\n        if: ${{ !cancelled() }}\n        with:\n          name: blob-ios\n          path: blob-report/\n          retention-days: 3",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-07-code/audio/open-942a5ec98d1f.wav",
+   "duration": 17.09
+  },
+  {
+   "id": "t_on",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "29-07-code/audio/t_on-24432f1875d7.wav",
+   "duration": 5.898
+  },
+  {
+   "id": "why_cron",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    3,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'0 2 * * *'",
+     "note": "02:00 UTC, every day"
+    },
+    {
+     "line": 6,
+     "text": "workflow_dispatch:",
+     "note": "a Run workflow button"
+    }
+   ],
+   "method": {
+    "signature": "on.schedule[].cron",
+    "text": "Five fields: minute, hour, day of month, month, day of week. Always in UTC. Runs on the default branch."
+   },
+   "audio": "29-07-code/audio/why_cron-16ec5fe6e310.wav",
+   "duration": 25.635
+  },
+  {
+   "id": "t_perm",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 6,
+   "audio": "29-07-code/audio/t_perm-712a93c9b8e3.wav",
+   "duration": 5.526
+  },
+  {
+   "id": "why_perm",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "contents: read",
+     "note": "read the code, nothing more"
+    }
+   ],
+   "audio": "29-07-code/audio/why_perm-f2b6f85e86d6.wav",
+   "duration": 14.118
+  },
+  {
+   "id": "t_ios",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 13,
+   "audio": "29-07-code/audio/t_ios-4156c649403a.wav",
+   "duration": 31.564
+  },
+  {
+   "id": "why_ios",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    16,
+    30
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "timeout-minutes: 60",
+     "note": "the whole suite"
+    },
+    {
+     "line": 18,
+     "text": "MW_BLOB: '1'",
+     "note": "merged later, 29.10"
+    },
+    {
+     "line": 30,
+     "text": "--project=ios",
+     "note": "no --grep: every test"
+    }
+   ],
+   "audio": "29-07-code/audio/why_ios-77e46b0411d8.wav",
+   "duration": 19.365
+  },
+  {
+   "id": "run_list",
+   "kind": "run",
+   "showLines": 30,
+   "audio": "29-07-code/audio/run_list-68b35409633e.wav",
+   "duration": 12.353,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test ./tests --project=ios --list",
+      "tone": "plain"
+     },
+     {
+      "text": "Listing tests:"
+     },
+     {
+      "text": "  [ios] › tests/auth/first-launch.spec.ts:9:3 › First launch › the welcome banner"
+     },
+     {
+      "text": "  shows once, then never again"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the"
+     },
+     {
+      "text": "  menu"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error",
+      "tone": "bad"
+     },
+     {
+      "text": "  and stays on the form",
+      "tone": "bad"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in"
+     },
+     {
+      "text": "  [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both"
+     },
+     {
+      "text": "  …"
+     },
+     {
+      "text": "Total: 32 tests in 8 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 30,
+   "audio": "29-07-code/audio/t_upload-b911b4533674.wav",
+   "duration": 9.964
+  },
+  {
+   "id": "why_three",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    31,
+    36
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "name: blob-ios",
+     "note": "picked up by the merge"
+    },
+    {
+     "line": 36,
+     "text": "retention-days: 3",
+     "note": "only until the merge"
+    }
+   ],
+   "audio": "29-07-code/audio/why_three-2c9adc139ab3.wav",
+   "duration": 9.474
+  },
+  {
+   "id": "who_told",
+   "kind": "explain",
+   "showLines": 36,
+   "audio": "29-07-code/audio/who_told-ee3b4c861eb9.wav",
+   "duration": 28.793
+  },
+  {
+   "id": "gh_dispatch",
+   "kind": "run",
+   "showLines": 36,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-07/github-run-workflow.png"
+    }
+   ],
+   "audio": "29-07-code/audio/gh_dispatch-78771a1c5767.wav",
+   "duration": 10.263,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ (GitHub: Actions › Nightly regression › Run workflow)",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Use workflow from: Branch: main"
+     },
+     {
+      "text": "Run workflow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Nightly regression",
+   "points": [
+    "A schedule runs everything, every night.",
+    "Cron times are always UTC.",
+    "workflow_dispatch adds a Run workflow button.",
+    "Make sure a named person reads the result."
+   ],
+   "audio": "29-07-code/audio/remember-81d43735cbc2.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.8  Docker for Android",
+   "audio": "29-07-code/audio/outro-8f2bb502d772.wav",
+   "duration": 12.074
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

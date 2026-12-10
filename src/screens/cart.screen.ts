@@ -9,6 +9,7 @@ export class CartScreen extends BaseScreen {
   get total() { return this.id('cart-total'); }
   get placeOrder() { return this.id('cart-checkout'); }
   get clear() { return this.id('cart-clear'); }
+  get orderTitle() { return this.id('order-title'); }
   get orderNumber() { return this.id('order-number'); }
   get orderDone() { return this.id('order-done'); }
   // A cart line is one drink in one size, so both are part of every line's test ID.
@@ -28,6 +29,12 @@ export class CartScreen extends BaseScreen {
   /** Taps "Place order" and answers the confirmation. Returns what the dialog said. */
   async placeOrderAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen> {
     return answerDialog(this.screen, () => this.placeOrder.tap(), answer);
+  }
+
+  /** Taps "Done" on the order confirmation, back to the cart. */
+  async done(): Promise<void> {
+    await this.orderDone.tap();
+    await this.expectLoaded();
   }
 
   async clearAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen> {

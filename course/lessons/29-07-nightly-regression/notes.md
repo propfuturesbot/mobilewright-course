@@ -16,3 +16,7 @@
 - `list_ios` total (31 tests in 9 files) is a placeholder: the lane writes the real list.
 - BLOCKER for `gh_dispatch`: the repo must be on GitHub, and nightly.yml must be on the default branch for the
   Run workflow button to appear.
+
+## Recorded 2026-12-10
+
+- list_ios real: 32 tests in 8 files (terminal cut, Total line appended). Still = Run workflow menu on main (nothing started); owner name and avatar blurred.
