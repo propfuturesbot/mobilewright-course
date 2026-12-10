@@ -10,7 +10,7 @@ export class ItemScreen extends BaseScreen {
   get addToCart() { return this.id('item-add'); }
   get addedMessage() { return this.id('item-added'); }
   get back() { return this.id('item-back'); }
-  size(size: Size) { return this.id(`item-size-${size.toLowerCase()}`); }
+  size(size: Size) { return this.id(`item-size-${size.toLowerCase()}-btn`); }
 
   async choose(size: Size): Promise<void> {
     await this.size(size).tap();
