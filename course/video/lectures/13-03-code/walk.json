@@ -1,0 +1,371 @@
+{
+ "title": "13-03",
+ "file": "dialogs.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\n// The same helper as 13.1: taps the iPhone's \"Open\" prompt.\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest.beforeEach(async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n});\n\ntest('placing an order asks first, then confirms',\n  async ({ screen }) => {\n  const asked = screen.waitForEvent('dialog');\n  await screen.getByTestId('cart-checkout').tap();\n  const dialog = await asked;\n\n  // Android reports this alert's title as \"\", so check the message.\n  expect(dialog.message()).toBe('Your total is $5.00.');\n  await dialog.accept();\n\n  await expect(screen.getByTestId('order-number'))\n    .toContainText('Order #');\n});\n\ntest('\"Keep items\" leaves the cart alone', async ({ screen }) => {\n  const asked = screen.waitForEvent('dialog');\n  await screen.getByTestId('cart-clear').tap();\n  await (await asked).tap('Keep items');\n\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await expect(screen.getByTestId('cart-empty')).toBeHidden();\n});\n\ntest('a standing answer: clear the cart', async ({ screen }) => {\n  screen.on('dialog', (dialog) => dialog.accept());\n  await screen.getByTestId('cart-clear').tap();\n\n  await expect(screen.getByTestId('cart-empty'))\n    .toHaveText('Your cart is empty');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "13-03-code/audio/open-736949603191.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "audio": "13-03-code/audio/l9_type-8218e58e3e9b.wav",
+   "duration": 23.327
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-03/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-03/android-cart.png"
+    }
+   ],
+   "audio": "13-03-code/audio/l14_type-fa3ca99407df.wav",
+   "duration": 11.164
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 18,
+   "audio": "13-03-code/audio/l20_type-2d10e80cc4bd.wav",
+   "duration": 12.028
+  },
+  {
+   "id": "l20_method",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    21,
+    23
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-03/ios-place-order.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-03/android-place-order.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "screen.waitForEvent('dialog')",
+     "note": "1. start waiting"
+    },
+    {
+     "line": 22,
+     "text": ".tap()",
+     "note": "2. open it"
+    },
+    {
+     "line": 23,
+     "text": "await asked",
+     "note": "3. get the dialog"
+    }
+   ],
+   "method": {
+    "signature": "screen.waitForEvent('dialog', opts?): Promise<Dialog>",
+    "text": "Waits for the next alert or permission dialog. Start it before the action that opens one. Leaves it for you to answer."
+   },
+   "audio": "13-03-code/audio/l20_method-69b0443aaa98.wav",
+   "duration": 19.087
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 24,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-03/ios-order.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-03/android-order.png"
+    }
+   ],
+   "audio": "13-03-code/audio/l28_type-b0f2ebf38330.wav",
+   "duration": 13.782
+  },
+  {
+   "id": "l28_why",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    25,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "dialog.message()",
+     "note": "the same on both phones"
+    },
+    {
+     "line": 27,
+     "text": "dialog.accept()",
+     "note": "the yes button"
+    }
+   ],
+   "audio": "13-03-code/audio/l28_why-7aabfe194dcc.wav",
+   "duration": 21.316
+  },
+  {
+   "id": "l37_type",
+   "kind": "type",
+   "showLines": 42,
+   "typeFrom": 32,
+   "audio": "13-03-code/audio/l37_type-ede32bf6b275.wav",
+   "duration": 19.673
+  },
+  {
+   "id": "l37_method",
+   "kind": "method",
+   "showLines": 42,
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "tap('Keep items')",
+     "note": "a button by name"
+    }
+   ],
+   "method": {
+    "signature": "dialog.tap(name: string): Promise<void>",
+    "text": "Presses the button with this caption. Case-insensitive, because Android may show it in capitals."
+   },
+   "audio": "13-03-code/audio/l37_method-9e724eac6eb2.wav",
+   "duration": 21.687
+  },
+  {
+   "id": "l45_type",
+   "kind": "type",
+   "showLines": 49,
+   "typeFrom": 42,
+   "audio": "13-03-code/audio/l45_type-71e09204bb30.wav",
+   "duration": 14.873
+  },
+  {
+   "id": "l45_method",
+   "kind": "method",
+   "showLines": 49,
+   "focus": [
+    44,
+    48
+   ],
+   "marks": [
+    {
+     "line": 44,
+     "text": "screen.on('dialog'",
+     "note": "answers every dialog"
+    }
+   ],
+   "method": {
+    "signature": "screen.on('dialog', handler): Screen",
+    "text": "Calls handler for every dialog seen while an action or expect checks the screen. Also once() and off()."
+   },
+   "audio": "13-03-code/audio/l45_method-5f22751fd4ae.wav",
+   "duration": 24.335
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 49,
+   "audio": "13-03-code/audio/bridge-4f1043b15130.wav",
+   "duration": 2.508
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 49,
+   "audio": "13-03-code/audio/run_pass-21561b1cbb47.wav",
+   "duration": 20.619,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (32.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "13-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "dismiss()",
+     "note": "the no button, on purpose"
+    }
+   ],
+   "audio": "13-03-code/audio/break-219db6749faa.wav",
+   "duration": 7.43,
+   "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\n// The same helper as 13.1: taps the iPhone's \"Open\" prompt.\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest.beforeEach(async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n});\n\ntest('placing an order asks first, then confirms',\n  async ({ screen }) => {\n  const asked = screen.waitForEvent('dialog');\n  await screen.getByTestId('cart-checkout').tap();\n  const dialog = await asked;\n\n  // Android reports this alert's title as \"\", so check the message.\n  expect(dialog.message()).toBe('Your total is $5.00.');\n  await dialog.dismiss();\n\n  await expect(screen.getByTestId('order-number'))\n    .toContainText('Order #');\n});\n\ntest('\"Keep items\" leaves the cart alone', async ({ screen }) => {\n  const asked = screen.waitForEvent('dialog');\n  await screen.getByTestId('cart-clear').tap();\n  await (await asked).tap('Keep items');\n\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await expect(screen.getByTestId('cart-empty')).toBeHidden();\n});\n\ntest('a standing answer: clear the cart', async ({ screen }) => {\n  screen.on('dialog', (dialog) => dialog.accept());\n  await screen.getByTestId('cart-clear').tap();\n\n  await expect(screen.getByTestId('cart-empty'))\n    .toHaveText('Your cart is empty');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "13-03-code/audio/run_fail-f00c9032fed6.wav",
+   "duration": 11.331,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [ios] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (9.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (4.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (4.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (8.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (3.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected element to have text \"Order #\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Order #\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  4 passed (39.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-03/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "13-03/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Dialogs",
+   "points": [
+    "Start waitForEvent('dialog') before the tap that opens it.",
+    "accept() is yes, dismiss() is no, tap(name) is a named button.",
+    "screen.on('dialog') is a standing answer for every dialog.",
+    "Check message(), not title(): Android reports the title empty."
+   ],
+   "audio": "13-03-code/audio/remember-b791209a7a40.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.4  Geolocation: test \"near me\" without leaving your desk",
+   "audio": "13-03-code/audio/outro-551e89adc929.wav",
+   "duration": 14.164
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

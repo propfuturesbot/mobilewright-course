@@ -1,0 +1,126 @@
+{
+ "title": "24-04b",
+ "file": "ordering.md",
+ "code": "# Scenarios: ordering\n\nFeature folder: `tests/cart/`. Format: see [README.md](README.md).\n\nPrices used below: Espresso $3.00, Latte $4.00, Masala Chai $2.50,\nButter Croissant $2.00. Medium adds $0.50 and Large adds $1.00.\n\n| ID | Title | Priority | Status |\n| --- | --- | --- | --- |\n| ORD-001 | A customer orders a drink from the menu | P1\n  | Automated |\n| ORD-002 | Changing the quantity changes the total | P2\n  | Automated |\n| ORD-003 | Taking the last one out removes the line | P2\n  | Automated |\n| ORD-004 | Cancelling the confirmation keeps the cart | P2\n  | Automated |\n| ORD-005 | The cart tab shows how many items are in it | P2\n  | Automated |\n| ORD-006 | A link fills the cart | P1 | Automated |\n| ORD-007 | Clearing the cart empties it after confirmation | P2\n  | Not automated |\n| ORD-008\n  | Keeping items when asked to clear leaves the cart unchanged\n  | P3 | Not automated |\n| ORD-009 | The same drink in two sizes makes two lines | P2\n  | Automated |\n| ORD-010\n  | Adding the same drink and size twice raises the quantity | P2\n  | Not automated |\n| ORD-011 | An empty cart says so and offers no order button | P3\n  | Not automated |\n| ORD-012 | \"Done\" after an order returns to an empty cart | P3\n  | Not automated |\n| ORD-013 | Signing out empties the cart | P2 | Not automated |\n\n---\n\n<!-- ORD-001 to ORD-006: same format -->\n\n### ORD-007 Clearing the cart empties it after confirmation\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in. Two different items in the cart. |\n| Steps | 1. Tap \"Clear cart\". 2. Tap \"Clear\". |\n| Expected\n  | The confirmation is titled \"Clear cart?\". Afterwards \"Your cart\n    is empty\" is shown. |\n| Automated by | — |\n| Status\n  | Not automated. `CartScreen.clearAnd('accept')` already exists. |",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 55,
+   "focus": [
+    1,
+    37
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "Prices used below:",
+     "note": "no looking things up"
+    }
+   ],
+   "audio": "24-04b-code/audio/open-c1b7afbbcc39.wav",
+   "duration": 9.567
+  },
+  {
+   "id": "row",
+   "kind": "explain",
+   "showLines": 55,
+   "focus": [
+    21,
+    21
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "| ORD-007",
+     "note": "our example"
+    }
+   ],
+   "audio": "24-04b-code/audio/row-885fd115c935.wav",
+   "duration": 8.684
+  },
+  {
+   "id": "entry",
+   "kind": "explain",
+   "showLines": 55,
+   "focus": [
+    41,
+    55
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "Two different items in the cart.",
+     "note": "a deep link can do this"
+    },
+    {
+     "line": 51,
+     "text": "\"Clear cart?\"",
+     "note": "exact text"
+    },
+    {
+     "line": 55,
+     "text": "`CartScreen.clearAnd('accept')` already",
+     "note": "a hint for whoever automates"
+    }
+   ],
+   "audio": "24-04b-code/audio/entry-4ec04256b8c6.wav",
+   "duration": 23.917
+  },
+  {
+   "id": "run_ls",
+   "kind": "run",
+   "showLines": 55,
+   "audio": "24-04b-code/audio/run_ls-e94cbd0b8807.wav",
+   "duration": 12.353,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ls docs/scenarios",
+      "tone": "plain"
+     },
+     {
+      "text": "README.md"
+     },
+     {
+      "text": "ordering.md"
+     },
+     {
+      "text": "sign-in.md"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The scenario catalog",
+   "points": [
+    "One file per feature, in docs/scenarios.",
+    "Every scenario: id, title, priority, type, preconditions, steps, expected.",
+    "Automated by and Status say what proves it.",
+    "The title becomes the name. The priority becomes the tag."
+   ],
+   "audio": "24-04b-code/audio/remember-6d851decea09.wav",
+   "duration": 18.715
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.5  Reviewing the agent's scenarios",
+   "audio": "24-04b-code/audio/outro-aee3efdc09b7.wav",
+   "duration": 9.892
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

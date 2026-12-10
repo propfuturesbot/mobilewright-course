@@ -197,71 +197,55 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-02-beforeall-and-afterall",
+    "text": "$ npx mobilewright test --workers=2",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › a new name shows on the menu",
+    "text": "  ✓ [android] › rename.spec.ts:16:1 › a new name shows on the menu (5.1s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a new name shows on the menu",
+    "text": "  ✓ [ios] › rename.spec.ts:16:1 › a new name shows on the menu (7.0s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed",
+    "text": "  2 passed (16.0s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-02-beforeall-and-afterall",
+    "text": "$ npx mobilewright test --workers=2",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › a new name shows on the menu",
+    "text": "  ✘ [ios] › rename.spec.ts:28:1 › then the menu greets them (5.5s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [ios] › rename.spec.ts:16:1 › a new name shows on the menu (5.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a new name shows on the menu",
+    "text": "  ✓ [android] › rename.spec.ts:16:1 › a new name shows on the menu (4.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ✘ [ios] › then the menu greets them",
+    "text": "  ✘ [android] › rename.spec.ts:28:1 › then the menu greets them (5.2s)",
     "tone": "bad"
-   },
-   {
-    "text": "  ✘ [android] › then the menu greets them",
-    "tone": "bad"
-   },
-   {
-    "text": "    waiting for getByTestId('tab-menu')",
-    "tone": "bad"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 failed",
     "tone": "bad"
    },
    {
-    "text": "  2 passed",
+    "text": "  2 passed (38.2s)",
     "tone": "ok"
    }
   ]

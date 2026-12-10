@@ -1,0 +1,277 @@
+{
+ "title": "31-01",
+ "file": "mobilewright.config.ts",
+ "code": "// The reporters part of mobilewright.config.ts\nconst reporters: [string, Record<string, unknown>?][] =\n  env.reporting.blob\n    ? [['blob']] // sharded CI jobs: merged in a later job\n    : [\n        ['list'],\n        ['html', { open: 'never' }],\n        // JUnit XML is what CI dashboards and Datadog read.\n        ['junit', { outputFile: 'test-results/junit.xml' }],\n      ];\nif (env.reporting.allure) {\n  reporters.push(['allure-playwright', {\n    resultsDir: 'allure-results',\n    environmentInfo: { target: env.target, build: env.buildName },\n  }]);\n}\n\nexport default defineConfig({\n  // ... everything else ...\n  reporter: reporters as never,\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "31-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "31-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "31-01-code/audio/open-439a12fef54c.wav",
+   "duration": 14.443
+  },
+  {
+   "id": "t_list",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "audio": "31-01-code/audio/t_list-37ded39f4240.wav",
+   "duration": 21.364
+  },
+  {
+   "id": "why_three",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    6,
+    9
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "['list']",
+     "note": "the terminal"
+    },
+    {
+     "line": 7,
+     "text": "open: 'never'",
+     "note": "no browser pops up"
+    },
+    {
+     "line": 9,
+     "text": "test-results/junit.xml",
+     "note": "for machines"
+    }
+   ],
+   "audio": "31-01-code/audio/why_three-c39c83c5d6a0.wav",
+   "duration": 27.632
+  },
+  {
+   "id": "why_blob",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "[['blob']]",
+     "note": "replaces the other three"
+    }
+   ],
+   "audio": "31-01-code/audio/why_blob-a6a5e8fbc409.wav",
+   "duration": 17.09
+  },
+  {
+   "id": "t_allure",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 10,
+   "audio": "31-01-code/audio/t_allure-31d42fe36f30.wav",
+   "duration": 10.509
+  },
+  {
+   "id": "why_allure",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    11,
+    15
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "env.reporting.allure",
+     "note": "ALLURE=1"
+    },
+    {
+     "line": 14,
+     "text": "environmentInfo",
+     "note": "shown on the report"
+    }
+   ],
+   "audio": "31-01-code/audio/why_allure-59e9a4ac8abd.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "t_reporter",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 16,
+   "audio": "31-01-code/audio/t_reporter-ba13345f9f66.wav",
+   "duration": 5.982
+  },
+  {
+   "id": "why_cli",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "reporter: reporters",
+     "note": "every run, every reporter"
+    }
+   ],
+   "method": {
+    "signature": "reporter: ReporterDescription[]",
+    "text": "Every reporter in this list runs on every test run. --reporter on the command line replaces the whole list."
+   },
+   "audio": "31-01-code/audio/why_cli-e973b05ae978.wav",
+   "duration": 17.833
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 21,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "31-01/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "31-01/android-login.png"
+    }
+   ],
+   "audio": "31-01-code/audio/bridge-cab0d66b7f72.wav",
+   "duration": 6.316
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "31-01-code/audio/run_pass-25e6292a48c5.wav",
+   "duration": 14.443,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/01-01-one-test-two-phones",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (4.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (11.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "31-01/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "31-01/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_files",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "31-01-code/audio/run_files-7acc35c6cf09.wav",
+   "duration": 21.827,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ls mobilewright-report test-results && grep -o '<testcase name=\"[^\"]*\"' test-results/junit.xml",
+      "tone": "plain"
+     },
+     {
+      "text": "mobilewright-report:"
+     },
+     {
+      "text": "index.html"
+     },
+     {
+      "text": "test-results:"
+     },
+     {
+      "text": "junit.xml"
+     },
+     {
+      "text": "<testcase name=\"signs in and sees the menu\""
+     },
+     {
+      "text": "<testcase name=\"signs in and sees the menu\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_blob",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "31-01-code/audio/run_blob-d05593a7316b.wav",
+   "duration": 18.39,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_BLOB=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android; ls blob-report",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  1 passed (5.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "report-android-d260abd.zip",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The built-in reporters",
+   "points": [
+    "Every run writes list, html and junit.",
+    "JUnit XML is the file machines read.",
+    "MW_BLOB=1 swaps all three for blob.",
+    "--reporter replaces the list. Use env vars."
+   ],
+   "audio": "31-01-code/audio/remember-901839e0146f.wav",
+   "duration": 21.641
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.2  Allure: setup",
+   "audio": "31-01-code/audio/outro-f34181281dc9.wav",
+   "duration": 11.842
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

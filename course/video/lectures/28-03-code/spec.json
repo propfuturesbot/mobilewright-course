@@ -77,7 +77,7 @@
     }
    ],
    "method": {
-    "signature": "npx mobilewright test tests --project=android --grep @smoke",
+    "signature": "npx mobilewright test ./tests --project=android --grep @smoke",
     "text": "Runs every test whose name or tags match @smoke, on the android project only."
    },
    "say": "And the script is the line that matters: npx mobilewright test, the tests folder, the Android project, grep at smoke. Only the smoke tests. I've wrapped it onto two lines so it fits; the greater-than dash at the end of script joins them back into one command."
@@ -109,17 +109,17 @@
   {
    "id": "t_ios",
    "kind": "type",
-   "showLines": 41,
+   "showLines": 42,
    "typeFrom": 28,
    "say": "And iOS smoke. Also needs rules, but it runs on macOS, because iPhone simulators only exist on Macs. Same command, with the iOS project."
   },
   {
    "id": "why_parallel",
    "kind": "explain",
-   "showLines": 41,
+   "showLines": 42,
    "focus": [
     31,
-    41
+    42
    ],
    "marks": [
     {
@@ -134,61 +134,57 @@
    "id": "run_smoke",
    "kind": "run",
    "run": "smoke_android",
-   "showLines": 41,
+   "showLines": 42,
    "say": "Here's that same command on my Android emulator, with C I set to one, the way GitHub sets it. Sign in, the menu, ordering, the deep link, settings. Five passed, one skipped."
   },
   {
    "id": "skipped",
    "kind": "explain",
-   "showLines": 41,
+   "showLines": 42,
    "say": "And that skipped one deserves a moment. It's the store finder, marked fix me on Android, because of the emulator's location problem. So on every pull request, the Android smoke job never checks the store finder at all. The gate is real, but it has a hole, and it's written down. That's far better than a hole nobody knows about."
   },
   {
    "id": "bridge",
    "kind": "explain",
-   "showLines": 41,
+   "showLines": 42,
    "say": "Now, I set C I to one. Why? Because two settings in our config only switch on in CI. Let's look at them."
   }
  ],
  "terminal": {
   "smoke_android": [
    {
-    "text": "$ CI=1 npx mobilewright test tests --project=android \\",
-    "tone": "plain"
-   },
-   {
-    "text": "    --grep @smoke",
+    "text": "$ CI=1 npx mobilewright test ./tests --project=android --grep @smoke",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.5s)",
     "tone": "ok"
    },
    {
-    "text": "  …"
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (5.4s)",
+    "tone": "ok"
    },
    {
-    "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo …",
-    "tone": "plain"
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.9s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (565ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (760ms)",
+    "tone": "ok"
    },
    {
     "text": "  1 skipped",
-    "tone": "plain"
+    "tone": "ok"
    },
    {
-    "text": "  5 passed (52.0s)",
+    "text": "  5 passed (20.9s)",
     "tone": "ok"
    }
   ]
@@ -197,14 +193,14 @@
   "smoke_android": [
    {
     "label": "ANDROID",
-    "video": "28-03/smoke-android-t.mp4"
+    "video": "28-03/smoke_android-android-t.mp4"
    }
   ]
  },
  "recordings": {
   "smoke_android": {
-   "cmd": "CI=1 npx mobilewright test tests --project=android --grep @smoke",
-   "show": "CI=1 npx mobilewright test tests --project=android --grep @smoke",
+   "cmd": "CI=1 npx mobilewright test ./tests --project=android --grep @smoke",
+   "show": "CI=1 npx mobilewright test ./tests --project=android --grep @smoke",
    "platforms": [
     "android"
    ],

@@ -1,0 +1,176 @@
+{
+ "title": "19-02",
+ "file": "login.screen.ts",
+ "code": "import type { User } from '../data/users';\nimport { BaseScreen } from './base.screen';\n\nexport class LoginScreen extends BaseScreen {\n  protected readonly loadedMarker = 'login-title';\n\n  get email() { return this.id('login-email'); }\n  get password() { return this.id('login-password'); }\n  get rememberMe() { return this.id('login-remember'); }\n  get submit() { return this.id('login-submit'); }\n  get error() { return this.id('login-error'); }\n  get spinner() { return this.id('login-spinner'); }\n  get welcomeBanner() { return this.id('welcome-banner'); }\n  get welcomeDismiss() { return this.id('welcome-dismiss'); }\n\n  /**\n   * Fills the form and submits it. Does not wait for the result:\n   * the test decides what to expect.\n   */\n  async signIn(user: User): Promise<void> {\n    await this.email.fill(user.email);\n    // mask keeps the password out of the report's step titles.\n    await this.password.fill(user.password, { mask: true });\n    await this.submit.tap();\n  }\n\n  /**\n   * iPhone only: after a successful sign-in iOS may show its own\n   * \"Save Password?\" sheet. While it is up, the app disappears\n   * from the accessibility tree and every next step fails with\n   * \"no matching element\". This taps \"Not Now\" if the sheet\n   * appears within `timeout` ms, and does nothing otherwise.\n   *\n   * It is iOS's sheet, not our app's, so it has no test ID: we\n   * find its button by role and name. Simulators can have the\n   * sheet switched off once with `npm run setup:ios-simulator`;\n   * cloud iPhones cannot, which is why this exists.\n   */\n  async dismissSavePasswordIfShown(timeout = 3_000): Promise<void> {\n    if (this.os !== 'ios') return;\n    const notNow = this.screen\n      .getByRole('button', { name: 'Not Now' })\n      .first();\n    const shown = await notNow\n      .waitFor({ state: 'visible', timeout })\n      .then(() => true)\n      .catch(() => false);\n    if (shown) await notNow.tap();\n  }\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 49,
+   "audio": "19-02-code/audio/open-fff524c66b28.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "signin",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    16,
+    25
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "async signIn(user: User)",
+     "note": "who calls this?"
+    }
+   ],
+   "audio": "19-02-code/audio/signin-668b41b3a9c2.wav",
+   "duration": 17.229
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 49,
+   "audio": "19-02-code/audio/run_pass-8187c5cdbcc5.wav",
+   "duration": 20.016,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run typecheck",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 typecheck"
+     },
+     {
+      "text": "> tsc --noEmit -p ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rename",
+   "kind": "edit",
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "submitForm",
+     "note": "renamed on purpose"
+    }
+   ],
+   "audio": "19-02-code/audio/rename-22bdd9e4220e.wav",
+   "duration": 16.486,
+   "code": "import type { User } from '../data/users';\nimport { BaseScreen } from './base.screen';\n\nexport class LoginScreen extends BaseScreen {\n  protected readonly loadedMarker = 'login-title';\n\n  get email() { return this.id('login-email'); }\n  get password() { return this.id('login-password'); }\n  get rememberMe() { return this.id('login-remember'); }\n  get submit() { return this.id('login-submit'); }\n  get error() { return this.id('login-error'); }\n  get spinner() { return this.id('login-spinner'); }\n  get welcomeBanner() { return this.id('welcome-banner'); }\n  get welcomeDismiss() { return this.id('welcome-dismiss'); }\n\n  /**\n   * Fills the form and submits it. Does not wait for the result:\n   * the test decides what to expect.\n   */\n  async submitForm(user: User): Promise<void> {\n    await this.email.fill(user.email);\n    // mask keeps the password out of the report's step titles.\n    await this.password.fill(user.password, { mask: true });\n    await this.submit.tap();\n  }\n\n  /**\n   * iPhone only: after a successful sign-in iOS may show its own\n   * \"Save Password?\" sheet. While it is up, the app disappears\n   * from the accessibility tree and every next step fails with\n   * \"no matching element\". This taps \"Not Now\" if the sheet\n   * appears within `timeout` ms, and does nothing otherwise.\n   *\n   * It is iOS's sheet, not our app's, so it has no test ID: we\n   * find its button by role and name. Simulators can have the\n   * sheet switched off once with `npm run setup:ios-simulator`;\n   * cloud iPhones cannot, which is why this exists.\n   */\n  async dismissSavePasswordIfShown(timeout = 3_000): Promise<void> {\n    if (this.os !== 'ios') return;\n    const notNow = this.screen\n      .getByRole('button', { name: 'Not Now' })\n      .first();\n    const shown = await notNow\n      .waitFor({ state: 'visible', timeout })\n      .then(() => true)\n      .catch(() => false);\n    if (shown) await notNow.tap();\n  }\n}"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 49,
+   "audio": "19-02-code/audio/run_fail-0681ed7697de.wav",
+   "duration": 16.765,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run typecheck",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 typecheck"
+     },
+     {
+      "text": "> tsc --noEmit -p ."
+     },
+     {
+      "text": "src/flows/auth.flow.ts(27,24): error TS2339: Property 'signIn' does not exist on",
+      "tone": "bad"
+     },
+     {
+      "text": "  type 'LoginScreen'.",
+      "tone": "bad"
+     },
+     {
+      "text": "tests/auth/login.spec.ts(11,23): error TS2339: Property 'signIn' does not exist on",
+      "tone": "bad"
+     },
+     {
+      "text": "  type 'LoginScreen'.",
+      "tone": "bad"
+     },
+     {
+      "text": "tests/auth/login.spec.ts(18,23): error TS2339: Property 'signIn' does not exist on",
+      "tone": "bad"
+     },
+     {
+      "text": "  type 'LoginScreen'.",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    20,
+    20
+   ],
+   "audio": "19-02-code/audio/why-ccaa21866254.wav",
+   "duration": 20.619
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "focus": [
+    20,
+    20
+   ],
+   "audio": "19-02-code/audio/fix-56755830e1b8.wav",
+   "duration": 13.514,
+   "code": "import type { User } from '../data/users';\nimport { BaseScreen } from './base.screen';\n\nexport class LoginScreen extends BaseScreen {\n  protected readonly loadedMarker = 'login-title';\n\n  get email() { return this.id('login-email'); }\n  get password() { return this.id('login-password'); }\n  get rememberMe() { return this.id('login-remember'); }\n  get submit() { return this.id('login-submit'); }\n  get error() { return this.id('login-error'); }\n  get spinner() { return this.id('login-spinner'); }\n  get welcomeBanner() { return this.id('welcome-banner'); }\n  get welcomeDismiss() { return this.id('welcome-dismiss'); }\n\n  /**\n   * Fills the form and submits it. Does not wait for the result:\n   * the test decides what to expect.\n   */\n  async signIn(user: User): Promise<void> {\n    await this.email.fill(user.email);\n    // mask keeps the password out of the report's step titles.\n    await this.password.fill(user.password, { mask: true });\n    await this.submit.tap();\n  }\n\n  /**\n   * iPhone only: after a successful sign-in iOS may show its own\n   * \"Save Password?\" sheet. While it is up, the app disappears\n   * from the accessibility tree and every next step fails with\n   * \"no matching element\". This taps \"Not Now\" if the sheet\n   * appears within `timeout` ms, and does nothing otherwise.\n   *\n   * It is iOS's sheet, not our app's, so it has no test ID: we\n   * find its button by role and name. Simulators can have the\n   * sheet switched off once with `npm run setup:ios-simulator`;\n   * cloud iPhones cannot, which is why this exists.\n   */\n  async dismissSavePasswordIfShown(timeout = 3_000): Promise<void> {\n    if (this.os !== 'ios') return;\n    const notNow = this.screen\n      .getByRole('button', { name: 'Not Now' })\n      .first();\n    const shown = await notNow\n      .waitFor({ state: 'visible', timeout })\n      .then(() => true)\n      .catch(() => false);\n    if (shown) await notNow.tap();\n  }\n}"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Typecheck",
+   "points": [
+    "npm run typecheck = tsc --noEmit -p .",
+    "It reads every file in src and tests.",
+    "One rename: every broken caller, in a second.",
+    "Rename with F2, so the callers change too."
+   ],
+   "audio": "19-02-code/audio/remember-66565c7b13ab.wav",
+   "duration": 13.839
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.3  The framework rule checker",
+   "audio": "19-02-code/audio/outro-0cebecea461e.wav",
+   "duration": 15.047
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▾ src",
+  "    ▾ screens",
+  "        base.screen.ts",
+  "        cart.screen.ts",
+  "        login.screen.ts",
+  "        menu.screen.ts",
+  "        ...",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

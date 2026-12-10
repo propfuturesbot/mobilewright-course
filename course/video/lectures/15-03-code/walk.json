@@ -1,0 +1,203 @@
+{
+ "title": "15-03",
+ "file": "debug.sh",
+ "code": "# 1. Everything Mobilewright does, step by step\nDEBUG='mw:*' npx mobilewright test \\\n  course/lessons/15-03-debug-logs --project=android\n\n# 2. Only the driver that talks to the phone\nDEBUG=mw:driver-mobilecli npx mobilewright test \\\n  course/lessons/15-03-debug-logs --project=android\n\n# 3. Everything except one noisy part\nDEBUG='mw:*,-mw:device-pool' npx mobilewright test \\\n  course/lessons/15-03-debug-logs --project=android\n\n# 4. Save it to a file to read later\nDEBUG='mw:*' npx mobilewright test \\\n  course/lessons/15-03-debug-logs --project=android \\\n  2> debug.log",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "15-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "15-03-code/audio/open-b789b4993e9a.wav",
+   "duration": 18.158
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "DEBUG='mw:*'",
+     "note": "turn on every log"
+    }
+   ],
+   "audio": "15-03-code/audio/l3_type-ef2dca54fe07.wav",
+   "duration": 10.96
+  },
+  {
+   "id": "l3_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    2,
+    2
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "mw:*",
+     "note": "every Mobilewright part"
+    }
+   ],
+   "audio": "15-03-code/audio/l3_why-2b06e3205fcc.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "bridge_all",
+   "kind": "explain",
+   "showLines": 3,
+   "audio": "15-03-code/audio/bridge_all-21d9d07a4b9b.wav",
+   "duration": 1.718
+  },
+  {
+   "id": "run_all",
+   "kind": "run",
+   "showLines": 3,
+   "audio": "15-03-code/audio/run_all-5cb1f7d8d13a.wav",
+   "duration": 20.062,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ DEBUG='mw:*' npx mobilewright test course/lessons/15-03-debug-logs --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › the menu greets the demo user (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (4.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "15-03/all-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_all_why",
+   "kind": "explain",
+   "showLines": 3,
+   "audio": "15-03-code/audio/run_all_why-de9fa6a6a64b.wav",
+   "duration": 14.211
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "marks": [
+    {
+     "line": 6,
+     "text": "mw:driver-mobilecli",
+     "note": "just the driver"
+    }
+   ],
+   "audio": "15-03-code/audio/l7_type-5ffe050943c1.wav",
+   "duration": 13.05
+  },
+  {
+   "id": "run_driver",
+   "kind": "run",
+   "showLines": 7,
+   "audio": "15-03-code/audio/run_driver-ce037ebd4652.wav",
+   "duration": 12.632,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ DEBUG=mw:driver-mobilecli npx mobilewright test course/lessons/15-03-debug-logs --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › the menu greets the demo user (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (4.1s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "marks": [
+    {
+     "line": 10,
+     "text": "-mw:device-pool",
+     "note": "minus: leave this out"
+    }
+   ],
+   "audio": "15-03-code/audio/l11_type-eb3f6592ed9b.wav",
+   "duration": 9.752
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "marks": [
+    {
+     "line": 16,
+     "text": "2> debug.log",
+     "note": "logs go to stderr"
+    }
+   ],
+   "audio": "15-03-code/audio/l16_type-306300d0660e.wav",
+   "duration": 14.025
+  },
+  {
+   "id": "names",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    1,
+    16
+   ],
+   "audio": "15-03-code/audio/names-a7aaf0069551.wav",
+   "duration": 18.251
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Debug logs",
+   "points": [
+    "DEBUG='mw:*' shows every step Mobilewright takes.",
+    "Narrow to one part, e.g. mw:driver-mobilecli.",
+    "Logs go to stderr: 2> debug.log keeps them."
+   ],
+   "audio": "15-03-code/audio/remember-cdd5d60c9609.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.4  The five most common errors",
+   "audio": "15-03-code/audio/outro-53dc8bd63f1a.wav",
+   "duration": 11.564
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

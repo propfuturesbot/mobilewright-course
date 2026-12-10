@@ -22,8 +22,12 @@ APP_BG = (241, 236, 232)  # Brew Stop's cream background
 
 
 def dur(p):
-    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
-                                capture_output=True, text=True).stdout or 0)
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                         capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:  # a broken recording: treat as empty instead of stopping the whole lane
+        return 0.0
 
 
 def first_app_frame(p) -> float:
@@ -45,8 +49,18 @@ def first_app_frame(p) -> float:
     return first / 4
 
 
+def last_frame_time(src: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "frame=pts_time",
+                          "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.split()
+    return max((float(t) for t in out if t.replace(".", "", 1).isdigit()), default=0.0)
+
+
 def trim(src: Path, dst: Path) -> float:
-    start = first_app_frame(src)
+    # Android's screenrecord only writes a frame when the screen changes, so the app can be "found" after the
+    # last real frame (the dark home screen at the end); seeking there gives an empty clip (no video stream).
+    start, last = first_app_frame(src), last_frame_time(src)
+    if start >= last - 0.05:  # the only "dark" frame found was the home screen after the run: keep the whole run
+        start = 0.0
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{start:.2f}", "-i", str(src), "-vf",
                     "tpad=stop_mode=clone:stop_duration=60", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", str(dst)], check=True)
     return start
@@ -87,7 +101,7 @@ def fill_stills(lid: str):
     print(f"{lid}: stills ok" + (f"; MISSING (capture by hand): {', '.join(missing)}" if missing else ""))
 
 
-def record_cmd(cmd: str, out: Path, name: str, platforms) -> tuple:
+def record_cmd(cmd: str, out: Path, name: str, platforms, timeout: int = 600) -> tuple:
     """Runs one command while recording the chosen phone screens. Returns (exit code, output)."""
     import time
     procs = {}
@@ -102,10 +116,10 @@ def record_cmd(cmd: str, out: Path, name: str, platforms) -> tuple:
     import os
     env = {**os.environ, "PW_TEST_HTML_REPORT_OPEN": "never"}  # a failing run must never wait on a report server
     try:
-        r = subprocess.run(cmd, shell=True, cwd=L.ROOT, capture_output=True, text=True, env=env, timeout=600)
+        r = subprocess.run(cmd, shell=True, cwd=L.ROOT, capture_output=True, text=True, env=env, timeout=timeout)
     except subprocess.TimeoutExpired as e:
         r = subprocess.CompletedProcess(cmd, 124, (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""),
-                                        "TIMED OUT after 600 s")
+                                        f"TIMED OUT after {timeout} s")
     if procs:
         time.sleep(1.5)
     if "ios" in procs:
@@ -137,6 +151,7 @@ def agent_lines(stream: Path, limit: int = 9) -> list:
             if c.get("type") != "tool_use":
                 continue
             name, inp = c["name"].replace("mcp__mobile-mcp__", ""), c.get("input", {})
+            inp = json.loads(json.dumps(inp).replace(str(L.ROOT) + "/", ""))
             if name in ("ToolSearch",):
                 continue
             if name == "Bash":
@@ -160,6 +175,9 @@ def agent_lines(stream: Path, limit: int = 9) -> list:
     if res:
         r = res[-1]
         lines.append({"text": f"  {r.get('num_turns', '?')} turns · {r.get('duration_ms', 0) / 1000:.0f} s · ${r.get('total_cost_usd', 0):.2f}", "tone": "ok"})
+    root = str(L.ROOT) + "/"  # never show the owner's machine paths to students
+    for l in lines:
+        l["text"] = l["text"].replace(root, "").replace(str(Path.home()), "~")
     if len(lines) > limit:  # keep the start and the end, which are what the narration talks about
         lines = lines[:limit - 3] + [{"text": f"  … {len(lines) - limit + 1} more steps"}] + lines[-2:]
     return lines
@@ -173,7 +191,8 @@ def record_agent(rc: dict, out: Path, name: str) -> tuple:
     rec = "android" in rc.get("platforms", ["android"])
     if rec:
         L.sh(["adb", "shell", "pm", "clear", L.BUNDLE if hasattr(L, "BUNDLE") else "com.mwcourse.brewstop"], capture_output=True)
-        L.sh(["adb", "shell", "monkey", "-p", "com.mwcourse.brewstop", "-c", "android.intent.category.LAUNCHER", "1"], capture_output=True)
+        # `monkey -p ... LAUNCHER 1` left the home screen up on the API 36 emulator: start the activity by name.
+        L.sh(["adb", "shell", "am", "start", "-W", "-n", "com.mwcourse.brewstop/.MainActivity"], capture_output=True)
         time.sleep(4)
         L.sh(["adb", "emu", "screenrecord", "start", "--time-limit", "1200", str(webm)], capture_output=True)
     tools = rc.get("allowedTools", ["mcp__mobile-mcp__*", "Read", "Write"])
@@ -256,15 +275,16 @@ def lecture(lid: str):
         if "mobilewright test" in cmd and "--workers" not in cmd and "--list" not in cmd and "--project" not in cmd:
             # Both phones at once. Also REQUIRED in 1.0.1: with one worker, the second platform's device is never
             # allocated and the run hangs (docs/VERIFIED.md, known issue 10).
-            cmd += " --workers=2"
+            cmd = cmd.replace("mobilewright test", "mobilewright test --workers=2", 1)
         try:
-            code, text = record_cmd(cmd, out, name, plats)
+            code, text = record_cmd(cmd, out, name, plats, rc.get("timeout", 600))
         finally:
             if target != lesson:
                 target.unlink()
             if original is not None:
                 lesson.write_text(original)
-        if "allocation timed out" in text or "No devices" in text:
+        # A demo of the allocation timeout itself (11.7) expects this text: only a run meant to pass stops the lane.
+        if ("allocation timed out" in text or "No devices" in text) and rc.get("expect", "pass") == "pass":
             sys.exit(f"{lid}/{name}: a phone could not be allocated. Stopping the lane: fix the devices, then re-run from {lid}.")
         ok = (code == 0) == (rc.get("expect", "pass") == "pass")
         # Never show the owner's machine paths to students: make every path relative, then show just the file name.
@@ -273,11 +293,18 @@ def lecture(lid: str):
         text = re.sub(r"course/lessons/[\w.-]+/", "", text)
         text = re.sub(r"course/lessons/[^ :]+/(" + re.escape(lesson.name) + ")", shown, text).replace(lesson.name, shown)
         shown_cmd = rc.get("show", rc["cmd"]).replace("{spec}", shown).replace("npx mobilewright test " + shown, "npx mobilewright test").strip()
+        echo = "echo $?" in shown_cmd
+        if echo:  # the `echo $?` line goes last, where a terminal shows it (stdout and stderr are captured apart)
+            text = re.sub(r"(?m)^\d+\n?\Z|^\d+\n", "", text, count=1)
         if "mobilewright test" in cmd and "--list" not in cmd:
             lines = L.terminal_lines(text, code != 0)
             lines[0]["text"] = f"$ {shown_cmd}"
+            if not any(l["text"].strip() for l in lines[1:]):  # stopped before any test ran: show its message
+                lines = plain_lines(text, shown_cmd)
         else:
             lines = plain_lines(text, shown_cmd)
+        if echo:
+            lines.append({"text": str(code), "tone": "ok" if code == 0 else "bad"})
         spec.setdefault("terminal", {})[name] = lines
         for plat in plats:
             raw = out / f"{name}-{plat}.mp4"

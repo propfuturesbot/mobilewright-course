@@ -1,0 +1,264 @@
+{
+ "title": "12-05",
+ "file": "flaky.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\n// A FAKE flaky test, built on purpose to show what a report\n// does with one. Never write a real test like this.\ntest.describe.configure({ retries: 1 });\n\ntest('fails the first time, passes on a retry',\n  async ({ screen }, testInfo) => {\n  const title = testInfo.retry === 0\n    ? 'Sign in to Coffee Shop'\n    : 'Sign in to Brew Stop';\n\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText(title);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "12-05-code/audio/open-826a8f3b46ee.wav",
+   "duration": 16.3
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "12-05-code/audio/l5_type-88f3bfa08d0e.wav",
+   "duration": 12.091
+  },
+  {
+   "id": "l5_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "retries: 1",
+     "note": "one more try"
+    }
+   ],
+   "method": {
+    "signature": "test.describe.configure({ retries?: number, mode?, timeout? })",
+    "text": "Settings for the tests in this file or describe block. Overrides the config for them."
+   },
+   "audio": "12-05-code/audio/l5_method-f7897d05fbf0.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 6,
+   "audio": "12-05-code/audio/l11_type-c3ff092dca4c.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "l11_why",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    8,
+    11
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "testInfo",
+     "note": "facts about this run"
+    },
+    {
+     "line": 9,
+     "text": "testInfo.retry === 0",
+     "note": "first try?"
+    }
+   ],
+   "method": {
+    "signature": "testInfo.retry: number",
+    "text": "0 on the first try, 1 on the first retry, and so on."
+   },
+   "audio": "12-05-code/audio/l11_why-b239756e844f.wav",
+   "duration": 20.108
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 12,
+   "audio": "12-05-code/audio/l15_type-fb2ce8d6a51a.wav",
+   "duration": 5.0
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 15,
+   "audio": "12-05-code/audio/bridge-6b4d77bdf483.wav",
+   "duration": 7.57
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "12-05-code/audio/run_pass-ff5625360235.wav",
+   "duration": 18.344,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test; echo $?",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (507ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (267ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 flaky",
+      "tone": "ok"
+     },
+     {
+      "text": "0",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-05/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-05/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    9,
+    11
+   ],
+   "audio": "12-05-code/audio/report-e03496277236.wav",
+   "duration": 9.938
+  },
+  {
+   "id": "run_strict",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "12-05-code/audio/run_strict-b94c251065fd.wav",
+   "duration": 16.718,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --fail-on-flaky-tests; echo $?",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (472ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (268ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 flaky",
+      "tone": "ok"
+     },
+     {
+      "text": "1",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-05/strict-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-05/strict-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "what_now",
+   "kind": "explain",
+   "showLines": 15,
+   "audio": "12-05-code/audio/what_now-739ecb23ca01.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Retries and flaky",
+   "points": [
+    "A retry that passes makes the test flaky, not passed.",
+    "Flaky is a warning, not a success.",
+    "Retries in CI only. Locally, see the first failure.",
+    "--fail-on-flaky-tests turns the warning into a red run."
+   ],
+   "audio": "12-05-code/audio/remember-df91f34b6793.wav",
+   "duration": 15.65
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.6  Parallelism: workers and fullyParallel",
+   "audio": "12-05-code/audio/outro-da72f9e2e67b.wav",
+   "duration": 10.913
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,205 @@
+{
+ "title": "22-03",
+ "file": "from-cli.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\n// Pasted from what mobilewright-cli printed in 22.2\ntest('signs in with the demo account', async ({ screen }) => {\n  await screen.getByTestId('login-email')\n    .fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "22-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "22-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "22-03-code/audio/open-fc6b293dac34.wav",
+   "duration": 12.492
+  },
+  {
+   "id": "act",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "22-03-code/audio/act-64e6e8eba4f9.wav",
+   "duration": 22.663,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ mobilewright-cli fill e9 \"demo@brewstop.app\"",
+      "tone": "plain"
+     },
+     {
+      "text": "### Ran Mobilewright code"
+     },
+     {
+      "text": "await screen.getByTestId('login-email').fill('demo@brewstop.app');",
+      "tone": "ok"
+     },
+     {
+      "text": "$ mobilewright-cli fill e10 \"coffee123\"",
+      "tone": "plain"
+     },
+     {
+      "text": "### Ran Mobilewright code"
+     },
+     {
+      "text": "await screen.getByTestId('login-password').fill('coffee123');",
+      "tone": "ok"
+     },
+     {
+      "text": "$ mobilewright-cli tap e13",
+      "tone": "plain"
+     },
+     {
+      "text": "### Ran Mobilewright code"
+     },
+     {
+      "text": "await screen.getByTestId('login-submit').tap();",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "22-03/act-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "22-03-code/audio/l4_type-911fe334b727.wav",
+   "duration": 13.143
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "audio": "22-03-code/audio/l9_type-64aaad82bac8.wav",
+   "duration": 12.145
+  },
+  {
+   "id": "l9_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    5,
+    9
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "getByTestId('login-email')",
+     "note": "not e9"
+    },
+    {
+     "line": 9,
+     "text": "getByTestId('login-submit')",
+     "note": "not e13"
+    }
+   ],
+   "audio": "22-03-code/audio/l9_why-e5c644e92da0.wav",
+   "duration": 19.737
+  },
+  {
+   "id": "l8_review",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    7,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "{ mask: true }",
+     "note": "added in review"
+    }
+   ],
+   "method": {
+    "signature": "fill(text: string, options?: { mask?: boolean })",
+    "text": "Types the text into the field. With mask: true, the value is hidden in step titles and the report."
+   },
+   "audio": "22-03-code/audio/l8_review-11ca471fe3b1.wav",
+   "duration": 13.886
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "audio": "22-03-code/audio/l13_type-e3635c2518b3.wav",
+   "duration": 12.91
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "22-03-code/audio/run_pass-630d7f20b284.wav",
+   "duration": 14.721,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › from-cli.spec.ts:4:1 › signs in with the demo account (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › from-cli.spec.ts:4:1 › signs in with the demo account (7.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (20.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "22-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "22-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The CLI prints the test code",
+   "points": [
+    "Every action prints its Mobilewright line.",
+    "Refs go in, stable test IDs come out.",
+    "Review it: mask secrets, add the assertion.",
+    "Explore on one phone, run on both."
+   ],
+   "audio": "22-03-code/audio/remember-9978bd2fc881.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.4  Assertions from the command line",
+   "audio": "22-03-code/audio/outro-331b5434dbf1.wav",
+   "duration": 11.982
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

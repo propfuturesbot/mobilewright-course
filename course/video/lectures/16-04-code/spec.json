@@ -3,62 +3,276 @@
  "file": "flows.spec.ts",
  "code_from": "course/lessons/16-04-architecture-3-flows-on-top-of-screens/test.spec.ts",
  "phones": [
-  {"label": "iPHONE", "src": "16-04/ios-login.png"},
-  {"label": "ANDROID", "src": "16-04/android-login.png"}
+  {
+   "label": "iPHONE",
+   "src": "16-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "16-04/android-login.png"
+  }
  ],
  "steps": [
-  {"id": "open", "kind": "explain", "showLines": 0,
-   "say": "Third shape, same test. New file, flows dot spec dot T S. And this time I won't rewrite the screen objects. The framework in this repo already has them, in the src screens folder, and they look a lot like the ones we wrote last time. So we'll import those, and spend our time on the new layer."},
-  {"id": "l9_type", "kind": "type", "showLines": 9, "typeFrom": 0,
-   "say": "Five screen objects: login, menu, item, cart, and the tab bar. The tab bar is the one we were missing last time. And two imports from the data folder: users, and menu with a helper called price of."},
-  {"id": "l9_why", "kind": "explain", "showLines": 9, "focus": [7, 9],
-   "marks": [{"line": 7, "text": "users", "note": "accounts by role"}, {"line": 8, "text": "priceOf", "note": "prices worked out"}],
-   "say": "Those data imports fix the other leftovers from last time. Users dot standard is the demo account, so the test never types an email. Menu dot latte knows its ID and its price. And price of works out what the app should show, so nobody calculates five dollars in their head again."},
-  {"id": "l25_type", "kind": "type", "showLines": 25, "typeFrom": 9,
-   "say": "Now our first flow: sign in. It's given the two screens it needs, login and menu. And it has one method, called as, which signs in as a user."},
-  {"id": "l25_why", "kind": "explain", "showLines": 25, "focus": [18, 24],
-   "marks": [{"line": 21, "text": "dismissSavePasswordIfShown()", "note": "iPhone sheet, handled once"}, {"line": 22, "text": "expectLoaded()", "note": "ready for the next step"}],
-   "say": "Look at what's in it. Sign in on the login screen. Then, on the iPhone, close the Save Password sheet if iOS shows one. That's a real problem we hit while building this course, and now it's handled in one place for every test. Then we wait until the menu has loaded, because the next step needs the menu."},
-  {"id": "l25_step", "kind": "method", "showLines": 25, "focus": [19, 19],
-   "marks": [{"line": 19, "text": "test.step", "note": "a named step in the report"}],
-   "method": {"signature": "test.step(title: string, body: () => Promise<T>): Promise<T>", "text": "Groups the actions inside under one title in the report and the trace."},
-   "say": "And all of it is wrapped in test dot step, with a title: sign in as, and the email. In the report, you'll see one line with that title, instead of seven anonymous taps. So when something fails, you see which task failed, in plain words."},
-  {"id": "l46_type", "kind": "type", "showLines": 46, "typeFrom": 25,
-   "phones": [{"label": "iPHONE", "src": "16-04/ios-item.png"}, {"label": "ANDROID", "src": "16-04/android-item.png"}],
-   "say": "The second flow: add to cart. Open the drink, choose the size, add it, wait for the added message, go back, and open the cart with the tab bar."},
-  {"id": "l46_why", "kind": "explain", "showLines": 46, "focus": [37, 43],
-   "marks": [{"line": 40, "text": "waitFor({ state: 'visible' })", "note": "the fix, written once"}, {"line": 43, "text": "expectLoaded()", "note": "waits, doesn't judge"}],
-   "say": "Here's that wait for the added message again. Now it lives in one flow, so the fix is made once and every test gets it. And notice there's no expect in here. The last line waits for the cart to load, so the test has a cart to look at. But whether the cart is right? That's not the flow's call."},
-  {"id": "l65_type", "kind": "type", "showLines": 65, "typeFrom": 46,
-   "phones": [{"label": "iPHONE", "src": "16-04/ios-cart.png"}, {"label": "ANDROID", "src": "16-04/android-cart.png"}],
-   "say": "And the test. We build five screens and two flows. Then two lines of actions, and two checks."},
-  {"id": "l65_why", "kind": "explain", "showLines": 65, "focus": [59, 64],
-   "marks": [{"line": 59, "text": "signIn.as(users.standard)", "note": "what, not how"}, {"line": 64, "text": "priceOf(menu.latte, 'Large')", "note": "no magic number"}],
-   "say": "Read those last six lines out loud. Sign in as the standard user. Add a large latte. Expect the line to say Large Latte, and the total to be the price of a large latte. That's the test saying what happens, while the flows and screens say how. There isn't a single test ID or a literal price left in it."},
-  {"id": "bridge", "kind": "explain", "showLines": 65,
-   "say": "Let's run it on both phones."},
-  {"id": "run_pass", "kind": "run", "showLines": 65, "run": "pass",
-   "say": "Sign in, and on the iPhone, if the sheet appears, it's dismissed. The latte, Large, added, back, cart. Two passed, same as before."},
-  {"id": "cost", "kind": "explain", "showLines": 65, "focus": [50, 57],
-   "marks": [{"line": 50, "text": "if (!platform)", "note": "a guard, every test"}, {"line": 57, "text": "new AddToCartFlow", "note": "wiring, every test"}],
-   "say": "But be honest about the price. Look at lines fifty to fifty-seven. Eight lines of wiring before the test does anything: a guard for the platform, five screens, two flows, and the flows need the right screens in the right order. Every test file would repeat this. That's the problem architecture five solves. But first, a very different idea."},
-  {"id": "remember", "kind": "remember", "heading": "Architecture 3: flows on screens",
-   "points": ["A flow is a task that crosses screens.", "Flows set up. Tests check. No expect in a flow.", "Wrap each flow in test.step for a readable report.", "Tests say what, flows say in which order, screens say how."],
-   "say": "So, flows. A flow is a task that crosses screens, like sign in or add to cart. Flows set up and tests check, so there's no expect in a flow. Wrap each one in test dot step, so the report reads like the task. And remember the split: tests say what, flows say in which order, and screens say how."},
-  {"id": "outro", "kind": "outro", "next": "16.5  Architecture 4: Screenplay",
-   "say": "In the next lecture we look at Screenplay. Actors, tasks and questions. It's the most structured of the five, and you'll see why most teams don't need it. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Third shape, same test. New file, flows dot spec dot T S. And this time I won't rewrite the screen objects. The framework in this repo already has them, in the src screens folder, and they look a lot like the ones we wrote last time. So we'll import those, and spend our time on the new layer."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "say": "Five screen objects: login, menu, item, cart, and the tab bar. The tab bar is the one we were missing last time. And two imports from the data folder: users, and menu with a helper called price of."
+  },
+  {
+   "id": "l9_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "users",
+     "note": "accounts by role"
+    },
+    {
+     "line": 8,
+     "text": "priceOf",
+     "note": "prices worked out"
+    }
+   ],
+   "say": "Those data imports fix the other leftovers from last time. Users dot standard is the demo account, so the test never types an email. Menu dot latte knows its ID and its price. And price of works out what the app should show, so nobody calculates five dollars in their head again."
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 9,
+   "say": "Now our first flow: sign in. It's given the two screens it needs, login and menu. And it has one method, called as, which signs in as a user."
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    18,
+    24
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "dismissSavePasswordIfShown()",
+     "note": "iPhone sheet, handled once"
+    },
+    {
+     "line": 22,
+     "text": "expectLoaded()",
+     "note": "ready for the next step"
+    }
+   ],
+   "say": "Look at what's in it. Sign in on the login screen. Then, on the iPhone, close the Save Password sheet if iOS shows one. That's a real problem we hit while building this course, and now it's handled in one place for every test. Then we wait until the menu has loaded, because the next step needs the menu."
+  },
+  {
+   "id": "l25_step",
+   "kind": "method",
+   "showLines": 25,
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "test.step",
+     "note": "a named step in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.step(title: string, body: () => Promise<T>): Promise<T>",
+    "text": "Groups the actions inside under one title in the report and the trace."
+   },
+   "say": "And all of it is wrapped in test dot step, with a title: sign in as, and the email. In the report, you'll see one line with that title, instead of seven anonymous taps. So when something fails, you see which task failed, in plain words."
+  },
+  {
+   "id": "l46_type",
+   "kind": "type",
+   "showLines": 46,
+   "typeFrom": 25,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-04/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-04/android-item.png"
+    }
+   ],
+   "say": "The second flow: add to cart. Open the drink, choose the size, add it, wait for the added message, go back, and open the cart with the tab bar."
+  },
+  {
+   "id": "l46_why",
+   "kind": "explain",
+   "showLines": 46,
+   "focus": [
+    37,
+    43
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "waitFor({ state: 'visible' })",
+     "note": "the fix, written once"
+    },
+    {
+     "line": 43,
+     "text": "expectLoaded()",
+     "note": "waits, doesn't judge"
+    }
+   ],
+   "say": "Here's that wait for the added message again. Now it lives in one flow, so the fix is made once and every test gets it. And notice there's no expect in here. The last line waits for the cart to load, so the test has a cart to look at. But whether the cart is right? That's not the flow's call."
+  },
+  {
+   "id": "l65_type",
+   "kind": "type",
+   "showLines": 65,
+   "typeFrom": 46,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-04/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-04/android-cart.png"
+    }
+   ],
+   "say": "And the test. We build five screens and two flows. Then two lines of actions, and two checks."
+  },
+  {
+   "id": "l65_why",
+   "kind": "explain",
+   "showLines": 65,
+   "focus": [
+    59,
+    64
+   ],
+   "marks": [
+    {
+     "line": 59,
+     "text": "signIn.as(users.standard)",
+     "note": "what, not how"
+    },
+    {
+     "line": 64,
+     "text": "priceOf(menu.latte, 'Large')",
+     "note": "no magic number"
+    }
+   ],
+   "say": "Read those last six lines out loud. Sign in as the standard user. Add a large latte. Expect the line to say Large Latte, and the total to be the price of a large latte. That's the test saying what happens, while the flows and screens say how. There isn't a single test ID or a literal price left in it."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 65,
+   "say": "Let's run it on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 65,
+   "run": "pass",
+   "say": "Sign in, and on the iPhone, if the sheet appears, it's dismissed. The latte, Large, added, back, cart. Two passed, same as before."
+  },
+  {
+   "id": "cost",
+   "kind": "explain",
+   "showLines": 65,
+   "focus": [
+    50,
+    57
+   ],
+   "marks": [
+    {
+     "line": 50,
+     "text": "if (!platform)",
+     "note": "a guard, every test"
+    },
+    {
+     "line": 57,
+     "text": "new AddToCartFlow",
+     "note": "wiring, every test"
+    }
+   ],
+   "say": "But be honest about the price. Look at lines fifty to fifty-seven. Eight lines of wiring before the test does anything: a guard for the platform, five screens, two flows, and the flows need the right screens in the right order. Every test file would repeat this. That's the problem architecture five solves. But first, a very different idea."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Architecture 3: flows on screens",
+   "points": [
+    "A flow is a task that crosses screens.",
+    "Flows set up. Tests check. No expect in a flow.",
+    "Wrap each flow in test.step for a readable report.",
+    "Tests say what, flows say in which order, screens say how."
+   ],
+   "say": "So, flows. A flow is a task that crosses screens, like sign in or add to cart. Flows set up and tests check, so there's no expect in a flow. Wrap each one in test dot step, so the report reads like the task. And remember the split: tests say what, flows say in which order, and screens say how."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.5  Architecture 4: Screenplay",
+   "say": "In the next lecture we look at Screenplay. Actors, tasks and questions. It's the most structured of the five, and you'll see why most teams don't need it. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "pass": [{"text": "$ npx mobilewright test course/lessons/16-04-architecture-3-flows-on-top-of-screens", "tone": "plain"}, {"text": ""},
-           {"text": "Running 2 tests using 1 worker"}, {"text": ""},
-           {"text": "  ✓ [ios] › test.spec.ts › signs in and adds a large latte to the cart (17.4s)", "tone": "ok"},
-           {"text": "  ✓ [android] › test.spec.ts › signs in and adds a large latte to the cart (9.9s)", "tone": "ok"},
-           {"text": ""}, {"text": "  2 passed (28.0s)", "tone": "ok"}]
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › flows.spec.ts:48:1 › signs in and adds a large latte to the cart (10.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › flows.spec.ts:48:1 › signs in and adds a large latte to the cart (14.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (18.8s)",
+    "tone": "ok"
+   }
+  ]
  },
  "videos": {
-  "pass": [{"label": "iPHONE", "video": "16-04/pass-ios-t.mp4"}, {"label": "ANDROID", "video": "16-04/pass-android-t.mp4"}]
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "16-04/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "16-04/pass-android-t.mp4"
+   }
+  ]
  },
  "recordings": {
-  "pass": {"cmd": "npx mobilewright test {spec}", "platforms": ["ios", "android"], "expect": "pass"}
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  }
  }
 }

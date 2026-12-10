@@ -15,13 +15,17 @@
   $5.00).
 - Runs: `pass` (both phones). `count` and `framework` are terminal-only `grep` commands (read-only).
 - No deliberate failure in this lecture.
+- Line 11 (`menu-spinner` `toBeHidden()`), verified 2026-12-09: the menu shows a spinner for 0.7 s after the title.
+  Without the wait, `scrollIntoViewIfNeeded` ran before any row existed, swiped in its default direction (up),
+  and on the iPhone the list glided past the latte: "Element not scrolled into view after 10 swipes", 4 of 4 runs.
+  Android passed (its tree reads are slower). With the wait, the latte is already on screen and nothing scrolls.
 - `platform` fixture: `@mobilewright/test` types it as `'ios' | 'android' | undefined` (fixtures.d.ts).
   `screen.goBack()` is Android only, which is why the if exists (same as `ItemScreen.goBack()` in src).
-- "Thirteen test IDs": count of ID strings in the file (login-email, login-password, login-submit, menu-title,
-  menu-item-5 x2, item-size-large, item-add, item-added, item-back, tab-cart, cart-line-name-5-large, cart-total).
+- "Fourteen test IDs": count of ID strings in the file (login-email, login-password, login-submit, menu-title,
+  menu-spinner, menu-item-5 x2, item-size-large, item-add, item-added, item-back, tab-cart, cart-line-name-5-large, cart-total).
 
 ## TODO(verify)
 
-- `count` output: 32 at writing time (29 earlier lessons + 16.2, 16.3, 16.5). Replace with the real number and
-  make the `run_count` narration ("Thirty-two") match it.
+- `count` output: 37 when recorded on 2026-12-09 (32 at writing time; later lessons added more). The `run_count`
+  narration says "Thirty-seven". Re-check it if lesson files are added before the final render.
 - Terminal `pass` lines and timings are placeholders: replace with the real output.

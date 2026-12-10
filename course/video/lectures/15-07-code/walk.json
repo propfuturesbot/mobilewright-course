@@ -1,0 +1,230 @@
+{
+ "title": "15-07",
+ "file": "troubleshooting.sh",
+ "code": "# 1. The whole environment, in one report\nnpx mobilewright doctor\n\n# 2. Only one side: system, ios or android\nnpx mobilewright doctor --category android\n\n# 3. The same report as JSON, for a script or an AI agent\nnpx mobilewright doctor --json\n\n# 4. Which phones can Mobilewright see right now?\nnpx mobilewright devices\n\n# 5. A system prompt stuck on the iPhone: restart the simulator\nxcrun simctl shutdown booted\nxcrun simctl boot \"iPhone 18 Pro\"\n\n# 6. An emulator that stopped answering: cold boot it\nadb emu kill\nemulator -avd Pixel_8_API_36 -no-snapshot-load",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "15-07/ios-home.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-07/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "15-07-code/audio/open-9e68fd679818.wav",
+   "duration": 20.294
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "15-07-code/audio/l2_type-d412d774390d.wav",
+   "duration": 8.081
+  },
+  {
+   "id": "run_doctor",
+   "kind": "run",
+   "showLines": 2,
+   "audio": "15-07-code/audio/run_doctor-f7aa5fd316b4.wav",
+   "duration": 28.189,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright doctor",
+      "tone": "plain"
+     },
+     {
+      "text": "\u001b[1m\u001b[97mmobilewright doctor\u001b[0m  \u001b[2mv1.0.1\u001b[0m"
+     },
+     {
+      "text": "\u001b[2m────────────────────────────────────────────────────────────\u001b[0m"
+     },
+     {
+      "text": "  \u001b[1mSystem\u001b[0m"
+     },
+     {
+      "text": "    \u001b[32m✓\u001b[0m  \u001b[97mmacOS\u001b[0m  \u001b[2mmacOS 27.0  [Apple Silicon (arm64)]\u001b[0m"
+     },
+     {
+      "text": "    \u001b[32m✓\u001b[0m  \u001b[97mGit\u001b[0m  \u001b[2m2.56.1\u001b[0m"
+     },
+     {
+      "text": "    \u001b[32m✓\u001b[0m  \u001b[97mNode.js\u001b[0m  \u001b[2mv22.23.5\u001b[0m"
+     },
+     {
+      "text": "    \u001b[32m✓\u001b[0m  \u001b[97mnpm\u001b[0m  \u001b[2m10.9.9\u001b[0m"
+     },
+     {
+      "text": "    \u001b[32m✓\u001b[0m  \u001b[97mmobilecli\u001b[0m  \u001b[2mmobilecli version 1.0.26\u001b[0m"
+     },
+     {
+      "text": "    \u001b[32m✓\u001b[0m  \u001b[97mmobilecli devices\u001b[0m  \u001b[2m2 online devices\u001b[0m"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doctor_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "audio": "15-07-code/audio/doctor_why-cfe16c4a8e4c.wav",
+   "duration": 16.579
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "marks": [
+    {
+     "line": 5,
+     "text": "--category android",
+     "note": "system, ios or android"
+    }
+   ],
+   "audio": "15-07-code/audio/l5_type-152c599be88e.wav",
+   "duration": 8.22
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 5,
+   "marks": [
+    {
+     "line": 8,
+     "text": "--json",
+     "note": "for scripts and agents"
+    }
+   ],
+   "audio": "15-07-code/audio/l8_type-1cf035fea80c.wav",
+   "duration": 15.975
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "audio": "15-07-code/audio/l11_type-83753a63cef6.wav",
+   "duration": 17.09
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 11,
+   "audio": "15-07-code/audio/run_devices-c6fb8cbb846c.wav",
+   "duration": 4.737,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright devices",
+      "tone": "plain"
+     },
+     {
+      "text": "ID                                      Name                     Platform  Type"
+     },
+     {
+      "text": "  State"
+     },
+     {
+      "text": "------------------------------------------------------------------------------------"
+     },
+     {
+      "text": "  -------------"
+     },
+     {
+      "text": "Pixel_8_API_36                          Pixel 8 API 36           android   emulator"
+     },
+     {
+      "text": "  online"
+     },
+     {
+      "text": "E3341496-F818-4B8F-AF0C-8EB88D462842    iPhone 18 Pro            ios       simulator"
+     },
+     {
+      "text": "  online"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "audio": "15-07-code/audio/l15_type-ee8d08c4228d.wav",
+   "duration": 13.886
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    13,
+    15
+   ],
+   "audio": "15-07-code/audio/l15_why-94d77910b861.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "audio": "15-07-code/audio/l19_type-0ee34952e077.wav",
+   "duration": 9.381
+  },
+  {
+   "id": "l19_why",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    19
+   ],
+   "audio": "15-07-code/audio/l19_why-438cc44cf847.wav",
+   "duration": 9.799
+  },
+  {
+   "id": "list",
+   "kind": "explain",
+   "showLines": 19,
+   "audio": "15-07-code/audio/list-3ea6c9e41d53.wav",
+   "duration": 43.282
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "doctor, and the troubleshooting list",
+   "points": [
+    "When it smells like the machine, run doctor first.",
+    "devices shows which phones Mobilewright can reach.",
+    "A stuck phone needs a restart, not a code change.",
+    "One mobilewright test process at a time."
+   ],
+   "audio": "15-07-code/audio/remember-9dff6691183e.wav",
+   "duration": 16.858
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.1  Why structure matters: the 300-test problem",
+   "audio": "15-07-code/audio/outro-ccf9415988e9.wav",
+   "duration": 18.622
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

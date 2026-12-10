@@ -1,0 +1,304 @@
+{
+ "title": "19-04",
+ "file": "practice.spec.ts",
+ "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "19-04-code/audio/open-8590f7e1a97b.wav",
+   "duration": 19.923
+  },
+  {
+   "id": "clean_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 0,
+   "audio": "19-04-code/audio/clean_type-7d4d1517ae66.wav",
+   "duration": 17.818
+  },
+  {
+   "id": "run_clean",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "19-04-code/audio/run_clean-086f8f6cc58f.wav",
+   "duration": 5.48,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 30 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "draft1",
+   "kind": "edit",
+   "focus": [
+    2,
+    11
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "login.screen'",
+     "note": "a screen, imported directly"
+    },
+    {
+     "line": 8,
+     "text": "new LoginScreen",
+     "note": "built by hand"
+    },
+    {
+     "line": 11,
+     "text": "screen.getByTestId",
+     "note": "located in the test"
+    }
+   ],
+   "audio": "19-04-code/audio/draft1-cf34b11f7d3b.wav",
+   "duration": 14.582,
+   "code": "import { test, expect, users } from '../../src/fixtures';\nimport { LoginScreen } from '../../src/screens/login.screen';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, os }) => {\n    const login = new LoginScreen(screen, os);\n    await login.signIn(users.locked);\n\n    await expect(screen.getByTestId('login-error')).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+  },
+  {
+   "id": "run_draft1",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "19-04-code/audio/run_draft1-81c8fb3f9bb0.wav",
+   "duration": 24.474,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:2  [T1] Tests import only from src/fixtures."
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:11  [T2] Tests do not locate elements. Add a locator"
+     },
+     {
+      "text": "  to a screen object."
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:8  [T7] Tests do not build screens or flows. Ask for"
+     },
+     {
+      "text": "  the fixture."
+     },
+     {
+      "text": "3 rule violation(s) in 30 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "draft2",
+   "kind": "edit",
+   "focus": [
+    7,
+    10
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "'locked@brewstop.app'",
+     "note": "an account, typed in"
+    },
+    {
+     "line": 8,
+     "text": "'coffee123'",
+     "note": "a password, typed in"
+    },
+    {
+     "line": 9,
+     "text": "screen.tap(200, 640)",
+     "note": "a spot on the glass"
+    },
+    {
+     "line": 10,
+     "text": "setTimeout",
+     "note": "just in case"
+    }
+   ],
+   "audio": "19-04-code/audio/draft2-dc1b2b18a2b9.wav",
+   "duration": 11.889,
+   "code": "import { test, expect } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ screen, loginScreen }) => {\n    await loginScreen.email.fill('locked@brewstop.app');\n    await loginScreen.password.fill('coffee123', { mask: true });\n    await screen.tap(200, 640);\n    await new Promise((r) => setTimeout(r, 2000));\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+  },
+  {
+   "id": "run_draft2",
+   "kind": "run",
+   "showLines": 16,
+   "audio": "19-04-code/audio/run_draft2-dceb4962808f.wav",
+   "duration": 22.988,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:10  [T3] No fixed waits. Use an assertion that"
+     },
+     {
+      "text": "  waits, or expect.poll."
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:9  [T4] No coordinates. Locate the element."
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:7  [T6] No account literals in tests. Use"
+     },
+     {
+      "text": "  users.<role> from the fixtures."
+     },
+     {
+      "text": "3 rule violation(s) in 30 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "draft3",
+   "kind": "edit",
+   "focus": [
+    3,
+    8
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "test.only(",
+     "note": "left over from debugging"
+    },
+    {
+     "line": 7,
+     "text": "process.env.CI",
+     "note": "reads the environment"
+    },
+    {
+     "line": 8,
+     "text": "device.openUrl('brewstop://login')",
+     "note": "a link, by hand"
+    }
+   ],
+   "audio": "19-04-code/audio/draft3-e71258a65e4d.wav",
+   "duration": 14.907,
+   "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest.only(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ device, loginScreen }) => {\n    if (process.env.CI) test.slow();\n    await device.openUrl('brewstop://login');\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+  },
+  {
+   "id": "run_draft3",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "19-04-code/audio/run_draft3-7988ff42cb4e.wav",
+   "duration": 27.4,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:3  [T5] Remove .only before committing."
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:7  [C1] Only src/config reads environment variables."
+     },
+     {
+      "text": "  Import `env`."
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:8  [C3] Open deep links with navigator.open(...). It"
+     },
+     {
+      "text": "  answers the iPhone's \"Open in app?\" prompt."
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:8  [C2] Deep links live in src/utils/deeplinks.ts."
+     },
+     {
+      "text": "4 rule violation(s) in 30 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "restore",
+   "kind": "edit",
+   "focus": [
+    1,
+    13
+   ],
+   "audio": "19-04-code/audio/restore-cef614a2008b.wav",
+   "duration": 3.855,
+   "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+  },
+  {
+   "id": "notag",
+   "kind": "edit",
+   "focus": [
+    3,
+    5
+   ],
+   "audio": "19-04-code/audio/notag-d1ef9b90851a.wav",
+   "duration": 2.276,
+   "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+  },
+  {
+   "id": "run_notag",
+   "kind": "run",
+   "showLines": 12,
+   "audio": "19-04-code/audio/run_notag-a8a8ff55a9bb.wav",
+   "duration": 14.396,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✗ tests/auth/practice.spec.ts:3  [T8] Every test needs a tag: @smoke or"
+     },
+     {
+      "text": "  @regression."
+     },
+     {
+      "text": "1 rule violation(s) in 30 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "kind": "edit",
+   "focus": [
+    3,
+    5
+   ],
+   "audio": "19-04-code/audio/bridge-3a486f586894.wav",
+   "duration": 7.291,
+   "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'a locked account sees why it cannot sign in',\n  { tag: ['@regression'] },\n  async ({ loginScreen }) => {\n    await loginScreen.signIn(users.locked);\n\n    await expect(loginScreen.error).toHaveText(\n      'This account is locked',\n    );\n  },\n);"
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "        practice.spec.ts",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

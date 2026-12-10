@@ -1,0 +1,267 @@
+{
+ "title": "16-02",
+ "file": "flat.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and adds a large latte to the cart',\n  async ({ screen, platform }) => {\n  // Sign in\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  await expect(screen.getByTestId('menu-spinner')).toBeHidden();\n\n  // Add a large latte\n  await screen.getByTestId('menu-item-5').scrollIntoViewIfNeeded();\n  await screen.getByTestId('menu-item-5').tap();\n  await screen.getByTestId('item-size-large').tap();\n  await screen.getByTestId('item-add').tap();\n  await expect(screen.getByTestId('item-added'))\n    .toHaveText('Added Large Latte to your cart');\n  if (platform === 'android') await screen.goBack();\n  else await screen.getByTestId('item-back').tap();\n\n  // Check the cart\n  await screen.getByTestId('tab-cart').tap();\n  await expect(screen.getByTestId('cart-line-name-5-large'))\n    .toHaveText('Large Latte');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "16-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "16-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "16-02-code/audio/open-95d5e3af7e0b.wav",
+   "duration": 19.876
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 4,
+     "text": "platform",
+     "note": "'ios' or 'android'"
+    }
+   ],
+   "audio": "16-02-code/audio/l4_type-f14498b12e5e.wav",
+   "duration": 17.09
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 4,
+   "audio": "16-02-code/audio/l10_type-ef14fcfc2a8e.wav",
+   "duration": 21.316
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 11,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-02/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-02/android-item.png"
+    }
+   ],
+   "audio": "16-02-code/audio/l20_type-19d15af9029d.wav",
+   "duration": 25.018
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    18,
+    21
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "'item-added'",
+     "note": "wait before leaving"
+    },
+    {
+     "line": 20,
+     "text": "platform === 'android'",
+     "note": "a platform difference"
+    }
+   ],
+   "audio": "16-02-code/audio/l20_why-48dda47c9be4.wav",
+   "duration": 19.226
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 21,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-02/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-02/android-cart.png"
+    }
+   ],
+   "audio": "16-02-code/audio/l28_type-3e0286c7fc57.wav",
+   "duration": 13.782
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 29,
+   "audio": "16-02-code/audio/bridge-1b5311d83142.wav",
+   "duration": 4.551
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 29,
+   "audio": "16-02-code/audio/run_pass-765bd43afd7f.wav",
+   "duration": 15.79,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › flat.spec.ts:3:1 › signs in and adds a large latte to the cart (9.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › flat.spec.ts:3:1 › signs in and adds a large latte to the cart (13.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (17.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "16-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "16-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "cost_ids",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    6,
+    27
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'login-submit'",
+     "note": "typed here"
+    },
+    {
+     "line": 14,
+     "text": "'menu-item-5'",
+     "note": "and here"
+    },
+    {
+     "line": 24,
+     "text": "'tab-cart'",
+     "note": "and here"
+    }
+   ],
+   "audio": "16-02-code/audio/cost_ids-3c7264b271cc.wav",
+   "duration": 12.678
+  },
+  {
+   "id": "cost_data",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    6,
+    28
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "'demo@brewstop.app'",
+     "note": "account literal"
+    },
+    {
+     "line": 19,
+     "text": "Latte",
+     "note": "product name"
+    },
+    {
+     "line": 28,
+     "text": "'$5.00'",
+     "note": "a price by hand"
+    }
+   ],
+   "audio": "16-02-code/audio/cost_data-eed8c0299833.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "run_count",
+   "kind": "run",
+   "showLines": 29,
+   "audio": "16-02-code/audio/run_count-b76f17921c79.wav",
+   "duration": 10.635,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rl \"'login-submit'\" course/lessons --include='*.spec.ts' | wc -l",
+      "tone": "plain"
+     },
+     {
+      "text": "      37"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_framework",
+   "kind": "run",
+   "showLines": 29,
+   "audio": "16-02-code/audio/run_framework-a3235afef902.wav",
+   "duration": 8.498,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rl \"'login-submit'\" src tests",
+      "tone": "plain"
+     },
+     {
+      "text": "src/screens/login.screen.ts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Architecture 1: flat scripts",
+   "points": [
+    "The test holds everything: IDs, data, platform ifs, checks.",
+    "Great for learning and for a handful of tests.",
+    "Every copy copies the IDs and the data too.",
+    "One rename in the app means many edits in the tests."
+   ],
+   "audio": "16-02-code/audio/remember-b6804c2f353f.wav",
+   "duration": 17.369
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.3  Architecture 2: the Screen Object Model",
+   "audio": "16-02-code/audio/outro-53722e69cbd9.wav",
+   "duration": 12.167
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

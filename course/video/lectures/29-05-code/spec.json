@@ -132,21 +132,21 @@
   {
    "id": "t_run",
    "kind": "type",
-   "showLines": 20,
+   "showLines": 21,
    "typeFrom": 17,
    "say": "And the tests themselves: npx mobilewright test, the tests folder, the iOS project, grep at smoke."
   },
   {
    "id": "why_run",
    "kind": "explain",
-   "showLines": 20,
+   "showLines": 21,
    "focus": [
     19,
-    19
+    20
    ],
    "marks": [
     {
-     "line": 19,
+     "line": 20,
      "text": "--project=ios",
      "note": "the iPhone project only"
     }
@@ -157,7 +157,7 @@
    "id": "gh_ios",
    "kind": "run",
    "run": "gh_ios",
-   "showLines": 20,
+   "showLines": 21,
    "phones": [
     {
      "label": "GITHUB",
@@ -200,7 +200,7 @@
   ],
   "gh_ios": [
    {
-    "text": "$ npx mobilewright test tests --project=ios --grep @smoke",
+    "text": "$ npx mobilewright test ./tests --project=ios --grep @smoke",
     "tone": "plain"
    },
    {

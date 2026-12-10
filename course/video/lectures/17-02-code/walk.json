@@ -1,0 +1,290 @@
+{
+ "title": "17-02",
+ "file": "env.ts",
+ "code": "/**\n * LAYER 1: CONFIG. The only file that reads environment variables.\n * Everything else imports `env`, so there is one place to see what\n * can be configured.\n */\ntry {\n  // Node 22 reads a local .env file with no extra package.\n  // In CI the values come from secrets.\n  process.loadEnvFile('.env');\n} catch {\n  // No .env file is fine.\n}\n\nexport type Target =\n  | 'local' | 'testingbot' | 'saucelabs'\n  | 'mobilenext' | 'browserstack' | 'testmu';\nconst TARGETS: Target[] = [\n  'local', 'testingbot', 'saucelabs',\n  'mobilenext', 'browserstack', 'testmu',\n];\n\nconst target = (process.env.MW_TARGET ?? 'local') as Target;\nif (!TARGETS.includes(target)) {\n  throw new Error(\n    `MW_TARGET=\"${target}\" is not valid. Use one of: ${TARGETS.join(\n      ', ',\n    )}`,\n  );\n}\n\nexport const env = {\n  /** Where the phones are: this machine, or a cloud provider. */\n  target,\n  ci: !!process.env.CI,\n  /** Name shown in cloud dashboards and reports. */\n  buildName: process.env.MW_BUILD ??\n    (process.env.GITHUB_RUN_ID\n      ? `ci-${process.env.GITHUB_RUN_ID}`\n      : 'local'),\n\n  apps: {\n    bundleId:\n      process.env.APP_BUNDLE_ID ?? 'com.mwcourse.brewstop',\n    android: process.env.ANDROID_APP ?? 'apps/BrewStop.apk',\n    iosSimulator:\n      process.env.IOS_SIM_APP ?? 'apps/BrewStop-sim.zip',\n    /** A signed .ipa. Needed only for real iPhones in a cloud.\n     *  Leave unset to skip them. */\n    iosReal: process.env.IOS_IPA,\n  },\n\n  /** Test accounts. Defaults are the demo app's built-in\n   *  test users. */\n  users: {\n    standard: {\n      email: process.env.TEST_USER_EMAIL ?? 'demo@brewstop.app',\n      password: process.env.TEST_USER_PASSWORD ?? 'coffee123',\n      name: 'Demo',\n    },\n    locked: {\n      email: process.env.LOCKED_USER_EMAIL ?? 'locked@brewstop.app',\n      password: process.env.LOCKED_USER_PASSWORD ?? 'coffee123',\n      name: 'Locked',\n    },\n  },\n\n  reporting: {\n    allure: process.env.ALLURE === '1',\n    /** Set by the sharded CI jobs so the reports can be merged\n     *  afterwards. */\n    blob: process.env.MW_BLOB === '1',\n  },\n} as const;",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    5
+   ],
+   "audio": "17-02-code/audio/open-0047283c6c5b.wav",
+   "duration": 20.898
+  },
+  {
+   "id": "dotenv",
+   "kind": "method",
+   "focus": [
+    6,
+    12
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "process.loadEnvFile('.env')",
+     "note": "built into Node 22"
+    }
+   ],
+   "method": {
+    "signature": "process.loadEnvFile(path?: string): void",
+    "text": "Node's own loader: reads KEY=value lines from the file into process.env. Variables that are already set win."
+   },
+   "audio": "17-02-code/audio/dotenv-2536fbea811c.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "targets",
+   "kind": "explain",
+   "focus": [
+    14,
+    29
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "?? 'local'",
+     "note": "default: this machine"
+    },
+    {
+     "line": 24,
+     "text": "throw new Error(",
+     "note": "fail at start-up"
+    }
+   ],
+   "audio": "17-02-code/audio/targets-1c600a75e7f4.wav",
+   "duration": 20.805
+  },
+  {
+   "id": "env_obj",
+   "kind": "explain",
+   "focus": [
+    31,
+    39
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "export const env",
+     "note": "the one object"
+    },
+    {
+     "line": 34,
+     "text": "ci: !!process.env.CI",
+     "note": "true on CI"
+    }
+   ],
+   "audio": "17-02-code/audio/env_obj-5307175876ac.wav",
+   "duration": 13.607
+  },
+  {
+   "id": "apps",
+   "kind": "explain",
+   "focus": [
+    41,
+    50
+   ],
+   "marks": [
+    {
+     "line": 43,
+     "text": "'com.mwcourse.brewstop'",
+     "note": "a default"
+    },
+    {
+     "line": 49,
+     "text": "process.env.IOS_IPA",
+     "note": "no default"
+    }
+   ],
+   "audio": "17-02-code/audio/apps-1e298b6d1448.wav",
+   "duration": 18.669
+  },
+  {
+   "id": "users",
+   "kind": "explain",
+   "focus": [
+    52,
+    65
+   ],
+   "marks": [
+    {
+     "line": 56,
+     "text": "process.env.TEST_USER_EMAIL",
+     "note": "CI can swap it"
+    },
+    {
+     "line": 57,
+     "text": "'coffee123'",
+     "note": "demo default only"
+    }
+   ],
+   "audio": "17-02-code/audio/users-62a7571a4751.wav",
+   "duration": 26.006
+  },
+  {
+   "id": "reporting",
+   "kind": "explain",
+   "focus": [
+    67,
+    73
+   ],
+   "audio": "17-02-code/audio/reporting-8c2ac2379c5b.wav",
+   "duration": 8.034
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "focus": [
+    31,
+    31
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "env",
+     "note": "import this, not process.env"
+    }
+   ],
+   "audio": "17-02-code/audio/why-8c6a1574d418.wav",
+   "duration": 14.768
+  },
+  {
+   "id": "run_where",
+   "kind": "run",
+   "audio": "17-02-code/audio/run_where-6c70758037a1.wav",
+   "duration": 16.068,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rl \"process.env\" src tests",
+      "tone": "plain"
+     },
+     {
+      "text": "src/config/env.ts"
+     },
+     {
+      "text": "src/config/targets.ts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "focus": [
+    22,
+    22
+   ],
+   "audio": "17-02-code/audio/rule-f8742f83f3ff.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "audio": "17-02-code/audio/run_lint-5a03f3b38759.wav",
+   "duration": 6.037,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:framework"
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_bad",
+   "kind": "run",
+   "audio": "17-02-code/audio/run_bad-9833e6881cdf.wav",
+   "duration": 10.82,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=moon npx mobilewright test --list",
+      "tone": "plain"
+     },
+     {
+      "text": "src/config/env.ts:21"
+     },
+     {
+      "text": "  throw new Error(`MW_TARGET=\"${target}\" is not valid. Use one of: ${TARGETS.join(',",
+      "tone": "bad"
+     },
+     {
+      "text": "  ')}`);",
+      "tone": "bad"
+     },
+     {
+      "text": "        ^"
+     },
+     {
+      "text": "Error: MW_TARGET=\"moon\" is not valid. Use one of: local, testingbot, saucelabs,",
+      "tone": "bad"
+     },
+     {
+      "text": "  mobilenext, browserstack, testmu",
+      "tone": "bad"
+     },
+     {
+      "text": "    at Object.<anonymous> (src/config/env.ts:17:9)"
+     },
+     {
+      "text": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+     },
+     {
+      "text": "    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 1: env.ts",
+   "points": [
+    "Only src/config reads process.env (rule C1).",
+    "Everything else imports one typed env object.",
+    "Every value has a default, except what needs one.",
+    "A wrong value fails at start-up, with a clear message."
+   ],
+   "audio": "17-02-code/audio/remember-08319c33b5f0.wav",
+   "duration": 18.112
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.3  Layer 1: src/config/targets.ts",
+   "audio": "17-02-code/audio/outro-5437362630e4.wav",
+   "duration": 11.285
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▾ src",
+  "    ▾ config",
+  "        env.ts",
+  "        targets.ts",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

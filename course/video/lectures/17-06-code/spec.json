@@ -2,54 +2,247 @@
  "lecture": "17-06",
  "file": "base.screen.ts",
  "code_from": "course/lessons/17-06-layer-4-basescreen/base.screen.ts.txt",
- "tree": ["▾ MOBILEWRIGHT-COURSE", "  ▾ src", "    ▸ config", "    ▸ utils", "    ▸ data", "    ▾ screens", "        base.screen.ts", "        cart.screen.ts", "        help.screen.ts", "        item.screen.ts", "        login.screen.ts", "        menu.screen.ts", "        settings.screen.ts", "        stores.screen.ts", "        tab-bar.ts", "    ▸ flows", "    ▸ fixtures", "  ▸ tests"],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▾ screens",
+  "        base.screen.ts",
+  "        cart.screen.ts",
+  "        help.screen.ts",
+  "        item.screen.ts",
+  "        login.screen.ts",
+  "        menu.screen.ts",
+  "        settings.screen.ts",
+  "        stores.screen.ts",
+  "        tab-bar.ts",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests"
+ ],
  "phones": [],
  "steps": [
-  {"id": "open", "kind": "explain", "focus": [1, 5],
-   "say": "Here's src screens base dot screen dot T S, re-wrapped to fit the screen, and otherwise exactly as it is in the repo. It's short, but every screen object in the framework is built on it, so we'll go slowly. The comment at the top says what a screen object is: it knows where things are, and how to do one thing on that screen."},
-  {"id": "rules", "kind": "explain", "focus": [6, 13],
-   "marks": [{"line": 7, "text": "Locators are getters", "note": "never wait, never assert"}, {"line": 9, "text": "Actions do one user action", "note": "one thing"}, {"line": 10, "text": "No assertions here", "note": "tests decide"}, {"line": 12, "text": "Locators use test IDs", "note": "not text"}],
-   "say": "And then the four rules for this floor, written where nobody can miss them. One: locators are getters that return a locator, and they never wait or assert. Two: actions do one user action. Three: no assertions, except expect loaded. And four: locators use test IDs. Text is for checking in tests, not for finding things. You saw all four, in miniature, in lecture 16.3."},
-  {"id": "imports", "kind": "explain", "focus": [15, 17],
-   "marks": [{"line": 17, "text": "'../utils/platform'", "note": "a floor below"}],
-   "say": "The imports. Expect from Mobilewright, the locator and screen types, and platform, from utils, which is a floor below. Nothing from flows, fixtures or tests."},
-  {"id": "marker", "kind": "explain", "focus": [19, 22],
-   "marks": [{"line": 19, "text": "abstract class", "note": "never used directly"}, {"line": 22, "text": "loadedMarker", "note": "each screen sets it"}],
-   "say": "It's an abstract class, so nobody can make a plain BaseScreen. Every real screen has to extend it, and has to fill in one thing: the loaded marker. That's the test ID of an element that's on screen exactly when this screen is ready. For the login screen it's the login title. For the cart, the cart title."},
-  {"id": "ctor", "kind": "explain", "focus": [24, 27],
-   "marks": [{"line": 26, "text": "os: Platform", "note": "for the rare difference"}],
-   "say": "Every screen gets two things when it's made: the screen, which is Mobilewright's handle on the phone, and os, iOS or Android. Os is for the rare step that really is different. For example, the item screen's go back: Android presses the hardware back button, the iPhone taps the on-screen arrow. That if lives inside the screen object, and the test never sees it."},
-  {"id": "id", "kind": "method", "focus": [29, 33],
-   "marks": [{"line": 31, "text": "protected id(testId: string): Locator", "note": "the only way to find"}],
-   "method": {"signature": "protected id(testId: string): Locator", "text": "Finds an element by test ID. The only way screen objects locate elements."},
-   "say": "Then id. The same little helper we wrote in 16.3: find by test ID. It's protected, so only screen objects can use it, not tests. And the comment says it plainly: this is the only way screens locate elements. Because a test ID is the same on iPhone and Android, and it doesn't change when someone rewrites a label or translates the app."},
-  {"id": "expectloaded", "kind": "method", "focus": [35, 39],
-   "marks": [{"line": 38, "text": "toBeVisible()", "note": "waits, up to the timeout"}],
-   "method": {"signature": "expectLoaded(): Promise<void>", "text": "Waits until this screen's loaded marker is visible. Fails with a clear message if it never appears."},
-   "say": "And expect loaded. It waits until the loaded marker is visible. This is the one assertion allowed on this floor, and here's why it's different. It doesn't decide whether the app did the right thing. It just answers: are we on this screen yet? Flows call it after anything that changes screens, so the next step never runs too early."},
-  {"id": "rules_check", "kind": "explain", "focus": [15, 15],
-   "marks": [{"line": 15, "text": "import { expect }", "note": "allowed only here"}],
-   "say": "Two checker rules guard this floor. S1: screen objects don't call expect. And base dot screen dot T S is the one file that's excused, for expect loaded. S2: screens don't find things by text. And on the floor above, there's F1, which says flows don't call expect either."},
-  {"id": "run_expect", "kind": "run", "run": "expects",
-   "say": "So let's search the whole of src for expect with a bracket. One line in the whole framework. This one, in base screen. Every other screen, every flow, every util: not a single assertion."},
-  {"id": "run_lint", "kind": "run", "run": "lint",
-   "say": "And the checker: twenty-nine files, all passing, S1 and S2 included."},
-  {"id": "remember", "kind": "remember", "heading": "Layer 4: BaseScreen",
-   "points": ["Every screen extends BaseScreen.", "id() is the only way screens find things (S2).", "loadedMarker + expectLoaded() say 'ready'.", "The one expect in src lives here (S1)."],
-   "say": "So, the frame every screen is built on. Every screen extends BaseScreen. Id is the only way screens find things, and S2 keeps text out. The loaded marker and expect loaded say when a screen is ready. And the only expect in the whole of src lives right here, which is what S1 protects."},
-  {"id": "outro", "kind": "outro", "next": "17.7  Layer 4: writing a screen object",
-   "say": "In the next lecture, we build a real room on this frame: the login screen. Getters, one action per method, and one very iPhone-shaped problem. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    5
+   ],
+   "say": "Here's src screens base dot screen dot T S, re-wrapped to fit the screen, and otherwise exactly as it is in the repo. It's short, but every screen object in the framework is built on it, so we'll go slowly. The comment at the top says what a screen object is: it knows where things are, and how to do one thing on that screen."
+  },
+  {
+   "id": "rules",
+   "kind": "explain",
+   "focus": [
+    6,
+    13
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "Locators are getters",
+     "note": "never wait, never assert"
+    },
+    {
+     "line": 9,
+     "text": "Actions do one user action",
+     "note": "one thing"
+    },
+    {
+     "line": 10,
+     "text": "No assertions here",
+     "note": "tests decide"
+    },
+    {
+     "line": 12,
+     "text": "Locators use test IDs",
+     "note": "not text"
+    }
+   ],
+   "say": "And then the four rules for this floor, written where nobody can miss them. One: locators are getters that return a locator, and they never wait or assert. Two: actions do one user action. Three: no assertions, except expect loaded. And four: locators use test IDs. Text is for checking in tests, not for finding things. You saw all four, in miniature, in lecture 16.3."
+  },
+  {
+   "id": "imports",
+   "kind": "explain",
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "'../utils/platform'",
+     "note": "a floor below"
+    }
+   ],
+   "say": "The imports. Expect from Mobilewright, the locator and screen types, and platform, from utils, which is a floor below. Nothing from flows, fixtures or tests."
+  },
+  {
+   "id": "marker",
+   "kind": "explain",
+   "focus": [
+    19,
+    22
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "abstract class",
+     "note": "never used directly"
+    },
+    {
+     "line": 22,
+     "text": "loadedMarker",
+     "note": "each screen sets it"
+    }
+   ],
+   "say": "It's an abstract class, so nobody can make a plain BaseScreen. Every real screen has to extend it, and has to fill in one thing: the loaded marker. That's the test ID of an element that's on screen exactly when this screen is ready. For the login screen it's the login title. For the cart, the cart title."
+  },
+  {
+   "id": "ctor",
+   "kind": "explain",
+   "focus": [
+    24,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "os: Platform",
+     "note": "for the rare difference"
+    }
+   ],
+   "say": "Every screen gets two things when it's made: the screen, which is Mobilewright's handle on the phone, and os, iOS or Android. Os is for the rare step that really is different. For example, the item screen's go back: Android presses the hardware back button, the iPhone taps the on-screen arrow. That if lives inside the screen object, and the test never sees it."
+  },
+  {
+   "id": "id",
+   "kind": "method",
+   "focus": [
+    29,
+    33
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "protected id(testId: string): Locator",
+     "note": "the only way to find"
+    }
+   ],
+   "method": {
+    "signature": "protected id(testId: string): Locator",
+    "text": "Finds an element by test ID. The only way screen objects locate elements."
+   },
+   "say": "Then id. The same little helper we wrote in 16.3: find by test ID. It's protected, so only screen objects can use it, not tests. And the comment says it plainly: this is the only way screens locate elements. Because a test ID is the same on iPhone and Android, and it doesn't change when someone rewrites a label or translates the app."
+  },
+  {
+   "id": "expectloaded",
+   "kind": "method",
+   "focus": [
+    35,
+    39
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "toBeVisible()",
+     "note": "waits, up to the timeout"
+    }
+   ],
+   "method": {
+    "signature": "expectLoaded(): Promise<void>",
+    "text": "Waits until this screen's loaded marker is visible. Fails with a clear message if it never appears."
+   },
+   "say": "And expect loaded. It waits until the loaded marker is visible. This is the one assertion allowed on this floor, and here's why it's different. It doesn't decide whether the app did the right thing. It just answers: are we on this screen yet? Flows call it after anything that changes screens, so the next step never runs too early."
+  },
+  {
+   "id": "rules_check",
+   "kind": "explain",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "import { expect }",
+     "note": "allowed only here"
+    }
+   ],
+   "say": "Two checker rules guard this floor. S1: screen objects don't call expect. And base dot screen dot T S is the one file that's excused, for expect loaded. S2: screens don't find things by text. And on the floor above, there's F1, which says flows don't call expect either."
+  },
+  {
+   "id": "run_expect",
+   "kind": "run",
+   "run": "expects",
+   "say": "So let's search the whole of src for expect with a bracket. One line in the whole framework. This one, in base screen. Every other screen, every flow, every util: not a single assertion."
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "run": "lint",
+   "say": "And the checker: twenty-nine files, all passing, S1 and S2 included."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 4: BaseScreen",
+   "points": [
+    "Every screen extends BaseScreen.",
+    "id() is the only way screens find things (S2).",
+    "loadedMarker + expectLoaded() say 'ready'.",
+    "The one expect in src lives here (S1)."
+   ],
+   "say": "So, the frame every screen is built on. Every screen extends BaseScreen. Id is the only way screens find things, and S2 keeps text out. The loaded marker and expect loaded say when a screen is ready. And the only expect in the whole of src lives right here, which is what S1 protects."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.7  Layer 4: writing a screen object",
+   "say": "In the next lecture, we build a real room on this frame: the login screen. Getters, one action per method, and one very iPhone-shaped problem. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "expects": [{"text": "$ grep -rn \"expect(\" src", "tone": "plain"},
-              {"text": "src/screens/base.screen.ts:31:    await expect(this.id(this.loadedMarker)).toBeVisible();", "tone": "ok"}],
-  "lint": [{"text": "$ npm run lint:framework", "tone": "plain"}, {"text": ""},
-           {"text": "> mobilewright-framework@1.0.0 lint:framework"},
-           {"text": "> node tools/check-framework.mjs"}, {"text": ""},
-           {"text": "✓ 29 files follow the framework rules", "tone": "ok"}]
+  "expects": [
+   {
+    "text": "$ grep -rn \"expect(\" src",
+    "tone": "plain"
+   },
+   {
+    "text": "src/screens/base.screen.ts:31:    await"
+   },
+   {
+    "text": "  expect(this.id(this.loadedMarker)).toBeVisible();"
+   }
+  ],
+  "lint": [
+   {
+    "text": "$ npm run lint:framework",
+    "tone": "plain"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
+   },
+   {
+    "text": "> node tools/check-framework.mjs"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules"
+   }
+  ]
  },
  "recordings": {
-  "expects": {"cmd": "grep -rn \"expect(\" src", "platforms": [], "expect": "pass"},
-  "lint": {"cmd": "npm run lint:framework", "platforms": [], "expect": "pass"}
+  "expects": {
+   "cmd": "grep -rn \"expect(\" src",
+   "platforms": [],
+   "expect": "pass"
+  },
+  "lint": {
+   "cmd": "npm run lint:framework",
+   "platforms": [],
+   "expect": "pass"
+  }
  }
 }

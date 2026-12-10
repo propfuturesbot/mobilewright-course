@@ -36,4 +36,7 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          script: npx mobilewright test course/lessons --project=android --reporter list
+          # CI emulators sometimes freeze the launcher; don't let its 'isn't responding' dialog cover the app.
+          script: |
+            adb shell settings put secure anr_show_background 0
+            npx mobilewright test course/lessons --project=android --reporter list

@@ -1,0 +1,234 @@
+{
+ "title": "03-05",
+ "file": "check.sh",
+ "code": "# 1. The whole environment, one line per check\nnpx mobilewright doctor\n\n# 2. Break one thing on purpose, in this terminal only\nunset ANDROID_HOME\nnpx mobilewright doctor\n\n# 3. Fix it: a new terminal reads ~/.zshrc again\necho $ANDROID_HOME\nnpx mobilewright doctor\n\n# 4. The phones Mobilewright can see right now\nnpx mobilewright devices",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "03-05-code/audio/open-9dcb1aa2d464.wav",
+   "duration": 12.307
+  },
+  {
+   "id": "doctor_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "03-05-code/audio/doctor_type-31907393bb89.wav",
+   "duration": 6.594
+  },
+  {
+   "id": "run_doctor",
+   "kind": "run",
+   "showLines": 2,
+   "audio": "03-05-code/audio/run_doctor-a48d008b0e97.wav",
+   "duration": 21.827,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright doctor",
+      "tone": "plain"
+     },
+     {
+      "text": "    ✓  Node.js  v22.23.5",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  mobilecli devices  2 online devices",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  Xcode  27.2 (27B52)",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  iOS Simulators  12 available, 1 booted",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  ANDROID_HOME  /opt/homebrew/share/android-commandlinetools",
+      "tone": "ok"
+     },
+     {
+      "text": "  Summary  17 ok",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ Ready for mobile development!",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "break_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "audio": "03-05-code/audio/break_type-15170e302e50.wav",
+   "duration": 11.749
+  },
+  {
+   "id": "run_broken",
+   "kind": "run",
+   "showLines": 6,
+   "audio": "03-05-code/audio/run_broken-57351148b219.wav",
+   "duration": 12.307,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ unset ANDROID_HOME",
+      "tone": "plain"
+     },
+     {
+      "text": "$ npx mobilewright doctor",
+      "tone": "plain"
+     },
+     {
+      "text": "    ✗  ANDROID_HOME",
+      "tone": "bad"
+     },
+     {
+      "text": "       ANDROID_HOME is not set. Install Android Studio and configure it.",
+      "tone": "bad"
+     },
+     {
+      "text": "       → export ANDROID_HOME=$HOME/Library/Android/sdk"
+     },
+     {
+      "text": "    ✓  ADB (Android Debug Bridge)  1.0.41",
+      "tone": "ok"
+     },
+     {
+      "text": "  Summary  14 ok · 1 error",
+      "tone": "bad"
+     },
+     {
+      "text": "  Fix the errors above, then re-run: npx mobilewright doctor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hint",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "unset ANDROID_HOME",
+     "note": "broken on purpose"
+    }
+   ],
+   "audio": "03-05-code/audio/hint-92b4d9c60e8a.wav",
+   "duration": 18.39
+  },
+  {
+   "id": "fix_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "audio": "03-05-code/audio/fix_type-5e9372fd6f65.wav",
+   "duration": 10.542
+  },
+  {
+   "id": "run_fixed",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "03-05-code/audio/run_fixed-266bf8c78b66.wav",
+   "duration": 8.173,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ echo $ANDROID_HOME",
+      "tone": "plain"
+     },
+     {
+      "text": "/opt/homebrew/share/android-commandlinetools"
+     },
+     {
+      "text": "$ npx mobilewright doctor",
+      "tone": "plain"
+     },
+     {
+      "text": "    ✓  ANDROID_HOME  /opt/homebrew/share/android-commandlinetools",
+      "tone": "ok"
+     },
+     {
+      "text": "  Summary  17 ok",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ Ready for mobile development!",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "devices_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "03-05-code/audio/devices_type-00acc8c30042.wav",
+   "duration": 9.706
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "03-05-code/audio/run_devices-b5e5c416c62b.wav",
+   "duration": 16.811,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright devices",
+      "tone": "plain"
+     },
+     {
+      "text": "ID                                      Name                     Platform  Type        State"
+     },
+     {
+      "text": "-------------------------------------------------------------------------------------------------"
+     },
+     {
+      "text": "Pixel_8_API_36                          Pixel 8 API 36           android   emulator    online",
+      "tone": "ok"
+     },
+     {
+      "text": "E3341496-F818-4B8F-AF0C-8EB88D462842    iPhone 18 Pro            ios       simulator   online",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "doctor and devices",
+   "points": [
+    "npx mobilewright doctor checks everything. Run it first.",
+    "A red cross names the broken piece. Fix it, run it again.",
+    "npx mobilewright devices lists the phones that are on."
+   ],
+   "audio": "03-05-code/audio/remember-7cd2a1af5b70.wav",
+   "duration": 14.721
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.6  Install Brew Stop on both phones",
+   "audio": "03-05-code/audio/outro-cdeab08d512a.wav",
+   "duration": 13.56
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

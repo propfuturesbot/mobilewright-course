@@ -146,60 +146,46 @@
     "tone": "plain"
    },
    {
+    "text": "> mobilewright-framework@1.0.0 typecheck"
+   },
+   {
     "text": "> tsc --noEmit -p ."
    },
    {
-    "text": "course/lessons/03-07-your-editor/test.spec.ts(4,23):",
+    "text": "test.spec.ts(4,23): error TS2551: Property 'getByTestID' does not exist on type",
     "tone": "bad"
    },
    {
-    "text": "  error TS2551: Property 'getByTestID' does not exist",
+    "text": "  'Screen'. Did you mean 'getByTestId'?",
     "tone": "bad"
    },
    {
-    "text": "  on type 'Screen'. Did you mean 'getByTestId'?",
+    "text": "test.spec.ts(5,6): error TS2339: Property 'toHaveText' does not exist on type",
     "tone": "bad"
    },
    {
-    "text": "course/lessons/03-07-your-editor/test.spec.ts(5,6):",
-    "tone": "bad"
-   },
-   {
-    "text": "  error TS2339: Property 'toHaveText' does not exist",
-    "tone": "bad"
-   },
-   {
-    "text": "  on type 'ValueAssertions<any>'.",
+    "text": "  'ValueAssertions<any>'.",
     "tone": "bad"
    }
   ],
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/03-07-your-editor",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts:3:1 › opens on the sign-in screen",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › opens on the sign-in screen (324ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › test.spec.ts:3:1 › opens on the sign-in screen",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › opens on the sign-in screen (361ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed",
+    "text": "  2 passed (5.5s)",
     "tone": "ok"
    }
   ]

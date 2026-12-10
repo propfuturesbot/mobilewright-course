@@ -1,0 +1,327 @@
+{
+ "title": "13-01",
+ "file": "deep-links.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\n/**\n * Opens a deep link on either phone. On an iPhone, iOS first asks\n * \"Open in 'Brew Stop'?\", and the app stays in the background\n * until someone taps Open. Android never asks.\n */\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest('a link opens one drink', async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://item/5');\n\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n  await expect(screen.getByTestId('item-price'))\n    .toHaveText('$4.00');\n});\n\ntest.describe('signed in without the form', () => {\n  test.beforeEach(async ({ device, screen }) => {\n    await openLink(device, screen, 'brewstop://login?as=demo');\n    await expect(screen.getByTestId('menu-title')).toBeVisible();\n  });\n\n  test('search finds the chai', async ({ screen }) => {\n    await screen.getByTestId('menu-search').fill('masala');\n    await expect(screen.getByTestId('menu-item-101')).toBeVisible();\n  });\n\n  test('the stores tab is one tap away', async ({ screen }) => {\n    await screen.getByTestId('tab-stores').tap();\n    await expect(screen.getByTestId('stores-title'))\n      .toHaveText('Stores');\n  });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "13-01-code/audio/open-ed2216bcee9e.wav",
+   "duration": 13.328
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "13-01-code/audio/l3_type-9ff9664d5521.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 3,
+   "audio": "13-01-code/audio/l13_type-0f9643385f27.wav",
+   "duration": 24.145
+  },
+  {
+   "id": "l13_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    9,
+    15
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-01/ios-open-prompt.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-01/android-login.png"
+    }
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "device.openUrl(url)",
+     "note": "the taxi"
+    },
+    {
+     "line": 13,
+     "text": "getByRole('button', { name: 'Open' })",
+     "note": "iOS's prompt, not ours"
+    }
+   ],
+   "method": {
+    "signature": "device.openUrl(url: string): Promise<void>",
+    "text": "Opens a URL on the phone, like tapping a link. Alias: device.goto(url)."
+   },
+   "audio": "13-01-code/audio/l13_method-a6b9ac8c5d0f.wav",
+   "duration": 23.777
+  },
+  {
+   "id": "l13_repo",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    9,
+    15
+   ],
+   "audio": "13-01-code/audio/l13_repo-e7081ec8bde7.wav",
+   "duration": 24.52
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 16,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-01/ios-latte.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-01/android-latte.png"
+    }
+   ],
+   "audio": "13-01-code/audio/l20_type-eeebc9ebe41f.wav",
+   "duration": 15.364
+  },
+  {
+   "id": "l20_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    17,
+    23
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "'brewstop://item/5'",
+     "note": "skips sign-in and the menu"
+    }
+   ],
+   "audio": "13-01-code/audio/l20_why-a3506c3d9794.wav",
+   "duration": 15.65
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 24,
+   "audio": "13-01-code/audio/l26_type-1a9e3548dc04.wav",
+   "duration": 13.782
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    26,
+    29
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "'brewstop://login?as=demo'",
+     "note": "signed in, no form"
+    }
+   ],
+   "audio": "13-01-code/audio/l26_why-3bbf1a424f00.wav",
+   "duration": 13.839
+  },
+  {
+   "id": "l38_type",
+   "kind": "type",
+   "showLines": 41,
+   "typeFrom": 30,
+   "audio": "13-01-code/audio/l38_type-55d2b41b4fc1.wav",
+   "duration": 22.509
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 41,
+   "audio": "13-01-code/audio/bridge-5d1b26dee9f8.wav",
+   "duration": 3.344
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 41,
+   "audio": "13-01-code/audio/run_pass-6291576a7f60.wav",
+   "duration": 15.372,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › deep-links.spec.ts:17:1 › a link opens one drink (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (5.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › deep-links.spec.ts:17:1 › a link opens one drink (2.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (25.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-01/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "13-01/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "item/1",
+     "note": "wrong drink on purpose"
+    }
+   ],
+   "audio": "13-01-code/audio/break-832959d148b5.wav",
+   "duration": 6.594,
+   "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\n/**\n * Opens a deep link on either phone. On an iPhone, iOS first asks\n * \"Open in 'Brew Stop'?\", and the app stays in the background\n * until someone taps Open. Android never asks.\n */\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest('a link opens one drink', async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://item/1');\n\n  await expect(screen.getByTestId('item-name')).toHaveText('Latte');\n  await expect(screen.getByTestId('item-price'))\n    .toHaveText('$4.00');\n});\n\ntest.describe('signed in without the form', () => {\n  test.beforeEach(async ({ device, screen }) => {\n    await openLink(device, screen, 'brewstop://login?as=demo');\n    await expect(screen.getByTestId('menu-title')).toBeVisible();\n  });\n\n  test('search finds the chai', async ({ screen }) => {\n    await screen.getByTestId('menu-search').fill('masala');\n    await expect(screen.getByTestId('menu-item-101')).toBeVisible();\n  });\n\n  test('the stores tab is one tap away', async ({ screen }) => {\n    await screen.getByTestId('tab-stores').tap();\n    await expect(screen.getByTestId('stores-title'))\n      .toHaveText('Stores');\n  });\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "13-01-code/audio/run_fail-24389311894b.wav",
+   "duration": 8.87,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [ios] › deep-links.spec.ts:17:1 › a link opens one drink (7.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (5.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › deep-links.spec.ts:17:1 › a link opens one drink (7.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected element to have text \"Latte\", but got \"Espresso\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Latte\", but got \"Espresso\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  4 passed (35.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-01/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "13-01/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Deep links",
+   "points": [
+    "device.openUrl jumps straight to a screen.",
+    "Skip everything the test isn't about. Sign in with a link in beforeEach.",
+    "On iPhone, tap iOS's Open prompt. Keep that in one helper."
+   ],
+   "audio": "13-01-code/audio/remember-23f19a0bee4d.wav",
+   "duration": 16.3
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.2  Testing the links themselves",
+   "audio": "13-01-code/audio/outro-3704a24eecd6.wav",
+   "duration": 12.585
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

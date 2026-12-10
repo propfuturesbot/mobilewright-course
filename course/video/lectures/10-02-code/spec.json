@@ -198,47 +198,23 @@
  "terminal": {
   "fail": [
    {
-    "text": "$ npx mobilewright test 10-02",
+    "text": "$ cp course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.draft.ts course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.spec.ts && npx mobilewright test course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.spec.ts; rm course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.spec.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✘ [android] › recorded-cart.spec.ts › test (6.4s)",
+    "text": "  ✘ [android] › recorded-cart.spec.ts:3:1 › test (5.5s)",
     "tone": "bad"
    },
    {
-    "text": "  ✓ [ios] › recorded-cart.spec.ts › test (11.2s)",
-    "tone": "ok"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "    Error: getByRole('button', { name: 'Open' })",
+    "text": "  ✘ [ios] › recorded-cart.spec.ts:3:1 › test (5.9s)",
     "tone": "bad"
    },
    {
-    "text": "    timed out after 5000ms",
+    "text": "  2 failed",
     "tone": "bad"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  1 failed",
-    "tone": "bad"
-   },
-   {
-    "text": "  1 passed",
-    "tone": "ok"
    }
   ]
  },

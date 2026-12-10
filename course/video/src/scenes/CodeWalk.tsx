@@ -140,7 +140,7 @@ const CodeLines: React.FC<{
   return (
     <Highlight theme={themes.vsDark} code={visible.length ? visible : ' '} language={(language ?? 'tsx') as any}>
       {({ tokens, getTokenProps }) => (
-        <div style={{ fontFamily: VS.font, fontSize: font, lineHeight: `${line}px` }}>
+        <div style={{ fontFamily: VS.font, fontSize: font, lineHeight: `${line}px`, fontVariantLigatures: 'none', fontFeatureSettings: '"liga" 0, "calt" 0' }}>
           {tokens.map((ln, i) => {
             const n = i + 1;
             const lit = focus && n >= focus[0] && n <= focus[1];

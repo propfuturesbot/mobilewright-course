@@ -1,0 +1,162 @@
+{
+ "title": "29-03b",
+ "file": "build-once.yml",
+ "code": "# NOT a file in this repo: the company pattern.\n# Build the app once, then hand the file to every test job.\njobs:\n  build-android:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      - run: npm ci --prefix demo-app\n      - run: tools/build-apps.sh android\n      - uses: actions/upload-artifact@v4\n        with:\n          name: app-android\n          path: apps/BrewStop.apk\n          retention-days: 3\n\n  android-smoke:\n    needs: build-android\n    runs-on: ubuntu-latest\n    env:\n      ANDROID_APP: build/BrewStop.apk\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      - uses: actions/download-artifact@v4\n        with:\n          name: app-android\n          path: build\n      # ...then the KVM and emulator steps from 29.4",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-03b-code/audio/open-2c1b3ab59eb0.wav",
+   "duration": 14.071
+  },
+  {
+   "id": "t_build",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 0,
+   "audio": "29-03b-code/audio/t_build-aa9f1db35104.wav",
+   "duration": 26.109
+  },
+  {
+   "id": "why_build",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "npm ci --prefix demo-app",
+     "note": "the app's own packages"
+    },
+    {
+     "line": 10,
+     "text": "tools/build-apps.sh android",
+     "note": "the slow build, once"
+    }
+   ],
+   "audio": "29-03b-code/audio/why_build-9d9ea17228fd.wav",
+   "duration": 21.502
+  },
+  {
+   "id": "why_upload",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    11,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "name: app-android",
+     "note": "how other jobs find it"
+    }
+   ],
+   "audio": "29-03b-code/audio/why_upload-85887f6ceb73.wav",
+   "duration": 13.282
+  },
+  {
+   "id": "t_test",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 15,
+   "audio": "29-03b-code/audio/t_test-8b8a9bd0105c.wav",
+   "duration": 20.382
+  },
+  {
+   "id": "why_needs",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    17,
+    21
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "needs: build-android",
+     "note": "waits for the build"
+    },
+    {
+     "line": 21,
+     "text": "ANDROID_APP: build/BrewStop.apk",
+     "note": "env.ts reads this"
+    }
+   ],
+   "audio": "29-03b-code/audio/why_needs-bb96e4a6c2b0.wav",
+   "duration": 21.269
+  },
+  {
+   "id": "why_download",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    25,
+    28
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "name: app-android",
+     "note": "same name as upload"
+    },
+    {
+     "line": 28,
+     "text": "path: build",
+     "note": "lands in build/"
+    }
+   ],
+   "method": {
+    "signature": "actions/download-artifact@v4",
+    "text": "Downloads an artifact uploaded earlier in the same workflow run, into path."
+   },
+   "audio": "29-03b-code/audio/why_download-6b170f3a2dd0.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "why_once",
+   "kind": "explain",
+   "showLines": 29,
+   "audio": "29-03b-code/audio/why_once-50f86bb5318b.wav",
+   "duration": 13.514
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Where the app comes from",
+   "points": [
+    "This course commits the built apps in apps/.",
+    "At work: build once, in its own job.",
+    "Hand the file over as an artifact.",
+    "ANDROID_APP and IOS_SIM_APP point at it."
+   ],
+   "audio": "29-03b-code/audio/remember-a40cc44e8421.wav",
+   "duration": 18.297
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.4  Android smoke tests on a Linux runner",
+   "audio": "29-03b-code/audio/outro-2c43964a02fc.wav",
+   "duration": 14.768
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 29-03-where-the-app-comes-from",
+  "        build-once.yml",
+  "  ▸ .github",
+  "  ▸ apps",
+  "  ▾ tools",
+  "      build-apps.sh"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,320 @@
+{
+ "title": "27-03",
+ "file": "clear-cart.spec.ts",
+ "code": "import { test, expect, menu } from '../../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  test(\n    'clearing the cart empties it after confirmation',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([\n        menu.espresso,\n        menu.butterCroissant,\n      ]);\n\n      const dialog = await cartScreen.clearAnd('accept');\n\n      // Assert the message, not the title: Android reports this\n      // alert's title as empty.\n      expect(dialog.message).toBe('This removes every item.');\n      await expect(cartScreen.emptyMessage).toHaveText(\n        'Your cart is empty',\n      );\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "27-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "27-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "27-03-code/audio/open-4bc1144a4242.wav",
+   "duration": 19.365
+  },
+  {
+   "id": "t_import",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'../../../src/fixtures'",
+     "note": "the only import"
+    }
+   ],
+   "audio": "27-03-code/audio/t_import-042d7e94d869.wav",
+   "duration": 11.656
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 1,
+   "audio": "27-03-code/audio/t_head-d52570d3964d.wav",
+   "duration": 10.217
+  },
+  {
+   "id": "why_name",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "'clearing the cart empties it after confirmation'",
+     "note": "the scenario title"
+    },
+    {
+     "line": 6,
+     "text": "{ tag: ['@regression'] }",
+     "note": "not @smoke"
+    }
+   ],
+   "audio": "27-03-code/audio/why_name-b73cf8d1712a.wav",
+   "duration": 18.297
+  },
+  {
+   "id": "t_arrange",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 7,
+   "audio": "27-03-code/audio/t_arrange-11221ec43598.wav",
+   "duration": 9.613
+  },
+  {
+   "id": "t_act",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 11,
+   "audio": "27-03-code/audio/t_act-a6f950e24fe9.wav",
+   "duration": 8.127
+  },
+  {
+   "id": "why_act",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "cartScreen.clearAnd('accept')",
+     "note": "the one action"
+    }
+   ],
+   "method": {
+    "signature": "clearAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen>",
+    "text": "Starts waiting for the dialog, taps Clear cart, answers it, and returns what it said."
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "27-03/ios-clear-dialog.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "27-03/android-clear-dialog.png"
+    }
+   ],
+   "audio": "27-03-code/audio/why_act-52d9d4ea5307.wav",
+   "duration": 10.495
+  },
+  {
+   "id": "t_assert",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 13,
+   "audio": "27-03-code/audio/t_assert-a140b2e7c990.wav",
+   "duration": 14.764
+  },
+  {
+   "id": "why_assert",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    15,
+    20
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "expect(dialog.message)",
+     "note": "message, not title"
+    },
+    {
+     "line": 19,
+     "text": "'Your cart is empty'",
+     "note": "words on screen: a literal"
+    }
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "27-03/ios-cart-empty.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "27-03/android-cart-empty.png"
+    }
+   ],
+   "audio": "27-03-code/audio/why_assert-b8002c4e23d2.wav",
+   "duration": 18.622
+  },
+  {
+   "id": "t_close",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 20,
+   "audio": "27-03-code/audio/t_close-2677c7f6366e.wav",
+   "duration": 6.13
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "audio": "27-03-code/audio/run_pass-8a5432fdb77b.wav",
+   "duration": 13.003,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --repeat-each=3",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (28.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "27-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "27-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "dialog.title",
+     "note": "what the scenario says"
+    }
+   ],
+   "audio": "27-03-code/audio/break-cb3ba00e72c3.wav",
+   "duration": 10.774,
+   "code": "import { test, expect, menu } from '../../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  test(\n    'clearing the cart empties it after confirmation',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([\n        menu.espresso,\n        menu.butterCroissant,\n      ]);\n\n      const dialog = await cartScreen.clearAnd('accept');\n\n      // Assert the message, not the title: Android reports this\n      // alert's title as empty.\n      expect(dialog.title).toBe('Clear cart?');\n      await expect(cartScreen.emptyMessage).toHaveText(\n        'Your cart is empty',\n      );\n    },\n  );\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "27-03-code/audio/run_fail-786392513f8b.wav",
+   "duration": 13.189,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  Expected \"Clear cart?\", but received \"\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (11.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "27-03/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "27-03/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Write the test in the house style",
+   "points": [
+    "Name the test with the scenario title.",
+    "Arrange with a deep link, one act, then assert.",
+    "Copy the neighbours' habits, comments included.",
+    "Three passes in a row, on both phones."
+   ],
+   "audio": "27-03-code/audio/remember-439ff0c6ab1c.wav",
+   "duration": 15.093
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.4  Run what CI runs, before you push",
+   "audio": "27-03-code/audio/outro-df671d3e51b8.wav",
+   "duration": 9.242
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 27-03-write-the-test-in-the-house-style",
+  "        clear-cart.spec.ts",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

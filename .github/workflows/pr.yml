@@ -44,7 +44,10 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          script: npx mobilewright test ./tests --project=android --grep @smoke
+          # CI emulators sometimes freeze the launcher; don't let its 'isn't responding' dialog cover the app.
+          script: |
+            adb shell settings put secure anr_show_background 0
+            npm run test:android -- --grep @smoke
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

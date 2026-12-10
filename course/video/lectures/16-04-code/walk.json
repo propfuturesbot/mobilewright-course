@@ -1,0 +1,282 @@
+{
+ "title": "16-04",
+ "file": "flows.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport { LoginScreen } from '../../../src/screens/login.screen';\nimport { MenuScreen } from '../../../src/screens/menu.screen';\nimport { ItemScreen } from '../../../src/screens/item.screen';\nimport { CartScreen } from '../../../src/screens/cart.screen';\nimport { TabBar } from '../../../src/screens/tab-bar';\nimport { users, type User } from '../../../src/data/users';\nimport { menu, priceOf, type Drink, type Size }\n  from '../../../src/data/menu';\n\n// A flow is a task that crosses screens. It sets up, never checks.\nclass SignInFlow {\n  constructor(\n    private readonly login: LoginScreen,\n    private readonly menu: MenuScreen,\n  ) {}\n\n  async as(user: User) {\n    await test.step(`Sign in as ${user.email}`, async () => {\n      await this.login.signIn(user);\n      await this.login.dismissSavePasswordIfShown();\n      await this.menu.expectLoaded();\n    });\n  }\n}\n\nclass AddToCartFlow {\n  constructor(\n    private readonly menu: MenuScreen,\n    private readonly item: ItemScreen,\n    private readonly tabs: TabBar,\n    private readonly cart: CartScreen,\n  ) {}\n\n  async add(drink: Drink, size: Size) {\n    await test.step(`Add ${size} ${drink.name}`, async () => {\n      await this.menu.openItem(drink);\n      await this.item.choose(size);\n      await this.item.add();\n      await this.item.addedMessage.waitFor({ state: 'visible' });\n      await this.item.goBack();\n      await this.tabs.open('cart');\n      await this.cart.expectLoaded();\n    });\n  }\n}\n\ntest('signs in and adds a large latte to the cart',\n  async ({ screen, platform }) => {\n  if (!platform) throw new Error('No platform set');\n  const login = new LoginScreen(screen, platform);\n  const menuScreen = new MenuScreen(screen, platform);\n  const item = new ItemScreen(screen, platform);\n  const tabs = new TabBar(screen, platform);\n  const cart = new CartScreen(screen, platform);\n  const signIn = new SignInFlow(login, menuScreen);\n  const order = new AddToCartFlow(menuScreen, item, tabs, cart);\n\n  await signIn.as(users.standard);\n  await order.add(menu.latte, 'Large');\n\n  await expect(cart.lineName(menu.latte, 'Large'))\n    .toHaveText(`Large ${menu.latte.name}`);\n  await expect(cart.total).toHaveText(priceOf(menu.latte, 'Large'));\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "16-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "16-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "16-04-code/audio/open-29297646f6dd.wav",
+   "duration": 16.533
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "16-04-code/audio/l9_type-feae75a8fdc7.wav",
+   "duration": 28.073
+  },
+  {
+   "id": "l9_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "users",
+     "note": "accounts by role"
+    },
+    {
+     "line": 8,
+     "text": "priceOf",
+     "note": "prices worked out"
+    }
+   ],
+   "audio": "16-04-code/audio/l9_why-4b4429802073.wav",
+   "duration": 18.715
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 9,
+   "audio": "16-04-code/audio/l25_type-80c8fa241d27.wav",
+   "duration": 23.655
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    18,
+    24
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "dismissSavePasswordIfShown()",
+     "note": "iPhone sheet, handled once"
+    },
+    {
+     "line": 22,
+     "text": "expectLoaded()",
+     "note": "ready for the next step"
+    }
+   ],
+   "audio": "16-04-code/audio/l25_why-968d22c98b87.wav",
+   "duration": 17.043
+  },
+  {
+   "id": "l25_step",
+   "kind": "method",
+   "showLines": 25,
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "test.step",
+     "note": "a named step in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.step(title: string, body: () => Promise<T>): Promise<T>",
+    "text": "Groups the actions inside under one title in the report and the trace."
+   },
+   "audio": "16-04-code/audio/l25_step-5417f88706bf.wav",
+   "duration": 13.7
+  },
+  {
+   "id": "l46_type",
+   "kind": "type",
+   "showLines": 46,
+   "typeFrom": 25,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-04/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-04/android-item.png"
+    }
+   ],
+   "audio": "16-04-code/audio/l46_type-cb8fe05a5de4.wav",
+   "duration": 32.982
+  },
+  {
+   "id": "l46_why",
+   "kind": "explain",
+   "showLines": 46,
+   "focus": [
+    37,
+    43
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "waitFor({ state: 'visible' })",
+     "note": "the fix, written once"
+    },
+    {
+     "line": 43,
+     "text": "expectLoaded()",
+     "note": "waits, doesn't judge"
+    }
+   ],
+   "audio": "16-04-code/audio/l46_why-11dad5d4fc36.wav",
+   "duration": 15.557
+  },
+  {
+   "id": "l65_type",
+   "kind": "type",
+   "showLines": 65,
+   "typeFrom": 46,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-04/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-04/android-cart.png"
+    }
+   ],
+   "audio": "16-04-code/audio/l65_type-ffe89363421f.wav",
+   "duration": 41.873
+  },
+  {
+   "id": "l65_why",
+   "kind": "explain",
+   "showLines": 65,
+   "focus": [
+    59,
+    64
+   ],
+   "marks": [
+    {
+     "line": 59,
+     "text": "signIn.as(users.standard)",
+     "note": "what, not how"
+    },
+    {
+     "line": 64,
+     "text": "priceOf(menu.latte, 'Large')",
+     "note": "no magic number"
+    }
+   ],
+   "audio": "16-04-code/audio/l65_why-718ea8c4da87.wav",
+   "duration": 18.112
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 65,
+   "audio": "16-04-code/audio/bridge-84c448322547.wav",
+   "duration": 1.44
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 65,
+   "audio": "16-04-code/audio/run_pass-ea7f71e06a6a.wav",
+   "duration": 8.081,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › flows.spec.ts:48:1 › signs in and adds a large latte to the cart (10.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › flows.spec.ts:48:1 › signs in and adds a large latte to the cart (14.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (18.8s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "16-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "16-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "kind": "explain",
+   "showLines": 65,
+   "focus": [
+    50,
+    57
+   ],
+   "marks": [
+    {
+     "line": 50,
+     "text": "if (!platform)",
+     "note": "a guard, every test"
+    },
+    {
+     "line": 57,
+     "text": "new AddToCartFlow",
+     "note": "wiring, every test"
+    }
+   ],
+   "audio": "16-04-code/audio/cost-a1ef5bb71a60.wav",
+   "duration": 19.133
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Architecture 3: flows on screens",
+   "points": [
+    "A flow is a task that crosses screens.",
+    "Flows set up. Tests check. No expect in a flow.",
+    "Wrap each flow in test.step for a readable report.",
+    "Tests say what, flows say in which order, screens say how."
+   ],
+   "audio": "16-04-code/audio/remember-d82b0593b7d0.wav",
+   "duration": 19.319
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.5  Architecture 4: Screenplay",
+   "audio": "16-04-code/audio/outro-849c60172274.wav",
+   "duration": 12.121
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

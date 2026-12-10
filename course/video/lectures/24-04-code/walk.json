@@ -1,0 +1,190 @@
+{
+ "title": "24-04",
+ "file": "README.md",
+ "code": "# Scenario catalog\n\nA scenario is one thing a user does and what should happen, written\nbefore any code. The catalog is the list of everything worth\ntesting, whether or not it is automated yet.\n\nWhy keep it:\n\n- It separates **deciding what to test** from **writing the test**.\n  People decide; agents can help draft and automate.\n- It shows gaps: scenarios with no test.\n- It gives a coding agent a precise brief. `/write-test` takes a\n  scenario ID.\n\n## One file per feature\n\n| File | Feature |\n| --- | --- |\n| [sign-in.md](sign-in.md) | Sign in and first launch |\n| [ordering.md](ordering.md) | Cart and placing an order |\n\nAdd a file when you add a feature. `/explore-app` drafts one for\nyou.\n\n## Format\n\nEach scenario is a heading and a table.\n\n```markdown\n### ORD-002 Changing the quantity changes the total\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions\n  | Signed in. Espresso and Butter Croissant in the cart. |\n| Steps | 1. Tap + on the Espresso line. |\n| Expected\n  | Quantity shows 2. The Espresso line shows $6.00. The total shows\n    $8.00. |\n| Automated by\n  | `tests/cart/order.spec.ts` › changing the quantity changes the\n    total |\n| Status | Automated |\n```\n\n## Fields\n\n| Field | What to write |\n| --- | --- |\n| ID\n  | Feature prefix and a number: `SIGN-001`, `ORD-004`. Never reuse\n    a number. |\n| Title | A sentence about behaviour. It becomes the test's name. |\n| Feature | The feature folder under `tests/`. |\n| Priority\n  | `P1` the app is unusable without it (becomes `@smoke`). `P2`\n    important (`@regression`). `P3` nice to have. |\n| Type\n  | `Functional`, `Negative` (errors and refusals), `Edge` (limits\n    and unusual input), `Platform` (differs between iOS and\n    Android). |\n| Preconditions\n  | The state before step 1. Prefer states a deep link can reach. |\n| Steps | Numbered user actions. No test IDs, no code. |\n| Expected | What the user sees. Exact text where it matters. |\n| Automated by | Spec file and test name, or `—`. |\n| Status\n  | `Automated`, `Not automated`, `Blocked` (say by what), or `Won't\n    automate` (say why). |\n\n## Rules\n\n- One behaviour per scenario. If \"Expected\" lists unrelated things,\n  split it.\n- Write what the user sees, not how the app is built.\n- Do not delete a scenario when its test is deleted. Change its\n  status.\n- When a test is added or renamed, update \"Automated by\" in the same\n  pull request.\n- Not everything should be automated. `Won't automate` with a reason\n  is a valid, useful status.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    1,
+    13
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "**deciding what to test**",
+     "note": "people decide"
+    },
+    {
+     "line": 12,
+     "text": "`/write-test` takes a",
+     "note": "a precise brief"
+    }
+   ],
+   "audio": "24-04-code/audio/open-5955b5d7cef3.wav",
+   "duration": 17.229
+  },
+  {
+   "id": "files",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    15,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "`/explore-app` drafts one for",
+     "note": "that's 24.2"
+    }
+   ],
+   "audio": "24-04-code/audio/files-45afd5687c30.wav",
+   "duration": 10.356
+  },
+  {
+   "id": "format",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    25,
+    47
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "### ORD-002 Changing the quantity changes the total",
+     "note": "heading: id and title"
+    }
+   ],
+   "audio": "24-04-code/audio/format-b284b1ce507d.wav",
+   "duration": 9.381
+  },
+  {
+   "id": "id_title",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    53,
+    56
+   ],
+   "marks": [
+    {
+     "line": 54,
+     "text": "Never reuse",
+     "note": "numbers never come back"
+    },
+    {
+     "line": 56,
+     "text": "It becomes the test's name."
+    }
+   ],
+   "audio": "24-04-code/audio/id_title-b037ab145c9f.wav",
+   "duration": 12.725
+  },
+  {
+   "id": "prio_type",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    35,
+    64
+   ],
+   "marks": [
+    {
+     "line": 59,
+     "text": "(becomes `@smoke`)",
+     "note": "priority picks the tag"
+    },
+    {
+     "line": 63,
+     "text": "`Platform` (differs between iOS and"
+    }
+   ],
+   "audio": "24-04-code/audio/prio_type-08d3291dea7e.wav",
+   "duration": 12.214
+  },
+  {
+   "id": "mismatch",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    36,
+    64
+   ],
+   "audio": "24-04-code/audio/mismatch-a1ce353f674f.wav",
+   "duration": 24.102
+  },
+  {
+   "id": "pre_exp",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    37,
+    40
+   ],
+   "marks": [
+    {
+     "line": 66,
+     "text": "Prefer states a deep link can reach.",
+     "note": "how the test starts"
+    },
+    {
+     "line": 67,
+     "text": "No test IDs, no code."
+    }
+   ],
+   "audio": "24-04-code/audio/pre_exp-11fcf5dc3078.wav",
+   "duration": 14.629
+  },
+  {
+   "id": "auto_status",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    43,
+    72
+   ],
+   "marks": [
+    {
+     "line": 71,
+     "text": "`Blocked` (say by what)",
+     "note": "with a reason"
+    }
+   ],
+   "audio": "24-04-code/audio/auto_status-890fb43327d3.wav",
+   "duration": 10.96
+  },
+  {
+   "id": "rules",
+   "kind": "explain",
+   "showLines": 84,
+   "focus": [
+    74,
+    84
+   ],
+   "marks": [
+    {
+     "line": 79,
+     "text": "Do not delete a scenario when its test is deleted.",
+     "note": "history stays"
+    }
+   ],
+   "audio": "24-04-code/audio/rules-773e9705673c.wav",
+   "duration": 15.929
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

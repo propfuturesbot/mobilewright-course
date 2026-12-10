@@ -203,41 +203,44 @@
     "tone": "plain"
    },
    {
-    "text": ""
+    "text": "ID                                      Name                     Platform  Type"
    },
    {
-    "text": "  NAME             PLATFORM  TYPE       OS      ID"
+    "text": "  State"
    },
    {
-    "text": "  iPhone 18 Pro    ios       simulator  27.2    3F2A…"
+    "text": "------------------------------------------------------------------------------------"
    },
    {
-    "text": "  sdk_gphone64     android   emulator   16      emulator-5554"
+    "text": "  -------------"
+   },
+   {
+    "text": "Pixel_8_API_36                          Pixel 8 API 36           android   emulator"
+   },
+   {
+    "text": "  online"
+   },
+   {
+    "text": "E3341496-F818-4B8F-AF0C-8EB88D462842    iPhone 18 Pro            ios       simulator"
+   },
+   {
+    "text": "  online"
    }
   ],
   "ios": [
    {
-    "text": "$ npx mobilewright test 11-02",
+    "text": "$ cp course/lessons/11-02-choosing-a-device/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-02; rm lesson.config.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 1 test using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (3.3s)",
+    "text": "  ✓ test.spec.ts:3:1 › the app opens on the sign-in screen (290ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed (5.0s)",
+    "text": "  1 passed (3.5s)",
     "tone": "ok"
    }
   ]
@@ -246,11 +249,7 @@
   "ios": [
    {
     "label": "iPHONE",
-    "video": "11-02/ios-t.mp4"
-   },
-   {
-    "label": "ANDROID",
-    "src": "11-02/android-login.png"
+    "video": "11-02/ios-ios-t.mp4"
    }
   ]
  },

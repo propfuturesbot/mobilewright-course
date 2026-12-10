@@ -123,20 +123,16 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ src/screens/stores.screen.ts:21  [S1] Screen objects do not assert. Return a",
-    "tone": "bad"
+    "text": "  ✗ src/screens/stores.screen.ts:21  [S1] Screen objects do not assert. Return a"
    },
    {
-    "text": "  locator and let the test assert.",
-    "tone": "bad"
+    "text": "  locator and let the test assert."
    },
    {
-    "text": "  ✗ src/screens/stores.screen.ts:8  [S2] Screens locate by test ID (this.id). Text",
-    "tone": "bad"
+    "text": "  ✗ src/screens/stores.screen.ts:8  [S2] Screens locate by test ID (this.id). Text"
    },
    {
-    "text": "  changes with wording and language.",
-    "tone": "bad"
+    "text": "  changes with wording and language."
    },
    {
     "text": "2 rule violation(s) in 29 files"

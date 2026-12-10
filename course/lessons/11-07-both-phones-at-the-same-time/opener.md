@@ -9,4 +9,4 @@ guaranteed_scenes: [board_narrative_scene, board_metaphor, diagram_moves]
 
 3 (diagram that builds: a queue of test cards split into "ios" and "android"; one worker lane attached to the iPhone; the android cards pile up with a "waiting for a device" label; then a second worker lane appears attached to the Android phone and both queues flow): "In Mobilewright, the cashier is a worker. Each worker runs tests on its own phone. Leave the number out, and you get one worker. That's fine for one phone at a time. But when a run covers both phones, the second phone's tests need a worker of their own."
 
-4 (a setting card "workers: 2" slides into the config icon; both phones turn green, "13 s"): "With two workers, both phones run side by side, and the whole run takes about thirteen seconds. It's one line in the config. Let me show you."
+4 (a setting card "workers: 2" slides into the config icon; both phones turn green, "5 s"): "With two workers, both phones run side by side, and the whole run takes about five seconds. It's one line in the config. Let me show you."

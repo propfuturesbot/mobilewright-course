@@ -1,0 +1,225 @@
+{
+ "title": "04-02",
+ "file": "setup.ps1",
+ "code": "# Run these in PowerShell. Windows may ask for permission.\n\n# 1. Node.js, the current LTS (we need 22.12 or newer)\nwinget install OpenJS.NodeJS.LTS\n\n# 2. Java 17: Microsoft's build of OpenJDK\nwinget install Microsoft.OpenJDK.17\n\n# 3. Android Studio, which brings the Android SDK\nwinget install Google.AndroidStudio\n\n# 4. Git, to get the course project in lecture 4.5\nwinget install --id Git.Git -e --source winget\n\n# 5. Open a NEW PowerShell window, then check\nnode -v\nnpm -v\njava -version\ngit --version",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "04-02-code/audio/open-55d3414b19bf.wav",
+   "duration": 10.82
+  },
+  {
+   "id": "node_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "04-02-code/audio/node_type-764781150619.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "node_id",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "OpenJS.NodeJS.LTS",
+     "note": "an exact package ID"
+    }
+   ],
+   "audio": "04-02-code/audio/node_id-1fc646ffa336.wav",
+   "duration": 10.913
+  },
+  {
+   "id": "run_node",
+   "kind": "run",
+   "showLines": 4,
+   "audio": "04-02-code/audio/run_node-74b9c1b39ce7.wav",
+   "duration": 12.167,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> winget install OpenJS.NodeJS.LTS",
+      "tone": "plain"
+     },
+     {
+      "text": "Do you agree to all the source agreements terms?"
+     },
+     {
+      "text": "[Y] Yes  [N] No: Y"
+     },
+     {
+      "text": "Found Node.js (LTS) [OpenJS.NodeJS.LTS] Version 26.15.0"
+     },
+     {
+      "text": "Downloading https://nodejs.org/dist/v26.15.0/node-v26.15.0-x64.msi"
+     },
+     {
+      "text": "Successfully verified installer hash"
+     },
+     {
+      "text": "Starting package install..."
+     },
+     {
+      "text": "Successfully installed",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "java_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "04-02-code/audio/java_type-5c1f51b3ca32.wav",
+   "duration": 8.359
+  },
+  {
+   "id": "studio_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "audio": "04-02-code/audio/studio_type-69c2215680a5.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "git_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "04-02-code/audio/git_type-fbf9144d75ae.wav",
+   "duration": 10.403
+  },
+  {
+   "id": "run_installs",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "04-02-code/audio/run_installs-6522dba9d375.wav",
+   "duration": 9.195,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> winget install Microsoft.OpenJDK.17",
+      "tone": "plain"
+     },
+     {
+      "text": "Found Microsoft Build of OpenJDK with Hotspot 17 ... 17.0.21.103"
+     },
+     {
+      "text": "Successfully installed",
+      "tone": "ok"
+     },
+     {
+      "text": "PS> winget install Google.AndroidStudio",
+      "tone": "plain"
+     },
+     {
+      "text": "Do you agree to the terms? [Y] Yes  [N] No: Y"
+     },
+     {
+      "text": "Successfully installed",
+      "tone": "ok"
+     },
+     {
+      "text": "PS> winget install --id Git.Git -e --source winget",
+      "tone": "plain"
+     },
+     {
+      "text": "Successfully installed",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wizard",
+   "kind": "explain",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "ANDROID STUDIO",
+     "src": "04-02/studio-sdk-manager.png"
+    }
+   ],
+   "audio": "04-02-code/audio/wizard-4226fd6301d5.wav",
+   "duration": 22.384
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 13,
+   "audio": "04-02-code/audio/check_type-bece1b7e97e5.wav",
+   "duration": 10.913
+  },
+  {
+   "id": "run_checks",
+   "kind": "run",
+   "showLines": 19,
+   "audio": "04-02-code/audio/run_checks-cc40dd189559.wav",
+   "duration": 11.146,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> node -v",
+      "tone": "plain"
+     },
+     {
+      "text": "v26.15.0"
+     },
+     {
+      "text": "PS> npm -v",
+      "tone": "plain"
+     },
+     {
+      "text": "11.21.3"
+     },
+     {
+      "text": "PS> java -version",
+      "tone": "plain"
+     },
+     {
+      "text": "openjdk version \"17.0.21.1\" 2026-11-17 LTS"
+     },
+     {
+      "text": "PS> git --version",
+      "tone": "plain"
+     },
+     {
+      "text": "git version 2.56.1.windows.2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Installing with winget",
+   "points": [
+    "winget install <ID>: Node, Java 17, Android Studio, Git.",
+    "Open Android Studio once: its wizard downloads the SDK.",
+    "Check everything in a NEW PowerShell window."
+   ],
+   "audio": "04-02-code/audio/remember-290a71ba596d.wav",
+   "duration": 14.211
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.3  Environment variables and PATH",
+   "audio": "04-02-code/audio/outro-fc6e4ae2a7b8.wav",
+   "duration": 12.26
+  }
+ ],
+ "language": "powershell",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

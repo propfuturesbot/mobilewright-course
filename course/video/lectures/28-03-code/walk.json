@@ -1,0 +1,211 @@
+{
+ "title": "28-03",
+ "file": "pr.yml",
+ "code": "  # 2. Android emulator on Linux.\n  android-smoke:\n    needs: rules\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      # (a step that lets the emulator use KVM: see 29.4)\n      - name: Run @smoke on an Android emulator\n        uses: reactivecircus/android-emulator-runner@v2\n        with:\n          api-level: 35\n          target: google_apis\n          arch: x86_64\n          profile: pixel_8\n          disable-animations: true\n          script: >-\n            npx mobilewright test ./tests --project=android\n            --grep @smoke\n      - uses: actions/upload-artifact@v4\n        if: ${{ !cancelled() }}\n        with:\n          name: report-android-smoke\n          path: |\n            mobilewright-report/\n            test-results/\n          retention-days: 14\n\n  # 3. iPhone simulator. Simulators only run on macOS.\n  ios-smoke:\n    needs: rules\n    runs-on: macos-latest\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      # (a step that boots the newest iPhone: see 29.5)\n      - name: Run @smoke on the iPhone simulator\n        run: >-\n          npx mobilewright test ./tests --project=ios --grep @smoke\n      # (the same upload step, named report-ios-smoke)",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "28-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "28-03-code/audio/open-238dfa857a8b.wav",
+   "duration": 9.985
+  },
+  {
+   "id": "t_android",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "28-03-code/audio/t_android-fd8aac22789c.wav",
+   "duration": 14.927
+  },
+  {
+   "id": "why_needs",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "needs: rules",
+     "note": "waits for the rules job"
+    }
+   ],
+   "audio": "28-03-code/audio/why_needs-b2b422002e7e.wav",
+   "duration": 8.359
+  },
+  {
+   "id": "t_emu",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 9,
+   "audio": "28-03-code/audio/t_emu-0210b6fc19bc.wav",
+   "duration": 20.6
+  },
+  {
+   "id": "why_script",
+   "kind": "method",
+   "showLines": 20,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "--grep @smoke",
+     "note": "smoke tests only"
+    },
+    {
+     "line": 19,
+     "text": "--project=android",
+     "note": "one phone per job"
+    }
+   ],
+   "method": {
+    "signature": "npx mobilewright test ./tests --project=android --grep @smoke",
+    "text": "Runs every test whose name or tags match @smoke, on the android project only."
+   },
+   "audio": "28-03-code/audio/why_script-afcf7903c108.wav",
+   "duration": 15.604
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 20,
+   "audio": "28-03-code/audio/t_upload-dfe5af2f6aa5.wav",
+   "duration": 13.291
+  },
+  {
+   "id": "why_upload",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    22,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "!cancelled()",
+     "note": "even when tests fail"
+    }
+   ],
+   "audio": "28-03-code/audio/why_upload-28c4f3bf64fd.wav",
+   "duration": 14.721
+  },
+  {
+   "id": "t_ios",
+   "kind": "type",
+   "showLines": 42,
+   "typeFrom": 28,
+   "audio": "28-03-code/audio/t_ios-62ae0eb96b48.wav",
+   "duration": 26.0
+  },
+  {
+   "id": "why_parallel",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    31,
+    42
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "runs-on: macos-latest",
+     "note": "simulators need macOS"
+    }
+   ],
+   "audio": "28-03-code/audio/why_parallel-073b58df700d.wav",
+   "duration": 9.892
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 42,
+   "audio": "28-03-code/audio/run_smoke-43573de3aa1f.wav",
+   "duration": 10.913,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ CI=1 npx mobilewright test ./tests --project=android --grep @smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (5.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (565ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (760ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 skipped",
+      "tone": "ok"
+     },
+     {
+      "text": "  5 passed (20.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "28-03/smoke_android-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "skipped",
+   "kind": "explain",
+   "showLines": 42,
+   "audio": "28-03-code/audio/skipped-4649d278c18f.wav",
+   "duration": 16.161
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 42,
+   "audio": "28-03-code/audio/bridge-ec6595ae5e17.wav",
+   "duration": 7.198
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▾ workflows",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

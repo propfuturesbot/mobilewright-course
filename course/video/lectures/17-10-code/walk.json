@@ -1,0 +1,264 @@
+{
+ "title": "17-10",
+ "file": "index.ts",
+ "code": "/**\n * LAYER 6: FIXTURES. The one import every test uses:\n *\n *     import { test, expect } from '../../src/fixtures';\n *\n * A fixture is something a test asks for by name. Ask for\n * `menuScreen` and you get one, already wired to the right phone.\n * Tests never write `new MenuScreen(...)`.\n */\nimport { test as base, expect } from '@mobilewright/test';\n// (excerpt: 18 more import lines: webExpect, the data, the two\n// flows, the eight screen classes, links, answerPermissionPrompts,\n// Navigator and the Platform type)\n\ntype Fixtures = {\n  /** 'ios' or 'android': the phone this test is running on. */\n  os: Platform;\n  loginScreen: LoginScreen;\n  menuScreen: MenuScreen;\n  itemScreen: ItemScreen;\n  cartScreen: CartScreen;\n  storesScreen: StoresScreen;\n  settingsScreen: SettingsScreen;\n  helpScreen: HelpScreen;\n  tabs: TabBar;\n  /** Opens deep links on either platform:\n   *  `await navigator.open(links.cart())`. */\n  navigator: Navigator;\n  auth: AuthFlow;\n  order: OrderFlow;\n};\n\nexport const test = base.extend<Fixtures>({\n  os: async ({ platform }, use) => {\n    if (!platform)\n      throw new Error(\n        'No platform set. Every project in ' +\n          'mobilewright.config.ts must set use.platform.',\n      );\n    await use(platform);\n  },\n\n  loginScreen: async ({ screen, os }, use) =>\n    use(new LoginScreen(screen, os)),\n  menuScreen: async ({ screen, os }, use) =>\n    use(new MenuScreen(screen, os)),\n  itemScreen: async ({ screen, os }, use) =>\n    use(new ItemScreen(screen, os)),\n  cartScreen: async ({ screen, os }, use) =>\n    use(new CartScreen(screen, os)),\n  storesScreen: async ({ screen, os }, use) =>\n    use(new StoresScreen(screen, os)),\n  settingsScreen: async ({ screen, os }, use) =>\n    use(new SettingsScreen(screen, os)),\n  helpScreen: async ({ screen, os }, use) =>\n    use(new HelpScreen(screen, os)),\n  tabs: async ({ screen, os }, use) => use(new TabBar(screen, os)),\n\n  navigator: async ({ device, screen, os }, use) =>\n    use(new Navigator(device, screen, os)),\n\n  auth: async ({ navigator, loginScreen, menuScreen }, use) =>\n    use(new AuthFlow(navigator, loginScreen, menuScreen)),\n  order: async (\n    { navigator, menuScreen, itemScreen, cartScreen, tabs },\n    use,\n  ) =>\n    use(new OrderFlow(\n      navigator, menuScreen, itemScreen, cartScreen, tabs,\n    )),\n});\n\nexport { expect };\n/** Assertions for elements INSIDE a web page in the app (see\n *  help.screen.ts). */\nexport { webExpect };\n/** Test data, re-exported so a test needs one import line. */\nexport { users, menu, places, links, money, priceOf, counts };\nexport { answerPermissionPrompts };",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    9
+   ],
+   "audio": "17-10-code/audio/open-32738898aadd.wav",
+   "duration": 22.709
+  },
+  {
+   "id": "imports",
+   "kind": "explain",
+   "focus": [
+    10,
+    13
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "test as base",
+     "note": "Mobilewright's test"
+    }
+   ],
+   "audio": "17-10-code/audio/imports-d9ef34800cda.wav",
+   "duration": 21.455
+  },
+  {
+   "id": "type",
+   "kind": "explain",
+   "focus": [
+    15,
+    31
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "os: Platform",
+     "note": "ios or android"
+    },
+    {
+     "line": 29,
+     "text": "auth: AuthFlow",
+     "note": "a flow, by name"
+    }
+   ],
+   "audio": "17-10-code/audio/type-7cbf4b7ff68c.wav",
+   "duration": 19.04
+  },
+  {
+   "id": "extend",
+   "kind": "method",
+   "focus": [
+    33,
+    33
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "base.extend<Fixtures>",
+     "note": "a new test, with more"
+    }
+   ],
+   "method": {
+    "signature": "test.extend<T>(fixtures): TestType",
+    "text": "Returns a new test function that also offers these fixtures. Each fixture can ask for other fixtures."
+   },
+   "audio": "17-10-code/audio/extend-afe57693bd40.wav",
+   "duration": 13.421
+  },
+  {
+   "id": "os",
+   "kind": "explain",
+   "focus": [
+    34,
+    41
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "{ platform }",
+     "note": "Mobilewright's fixture"
+    },
+    {
+     "line": 40,
+     "text": "await use(platform)",
+     "note": "hand it over"
+    }
+   ],
+   "audio": "17-10-code/audio/os-fa77987d6c7c.wav",
+   "duration": 21.641
+  },
+  {
+   "id": "screens",
+   "kind": "explain",
+   "focus": [
+    43,
+    57
+   ],
+   "marks": [
+    {
+     "line": 43,
+     "text": "{ screen, os }",
+     "note": "fixtures using fixtures"
+    },
+    {
+     "line": 44,
+     "text": "new LoginScreen(screen, os)",
+     "note": "the only 'new'"
+    }
+   ],
+   "audio": "17-10-code/audio/screens-b56898e6c769.wav",
+   "duration": 17.229
+  },
+  {
+   "id": "navigator",
+   "kind": "explain",
+   "focus": [
+    59,
+    60
+   ],
+   "audio": "17-10-code/audio/navigator-e2f6e15f1a16.wav",
+   "duration": 3.994
+  },
+  {
+   "id": "flows",
+   "kind": "method",
+   "focus": [
+    62,
+    70
+   ],
+   "marks": [
+    {
+     "line": 62,
+     "text": "{ navigator, loginScreen, menuScreen }",
+     "note": "built from fixtures"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) order: OrderFlow",
+    "text": "Built from the navigator, menuScreen, itemScreen, cartScreen and tabs fixtures, which the runner builds first."
+   },
+   "audio": "17-10-code/audio/flows-1db54e9f082c.wav",
+   "duration": 19.691
+  },
+  {
+   "id": "lazy",
+   "kind": "explain",
+   "focus": [
+    43,
+    70
+   ],
+   "audio": "17-10-code/audio/lazy-2a5d45edb49c.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "exports",
+   "kind": "explain",
+   "focus": [
+    73,
+    79
+   ],
+   "marks": [
+    {
+     "line": 78,
+     "text": "export { users, menu, places, links, money, priceOf, counts }",
+     "note": "one import line"
+    }
+   ],
+   "audio": "17-10-code/audio/exports-b6da2bb2cfca.wav",
+   "duration": 16.765
+  },
+  {
+   "id": "rules",
+   "kind": "explain",
+   "focus": [
+    1,
+    4
+   ],
+   "audio": "17-10-code/audio/rules-e5cf420955e2.wav",
+   "duration": 17.415
+  },
+  {
+   "id": "run_imports",
+   "kind": "run",
+   "audio": "17-10-code/audio/run_imports-cf85bd1f68ff.wav",
+   "duration": 13.189,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rho \"from '[^']*'\" tests | sort | uniq -c",
+      "tone": "plain"
+     },
+     {
+      "text": "   8 from '../../src/fixtures'"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "audio": "17-10-code/audio/run_lint-68f053d877df.wav",
+   "duration": 4.365,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:framework"
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 6: fixtures",
+   "points": [
+    "test.extend hands tests os, screens, tabs, navigator, flows.",
+    "Fixtures build from fixtures; only what's asked for is built.",
+    "Tests import only from src/fixtures (T1).",
+    "Tests never write new SomeScreen() (T7)."
+   ],
+   "audio": "17-10-code/audio/remember-f55799675164.wav",
+   "duration": 18.901
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.11  Secrets",
+   "audio": "17-10-code/audio/outro-71b49763e380.wav",
+   "duration": 13.653
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▸ utils",
+  "    ▸ data",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▾ fixtures",
+  "        index.ts",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

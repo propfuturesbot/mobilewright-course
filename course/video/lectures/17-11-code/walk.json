@@ -1,0 +1,192 @@
+{
+ "title": "17-11",
+ "file": ".env.example",
+ "code": "# Copy to .env (which is git-ignored). In CI, set these as\n# secrets instead.\n\n# Where the phones are: local | testingbot | saucelabs |\n# mobilenext | browserstack | testmu\nMW_TARGET=local\n# MW_WORKERS=2          # how many phones to use at once\n# ALLURE=1              # also write Allure results\n\n# The app under test\n# APP_BUNDLE_ID=com.mwcourse.brewstop\n# ANDROID_APP=apps/BrewStop.apk\n# IOS_SIM_APP=apps/BrewStop-sim.zip\n# IOS_IPA=              # a signed .ipa; only needed for real\n#                       # iPhones in a cloud\n\n# Test accounts (defaults are the demo app's built-in test users)\n# TEST_USER_EMAIL=\n# TEST_USER_PASSWORD=\n\n# Cloud providers: fill in only the one you use\n# TESTINGBOT_KEY=\n# TESTINGBOT_SECRET=\n# SAUCE_USERNAME=\n# SAUCE_ACCESS_KEY=\n# MOBILENEXT_API_KEY=\n# BROWSERSTACK_USERNAME=\n# BROWSERSTACK_ACCESS_KEY=\n# BROWSERSTACK_PLATFORM=android\n# TESTMU_USERNAME=\n# TESTMU_ACCESS_KEY=\n# TESTMU_ANDROID_APP=lt://...\n# TESTMU_IOS_APP=lt://...\n\n# Reporting\n# DD_API_KEY=           # Datadog: upload JUnit results",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    2
+   ],
+   "audio": "17-11-code/audio/open-9a3b954b608b.wav",
+   "duration": 18.437
+  },
+  {
+   "id": "names",
+   "kind": "explain",
+   "focus": [
+    4,
+    15
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "MW_TARGET=local",
+     "note": "a safe default"
+    },
+    {
+     "line": 11,
+     "text": "# APP_BUNDLE_ID",
+     "note": "commented: optional"
+    }
+   ],
+   "audio": "17-11-code/audio/names-dd29a7c0f397.wav",
+   "duration": 16.625
+  },
+  {
+   "id": "accounts",
+   "kind": "explain",
+   "focus": [
+    17,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "# TEST_USER_EMAIL=",
+     "note": "no value here"
+    },
+    {
+     "line": 19,
+     "text": "# TEST_USER_PASSWORD=",
+     "note": "no value here"
+    }
+   ],
+   "audio": "17-11-code/audio/accounts-f8ce948e585f.wav",
+   "duration": 18.39
+  },
+  {
+   "id": "cloud_keys",
+   "kind": "explain",
+   "focus": [
+    21,
+    33
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "# TESTINGBOT_KEY=",
+     "note": "a real secret"
+    }
+   ],
+   "audio": "17-11-code/audio/cloud_keys-39fe336cc349.wav",
+   "duration": 13.839
+  },
+  {
+   "id": "gitignore",
+   "kind": "run",
+   "audio": "17-11-code/audio/gitignore-10aa781402ba.wav",
+   "duration": 16.347,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ git check-ignore -v .env",
+      "tone": "plain"
+     },
+     {
+      "text": ".gitignore:8:.env       .env"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ci",
+   "kind": "explain",
+   "focus": [
+    22,
+    25
+   ],
+   "audio": "17-11-code/audio/ci-10987ca4ec90.wav",
+   "duration": 15.557
+  },
+  {
+   "id": "one_reader",
+   "kind": "explain",
+   "focus": [
+    17,
+    19
+   ],
+   "audio": "17-11-code/audio/one_reader-469e8282056d.wav",
+   "duration": 21.223
+  },
+  {
+   "id": "run_mask",
+   "kind": "run",
+   "audio": "17-11-code/audio/run_mask-a14be714381a.wav",
+   "duration": 18.158,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rn \"mask: true\" src tests | cut -d: -f1,2",
+      "tone": "plain"
+     },
+     {
+      "text": "src/screens/login.screen.ts:20"
+     },
+     {
+      "text": "tests/auth/login.spec.ts:29"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mask_limit",
+   "kind": "explain",
+   "focus": [
+    17,
+    19
+   ],
+   "audio": "17-11-code/audio/mask_limit-400585361751.wav",
+   "duration": 17.926
+  },
+  {
+   "id": "agents",
+   "kind": "explain",
+   "focus": [
+    1,
+    2
+   ],
+   "audio": "17-11-code/audio/agents-f1482306246d.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Secrets",
+   "points": [
+    ".env.example lists names; values never enter git.",
+    ".env is git-ignored; CI uses encrypted secrets.",
+    "Only env.ts reads them (C1); tests use users.<role> (T6).",
+    "Type passwords with mask: true, and use test accounts."
+   ],
+   "audio": "17-11-code/audio/remember-ccce0bfb7223.wav",
+   "duration": 19.458
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.12  What goes where: the decision table",
+   "audio": "17-11-code/audio/outro-b61523a44c8c.wav",
+   "duration": 11.146
+  }
+ ],
+ "language": "bash",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .github",
+  "  ▸ apps",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▸ screens",
+  "  ▸ tests",
+  "  .env",
+  "  .env.example",
+  "  .gitignore",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

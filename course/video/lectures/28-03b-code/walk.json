@@ -1,0 +1,178 @@
+{
+ "title": "28-03b",
+ "file": "mobilewright.config.ts",
+ "code": "// src/config/env.ts: GitHub Actions sets CI=true\nexport const env = {\n  ci: !!process.env.CI,\n  // ...\n};\n\n// mobilewright.config.ts\nexport default defineConfig({\n  // A retry in CI separates \"broken\" from \"flaky\".\n  // Locally we want to see the first failure.\n  retries: env.ci ? 1 : 0,\n  // A stray test.only must never reach the main branch.\n  forbidOnly: env.ci,\n  // ...\n});",
+ "phones": [],
+ "steps": [
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "28-03b-code/audio/t_env-7f166318f237.wav",
+   "duration": 12.585
+  },
+  {
+   "id": "t_retries",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 5,
+   "audio": "28-03b-code/audio/t_retries-83960d27a2cc.wav",
+   "duration": 10.727
+  },
+  {
+   "id": "why_retries",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    9,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "env.ci ? 1 : 0",
+     "note": "1 retry in CI only"
+    }
+   ],
+   "audio": "28-03b-code/audio/why_retries-5abc1ddbd2a5.wav",
+   "duration": 23.406
+  },
+  {
+   "id": "t_forbid",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 11,
+   "audio": "28-03b-code/audio/t_forbid-abefafb5bd08.wav",
+   "duration": 6.177
+  },
+  {
+   "id": "why_forbid",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "forbidOnly",
+     "note": "fails the run on .only"
+    }
+   ],
+   "method": {
+    "signature": "forbidOnly: boolean",
+    "text": "When true, any test.only or describe.only makes the whole run fail before a single test starts."
+   },
+   "audio": "28-03b-code/audio/why_forbid-666277bed974.wav",
+   "duration": 12.26
+  },
+  {
+   "id": "t_close",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 13,
+   "audio": "28-03b-code/audio/t_close-924cff7d34dc.wav",
+   "duration": 4.737
+  },
+  {
+   "id": "sneaky_setup",
+   "kind": "explain",
+   "showLines": 15,
+   "audio": "28-03b-code/audio/sneaky_setup-2653e985b7ea.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "run_sneaky_rules",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "28-03b-code/audio/run_sneaky_rules-2897e7e3eaef.wav",
+   "duration": 9.474,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 30 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_sneaky_ci",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "28-03b-code/audio/run_sneaky_ci-4213823cd8b7.wav",
+   "duration": 18.437,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ CI=1 npx mobilewright test ./tests --list",
+      "tone": "plain"
+     },
+     {
+      "text": "Listing tests:"
+     },
+     {
+      "text": "Total: 0 tests in 0 files"
+     },
+     {
+      "text": "Error: item focused with '.only' is not allowed due to the 'forbidOnly' option in",
+      "tone": "bad"
+     },
+     {
+      "text": "  'mobilewright.config.ts': \"tests/cart/sneaky.spec.ts Ordering clearing the cart",
+      "tone": "bad"
+     },
+     {
+      "text": "  empties it after confirmation\"",
+      "tone": "bad"
+     },
+     {
+      "text": "   at tests/cart/sneaky.spec.ts:5"
+     },
+     {
+      "text": "  3 | test.describe('Ordering', () => {"
+     },
+     {
+      "text": "  4 |   test"
+     },
+     {
+      "text": "> 5 |     .only("
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The smoke jobs as a gate",
+   "points": [
+    "android-smoke and ios-smoke need rules, then run in parallel.",
+    "They run --grep @smoke: six tests per phone.",
+    "In CI, one retry labels flaky tests, but does not block them.",
+    "forbidOnly catches a test.only the checker misses."
+   ],
+   "audio": "28-03b-code/audio/remember-9ca87f9b8081.wav",
+   "duration": 19.551
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "28.4  Required checks and branch protection",
+   "audio": "28-03b-code/audio/outro-b883810bf929.wav",
+   "duration": 13.235
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

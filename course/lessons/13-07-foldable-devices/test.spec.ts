@@ -18,11 +18,15 @@ test('the menu works folded and unfolded',
   await expect(screen.getByTestId('menu-title')).toBeVisible();
 
   await device.setFoldState('folded');
-  const folded = await device.screenSize();
+  // Android locks the outer screen: wait for it, swipe up.
+  await expect(screen.getByText('Swipe up to continue'))
+    .toBeVisible();
+  await screen.swipe('up', { distance: 500 });
   await expect(screen.getByTestId('menu-title')).toBeVisible();
+  const folded = await device.screenSize();
 
   await device.setFoldState('open');
+  await expect(screen.getByTestId('menu-search')).toBeVisible();
   const open = await device.screenSize();
   expect(open.width).toBeGreaterThan(folded.width);
-  await expect(screen.getByTestId('menu-search')).toBeVisible();
 });

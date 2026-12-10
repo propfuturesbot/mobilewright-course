@@ -1,0 +1,255 @@
+{
+ "title": "04-04",
+ "file": "accel.ps1",
+ "code": "# Run PowerShell as Administrator\n\n# 1. Is the Windows Hypervisor Platform on?\nGet-WindowsOptionalFeature -Online `\n  -FeatureName HypervisorPlatform\n\n# 2. Turn it on, then restart the computer\nEnable-WindowsOptionalFeature -Online `\n  -FeatureName HypervisorPlatform -All\nRestart-Computer\n\n# 3. After the restart: can the emulator use it?\nemulator -accel-check\n\n# 4. Create a Pixel 8 (API 36) in Device Manager, start it\nadb devices",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "04-04/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "04-04-code/audio/open-498e0efcf410.wav",
+   "duration": 12.817
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "04-04-code/audio/check_type-674f24fa1fab.wav",
+   "duration": 8.927
+  },
+  {
+   "id": "backtick",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "`",
+     "note": "the line continues"
+    }
+   ],
+   "audio": "04-04-code/audio/backtick-3406b40b049c.wav",
+   "duration": 9.613
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 5,
+   "audio": "04-04-code/audio/run_check-7a25c9c2f347.wav",
+   "duration": 5.526,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> Get-WindowsOptionalFeature -Online `",
+      "tone": "plain"
+     },
+     {
+      "text": ">>   -FeatureName HypervisorPlatform",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "FeatureName      : HypervisorPlatform"
+     },
+     {
+      "text": "DisplayName      : Windows Hypervisor Platform"
+     },
+     {
+      "text": "RestartRequired  : Possible"
+     },
+     {
+      "text": "State            : Disabled"
+     }
+    ]
+   }
+  },
+  {
+   "id": "enable_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 5,
+   "audio": "04-04-code/audio/enable_type-5352e8c28f98.wav",
+   "duration": 11.656
+  },
+  {
+   "id": "run_enable",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "04-04-code/audio/run_enable-12b96134290f.wav",
+   "duration": 4.272,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> Enable-WindowsOptionalFeature -Online `",
+      "tone": "plain"
+     },
+     {
+      "text": ">>   -FeatureName HypervisorPlatform -All",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Path          :"
+     },
+     {
+      "text": "Online        : True"
+     },
+     {
+      "text": "RestartNeeded : True"
+     }
+    ]
+   }
+  },
+  {
+   "id": "accel_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "04-04-code/audio/accel_type-1541f4fe78f3.wav",
+   "duration": 8.127
+  },
+  {
+   "id": "run_accel",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "04-04-code/audio/run_accel-7f7dc98bdcb3.wav",
+   "duration": 21.502,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> emulator -accel-check",
+      "tone": "plain"
+     },
+     {
+      "text": "accel:"
+     },
+     {
+      "text": "0"
+     },
+     {
+      "text": "WHPX(10.0.26100) is installed and usable.",
+      "tone": "ok"
+     },
+     {
+      "text": "accel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "slow",
+   "kind": "explain",
+   "showLines": 13,
+   "audio": "04-04-code/audio/slow-869cfe870a78.wav",
+   "duration": 23.313
+  },
+  {
+   "id": "avd_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "audio": "04-04-code/audio/avd_type-0d8cec06e891.wav",
+   "duration": 7.477
+  },
+  {
+   "id": "avd",
+   "kind": "explain",
+   "showLines": 16,
+   "phones": [
+    {
+     "label": "ANDROID STUDIO",
+     "src": "04-04/device-manager.png"
+    }
+   ],
+   "audio": "04-04-code/audio/avd-1a8ec3daac7f.wav",
+   "duration": 13.932
+  },
+  {
+   "id": "run_start",
+   "kind": "run",
+   "showLines": 16,
+   "audio": "04-04-code/audio/run_start-9dc9997b9149.wav",
+   "duration": 6.316,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> (Device Manager: Pixel 8, API 36, play)",
+      "tone": "plain"
+     },
+     {
+      "text": "PS> adb shell getprop sys.boot_completed",
+      "tone": "plain"
+     },
+     {
+      "text": "1",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "04-04/start-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 16,
+   "audio": "04-04-code/audio/run_devices-fcf9fcaf5f53.wav",
+   "duration": 5.155,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> adb devices",
+      "tone": "plain"
+     },
+     {
+      "text": "List of devices attached"
+     },
+     {
+      "text": "emulator-5554   device"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Hardware acceleration",
+   "points": [
+    "Turn on Windows Hypervisor Platform, then restart.",
+    "emulator -accel-check should say WHPX is usable.",
+    "Still slow? Check the BIOS, and never nest VMs."
+   ],
+   "audio": "04-04-code/audio/remember-91ba716c4b08.wav",
+   "duration": 15.79
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.5  First Android test on Windows",
+   "audio": "04-04-code/audio/outro-f3e3eb6f51af.wav",
+   "duration": 7.477
+  }
+ ],
+ "language": "powershell",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

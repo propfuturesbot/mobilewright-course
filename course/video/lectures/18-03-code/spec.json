@@ -246,25 +246,55 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › menu/menu.spec.ts › Menu › shows the whole menu",
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (5.7s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › menu/menu.spec.ts › Menu › shows the whole menu",
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (2.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
-   },
-   {
-    "text": "  ✓ [android] › menu/menu.spec.ts › Menu › a long press marks a favourite",
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (5.1s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (3.7s)",
+    "tone": "ok"
    },
    {
-    "text": "  12 passed",
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (2.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (4.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (2.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (2.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (14.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (3.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  12 passed (1.2m)",
     "tone": "ok"
    }
   ]

@@ -1,0 +1,254 @@
+{
+ "title": "15-02",
+ "file": "menu-greeting.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\n// On failure, attach the screen's element tree to the report.\ntest.use({ viewTree: 'on-failure' });\n\ntest('the menu greets the demo user',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "15-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "15-02-code/audio/open-fd84596e6ee9.wav",
+   "duration": 13.235
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 4,
+     "text": "viewTree: 'on-failure'",
+     "note": "save the tree when red"
+    }
+   ],
+   "audio": "15-02-code/audio/l4_type-5675403ab442.wav",
+   "duration": 12.725
+  },
+  {
+   "id": "l4_method",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    3,
+    4
+   ],
+   "method": {
+    "signature": "viewTree: 'on-failure' | 'off'   (default: 'off')",
+    "text": "When a test fails, Mobilewright reads the screen's element tree and attaches it to the report as view-tree-on-failure (JSON)."
+   },
+   "audio": "15-02-code/audio/l4_method-8839fe6e2233.wav",
+   "duration": 21.316
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 4,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-02/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-02/android-menu.png"
+    }
+   ],
+   "audio": "15-02-code/audio/l10_type-42e0ecb3b3d8.wav",
+   "duration": 14.927
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 10,
+   "audio": "15-02-code/audio/l13_type-d58a06776567.wav",
+   "duration": 6.418
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 14,
+   "audio": "15-02-code/audio/bridge-2efb46ff84bc.wav",
+   "duration": 2.74
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 14,
+   "audio": "15-02-code/audio/run_pass-e4ebee844c9e.wav",
+   "duration": 11.61,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (6.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "15-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "15-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    12,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'menu-heading'",
+     "note": "a renamed test ID"
+    }
+   ],
+   "audio": "15-02-code/audio/break-27fbf190c69e.wav",
+   "duration": 11.842,
+   "code": "import { test, expect } from '@mobilewright/test';\n\n// On failure, attach the screen's element tree to the report.\ntest.use({ viewTree: 'on-failure' });\n\ntest('the menu greets the demo user',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await expect(screen.getByTestId('menu-heading'))\n    .toHaveText('Hi Demo, what would you like?');\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "15-02-code/audio/run_fail-966ec363c868.wav",
+   "duration": 10.913,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (7.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (7.7s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "15-02/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "15-02/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "15-02/report-attachments.png"
+    }
+   ],
+   "audio": "15-02-code/audio/report-4ece759faf2e.wav",
+   "duration": 11.238
+  },
+  {
+   "id": "tree",
+   "kind": "explain",
+   "showLines": 14,
+   "phones": [
+    {
+     "label": "iOS TREE",
+     "src": "15-02/view-tree-ios.png"
+    },
+    {
+     "label": "ANDROID TREE",
+     "src": "15-02/view-tree-android.png"
+    }
+   ],
+   "audio": "15-02-code/audio/tree-b4c60d52e6b8.wav",
+   "duration": 26.889
+  },
+  {
+   "id": "tree_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    12,
+    12
+   ],
+   "audio": "15-02-code/audio/tree_why-52794cb7d997.wav",
+   "duration": 20.666
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The view tree on failure",
+   "points": [
+    "viewTree: 'on-failure' attaches the element tree when a test fails.",
+    "The screenshot shows what you'd see. The tree shows what the test sees.",
+    "Search the tree for the text you expected, then read its test ID."
+   ],
+   "audio": "15-02-code/audio/remember-29b571d0d9f5.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.3  Debug logs",
+   "audio": "15-02-code/audio/outro-349f38d1b722.wav",
+   "duration": 10.728
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

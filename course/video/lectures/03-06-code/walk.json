@@ -1,0 +1,245 @@
+{
+ "title": "03-06",
+ "file": "install.sh",
+ "code": "# The built app for each platform is already in apps/\nls -1 apps\n\n# Automatic: each project in the config says what to install\n#   ios:      installApps: 'apps/BrewStop-sim.zip'\n#   android:  installApps: 'apps/BrewStop.apk'\n\n# By hand, Android: -r replaces the app if it is there\nadb install -r apps/BrewStop.apk\n\n# By hand, iPhone simulator: unzip, then install the .app\nunzip -o apps/BrewStop-sim.zip -d /tmp/brewstop\nxcrun simctl install booted /tmp/brewstop/BrewStop.app\n\n# Is it there? Look for its ID: com.mwcourse.brewstop\nadb shell pm list packages | grep brewstop\nxcrun simctl listapps booted | grep brewstop",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "03-06/ios-home.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "03-06/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "03-06-code/audio/open-bb2c7b70b405.wav",
+   "duration": 8.545
+  },
+  {
+   "id": "ls_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "03-06-code/audio/ls_type-f2a18364e2eb.wav",
+   "duration": 8.545
+  },
+  {
+   "id": "run_ls",
+   "kind": "run",
+   "showLines": 2,
+   "audio": "03-06-code/audio/run_ls-8f6883f17ec0.wav",
+   "duration": 7.477,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ls -1 apps",
+      "tone": "plain"
+     },
+     {
+      "text": "BrewStop-sim.zip"
+     },
+     {
+      "text": "BrewStop.apk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "auto_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "audio": "03-06-code/audio/auto_type-bce37aa3e1d0.wav",
+   "duration": 9.473
+  },
+  {
+   "id": "auto_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "BrewStop-sim.zip",
+     "note": "iPhone simulator build"
+    },
+    {
+     "line": 6,
+     "text": "BrewStop.apk",
+     "note": "Android build"
+    }
+   ],
+   "audio": "03-06-code/audio/auto_why-1c4c11046501.wav",
+   "duration": 20.294
+  },
+  {
+   "id": "adb_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "audio": "03-06-code/audio/adb_type-aae1f924501b.wav",
+   "duration": 11.842
+  },
+  {
+   "id": "run_adb",
+   "kind": "run",
+   "showLines": 9,
+   "audio": "03-06-code/audio/run_adb-0c8476604855.wav",
+   "duration": 6.362,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ adb install -r apps/BrewStop.apk",
+      "tone": "plain"
+     },
+     {
+      "text": "Performing Streamed Install"
+     },
+     {
+      "text": "Success",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "03-06/adb_install-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "ios_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "audio": "03-06-code/audio/ios_type-41eab16a42b3.wav",
+   "duration": 9.582
+  },
+  {
+   "id": "ios_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "unzip",
+     "note": "the .app is zipped"
+    },
+    {
+     "line": 13,
+     "text": "booted",
+     "note": "the running simulator"
+    }
+   ],
+   "audio": "03-06-code/audio/ios_why-aa5ae4a58439.wav",
+   "duration": 11.749
+  },
+  {
+   "id": "run_ios",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "03-06-code/audio/run_ios-b852593a6b2d.wav",
+   "duration": 13.189,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ unzip -o apps/BrewStop-sim.zip -d /tmp/brewstop",
+      "tone": "plain"
+     },
+     {
+      "text": "Archive:  apps/BrewStop-sim.zip"
+     },
+     {
+      "text": "   creating: /tmp/brewstop/BrewStop.app"
+     },
+     {
+      "text": "   creating: /tmp/brewstop/BrewStop.app/React-timing_privacy.bundle"
+     },
+     {
+      "text": "  … 228 more lines …"
+     },
+     {
+      "text": " extracting: /tmp/brewstop/BrewStop.app/PkgInfo"
+     },
+     {
+      "text": "$ xcrun simctl install booted /tmp/brewstop/BrewStop.app",
+      "tone": "plain"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "03-06/ios_install-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 13,
+   "audio": "03-06-code/audio/check_type-fdf1060c112e.wav",
+   "duration": 8.545
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "03-06-code/audio/run_check-eca9bdec7948.wav",
+   "duration": 12.632,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ adb shell pm list packages | grep brewstop; xcrun simctl listapps booted | grep brewstop",
+      "tone": "plain"
+     },
+     {
+      "text": "package:com.mwcourse.brewstop"
+     },
+     {
+      "text": "    \"com.mwcourse.brewstop\" =     {"
+     },
+     {
+      "text": "        CFBundleIdentifier = \"com.mwcourse.brewstop\";"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Brew Stop on both phones",
+   "points": [
+    "The built apps are in apps/: an .apk and a zipped .app.",
+    "installApps puts the right build on each phone first.",
+    "By hand: adb install -r, or unzip and simctl install booted."
+   ],
+   "audio": "03-06-code/audio/remember-ae8bdb3ef89f.wav",
+   "duration": 15.325
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.7  Your editor",
+   "audio": "03-06-code/audio/outro-7ce95af5d520.wav",
+   "duration": 9.985
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -47,7 +47,7 @@
    "kind": "run",
    "showLines": 10,
    "run": "nodevice",
-   "say": "N P X mobilewright test, project iOS. And it stops straight away: no device matches. Then it helpfully lists what it can see, and the iPhone isn't on that list. Here's the fix, and it's the first thing to remember from section 3: Mobilewright doesn't start simulators or emulators for you. Boot it, check it with N P X mobilewright devices, and run again."
+   "say": "N P X mobilewright test, project iOS. And it stops straight away, in one millisecond: no device matches. Look at what it was searching for: platform iOS, a name with iPhone in it, a simulator. And then, no devices found. The Android emulator is running, but it doesn't match, so it doesn't count. Here's the fix, and it's the first thing to remember from section 3: Mobilewright doesn't start simulators or emulators for you. Boot it, check it with N P X mobilewright devices, and run again."
   },
   {
    "id": "e2_intro",
@@ -208,16 +208,27 @@
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu",
+    "text": "  ✘  1 [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (1ms)",
     "tone": "bad"
    },
    {
-    "text": "    Error: no device matches criteria {\"platform\":\"ios\",...}.",
+    "text": ""
+   },
+   {
+    "text": "    Error: HTTP 503: {\"error\":\"no device matches criteria",
     "tone": "bad"
    },
    {
-    "text": "    Available: Pixel_8_API_36 (emulator-5554, online)",
-    "tone": "plain"
+    "text": "    {\"platform\":\"ios\",\"deviceNamePattern\":\"iPhone\",",
+    "tone": "bad"
+   },
+   {
+    "text": "    \"deviceType\":\"simulator\",\"installApps\":[\"apps/BrewStop-sim.zip\"]}.",
+    "tone": "bad"
+   },
+   {
+    "text": "    No devices found.\"}",
+    "tone": "bad"
    },
    {
     "text": ""
@@ -229,26 +240,19 @@
   ],
   "bundle": [
    {
-    "text": "$ APP_BUNDLE_ID=com.mwcourse.brewstopp npx mobilewright test sign-in.spec.ts",
+    "text": "$ APP_BUNDLE_ID=com.mwcourse.brewstopp npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu",
+    "text": "  ✘ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (1ms)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu",
+    "text": "  ✘ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (1ms)",
     "tone": "bad"
-   },
-   {
-    "text": "    Error: failed to launch com.mwcourse.brewstopp",
-    "tone": "bad"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 failed",
@@ -257,26 +261,19 @@
   ],
   "notfound": [
    {
-    "text": "$ npx mobilewright test sign-in.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu (6.2s)",
+    "text": "  ✘ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu (7.9s)",
+    "text": "  ✘ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.6s)",
     "tone": "bad"
-   },
-   {
-    "text": "    Locator: no matching element found after 5000ms",
-    "tone": "bad"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 failed",
@@ -285,26 +282,19 @@
   ],
   "notenabled": [
    {
-    "text": "$ npx mobilewright test sign-in.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › sign-in.spec.ts › signs in and sees the menu (6.4s)",
+    "text": "  ✘ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.9s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › sign-in.spec.ts › signs in and sees the menu (8.1s)",
+    "text": "  ✘ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (8.2s)",
     "tone": "bad"
-   },
-   {
-    "text": "    Locator: element found but not enabled after 5000ms",
-    "tone": "bad"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 failed",

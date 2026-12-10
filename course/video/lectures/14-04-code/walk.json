@@ -1,0 +1,312 @@
+{
+ "title": "14-04",
+ "file": "touch-and-type.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport { expect as webExpect } from '@playwright/test';\n\ntest('a synthetic click, a real tap, and two ways to type',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n\n  const refund = page.getByText('Can I get a refund?');\n  const answer = page.locator('#faq-refund-answer');\n  await refund.click();\n  await webExpect(answer).toBeVisible();\n  await refund.tap();\n  await webExpect(answer).toBeHidden();\n\n  await page.locator('#fb-name').fill('Asha');\n  await page.locator('#fb-message')\n    .pressSequentially('Lovely latte');\n  await webExpect(page.locator('#fb-name')).toHaveValue('Asha');\n  await webExpect(page.locator('#fb-message'))\n    .toHaveValue('Lovely latte');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "14-04-code/audio/open-8553abb5631b.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-help.png"
+    }
+   ],
+   "audio": "14-04-code/audio/l10_type-8979a92e4ce6.wav",
+   "duration": 28.182
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "14-04-code/audio/l13_type-1a25369b4e40.wav",
+   "duration": 13.7
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "getByText",
+     "note": "the question"
+    },
+    {
+     "line": 13,
+     "text": "'#faq-refund-answer'",
+     "note": "the answer"
+    }
+   ],
+   "audio": "14-04-code/audio/l13_why-4525beac2e23.wav",
+   "duration": 8.591
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 13,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-faq-open.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-faq-open.png"
+    }
+   ],
+   "audio": "14-04-code/audio/l15_type-06c2060316bf.wav",
+   "duration": 4.291
+  },
+  {
+   "id": "l15_method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "click()",
+     "note": "synthetic, inside the page"
+    }
+   ],
+   "method": {
+    "signature": "click(opts?: { timeout?: number }): Promise<void>",
+    "text": "Waits until the element is visible and enabled, then fires a click inside the page. No touch reaches the device."
+   },
+   "audio": "14-04-code/audio/l15_method-aed5e5fd0ea9.wav",
+   "duration": 11.703
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-help.png"
+    }
+   ],
+   "audio": "14-04-code/audio/l17_type-c424285d15be.wav",
+   "duration": 5.108
+  },
+  {
+   "id": "l17_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    16,
+    16
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "tap()",
+     "note": "a real touch"
+    }
+   ],
+   "method": {
+    "signature": "tap(opts?: { timeout?: number }): Promise<void>",
+    "text": "A real touch: waits until visible, enabled and still, then taps the element's on-screen centre through the device."
+   },
+   "audio": "14-04-code/audio/l17_method-1aeef84e2176.wav",
+   "duration": 18.437
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    14,
+    17
+   ],
+   "audio": "14-04-code/audio/l17_why-d663dd7013cd.wav",
+   "duration": 17.136
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 17,
+   "audio": "14-04-code/audio/l19_type-c9ec48799e1b.wav",
+   "duration": 3.364
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-04/ios-typed.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-04/android-typed.png"
+    }
+   ],
+   "audio": "14-04-code/audio/l21_type-18e3c12f741c.wav",
+   "duration": 4.891
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    19,
+    21
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "fill('Asha')",
+     "note": "sets the value"
+    },
+    {
+     "line": 21,
+     "text": "pressSequentially",
+     "note": "real keyboard"
+    }
+   ],
+   "method": {
+    "signature": "pressSequentially(text: string, opts?: { delay?: number; mask?: boolean }): Promise<void>",
+    "text": "Taps the field until it has focus, then types each key on the device keyboard. Appends: call clear() first to replace."
+   },
+   "audio": "14-04-code/audio/l21_method-add651612aa2.wav",
+   "duration": 19.273
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 21,
+   "audio": "14-04-code/audio/l24_type-d3c36ad98a38.wav",
+   "duration": 8.927
+  },
+  {
+   "id": "l24_why",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "toHaveValue",
+     "note": "what's in the field"
+    }
+   ],
+   "audio": "14-04-code/audio/l24_why-31b95ce6a0e0.wav",
+   "duration": 12.446
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 25,
+   "audio": "14-04-code/audio/bridge-29b694ec393a.wav",
+   "duration": 3.715
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 25,
+   "audio": "14-04-code/audio/run_pass-38e087951408.wav",
+   "duration": 17.787,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › touch-and-type.spec.ts:4:1 › a synthetic click, a real tap, and two ways to type (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › touch-and-type.spec.ts:4:1 › a synthetic click, a real tap, and two ways to type (21.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (25.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "14-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "14-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "click or tap, fill or pressSequentially",
+   "points": [
+    "click() is synthetic. tap() is a real touch through the device.",
+    "fill() sets the value. pressSequentially() types on the keyboard.",
+    "pressSequentially() appends: clear() first to replace.",
+    "When in doubt, take the user's path: tap."
+   ],
+   "audio": "14-04-code/audio/remember-4979a6e7b9db.wav",
+   "duration": 16.765
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.5  From web back to native",
+   "audio": "14-04-code/audio/outro-e29446ef6e1f.wav",
+   "duration": 11.471
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

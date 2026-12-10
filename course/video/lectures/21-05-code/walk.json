@@ -1,0 +1,201 @@
+{
+ "title": "21-05",
+ "file": "two-prompts.md",
+ "code": "# Same question, two ways\n\n## A: read the screen as text\nSign in with the demo account shown on the\nsign-in screen, then tell me the price and the\ntest ID of the Latte on the menu.\nSee the screen ONLY with\nmobile_list_elements_on_screen.\n\n## B: look at pictures\nThe same task, word for word. See the screen\nONLY with mobile_take_screenshot.\n\n## What we compare\n- Is the price right?\n- Did it find the test ID?\n- Did it tap by ref, or by position?\n- Turns, seconds and cost of each session",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "21-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "21-05-code/audio/open-00d7c5f1d4d2.wav",
+   "duration": 11.285
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "audio": "21-05-code/audio/l8_type-beb82cd41370.wav",
+   "duration": 13.727
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "audio": "21-05-code/audio/l12_type-227f520fae6c.wav",
+   "duration": 11.238
+  },
+  {
+   "id": "l18_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "audio": "21-05-code/audio/l18_type-7939aeb3b1fc.wav",
+   "duration": 12.307
+  },
+  {
+   "id": "run_text",
+   "kind": "run",
+   "showLines": 18,
+   "audio": "21-05-code/audio/run_text-dcd8221acf71.wav",
+   "duration": 28.746,
+   "run": {
+    "terminal": [
+     {
+      "text": "● mobile_list_available_devices"
+     },
+     {
+      "text": "● mobile_list_elements_on_screen"
+     },
+     {
+      "text": "● mobile_click_on_screen_at_coordinates @e9"
+     },
+     {
+      "text": "● mobile_type_keys demo@brewstop.app"
+     },
+     {
+      "text": "● mobile_click_on_screen_at_coordinates @e10"
+     },
+     {
+      "text": "● mobile_type_keys coffee123"
+     },
+     {
+      "text": "● mobile_list_elements_on_screen"
+     },
+     {
+      "text": "● mobile_click_on_screen_at_coordinates @e13"
+     },
+     {
+      "text": "● mobile_list_elements_on_screen (x2)"
+     },
+     {
+      "text": "\"the Latte costs $4.00 and its test ID is menu-item-5\"",
+      "tone": "ok"
+     },
+     {
+      "text": "  13 turns · 25 s · $0.43",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "21-05/text-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_pixels",
+   "kind": "run",
+   "showLines": 18,
+   "audio": "21-05-code/audio/run_pixels-ecb2f075e37b.wav",
+   "duration": 31.115,
+   "run": {
+    "terminal": [
+     {
+      "text": "● mobile_list_available_devices"
+     },
+     {
+      "text": "● mobile_take_screenshot"
+     },
+     {
+      "text": "● mobile_click_on_screen_at_coordinates 539 738"
+     },
+     {
+      "text": "● mobile_type_keys demo@brewstop.app"
+     },
+     {
+      "text": "● mobile_click_on_screen_at_coordinates 539 895"
+     },
+     {
+      "text": "● mobile_type_keys coffee123"
+     },
+     {
+      "text": "● mobile_take_screenshot"
+     },
+     {
+      "text": "● mobile_click_on_screen_at_coordinates 539 1166"
+     },
+     {
+      "text": "● mobile_take_screenshot (x3)"
+     },
+     {
+      "text": "\"Latte price: $4.00\" · \"Latte test ID: I couldn't get it.\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  14 turns · 24 s · $0.39",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "21-05/pixels-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    14,
+    18
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "test ID",
+     "note": "not in a picture"
+    },
+    {
+     "line": 17,
+     "text": "by ref, or by position",
+     "note": "positions break"
+    }
+   ],
+   "audio": "21-05-code/audio/compare-4199ae9b569b.wav",
+   "duration": 32.508
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "showLines": 18,
+   "audio": "21-05-code/audio/rule-70bba555648c.wav",
+   "duration": 16.393
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Elements, not screenshots",
+   "points": [
+    "Test IDs are in the element list, never in a picture.",
+    "Element refs beat guessed positions.",
+    "Measure the cost: read each session's last line.",
+    "Screenshots are for questions about looks."
+   ],
+   "audio": "21-05-code/audio/remember-159231f57fcd.wav",
+   "duration": 13.189
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.6  Logs and crashes",
+   "audio": "21-05-code/audio/outro-d88bd95c6468.wav",
+   "duration": 15.186
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

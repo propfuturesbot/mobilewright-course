@@ -12,6 +12,8 @@ jobs:
           path: all-blob-reports
           merge-multiple: true
       - name: Merge every shard into one HTML report
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: mobilewright-report
         run: >-
           npx mobilewright merge-reports --reporter html
           ./all-blob-reports

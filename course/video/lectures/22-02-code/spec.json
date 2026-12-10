@@ -4,7 +4,10 @@
  "language": "bash",
  "code_from": "course/lessons/22-02-snapshot-then-act-by-reference/signin.sh",
  "phones": [
-  {"label": "ANDROID", "src": "22-02/android-login.png"}
+  {
+   "label": "ANDROID",
+   "src": "22-02/android-login.png"
+  }
  ],
  "steps": [
   {
@@ -18,7 +21,7 @@
    "kind": "type",
    "showLines": 2,
    "typeFrom": 0,
-   "say": "First, which phone, and which app. Dash dash device with the emulator's ID, from the devices list in the last lecture, and launch, with Brew Stop's package name. Because two phones are running, I have to say which one. The CLI remembers it, so I won't repeat it."
+   "say": "First, which phone, and which app. Dash d, short for device, with the emulator's ID from the devices list in the last lecture, Pixel 8 API 36, and launch, with Brew Stop's package name. Because two phones are running, I have to say which one. The CLI remembers it, so I won't repeat it."
   },
   {
    "id": "launch",
@@ -39,24 +42,39 @@
    "kind": "run",
    "run": "snap1",
    "showLines": 5,
-   "say": "Look at the output. One line per element. What kind of element it is, a text field or a button. Its label, like Email or Sign in. And at the end, in square brackets, a reference: ref equals e-something. Those references are our deli tickets."
+   "say": "Look at the output. One line per element. What kind of element it is, a text field or a button. Its label, like Email or Sign in. Then, in square brackets, a reference: ref equals e-something. Email is e9, Password is e10, and Sign in is e13. After that, the element's test ID. Those references are our deli tickets."
   },
   {
    "id": "l10_type",
    "kind": "type",
    "showLines": 10,
    "typeFrom": 5,
-   "say": "Now we act, by reference. Fill e7 with the demo email. Fill e8 with the password. And tap e9, the Sign in button. Each number is copied from the snapshot we just took, not from memory, and not from yesterday."
+   "say": "Now we act, by reference. Fill e9 with the demo email. Fill e10 with the password. And tap e13, the Sign in button. Each number is copied from the snapshot we just took, not from memory, and not from yesterday."
   },
   {
    "id": "l10_why",
    "kind": "explain",
    "showLines": 10,
-   "focus": [8, 10],
+   "focus": [
+    8,
+    10
+   ],
    "marks": [
-    {"line": 8, "text": "e7", "note": "from this snapshot"},
-    {"line": 9, "text": "\"coffee123\"", "note": "demo account only"},
-    {"line": 10, "text": "e9", "note": "the Sign in button"}
+    {
+     "line": 8,
+     "text": "e9",
+     "note": "from this snapshot"
+    },
+    {
+     "line": 9,
+     "text": "\"coffee123\"",
+     "note": "demo account only"
+    },
+    {
+     "line": 10,
+     "text": "e13",
+     "note": "the Sign in button"
+    }
    ],
    "say": "Two things to notice. Compared to the Mobile MCP calls we saw in the last section, this is tiny. A verb and a ticket number, that's all. And second, that password. It's fine here, because it's Brew Stop's demo account, and it's printed right on the sign-in screen. For a real test account, you'd put it in an environment variable and type dollar sign and the variable's name instead, so the secret never sits in a file or a prompt."
   },
@@ -79,17 +97,24 @@
    "kind": "run",
    "run": "snap2",
    "showLines": 13,
-   "say": "Look at the references now. The menu has its own list: the greeting, the search box, the filters, the items. And the numbers have been handed out again. Whatever e9 is now, it isn't the Sign in button any more."
+   "say": "Look at the references now. The menu has its own list: the greeting, the search box, the filters, the items. And the numbers have been handed out again. Whatever e13 is now, it isn't the Sign in button any more."
   },
   {
    "id": "stale",
    "kind": "explain",
    "showLines": 13,
-   "focus": [10, 10],
-   "marks": [
-    {"line": 10, "text": "tap e9", "note": "means something else now"}
+   "focus": [
+    10,
+    10
    ],
-   "say": "And that's why this matters. If I, or an agent, ran tap e9 again now, out of habit, it wouldn't tap Sign in. It would tap whatever got ticket e9 on this screen, or fail. So the rhythm is always: snapshot, act, snapshot. And it's also why a reference never, ever goes into a test. A test uses the test ID, which is the same on every screen, every day, on both phones."
+   "marks": [
+    {
+     "line": 10,
+     "text": "tap e13",
+     "note": "means something else now"
+    }
+   ],
+   "say": "And that's why this matters. If I, or an agent, ran tap e13 again now, out of habit, it wouldn't tap Sign in. It would tap whatever got ticket e13 on this screen. Look at the snapshot: right now, that's the word Bakery, on a filter button. Wrong element, and no error to warn you. So the rhythm is always: snapshot, act, snapshot. And it's also why a reference never, ever goes into a test. A test uses the test ID, which is the same on every screen, every day, on both phones."
   },
   {
    "id": "remember",
@@ -97,7 +122,7 @@
    "heading": "snapshot, then act by reference",
    "points": [
     "snapshot prints the screen as text, with refs.",
-    "fill e7, tap e9: act by the ref you just read.",
+    "fill e9, tap e13: act by the ref you just read.",
     "New screen, new snapshot, new refs.",
     "Refs never go into a test. Test IDs do."
    ],
@@ -112,41 +137,143 @@
  ],
  "terminal": {
   "launch": [
-   {"text": "$ mobilewright-cli --device emulator-5554 launch com.mwcourse.brewstop", "tone": "plain"},
-   {"text": "Launched com.mwcourse.brewstop", "tone": "ok"}
+   {
+    "text": "$ mobilewright-cli -d Pixel_8_API_36 launch com.mwcourse.brewstop",
+    "tone": "plain"
+   },
+   {
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await device.launchApp('com.mwcourse.brewstop');"
+   },
+   {
+    "text": "### Device"
+   },
+   {
+    "text": "- Device ID: Pixel_8_API_36"
+   },
+   {
+    "text": "- App: com.mwcourse.brewstop",
+    "tone": "ok"
+   }
   ],
   "snap1": [
-   {"text": "$ mobilewright-cli snapshot", "tone": "plain"},
-   {"text": "- text \"Sign in to Brew Stop\" [ref=e5]"},
-   {"text": "- textfield \"Email\" [ref=e7]"},
-   {"text": "- textfield \"Password\" [ref=e8]"},
-   {"text": "- button \"Sign in\" [ref=e9]"}
+   {
+    "text": "$ mobilewright-cli snapshot",
+    "tone": "plain"
+   },
+   {
+    "text": "### Snapshot"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "- button \"Got it\" [ref=e6] [testid=\"welcome-dismiss\"]"
+   },
+   {
+    "text": "- view \"Sign in to Brew Stop\" [ref=e8] [testid=\"login-title\"]"
+   },
+   {
+    "text": "- textfield \"Email\" [ref=e9] [testid=\"login-email\"]",
+    "tone": "ok"
+   },
+   {
+    "text": "- textfield \"Password\" [ref=e10] [testid=\"login-password\"]",
+    "tone": "ok"
+   },
+   {
+    "text": "- switch \"Remember me\" [ref=e12] [testid=\"login-remember\"]"
+   },
+   {
+    "text": "- button \"Sign in\" [ref=e13] [testid=\"login-submit\"] [disabled]",
+    "tone": "ok"
+   }
   ],
   "act": [
-   {"text": "$ mobilewright-cli fill e7 \"demo@brewstop.app\"", "tone": "plain"},
-   {"text": "$ mobilewright-cli fill e8 \"coffee123\"", "tone": "plain"},
-   {"text": "$ mobilewright-cli tap e9", "tone": "plain"}
+   {
+    "text": "$ mobilewright-cli fill e9 ... && tap e13",
+    "tone": "plain"
+   },
+   {
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await screen.getByTestId('login-email').fill('demo@brewstop.app');"
+   },
+   {
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await screen.getByTestId('login-password').fill('coffee123');"
+   },
+   {
+    "text": "### Ran Mobilewright code"
+   },
+   {
+    "text": "await screen.getByTestId('login-submit').tap();",
+    "tone": "ok"
+   }
   ],
   "snap2": [
-   {"text": "$ mobilewright-cli snapshot", "tone": "plain"},
-   {"text": "- text \"Hi Demo, what would you like?\" [ref=e4]"},
-   {"text": "- textfield \"Search the menu\" [ref=e5]"},
-   {"text": "- button \"Show All\" [ref=e6]"},
-   {"text": "- button \"Espresso, $3.00\" [ref=e16]"}
+   {
+    "text": "$ mobilewright-cli snapshot",
+    "tone": "plain"
+   },
+   {
+    "text": "### Snapshot"
+   },
+   {
+    "text": "- view \"Hi Demo, what would you like?\" [ref=e4] [testid=\"menu-title\"]"
+   },
+   {
+    "text": "- textfield \"Search the menu\" [ref=e5] [testid=\"menu-search\"]"
+   },
+   {
+    "text": "- button \"Show All\" [ref=e6] [testid=\"menu-filter-all\"] [selected]"
+   },
+   {
+    "text": "  …"
+   },
+   {
+    "text": "- button \"Show Bakery\" [ref=e12] [testid=\"menu-filter-bakery\"]"
+   },
+   {
+    "text": "  - text \"Bakery\" [ref=e13]",
+    "tone": "bad"
+   },
+   {
+    "text": "- text \"40 items\" [ref=e14] [testid=\"menu-count\"]"
+   },
+   {
+    "text": "- button \"Espresso, $3.00\" [ref=e16] [testid=\"menu-item-1\"]"
+   },
+   {
+    "text": "  …"
+   }
   ]
  },
  "videos": {
   "launch": [
-   {"label": "ANDROID", "video": "22-02/launch-android-t.mp4"}
+   {
+    "label": "ANDROID",
+    "video": "22-02/launch-android-t.mp4"
+   }
   ],
   "act": [
-   {"label": "ANDROID", "video": "22-02/act-android-t.mp4"}
+   {
+    "label": "ANDROID",
+    "video": "22-02/act-android-t.mp4"
+   }
   ]
  },
  "recordings": {
   "launch": {
-   "cmd": "mobilewright-cli --device emulator-5554 launch com.mwcourse.brewstop",
-   "platforms": ["android"],
+   "cmd": "mobilewright-cli -d Pixel_8_API_36 launch com.mwcourse.brewstop",
+   "platforms": [
+    "android"
+   ],
    "expect": "pass"
   },
   "snap1": {
@@ -156,9 +283,11 @@
    "expect": "pass"
   },
   "act": {
-   "cmd": "mobilewright-cli fill e7 \"demo@brewstop.app\" && mobilewright-cli fill e8 \"coffee123\" && mobilewright-cli tap e9",
-   "show": "mobilewright-cli fill e7 ... && tap e9",
-   "platforms": ["android"],
+   "cmd": "mobilewright-cli fill e9 \"demo@brewstop.app\" && mobilewright-cli fill e10 \"coffee123\" && mobilewright-cli tap e13",
+   "show": "mobilewright-cli fill e9 ... && tap e13",
+   "platforms": [
+    "android"
+   ],
    "app": "keep",
    "expect": "pass"
   },

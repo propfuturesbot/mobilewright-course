@@ -32,3 +32,6 @@ apps/*.zip.tmp
 course/video/lectures/*/assets/
 course/video/lectures/*/footage/
 course/video/lectures/[0-9][0-9]-[0-9][0-9]/
+course/production/audit-all.txt
+course/production/audit/
+course/production/upload-plan-*.json

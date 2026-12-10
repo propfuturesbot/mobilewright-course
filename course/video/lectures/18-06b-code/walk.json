@@ -1,0 +1,200 @@
+{
+ "title": "18-06b",
+ "file": "help-webview.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  webExpect,\n  links,\n} from '../../src/fixtures';\n\ntest.describe('Help page (a web page inside the app)', () => {\n  // Known issue, 2026-12-09: on the local Android emulator the\n  // first web-view session in a run works, but the next one hangs\n  // in mobilecli's webview list call for 60 s and then breaks the\n  // connection for the tests after it. Each test passes when run\n  // on its own. Tracked in docs/VERIFIED.md. Remove this line once\n  // a full run passes on Android.\n  test.fixme(\n    ({ os }) => os === 'android',\n    'a second web-view session in one run hangs mobilecli ' +\n      'on Android',\n  );\n\n  test.beforeEach(async ({ navigator, helpScreen }) => {\n    await navigator.open(links.help);\n    await helpScreen.expectLoaded();\n  });\n\n  test(\n    'the page loads inside the app',\n    { tag: ['@regression'] },\n    async ({ helpScreen }) => {\n      const page = await helpScreen.page();\n\n      await webExpect(page.locator('#help-heading')).toHaveText(\n        'Help and feedback',\n      );\n    },\n  );\n\n  test(\n    'sending feedback reaches the app',\n    { tag: ['@regression'] },\n    async ({ helpScreen }) => {\n      await helpScreen.sendFeedback(\n        'Asha',\n        'The menu is easy to use.',\n      );\n\n      // Inside the web page:\n      const page = await helpScreen.page();\n      await webExpect(page.locator('#thanks')).toHaveText(\n        'Thanks, Asha! We got your feedback.',\n      );\n      // Outside it, in the native app:\n      await expect(helpScreen.receivedMessage).toHaveText(\n        'Feedback received from Asha about order',\n      );\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-06b/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "18-06b-code/audio/open-cba43d31126d.wav",
+   "duration": 11.749
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "18-06b-code/audio/imp_type-1d7b2d36dd2b.wav",
+   "duration": 7.895
+  },
+  {
+   "id": "fixme_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 6,
+   "audio": "18-06b-code/audio/fixme_type-2e1d46680366.wav",
+   "duration": 31.618
+  },
+  {
+   "id": "before_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 19,
+   "audio": "18-06b-code/audio/before_type-962d36a6de07.wav",
+   "duration": 8.327
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 24,
+   "audio": "18-06b-code/audio/t1_type-be4d852a946f.wav",
+   "duration": 15.364
+  },
+  {
+   "id": "page_method",
+   "kind": "method",
+   "showLines": 36,
+   "focus": [
+    30,
+    34
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "helpScreen.page()"
+    },
+    {
+     "line": 32,
+     "text": "page.locator('#help-heading')",
+     "note": "a CSS selector"
+    }
+   ],
+   "method": {
+    "signature": "page(): Promise<Page>",
+    "text": "The web page inside the help screen, as a Playwright-style Page."
+   },
+   "audio": "18-06b-code/audio/page_method-141c0faac75c.wav",
+   "duration": 14.025
+  },
+  {
+   "id": "t2a_type",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 36,
+   "audio": "18-06b-code/audio/t2a_type-8d32881a4daa.wav",
+   "duration": 12.145
+  },
+  {
+   "id": "t2b_type",
+   "kind": "type",
+   "showLines": 58,
+   "typeFrom": 45,
+   "audio": "18-06b-code/audio/t2b_type-ca63bfc011fd.wav",
+   "duration": 20.655
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 58,
+   "focus": [
+    47,
+    55
+   ],
+   "marks": [
+    {
+     "line": 49,
+     "text": "webExpect(page.locator('#thanks'))",
+     "note": "inside the page"
+    },
+    {
+     "line": 53,
+     "text": "expect(helpScreen.receivedMessage)",
+     "note": "outside: native"
+    }
+   ],
+   "audio": "18-06b-code/audio/t2_why-6ecad93292b7.wav",
+   "duration": 12.725
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 58,
+   "audio": "18-06b-code/audio/run_pass-5add904ea890.wav",
+   "duration": 10.588,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/help --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/help/help-webview.spec.ts:21:3 › Help page (a web page inside the app) › sending feedback reaches the app @regression (7.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/help/help-webview.spec.ts:15:3 › Help page (a web page inside the app) › the page loads inside the app @regression (5.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 skipped",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (19.8s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "18-06b/pass-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Settings and help tests",
+   "points": [
+    "Follow a change to where the customer sees it.",
+    "One dialog, two answers: two tests.",
+    "Inside a web page: page.locator and webExpect.",
+    "Outside it: native locators and expect."
+   ],
+   "audio": "18-06b-code/audio/remember-57749de9af75.wav",
+   "duration": 14.768
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.7  Deep link tests",
+   "audio": "18-06b-code/audio/outro-e23d59dd4299.wav",
+   "duration": 10.495
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▾ help",
+  "        help-webview.spec.ts",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

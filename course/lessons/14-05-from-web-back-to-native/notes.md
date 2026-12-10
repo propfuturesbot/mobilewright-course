@@ -19,3 +19,6 @@
 - The exact `fail` error line (TypeError wording, and whether the stack names `selectOption`); replace the terminal.
   If the error only shows on one phone, change "on both phones" in the `run_fail` step.
 - Pass timings are placeholders.
+- 2026-12-09: the Android hang (VERIFIED.md issue 9) is caused by a frozen Google Messages app, not by a second
+  web-view session. The recording commands force-stop Messages first (`adb shell am force-stop
+  com.google.android.apps.messaging`); with that, 14.3, 14.4 and 14.5 also pass together in one run.

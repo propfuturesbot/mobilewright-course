@@ -1,0 +1,270 @@
+{
+ "title": "14-06",
+ "file": "feedback.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport { expect as webExpect, type Page } from '@playwright/test';\n\n// The body: plain Playwright. Nothing in it says phone or browser.\nasync function sendFeedback(page: Page) {\n  await page.locator('#fb-name').fill('Asha');\n  await page.locator('#fb-message').fill('Lovely latte');\n  await page.locator('#fb-send').click();\n  await webExpect(page.locator('#thanks'))\n    .toHaveText('Thanks, Asha! We got your feedback.');\n}\n\ntest('the feedback body runs in the app',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n  await sendFeedback(page);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "14-06-code/audio/open-be8de50aaa78.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "type Page",
+     "note": "Playwright's Page type"
+    }
+   ],
+   "audio": "14-06-code/audio/l2_type-4f5551b3a4a7.wav",
+   "duration": 11.285
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 2,
+   "audio": "14-06-code/audio/l11_type-450a672848cf.wav",
+   "duration": 20.327
+  },
+  {
+   "id": "l11_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    4,
+    11
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "page: Page",
+     "note": "any Playwright page"
+    },
+    {
+     "line": 8,
+     "text": "click()",
+     "note": "works in both"
+    }
+   ],
+   "audio": "14-06-code/audio/l11_why-7e9bfb90bcc5.wav",
+   "duration": 20.619
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 11,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-06/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-06/android-help.png"
+    }
+   ],
+   "audio": "14-06-code/audio/l21_type-8214c86ed96d.wav",
+   "duration": 23.109
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    19,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "page()",
+     "note": "a Playwright-style Page"
+    },
+    {
+     "line": 20,
+     "text": "sendFeedback(page)",
+     "note": "same body"
+    }
+   ],
+   "method": {
+    "signature": "interface MobileWebViewPage extends Page",
+    "text": "Mobilewright's WebView page is declared as a Playwright Page, so code written for Playwright accepts it."
+   },
+   "audio": "14-06-code/audio/l21_method-284bf9cc192a.wav",
+   "duration": 12.725
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 21,
+   "audio": "14-06-code/audio/bridge-fab11098522c.wav",
+   "duration": 1.997
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 21,
+   "audio": "14-06-code/audio/run_pass-a14bb72a3880.wav",
+   "duration": 10.263,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › feedback.spec.ts:13:1 › the feedback body runs in the app (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › feedback.spec.ts:13:1 › the feedback body runs in the app (6.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (10.0s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "14-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "14-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "edit_imports",
+   "kind": "edit",
+   "focus": [
+    1,
+    5
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "from '@playwright/test'",
+     "note": "plain Playwright now"
+    },
+    {
+     "line": 5,
+     "text": "help.html",
+     "note": "the same HTML"
+    }
+   ],
+   "audio": "14-06-code/audio/edit_imports-4d864039aa33.wav",
+   "duration": 16.811,
+   "code": "import { readFileSync } from 'node:fs';\nimport { test, expect as webExpect, type Page }\n  from '@playwright/test';\n\nconst html = readFileSync(`${__dirname}/help.html`, 'utf8');\n\n// The body: plain Playwright. Nothing in it says phone or browser.\nasync function sendFeedback(page: Page) {\n  await page.locator('#fb-name').fill('Asha');\n  await page.locator('#fb-message').fill('Lovely latte');\n  await page.locator('#fb-send').click();\n  await webExpect(page.locator('#thanks'))\n    .toHaveText('Thanks, Asha! We got your feedback.');\n}\n\ntest('the feedback body runs in the app',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n  await sendFeedback(page);\n});"
+  },
+  {
+   "id": "edit_test",
+   "kind": "edit",
+   "focus": [
+    16,
+    19
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "async ({ page })",
+     "note": "Playwright's browser page"
+    },
+    {
+     "line": 17,
+     "text": "setContent(html)",
+     "note": "load the Help page"
+    }
+   ],
+   "audio": "14-06-code/audio/edit_test-1b39db186812.wav",
+   "duration": 12.817,
+   "code": "import { readFileSync } from 'node:fs';\nimport { test, expect as webExpect, type Page }\n  from '@playwright/test';\n\nconst html = readFileSync(`${__dirname}/help.html`, 'utf8');\n\n// The body: plain Playwright. Nothing in it says phone or browser.\nasync function sendFeedback(page: Page) {\n  await page.locator('#fb-name').fill('Asha');\n  await page.locator('#fb-message').fill('Lovely latte');\n  await page.locator('#fb-send').click();\n  await webExpect(page.locator('#thanks'))\n    .toHaveText('Thanks, Asha! We got your feedback.');\n}\n\ntest('the feedback body runs in a browser', async ({ page }) => {\n  await page.setContent(html);\n  await sendFeedback(page);\n});"
+  },
+  {
+   "id": "run_browser",
+   "kind": "run",
+   "showLines": 19,
+   "phones": [
+    {
+     "label": "CHROMIUM",
+     "src": "14-06/browser-thanks.png"
+    }
+   ],
+   "audio": "14-06-code/audio/run_browser-25c3a2460b9d.wav",
+   "duration": 16.347,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx playwright test --config course/lessons/14-06-one-spec-for-browser-and-phone/playwright.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker"
+     },
+     {
+      "text": "  ✓  1 browser.pw.ts:16:1 › the feedback body runs in a browser (181ms)"
+     },
+     {
+      "text": "  1 passed (553ms)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "why_bother",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    7,
+    14
+   ],
+   "audio": "14-06-code/audio/why_bother-e13582b50844.wav",
+   "duration": 17.74
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One body, two places",
+   "points": [
+    "A WebView page is typed as a Playwright Page.",
+    "Write the web steps once, as a function that takes a page.",
+    "Use click() and fill() in shared bodies: tap() needs a phone."
+   ],
+   "audio": "14-06-code/audio/remember-130020fd172f.wav",
+   "duration": 16.115
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.7  What WebViews cannot do",
+   "audio": "14-06-code/audio/outro-40e6eb617fa9.wav",
+   "duration": 11.006
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

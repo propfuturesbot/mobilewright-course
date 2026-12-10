@@ -273,27 +273,31 @@
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › changing the quantity changes the total",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › changing the quantity changes the total",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.1s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (2.0s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.2s)",
+    "tone": "ok"
    },
    {
-    "text": "  6 passed",
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (2.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (1.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (29.1s)",
     "tone": "ok"
    }
   ],
@@ -303,14 +307,23 @@
     "tone": "plain"
    },
    {
+    "text": "> npm run typecheck && npm run lint:framework && npm run lint:lessons"
+   },
+   {
     "text": "> tsc --noEmit -p ."
+   },
+   {
+    "text": "> node tools/check-framework.mjs"
    },
    {
     "text": "✓ 29 files follow the framework rules",
     "tone": "ok"
    },
    {
-    "text": "✓ [TODO(verify)] lesson(s) follow the format",
+    "text": "> node course/tools/check-lessons.mjs"
+   },
+   {
+    "text": "✓ 254 lesson(s) follow the format",
     "tone": "ok"
    }
   ]

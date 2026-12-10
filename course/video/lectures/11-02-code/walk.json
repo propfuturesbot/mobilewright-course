@@ -1,0 +1,259 @@
+{
+ "title": "11-02",
+ "file": "mobilewright.config.ts",
+ "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testDir: '.',\n  testMatch: 'course/lessons/**/*.spec.ts',\n  platform: 'ios',\n  bundleId: 'com.mwcourse.brewstop',\n  timeout: 60_000,\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "platform: 'ios'",
+     "note": "any iPhone at all"
+    }
+   ],
+   "audio": "11-02-code/audio/open-4221b6f8cc5c.wav",
+   "duration": 20.248
+  },
+  {
+   "id": "devices_run",
+   "kind": "run",
+   "showLines": 9,
+   "audio": "11-02-code/audio/devices_run-b8ec3e822b4d.wav",
+   "duration": 19.319,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright devices",
+      "tone": "plain"
+     },
+     {
+      "text": "ID                                      Name                     Platform  Type"
+     },
+     {
+      "text": "  State"
+     },
+     {
+      "text": "------------------------------------------------------------------------------------"
+     },
+     {
+      "text": "  -------------"
+     },
+     {
+      "text": "Pixel_8_API_36                          Pixel 8 API 36           android   emulator"
+     },
+     {
+      "text": "  online"
+     },
+     {
+      "text": "E3341496-F818-4B8F-AF0C-8EB88D462842    iPhone 18 Pro            ios       simulator"
+     },
+     {
+      "text": "  online"
+     }
+    ]
+   }
+  },
+  {
+   "id": "type_add",
+   "kind": "edit",
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "'simulator'",
+     "note": "not a real iPhone"
+    }
+   ],
+   "audio": "11-02-code/audio/type_add-a87a701fc0d5.wav",
+   "duration": 15.093,
+   "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testDir: '.',\n  testMatch: 'course/lessons/**/*.spec.ts',\n  platform: 'ios',\n  deviceType: 'simulator',\n  bundleId: 'com.mwcourse.brewstop',\n  timeout: 60_000,\n});"
+  },
+  {
+   "id": "name_add",
+   "kind": "edit",
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "/iPhone/",
+     "note": "a pattern, not a string"
+    }
+   ],
+   "audio": "11-02-code/audio/name_add-8715b3e0b623.wav",
+   "duration": 13.978,
+   "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testDir: '.',\n  testMatch: 'course/lessons/**/*.spec.ts',\n  platform: 'ios',\n  deviceType: 'simulator',\n  deviceName: /iPhone/,\n  bundleId: 'com.mwcourse.brewstop',\n  timeout: 60_000,\n});"
+  },
+  {
+   "id": "name_why",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "/iPhone/"
+    }
+   ],
+   "method": {
+    "signature": "deviceName?: RegExp",
+    "text": "Regex to match device name (e.g. /iPhone 17/)."
+   },
+   "audio": "11-02-code/audio/name_why-0b5d0bb7baf7.wav",
+   "duration": 15.697
+  },
+  {
+   "id": "os_add",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'27'",
+     "note": "any 27.x"
+    }
+   ],
+   "audio": "11-02-code/audio/os_add-d9dfb6c7193e.wav",
+   "duration": 5.155,
+   "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testDir: '.',\n  testMatch: 'course/lessons/**/*.spec.ts',\n  platform: 'ios',\n  deviceType: 'simulator',\n  deviceName: /iPhone/,\n  osVersion: '27',\n  bundleId: 'com.mwcourse.brewstop',\n  timeout: 60_000,\n});"
+  },
+  {
+   "id": "os_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "osVersion: '27'"
+    }
+   ],
+   "method": {
+    "signature": "osVersion?: string",
+    "text": "OS version constraint, e.g. \"17\" (any 17.x), \"26.0\" (exactly 26.0) or \">=17 <19\"."
+   },
+   "audio": "11-02-code/audio/os_method-1c29f63ac654.wav",
+   "duration": 16.579
+  },
+  {
+   "id": "id_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    6,
+    9
+   ],
+   "method": {
+    "signature": "deviceId?: string",
+    "text": "Specific device identifier (local drivers only)."
+   },
+   "audio": "11-02-code/audio/id_method-ac5ae6f01018.wav",
+   "duration": 23.545
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    6,
+    9
+   ],
+   "audio": "11-02-code/audio/bridge-80dee3070c57.wav",
+   "duration": 9.056
+  },
+  {
+   "id": "run_ios",
+   "kind": "run",
+   "showLines": 12,
+   "audio": "11-02-code/audio/run_ios-fd1e016bf667.wav",
+   "duration": 14.536,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ cp course/lessons/11-02-choosing-a-device/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-02; rm lesson.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ test.spec.ts:3:1 › the app opens on the sign-in screen (290ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (3.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "11-02/ios-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Choosing a device",
+   "points": [
+    "npx mobilewright devices shows what you can pick from.",
+    "deviceType, deviceName and osVersion filter the list.",
+    "deviceName is a pattern: /iPhone/, not 'iPhone'.",
+    "deviceId picks one exact phone, on your machine only."
+   ],
+   "audio": "11-02-code/audio/remember-0ed50e620083.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.3  Installing the app: installApps",
+   "audio": "11-02-code/audio/outro-931eb4139a7f.wav",
+   "duration": 11.564
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

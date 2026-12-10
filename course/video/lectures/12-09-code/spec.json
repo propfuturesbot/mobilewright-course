@@ -195,64 +195,48 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-09-steps-test-step",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › a second espresso updates the total @smoke",
+    "text": "  ✓ [android] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (3.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a second espresso updates the total @smoke",
+    "text": "  ✓ [ios] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (3.8s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed",
+    "text": "  2 passed (8.0s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-09-steps-test-step",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › a second espresso updates the total @smoke",
+    "text": "  ✘ [android] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (8.9s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › a second espresso updates the total @smoke",
+    "text": "  ✘ [ios] › cart-steps.spec.ts:3:1 › a second espresso updates the total @smoke (9.2s)",
     "tone": "bad"
    },
    {
-    "text": "    check the new total",
+    "text": "  Expected element to have text \"$9.00\", but got \"$8.00\"",
     "tone": "bad"
    },
    {
-    "text": "    Expected: \"$9.00\"",
+    "text": "  Expected element to have text \"$9.00\", but got \"$8.00\"",
     "tone": "bad"
-   },
-   {
-    "text": "    Received: \"$8.00\"",
-    "tone": "ok"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 failed",

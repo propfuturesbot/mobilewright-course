@@ -1,0 +1,331 @@
+{
+ "title": "18-03",
+ "file": "menu.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  menu,\n  counts,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Menu', () => {\n  test.beforeEach(async ({ auth }) => {\n    await auth.startSignedIn();\n  });\n\n  test(\n    'shows the whole menu',\n    { tag: ['@smoke'] },\n    async ({ menuScreen }) => {\n      await expect(menuScreen.count).toHaveText(\n        `${counts.all} items`,\n      );\n      await expect(menuScreen.item(menu.espresso)).toBeVisible();\n    },\n  );\n\n  test(\n    'search narrows the list',\n    { tag: ['@regression'] },\n    async ({ menuScreen }) => {\n      await menuScreen.searchFor('latte');\n\n      // Latte, Iced Latte, Vanilla Latte, Caramel Latte,\n      // Matcha Latte, Turmeric Latte\n      await expect(menuScreen.count).toHaveText('6 items');\n      await expect(menuScreen.item(menu.latte)).toBeVisible();\n      await expect(menuScreen.item(menu.espresso)).toBeHidden();\n    },\n  );\n\n  test(\n    'a search with no match says so',\n    { tag: ['@regression'] },\n    async ({ menuScreen }) => {\n      await menuScreen.searchFor('pizza');\n\n      await expect(menuScreen.emptyMessage).toHaveText(\n        'Nothing matches your search',\n      );\n    },\n  );\n\n  test(\n    'a category filter shows only that category',\n    { tag: ['@regression'] },\n    async ({ menuScreen }) => {\n      await menuScreen.showOnly('tea');\n\n      await expect(menuScreen.count).toHaveText(\n        `${counts.tea} items`,\n      );\n      await expect(menuScreen.item(menu.masalaChai)).toBeVisible();\n    },\n  );\n\n  test(\n    'the last item can be reached by scrolling',\n    { tag: ['@regression'] },\n    async ({ menuScreen, itemScreen }) => {\n      await menuScreen.openItem(menu.scone);\n\n      await expect(itemScreen.name).toHaveText(menu.scone.name);\n      await expect(itemScreen.price).toHaveText(\n        priceOf(menu.scone),\n      );\n    },\n  );\n\n  test(\n    'a long press marks a favourite',\n    { tag: ['@regression'] },\n    async ({ menuScreen }) => {\n      await menuScreen.toggleFavorite(menu.espresso);\n\n      await expect(\n        menuScreen.favoriteRow(menu.espresso),\n      ).toBeVisible();\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "18-03-code/audio/open-08d046a63378.wav",
+   "duration": 18.437
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 0,
+   "audio": "18-03-code/audio/imp_type-525e6974c8b9.wav",
+   "duration": 8.963
+  },
+  {
+   "id": "before_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 7,
+   "audio": "18-03-code/audio/before_type-f4a8b27a8ea5.wav",
+   "duration": 6.691
+  },
+  {
+   "id": "before_method",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "auth.startSignedIn()"
+    }
+   ],
+   "method": {
+    "signature": "startSignedIn(): Promise<void>",
+    "text": "Opens the signed-in deep link (brewstop://login?as=demo) and waits for the menu. No form."
+   },
+   "audio": "18-03-code/audio/before_method-0c034cbdfeb6.wav",
+   "duration": 16.068
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 12,
+   "audio": "18-03-code/audio/t1_type-92514e3f36d1.wav",
+   "duration": 14.982
+  },
+  {
+   "id": "t1_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    18,
+    20
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "counts.all",
+     "note": "40, from test data"
+    }
+   ],
+   "audio": "18-03-code/audio/t1_why-f03c3ed8315d.wav",
+   "duration": 11.006
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 37,
+   "typeFrom": 23,
+   "audio": "18-03-code/audio/t2_type-aac617d4eee3.wav",
+   "duration": 24.855
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 37,
+   "focus": [
+    31,
+    35
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "'6 items'",
+     "note": "explained just above"
+    },
+    {
+     "line": 35,
+     "text": "toBeHidden()",
+     "note": "proves it narrowed"
+    }
+   ],
+   "audio": "18-03-code/audio/t2_why-4040aa45acb2.wav",
+   "duration": 14.721
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 49,
+   "typeFrom": 37,
+   "audio": "18-03-code/audio/t3_type-52ef1a6dec81.wav",
+   "duration": 15.418
+  },
+  {
+   "id": "t4_type",
+   "kind": "type",
+   "showLines": 62,
+   "typeFrom": 49,
+   "audio": "18-03-code/audio/t4_type-339b62bec7c5.wav",
+   "duration": 18.8
+  },
+  {
+   "id": "t4_method",
+   "kind": "method",
+   "showLines": 62,
+   "focus": [
+    55,
+    55
+   ],
+   "marks": [
+    {
+     "line": 55,
+     "text": "showOnly('tea')"
+    }
+   ],
+   "method": {
+    "signature": "showOnly(name: MenuFilter): Promise<void>",
+    "text": "Taps the filter chip: 'all', 'coffee', 'tea' or 'bakery'."
+   },
+   "audio": "18-03-code/audio/t4_method-6bf331629db0.wav",
+   "duration": 11.285
+  },
+  {
+   "id": "t5_type",
+   "kind": "type",
+   "showLines": 75,
+   "typeFrom": 62,
+   "audio": "18-03-code/audio/t5_type-dd9746780dd8.wav",
+   "duration": 19.4
+  },
+  {
+   "id": "t5_why",
+   "kind": "explain",
+   "showLines": 75,
+   "focus": [
+    68,
+    68
+   ],
+   "marks": [
+    {
+     "line": 68,
+     "text": "openItem(menu.scone)",
+     "note": "scrolls, then taps"
+    }
+   ],
+   "audio": "18-03-code/audio/t5_why-de2b95f50792.wav",
+   "duration": 12.91
+  },
+  {
+   "id": "t6_type",
+   "kind": "type",
+   "showLines": 88,
+   "typeFrom": 75,
+   "audio": "18-03-code/audio/t6_type-9fe9a7f495ec.wav",
+   "duration": 15.473
+  },
+  {
+   "id": "t6_why",
+   "kind": "explain",
+   "showLines": 88,
+   "focus": [
+    81,
+    85
+   ],
+   "marks": [
+    {
+     "line": 81,
+     "text": "toggleFavorite",
+     "note": "holds for a second"
+    },
+    {
+     "line": 84,
+     "text": "favoriteRow",
+     "note": "found by its label"
+    }
+   ],
+   "audio": "18-03-code/audio/t6_why-4cb4b6091a21.wav",
+   "duration": 18.53
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 88,
+   "audio": "18-03-code/audio/run_pass-996e82cd18c1.wav",
+   "duration": 11.471,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/menu --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (5.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (5.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (7.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (2.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (4.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (14.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (3.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  12 passed (1.2m)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "18-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "18-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Menu tests",
+   "points": [
+    "Start signed in with a deep link, not the form.",
+    "Counts and prices come from src/data.",
+    "Check what disappears, not only what appears.",
+    "How to scroll or long-press lives in the screen object."
+   ],
+   "audio": "18-03-code/audio/remember-fccc74f38897.wav",
+   "duration": 13.932
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.4  Ordering tests",
+   "audio": "18-03-code/audio/outro-3e7862891004.wav",
+   "duration": 10.17
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▾ menu",
+  "        menu.spec.ts",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

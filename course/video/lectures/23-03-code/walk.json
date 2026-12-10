@@ -1,0 +1,145 @@
+{
+ "title": "23-03",
+ "file": "AGENTS.md",
+ "code": "# AGENTS.md\n\nInstructions for coding agents that read AGENTS.md (Codex and\nothers).\n\nEverything in `CLAUDE.md` applies to you. Read it first, then\n`docs/ARCHITECTURE.md`.\n\nThe task guides in `.claude/skills/<name>/SKILL.md` are plain\nMarkdown. When a task matches one (exploring the app, writing a\ntest, adding a screen, reviewing a test, mapping the framework,\ntriaging a failure), open that file and follow it.\n\nBefore you report any task as done, run `npm run check` and fix what\nit reports.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "23-03-code/audio/open-459dea1ee09e.wav",
+   "duration": 8.22
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "23-03-code/audio/head_type-c877df903436.wav",
+   "duration": 6.78
+  },
+  {
+   "id": "point_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "23-03-code/audio/point_type-18f4af0740a8.wav",
+   "duration": 7.616
+  },
+  {
+   "id": "point_why",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    6,
+    7
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "Everything in `CLAUDE.md` applies to you.",
+     "note": "one source of truth"
+    }
+   ],
+   "audio": "23-03-code/audio/point_why-3c659928454d.wav",
+   "duration": 11.517
+  },
+  {
+   "id": "skills_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 7,
+   "audio": "23-03-code/audio/skills_type-add001c1a00f.wav",
+   "duration": 15.697
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 12,
+   "audio": "23-03-code/audio/check_type-07aad4d5a63e.wav",
+   "duration": 11.424
+  },
+  {
+   "id": "check_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "run `npm run check`",
+     "note": "the one repeated rule"
+    }
+   ],
+   "audio": "23-03-code/audio/check_why-f7539722c7c0.wav",
+   "duration": 9.985
+  },
+  {
+   "id": "run_count",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "23-03-code/audio/run_count-992c8c26c034.wav",
+   "duration": 12.353,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ wc -l CLAUDE.md AGENTS.md",
+      "tone": "plain"
+     },
+     {
+      "text": "      84 CLAUDE.md"
+     },
+     {
+      "text": "      11 AGENTS.md"
+     },
+     {
+      "text": "      95 total"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "AGENTS.md: one handbook, every agent",
+   "points": [
+    "Claude Code reads CLAUDE.md. Codex and others read AGENTS.md.",
+    "AGENTS.md points to CLAUDE.md. It never copies it.",
+    "Skills are plain Markdown: any agent can follow them."
+   ],
+   "audio": "23-03-code/audio/remember-2b65bc3710b9.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.4  Skills: repeatable procedures",
+   "audio": "23-03-code/audio/outro-380dd53968fc.wav",
+   "duration": 9.242
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ demo-app",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  .mcp.json",
+  "  AGENTS.md",
+  "  CLAUDE.md",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

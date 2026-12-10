@@ -1,0 +1,118 @@
+{
+ "title": "21-07",
+ "file": ".mcp.json",
+ "code": "{\n  \"mcpServers\": {\n    \"mobilewright\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@mobilewright/mcp@latest\"]\n    }\n  }\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "21-07-code/audio/open-17a5763b6ae5.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "21-07-code/audio/l3_type-09dfc590d0a2.wav",
+   "duration": 9.613
+  },
+  {
+   "id": "l8_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "audio": "21-07-code/audio/l8_type-68472f1cc43f.wav",
+   "duration": 10.031
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "@mobilewright/mcp@latest",
+     "note": "Mobilewright's label"
+    }
+   ],
+   "audio": "21-07-code/audio/l5_why-7f117a75a5da.wav",
+   "duration": 11.889
+  },
+  {
+   "id": "view",
+   "kind": "run",
+   "showLines": 8,
+   "audio": "21-07-code/audio/view-ffc1d386af28.wav",
+   "duration": 20.991,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm view @mobilewright/mcp description dependencies",
+      "tone": "plain"
+     },
+     {
+      "text": "description = 'Mobilewright MCP server (wraps @mobilenext/mobile-mcp)'"
+     },
+     {
+      "text": "dependencies = { '@mobilenext/mobile-mcp': '^1.0.16' }"
+     }
+    ]
+   }
+  },
+  {
+   "id": "choose",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    3,
+    5
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "\"mobilewright\"",
+     "note": "pick one server"
+    }
+   ],
+   "audio": "21-07-code/audio/choose-183b32cc67a2.wav",
+   "duration": 19.273
+  },
+  {
+   "id": "cloud",
+   "kind": "explain",
+   "showLines": 8,
+   "audio": "21-07-code/audio/cloud-fb2ea72f7fe0.wav",
+   "duration": 31.858
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The Mobilewright MCP package",
+   "points": [
+    "@mobilewright/mcp wraps @mobilenext/mobile-mcp.",
+    "Same server, same tools, a different label.",
+    "Configure one of them, not both.",
+    "Cloud tools: log in, list, reserve, release."
+   ],
+   "audio": "21-07-code/audio/remember-e593e66424dd.wav",
+   "duration": 16.533
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.8  Limits and honest failures",
+   "audio": "21-07-code/audio/outro-6e9463616364.wav",
+   "duration": 12.399
+  }
+ ],
+ "language": "json",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -88,8 +88,27 @@ def brief(lid):
     extra = [l for l in text.splitlines() if not l.startswith("# ") and not re.match(r'^\s*\d+\s*\(.+?\):\s*".+"\s*$', l)
              and not re.match(r"^(motioncraft_preset|guaranteed_scenes|title):", l)]
     extra = "\n".join(extra).strip()
+    # Code on screen: only the lecture's real code. CourseSmith otherwise invents code from other tools
+    # (6.1 showed Playwright's page.goto / CSS selectors; 5.1 showed a made-up screen.loadApp()).
+    code = None
+    spec_p = ROOT / "course" / "video" / "lectures" / f"{lid}-code" / "spec.json"
+    if spec_p.exists():
+        cf = json.loads(spec_p.read_text()).get("code_from")
+        if cf and (ROOT / cf).exists():
+            code = (ROOT / cf).read_text().strip()
     if extra:
         lines += ["Material the scenes refer to. Show it EXACTLY as written, never paraphrased or invented:", extra, ""]
+    if kind == "opener":
+        # An opener shows no code (the IDE segment does). Leaving the file out also keeps CourseSmith's secrets filter
+        # quiet: test files read process.env.BREWSTOP_PASSWORD, and since 2026-12-10 that alone refuses the brief.
+        code = None
+        lines += ["CODE RULE: this film shows no code at all, not even one line. Draw ideas as diagrams, boards or plain "
+                  "words.", ""]
+    if code:
+        lines += ["CODE RULE: if a scene shows code, it must be an exact excerpt of this file and nothing else:", code, ""]
+    lines += ["CODE RULE: never show any other code, method names, selectors or test IDs. No Playwright web code "
+              "(page.goto, page.click, CSS selectors), no Selenium, Appium, Cypress, Detox or Maestro syntax. If a scene "
+              "would need code that is not given above, draw it without code (a diagram, a board, or plain words).", ""]
     lines += [f'{i} ({v}): "{n}"' for i, (v, n) in enumerate(scenes, 1)]
     return kind, header, "\n".join(lines)
 
@@ -193,13 +212,43 @@ def export(mcp, lid):
     return save(lid, export_job=r["job_id"])
 
 
+def audit_ok(lid, url) -> bool:
+    """Download the film and refuse it if it shows code that is not Mobilewright (tools/audit_cs.py)."""
+    import urllib.request
+    film = ROOT / "course" / "video" / "coursesmith" / f"{lid}.mp4"
+    if not film.exists() or state(lid).get("film_url") != url:  # a new export must be re-downloaded, not the old film audited
+        urllib.request.urlretrieve(url, film)
+        save(lid, film_url=url)
+    r = subprocess.run(["python3", str(Path(__file__).parent / "audit_cs.py"), lid], capture_output=True, text=True)
+    if "WRONG CODE" in r.stdout:
+        print(r.stdout.splitlines()[0], flush=True)
+        save(lid, wrong_code=True)
+        return False
+    return True
+
+
 def assemble(lid):
     s = state(lid)
+    if s.get("wrong_code") or not audit_ok(lid, s["video_url"]):
+        print(f"{lid}: held back: CourseSmith showed wrong code (see production/audit/{lid}.txt)", flush=True)
+        return
     out = ROOT / "course" / "video" / "out" / f"{lid}.mp4"
     if out.exists() and s.get("assembled"):
         return
     cmd = ["python3", str(Path(__file__).parent / "assemble.py"), lid, "--cs", s["video_url"]]
-    code = ROOT / "course" / "video" / "out" / f"{lid}-code.mp4"
+    outd = ROOT / "course" / "video" / "out"
+    code = outd / f"{lid}-code.mp4"
+    part_b = outd / f"{lid}b-code.mp4"
+    if s.get("kind") == "opener" and part_b.exists():  # two IDE segments: first + "b", joined in order
+        first = outd / f"{lid}a-code.mp4" if (outd / f"{lid}a-code.mp4").exists() else code
+        if first.exists():
+            joined = outd / f"_{lid}-ab-code.mp4"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(first), "-i", str(part_b), "-filter_complex",
+                            "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+                            "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", str(joined)], check=True)
+            code = joined
+        else:
+            code = first
     if s.get("kind") == "opener":
         if not code.exists():
             print(f"{lid}: opener ready; waiting for the IDE segment ({code.name})", flush=True)
@@ -239,7 +288,7 @@ def run(ids, parallel=4):
                 if not s.get("video_url"):
                     j = poll(mcp, s["export_job"])
                     if j.get("video_url"):
-                        save(lid, video_url=j["video_url"])
+                        save(lid, video_url=j["video_url"], film_url=None)  # same URL path can hold a new film
                     elif j.get("status") == "failed":
                         print(f"{lid}: export failed: {j}", flush=True)
                         save(lid, export_job=None)

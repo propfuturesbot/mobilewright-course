@@ -15,3 +15,6 @@
 
 - None new. If issue 9 is fixed upstream before recording (a full Android run passes both help tests), rewrite scene
   7 in the past tense and drop "keep to one WebView session per run" from scene 9.
+- 2026-12-09: issue 9 was re-diagnosed (docs/VERIFIED.md issue 9): the hang comes from Google Messages' DevTools
+  socket while Android has Messages frozen, not from "a second web-view session". Scenes 7 and 9 were rewritten to
+  say so; re-render them. Note `tests/help/help-webview.spec.ts` still gives the old reason in its fixme text.
