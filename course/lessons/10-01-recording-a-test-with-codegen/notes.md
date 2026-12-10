@@ -65,3 +65,9 @@ texts in `spec.json`, so the video shows what Codegen really wrote.
 - TODO(verify): whether tapping `tab-cart` straight after `item-add` (the raw draft, no check) can lose the
   add, as `OrderFlow.addFromMenu` found for Android Back (docs/VERIFIED.md, Known issue 4). The narration
   says only that a person waits for "Added" and a test should too; it does not claim the draft fails.
+
+## Recorded 2026-12-10
+
+- Real Codegen session (npx mobilewright codegen, iPhone 18 Pro simulator) driven in a Playwright Chromium window
+  with video on; clips per beat are the new part a (`<id>a-code`), the IDE part is `<id>b-code`. The draft file now
+  holds Codegen's real output (see the lecture narration for how it differs from the earlier prediction).

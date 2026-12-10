@@ -1,0 +1,259 @@
+{
+ "lecture": "10-01b",
+ "file": "recorded-order.spec.ts",
+ "code_from": "course/lessons/10-01-recording-a-test-with-codegen/recorded-order.draft.ts",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "10-01/ios-cart.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "10-01/android-cart.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 11,
+   "say": "So here's the file. I made a new one in the tests folder, called recorded order dot spec dot T S, and pasted in what Codegen copied for us. On the right, both phones are where the recording left the iPhone: in the cart. Now let's read it the way you'd read anybody else's code. Slowly, and a little suspiciously."
+  },
+  {
+   "id": "skeleton",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    1,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'test'",
+     "note": "a name that says nothing"
+    },
+    {
+     "line": 3,
+     "text": "device",
+     "note": "never used"
+    }
+   ],
+   "say": "The top is the same skeleton we've written by hand since section six. The import, then a test. But look at the name. It's called test. In a report with two hundred tests, a test called test tells you nothing. And it asks for device, which none of these lines use. Codegen always asks for both, just in case."
+  },
+  {
+   "id": "fills",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "getByTestId('login-email')",
+     "note": "best locator it found"
+    },
+    {
+     "line": 5,
+     "text": "fill('coffee123')",
+     "note": "no mask"
+    }
+   ],
+   "say": "Then the two fills. Get by test ID login email, fill the demo address. That's exactly what I'd have written, because the app has test IDs and Codegen always tries them first. But the password line has no mask. Codegen doesn't know a password from an email. It just writes down what I typed."
+  },
+  {
+   "id": "taps",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    6,
+    10
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "menu-item-5",
+     "note": "the Latte row"
+    },
+    {
+     "line": 8,
+     "text": "getByRole('text', { name: 'Large' }).nth(0)",
+     "note": "the word, not the button"
+    }
+   ],
+   "say": "And then five taps, one for every click. Sign in, the Latte row, which is menu item five, Add to cart, and the Cart tab, all by test ID. But look at Large. Get by role text, name Large, dot nth zero. I clicked in the middle of the button, right on the word, and on the iPhone that word is its own element. So Codegen recorded the text, not the button, and it couldn't use the button's test ID."
+  },
+  {
+   "id": "missing",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    3,
+    11
+   ],
+   "say": "But here's the thing. Read it again, and look for a single expect. There isn't one. When I recorded this, I was the check. I looked at the phone and saw the menu, saw the Added message, saw the price. None of that looking got written down. So this test would pass even if the cart showed the wrong price. It only proves we pressed buttons."
+  },
+  {
+   "id": "rename",
+   "kind": "edit",
+   "edit": [
+    "test('test'",
+    "test('orders a large latte'"
+   ],
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "'orders a large latte'",
+     "note": "what the user does"
+    }
+   ],
+   "say": "So let's fix that, starting with the easy part. I rename the test to what the user does: orders a large latte."
+  },
+  {
+   "id": "large_fix",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByRole('text', { name: 'Large' }).nth(0).tap();\n",
+    "  await screen.getByTestId('item-size-large').tap();\n"
+   ],
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "getByTestId('item-size-large')",
+     "note": "the button itself"
+    }
+   ],
+   "say": "So that line gets fixed first. The button has a test ID, item size large, so I use it. Same tap, but now it's the button, on both phones, whatever the label says."
+  },
+  {
+   "id": "added",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByTestId('item-add').tap();\n",
+    "  await screen.getByTestId('item-add').tap();\n  await expect(screen.getByTestId('item-added')).toBeVisible();\n"
+   ],
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "toBeVisible()",
+     "note": "wait like a person would"
+    }
+   ],
+   "say": "Next, after Add to cart, I expect the Added message to be visible. Remember, while recording, I waited for the picture to catch up before the next click. A person waits for Added before leaving the screen. Our test should wait for the same thing, and this line does it, without a sleep."
+  },
+  {
+   "id": "total",
+   "kind": "edit",
+   "edit": [
+    "  await screen.getByTestId('tab-cart').tap();\n",
+    "  await screen.getByTestId('tab-cart').tap();\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n"
+   ],
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "'$5.00'",
+     "note": "the result we expected"
+    }
+   ],
+   "say": "And at the end, the check that matters most: the cart total is five dollars. A Latte is four, and Large adds one. Now the test says what we expected, not only what we did."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 14,
+   "say": "Three small edits, and a recording became a test. Let's run it on both phones. I recorded it on the iPhone, so the Android run is a real question."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 14,
+   "run": "pass",
+   "say": "npx mobilewright test, and the lesson number, ten oh one. Sign in on both phones, the Latte, Large, Add, and there's the Added message, then the cart, five dollars. Two passed. A test recorded on the iPhone runs on Android too, and that's only because every line uses a test ID, and the IDs are the same on both."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Recording with Codegen",
+   "points": [
+    "npx mobilewright codegen: click the phone, get one line per action.",
+    "Shift-click a field, then Fill, to record typing.",
+    "It records what you did, never what you expected.",
+    "Rename the test and add the checks yourself."
+   ],
+   "say": "So, four things from this one. npx mobilewright codegen gives you one line of code for every click on the phone. To type into a field, Shift-click it and use Fill. Codegen records what you did, never what you expected. And so a recording is only finished once you've given it a real name and added the checks."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "10.2  Adding assertions and device actions in Codegen",
+   "say": "Next time, we'll make Codegen write some of those checks for us, and record things you can't do with a tap, like opening a link or moving the phone to another city. Thanks for watching, and I'll see you in the next one."
+  }
+ ],
+ "terminal": {
+  "pass": [
+   {
+    "text": "$ npx mobilewright test course/lessons/10-01-recording-a-test-with-codegen/test.spec.ts",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › test.spec.ts:3:1 › orders a large latte (9.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › orders a large latte (12.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (20.0s)",
+    "tone": "ok"
+   }
+  ]
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "10-01/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "10-01/pass-android-t.mp4"
+   }
+  ]
+ },
+ "recordings": {
+  "pass": {
+   "cmd": "npx mobilewright test course/lessons/10-01-recording-a-test-with-codegen/test.spec.ts",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "codegen": {
+   "cmd": "MANUAL",
+   "what": "Codegen screen recording, beat by beat as in the lesson's notes.md table (browser + iPhone simulator); voiced from its SAY column."
+  }
+ }
+}

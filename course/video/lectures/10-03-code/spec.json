@@ -5,51 +5,51 @@
  "phones": [
   {
    "label": "iPHONE",
-   "src": "10-03/ios-settings.png"
+   "src": "10-03/ios-start.png"
   },
   {
    "label": "ANDROID",
-   "src": "10-03/android-cart.png"
+   "src": "10-03/android-start.png"
   }
  ],
  "steps": [
   {
    "id": "open",
    "kind": "explain",
-   "showLines": 15,
-   "say": "Here's the file from last lecture, exactly as Codegen recorded it. On the right, where the last run left us: the iPhone made it to Settings, and Android got stuck on the cart, waiting for a button that never comes. I'll go through it top to bottom, and for every line I'll ask the same question: does this say what the user does, on both phones?"
+   "showLines": 14,
+   "say": "Here's the file from last lecture, exactly as Codegen recorded it. On the right, where the last run left us: both phones got as far as Settings, and both failed on the same line, the tap on the clock. I'll go through it top to bottom, and for every line I'll ask the same question: does this say what the user does, on both phones, at any time of day?"
   },
   {
    "id": "smells",
    "kind": "explain",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
     3,
-    15
+    14
    ],
    "marks": [
     {
-     "line": 5,
-     "text": "{ name: 'Open' }",
-     "note": "iPhone only"
+     "line": 4,
+     "text": "device.openUrl",
+     "note": "may ask first"
     },
     {
-     "line": 6,
-     "text": ".nth(1)",
-     "note": "picks by position"
-    },
-    {
-     "line": 9,
+     "line": 8,
      "text": "tab-settings",
      "note": "said twice"
     },
     {
+     "line": 11,
+     "text": "{ name: '1:23 PM' }",
+     "note": "the time of day"
+    },
+    {
      "line": 12,
-     "text": "(62, 21)",
-     "note": "a spot on the glass"
+     "text": "setGeolocation",
+     "note": "another story"
     }
    ],
-   "say": "And here's my checklist, all in one picture. A prompt only one phone shows. A dot nth, which picks by position. A step said twice. And a tap at a spot on the glass. You'll find some of these in almost every recording, so it's worth learning to spot them."
+   "say": "And here's my checklist, all in one picture. A link that the iPhone sometimes asks about. A step said twice. A tap on a text that only matches at one minute of the day. And a step that belongs to a different test. You'll find some of these in almost every recording, so it's worth learning to spot them."
   },
   {
    "id": "double",
@@ -59,30 +59,30 @@
     "  await screen.getByTestId('tab-settings').tap();\n"
    ],
    "focus": [
-    8,
-    8
+    7,
+    7
    ],
    "marks": [
     {
-     "line": 8,
+     "line": 7,
      "text": "tab-settings",
      "note": "once is enough"
     }
    ],
-   "say": "Let's start with the easy part: lines that shouldn't be here at all. First, the double tap on Settings. That was me being impatient with the picture. A test doesn't need it, because tap waits for the tab by itself. One line goes."
+   "say": "Let's start with the easy part: lines that shouldn't be here at all. First, the double tap on Settings. That was me clicking twice. A test doesn't need it, because tap waits for the tab by itself. One line goes."
   },
   {
-   "id": "coords",
+   "id": "clock",
    "kind": "edit",
    "edit": [
-    "  await screen.tap(62, 21);\n",
+    "  await screen.getByRole('text', { name: '1:23 PM' }).tap();\n",
     ""
    ],
    "focus": [
-    8,
-    11
+    7,
+    10
    ],
-   "say": "The coordinates. What was that tap for? Nothing. I clicked the clock to show you what Codegen does with empty space. So the question has a simple answer, and the line goes. And if a coordinate tap in your own recording did matter, if it hit a real button, then that button needs a test ID. Ask for one, and use it, like we did in section eight."
+   "say": "The clock. What was that tap for? Nothing. I clicked it to show you what Codegen does when there's nothing of our app under the click. And look at what it matched: a text, by its exact words, and the words were the time. That's the most brittle kind of locator there is. It broke both phones one minute later. So the line goes. And if a tap like this in your own recording did matter, find the element's test ID and use that instead."
   },
   {
    "id": "geo",
@@ -92,30 +92,10 @@
     ""
    ],
    "focus": [
-    8,
-    11
+    7,
+    10
    ],
    "say": "Then the location. It moved the phone to Tokyo, and then nothing used it. A recording often holds two stories. This one is about the cart and the signed-in user. The store finder is a different story, with its own test, in section thirteen. So it goes too."
-  },
-  {
-   "id": "nth",
-   "kind": "edit",
-   "edit": [
-    "  await expect(screen.getByTestId('cart-total').nth(1))",
-    "  await expect(screen.getByTestId('cart-total'))"
-   ],
-   "focus": [
-    6,
-    7
-   ],
-   "marks": [
-    {
-     "line": 6,
-     "text": "getByTestId('cart-total')",
-     "note": "the ID is enough"
-    }
-   ],
-   "say": "Now the lines that stay, but need to change. First, the dot nth on the total. Codegen added it because the iPhone listed the same text twice. But the test ID already names exactly the element we mean. And our framework's cart tests use this plain locator on the iPhone, and they pass. So the position goes. When you see dot nth in a recording, first ask: is there a test ID I can use instead? Usually there is. If there isn't, that's a conversation with the developers, not a number to keep."
   },
   {
    "id": "rename",
@@ -135,17 +115,17 @@
      "note": "what it proves"
     }
    ],
-   "say": "Now the name, the habit from lecture one. What does this test prove? That a cart link signs Demo in, and fills the cart. So that's the name."
+   "say": "Now the lines that stay. First the name, the habit from lecture one. What does this test prove? That a cart link signs Demo in, and fills the cart. So that's the name."
   },
   {
    "id": "prompt",
    "kind": "edit",
    "edit": [
-    "  await screen.getByRole('button', { name: 'Open' }).tap();\n",
-    "  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n"
+    "  await device.openUrl('brewstop://cart?add=1,201');\n",
+    "  await device.openUrl('brewstop://cart?add=1,201');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n"
    ],
    "focus": [
-    6,
+    5,
     7
    ],
    "marks": [
@@ -155,7 +135,7 @@
      "note": "only if it's asked"
     }
    ],
-   "say": "And now the line that broke Android. The iPhone asks, open in Brew Stop. Android doesn't. So we don't tap Open every time, we tap it only if it's there. We look for it for up to two seconds, and if it shows up, we tap it. These are the same two lines we've used since section eight. On Android, is visible just says no, and we move on."
+   "say": "And now the line that didn't break, this time. When a link opens an app from outside, the iPhone sometimes asks first: open in Brew Stop? It didn't ask when I recorded. But it can, on another run or on a freshly installed app, and then every next step would fail. Android never asks. So we tap Open only if it's there. We look for it for up to two seconds, and if it shows up, we tap it. These are the same two lines we've used since section eight. When there's no prompt, is visible just says no, and we move on."
   },
   {
    "id": "prompt_why",
@@ -172,7 +152,7 @@
      "note": "is there at least one?"
     }
    ],
-   "say": "And why is dot first all right here, when I just called position fragile? Because we don't care which Open button it is. We only care whether there's at least one. Dot nth one said: the second one, specifically. That's a very different promise."
+   "say": "And why is dot first all right here? Because we don't care which Open button it is, and we don't care where it is. We only care whether there's at least one. That's very different from picking an element by its position on the screen."
   },
   {
    "id": "after",
@@ -182,14 +162,14 @@
     3,
     13
    ],
-   "say": "Look at it now. Thirteen lines instead of fifteen, a name that says what it proves, two real checks, and nothing that only one phone would do. That's the whole job of cleaning up: same flow, fewer surprises. Let's prove it on both phones."
+   "say": "Look at it now. Thirteen lines, a name that says what it proves, two real checks, every locator a test ID except the iPhone's own Open button, and nothing that depends on the time or on one phone. That's the whole job of cleaning up: same flow, fewer surprises. Let's prove it on both phones."
   },
   {
    "id": "run_pass",
    "kind": "run",
    "showLines": 13,
    "run": "pass",
-   "say": "Both phones open the link. The iPhone asks, and the test answers. Android doesn't ask, and the test doesn't wait. Five dollars on both, then Settings, and Demo in the name field. Two passed. The same recording that failed last time now works everywhere."
+   "say": "Both phones open the link. Five dollars on both, then Settings, and Demo in the name field. Two passed. The same recording that failed on both phones last time now works everywhere, and it will at any time of day."
   },
   {
    "id": "remember",
@@ -197,11 +177,11 @@
    "heading": "Cleaning up a recording",
    "points": [
     "Give it a name that says what it proves.",
-    "Replace .nth() and screen.tap(x, y) with test IDs.",
-    "Delete stutters and steps that belong to another test.",
+    "Replace text and position matches with test IDs.",
+    "Delete stutters, accidents and other tests' steps.",
     "Handle anything only one phone does, then run on both."
    ],
-   "say": "So here's the cleanup checklist. Give the test a name that says what it proves. Replace every dot nth and every screen dot tap with a locator, ideally a test ID. Delete the stutters, and anything that belongs to a different test. And handle whatever only one phone does, then run it on both. Oh, and one from lecture one: if the recording typed a password, add mask true."
+   "say": "So here's the cleanup checklist. Give the test a name that says what it proves. Replace every text match, every dot nth and every screen dot tap with a locator, ideally a test ID. Delete the stutters, the accidental clicks, and anything that belongs to a different test. And handle whatever only one phone does, then run it on both. Oh, and one from lecture one: if the recording typed a password, add mask true."
   },
   {
    "id": "outro",

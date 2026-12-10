@@ -19,3 +19,11 @@
 - The real `codex exec` output format (replace `terminal.codex`), and that Codex reads AGENTS.md in this repo.
 - Cursor's settings page wording ("Tools & Integrations" vs "MCP") in the current Cursor; narration only says
   "Cursor's settings page".
+
+## Recorded 2026-12-10
+
+- Codex CLI 0.175.0 needs `--` before the server command: line 7 fixed (and `-y` in the TOML args, as Codex writes
+  it). Real `codex exec` (ChatGPT login, scratch CODEX_HOME, approval_policy="never"): it read CLAUDE.md and
+  docs/ARCHITECTURE.md, called mobile_list_available_devices, ran npm run check unasked, and listed both phones.
+- Cursor is not installed on the recording Mac: the `cursor` run step is dropped and the narration says so.
+- With an API key, Codex refused this org ("codex_byok_restricted_by_api_credit_promo"); ChatGPT login works.

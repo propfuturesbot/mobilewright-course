@@ -1,115 +1,97 @@
 {
  "title": "10-03",
  "file": "recorded-cart.spec.ts",
- "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await screen.getByRole('button', { name: 'Open' }).tap();\n  await expect(screen.getByTestId('cart-total').nth(1))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await screen.tap(62, 21);\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await screen.getByRole('text', { name: '1:23 PM' }).tap();\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});",
  "phones": [
   {
    "label": "iPHONE",
-   "src": "10-03/ios-settings.png"
+   "src": "10-03/ios-start.png"
   },
   {
    "label": "ANDROID",
-   "src": "10-03/android-cart.png"
+   "src": "10-03/android-start.png"
   }
  ],
  "steps": [
   {
    "id": "open",
    "kind": "explain",
-   "showLines": 15,
-   "audio": "10-03-code/audio/open-0f5236912faa.wav",
-   "duration": 19.737
+   "showLines": 14,
+   "audio": "10-03-code/audio/open-014d8082e1d0.wav",
+   "duration": 20.062
   },
   {
    "id": "smells",
    "kind": "explain",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
     3,
-    15
+    14
    ],
    "marks": [
     {
-     "line": 5,
-     "text": "{ name: 'Open' }",
-     "note": "iPhone only"
+     "line": 4,
+     "text": "device.openUrl",
+     "note": "may ask first"
     },
     {
-     "line": 6,
-     "text": ".nth(1)",
-     "note": "picks by position"
-    },
-    {
-     "line": 9,
+     "line": 8,
      "text": "tab-settings",
      "note": "said twice"
     },
     {
+     "line": 11,
+     "text": "{ name: '1:23 PM' }",
+     "note": "the time of day"
+    },
+    {
      "line": 12,
-     "text": "(62, 21)",
-     "note": "a spot on the glass"
+     "text": "setGeolocation",
+     "note": "another story"
     }
    ],
-   "audio": "10-03-code/audio/smells-95a0d9096e09.wav",
-   "duration": 13.746
+   "audio": "10-03-code/audio/smells-69f0678c0ad6.wav",
+   "duration": 16.254
   },
   {
    "id": "double",
    "kind": "edit",
    "focus": [
-    8,
-    8
+    7,
+    7
    ],
    "marks": [
     {
-     "line": 8,
+     "line": 7,
      "text": "tab-settings",
      "note": "once is enough"
     }
    ],
-   "audio": "10-03-code/audio/double-e164375f8593.wav",
-   "duration": 15.279,
-   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await screen.getByRole('button', { name: 'Open' }).tap();\n  await expect(screen.getByTestId('cart-total').nth(1))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await screen.tap(62, 21);\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});"
+   "audio": "10-03-code/audio/double-5267643a1584.wav",
+   "duration": 12.771,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await screen.getByRole('text', { name: '1:23 PM' }).tap();\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});"
   },
   {
-   "id": "coords",
+   "id": "clock",
    "kind": "edit",
    "focus": [
-    8,
-    11
+    7,
+    10
    ],
-   "audio": "10-03-code/audio/coords-e2346c9f0824.wav",
-   "duration": 18.297,
-   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await screen.getByRole('button', { name: 'Open' }).tap();\n  await expect(screen.getByTestId('cart-total').nth(1))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});"
+   "audio": "10-03-code/audio/clock-ab26fc74eed7.wav",
+   "duration": 32.462,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});"
   },
   {
    "id": "geo",
    "kind": "edit",
    "focus": [
-    8,
-    11
+    7,
+    10
    ],
    "audio": "10-03-code/audio/geo-3c366e0934a1.wav",
    "duration": 17.183,
-   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await screen.getByRole('button', { name: 'Open' }).tap();\n  await expect(screen.getByTestId('cart-total').nth(1))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n});"
-  },
-  {
-   "id": "nth",
-   "kind": "edit",
-   "focus": [
-    6,
-    7
-   ],
-   "marks": [
-    {
-     "line": 6,
-     "text": "getByTestId('cart-total')",
-     "note": "the ID is enough"
-    }
-   ],
-   "audio": "10-03-code/audio/nth-75e28502d559.wav",
-   "duration": 27.074,
-   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await screen.getByRole('button', { name: 'Open' }).tap();\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n});"
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n});"
   },
   {
    "id": "rename",
@@ -125,15 +107,15 @@
      "note": "what it proves"
     }
    ],
-   "audio": "10-03-code/audio/rename-fa6b02e2de46.wav",
-   "duration": 9.056,
-   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a cart link signs Demo in and fills the cart',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await screen.getByRole('button', { name: 'Open' }).tap();\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n});"
+   "audio": "10-03-code/audio/rename-eaa76fd23179.wav",
+   "duration": 10.356,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a cart link signs Demo in and fills the cart',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n});"
   },
   {
    "id": "prompt",
    "kind": "edit",
    "focus": [
-    6,
+    5,
     7
    ],
    "marks": [
@@ -143,8 +125,8 @@
      "note": "only if it's asked"
     }
    ],
-   "audio": "10-03-code/audio/prompt-9e76db60ce1d.wav",
-   "duration": 18.762,
+   "audio": "10-03-code/audio/prompt-f9bce71c4b37.wav",
+   "duration": 30.0,
    "code": "import { test, expect } from '@mobilewright/test';\n\ntest('a cart link signs Demo in and fills the cart',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n});"
   },
   {
@@ -162,8 +144,8 @@
      "note": "is there at least one?"
     }
    ],
-   "audio": "10-03-code/audio/prompt_why-097aa7de3621.wav",
-   "duration": 15.047
+   "audio": "10-03-code/audio/prompt_why-7f2151fd26f1.wav",
+   "duration": 12.632
   },
   {
    "id": "after",
@@ -173,15 +155,15 @@
     3,
     13
    ],
-   "audio": "10-03-code/audio/after-27b8954aefd6.wav",
-   "duration": 14.303
+   "audio": "10-03-code/audio/after-4c3be2e46255.wav",
+   "duration": 18.437
   },
   {
    "id": "run_pass",
    "kind": "run",
    "showLines": 13,
-   "audio": "10-03-code/audio/run_pass-44babea3c37b.wav",
-   "duration": 14.071,
+   "audio": "10-03-code/audio/run_pass-46025e28bf9e.wav",
+   "duration": 12.074,
    "run": {
     "terminal": [
      {
@@ -222,12 +204,12 @@
    "heading": "Cleaning up a recording",
    "points": [
     "Give it a name that says what it proves.",
-    "Replace .nth() and screen.tap(x, y) with test IDs.",
-    "Delete stutters and steps that belong to another test.",
+    "Replace text and position matches with test IDs.",
+    "Delete stutters, accidents and other tests' steps.",
     "Handle anything only one phone does, then run on both."
    ],
-   "audio": "10-03-code/audio/remember-06538960f1b0.wav",
-   "duration": 23.359
+   "audio": "10-03-code/audio/remember-b6d0c9ea54be.wav",
+   "duration": 24.242
   },
   {
    "id": "outro",

@@ -1,0 +1,146 @@
+{
+ "title": "10-02a",
+ "file": "recorded-cart.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await screen.getByRole('text', { name: '1:23 PM' }).tap();\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});",
+ "phones": [],
+ "steps": [
+  {
+   "id": "cmd",
+   "kind": "run",
+   "showLines": 0,
+   "phones": [],
+   "audio": "10-02a-code/audio/cmd-7033e3f6b453.wav",
+   "duration": 3.669,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright codegen",
+      "tone": "plain"
+     },
+     {
+      "text": "Mobilewright Codegen running at http://127.0.0.1:9400/codegen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "start",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-start.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/start-27f80eecc7fc.wav",
+   "duration": 5.108
+  },
+  {
+   "id": "url",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-url.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/url-cb1fdaa17151.wav",
+   "duration": 20.759
+  },
+  {
+   "id": "assert_text",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-assert_text.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/assert_text-f8ce3b1be970.wav",
+   "duration": 11.703
+  },
+  {
+   "id": "settings",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-settings.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/settings-bd3232640d31.wav",
+   "duration": 9.752
+  },
+  {
+   "id": "assert_value",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-assert_value.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/assert_value-8607d83f2b73.wav",
+   "duration": 4.598
+  },
+  {
+   "id": "clock",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-clock.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/clock-1a77b9b086f0.wav",
+   "duration": 11.703
+  },
+  {
+   "id": "geo",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-geo.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/geo-7213a957be30.wav",
+   "duration": 10.495
+  },
+  {
+   "id": "tree",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-tree.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/tree-27660fbb1587.wav",
+   "duration": 20.294
+  },
+  {
+   "id": "copy",
+   "kind": "explain",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-copy.mp4"
+    }
+   ],
+   "audio": "10-02a-code/audio/copy-ac3a0e1b7bb9.wav",
+   "duration": 1.625
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

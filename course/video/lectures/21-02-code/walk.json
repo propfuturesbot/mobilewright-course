@@ -1,0 +1,153 @@
+{
+ "title": "21-02",
+ "file": "mcp-clients.md",
+ "code": "# One server, three clients\n\n## Claude Code\nAlready done: .mcp.json in the repo (lecture 21.1).\n\n## Codex\ncodex mcp add mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest\n\nOr by hand, in ~/.codex/config.toml:\n\n[mcp_servers.mobile-mcp]\ncommand = \"npx\"\nargs = [\"-y\", \"@mobilenext/mobile-mcp@latest\"]\n\n## Cursor\nIn the project, .cursor/mcp.json:\n\n{\n  \"mcpServers\": {\n    \"mobile-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@mobilenext/mobile-mcp@latest\"]\n    }\n  }\n}\n\n## Or let Mobile MCP find your clients\nnpx @mobilenext/mobile-mcp@latest install",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "21-02-code/audio/open-5f5e9ffc0b49.wav",
+   "duration": 10.124
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "21-02-code/audio/l4_type-302287be3044.wav",
+   "duration": 10.077
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "21-02-code/audio/l7_type-256af1885588.wav",
+   "duration": 20.294
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 7,
+   "audio": "21-02-code/audio/l13_type-6928964abf90.wav",
+   "duration": 18.901
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    7,
+    13
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "@mobilenext/mobile-mcp@latest",
+     "note": "same server"
+    },
+    {
+     "line": 13,
+     "text": "@mobilenext/mobile-mcp@latest",
+     "note": "same server"
+    }
+   ],
+   "audio": "21-02-code/audio/l13_why-79a154328eea.wav",
+   "duration": 17.926
+  },
+  {
+   "id": "codex",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "21-02-code/audio/codex-a793f288caf9.wav",
+   "duration": 34.366,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ codex mcp add mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest",
+      "tone": "plain"
+     },
+     {
+      "text": "Added global MCP server 'mobile-mcp'.",
+      "tone": "ok"
+     },
+     {
+      "text": "$ codex exec -c 'approval_policy=\"never\"' \\",
+      "tone": "plain"
+     },
+     {
+      "text": "    \"List the available mobile devices\"",
+      "tone": "plain"
+     },
+     {
+      "text": "codex  I'll check which devices the mobile tools can see."
+     },
+     {
+      "text": "exec   cat CLAUDE.md && cat docs/ARCHITECTURE.md   succeeded"
+     },
+     {
+      "text": "mcp    mobile-mcp/mobile_list_available_devices (completed)",
+      "tone": "ok"
+     },
+     {
+      "text": "exec   npm run check   succeeded"
+     },
+     {
+      "text": "codex  Two local mobile devices are online."
+     },
+     {
+      "text": "       | Pixel 8 API 36 | Android 16 | Emulator  |"
+     },
+     {
+      "text": "       | iPhone 18 Pro  | iOS 27.2   | Simulator |"
+     },
+     {
+      "text": "tokens used 23,730"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 13,
+   "audio": "21-02-code/audio/l25_type-728ff286bb52.wav",
+   "duration": 24.009
+  },
+  {
+   "id": "l28_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 25,
+   "audio": "21-02-code/audio/l28_type-f67398f5a447.wav",
+   "duration": 15.697
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One server, many clients",
+   "points": [
+    "Mobile MCP works in any MCP client.",
+    "Only the client's config file changes.",
+    "The command inside is always the same.",
+    "Nothing here ties you to one vendor."
+   ],
+   "audio": "21-02-code/audio/remember-77b584469ad3.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.3  The tools, by group",
+   "audio": "21-02-code/audio/outro-75be36da70cb.wav",
+   "duration": 11.331
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

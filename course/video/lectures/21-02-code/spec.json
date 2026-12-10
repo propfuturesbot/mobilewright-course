@@ -23,7 +23,7 @@
    "kind": "type",
    "showLines": 7,
    "typeFrom": 4,
-   "say": "Now Codex. Codex has its own command for this: codex mcp add, the name mobile MCP, and then the same command that starts the server. Look closely at that last part. It's the exact same package we gave Claude Code."
+   "say": "Now Codex. Codex has its own command for this: codex mcp add, the name mobile MCP, then two dashes, and then the same command that starts the server. The two dashes matter in the current Codex: everything after them is the command. And look closely at that command. It's the exact same package we gave Claude Code."
   },
   {
    "id": "l13_type",
@@ -36,10 +36,21 @@
    "id": "l13_why",
    "kind": "explain",
    "showLines": 13,
-   "focus": [7, 13],
+   "focus": [
+    7,
+    13
+   ],
    "marks": [
-    {"line": 7, "text": "@mobilenext/mobile-mcp@latest", "note": "same server"},
-    {"line": 13, "text": "@mobilenext/mobile-mcp@latest", "note": "same server"}
+    {
+     "line": 7,
+     "text": "@mobilenext/mobile-mcp@latest",
+     "note": "same server"
+    },
+    {
+     "line": 13,
+     "text": "@mobilenext/mobile-mcp@latest",
+     "note": "same server"
+    }
    ],
    "say": "And here's the thing I want you to notice. Nothing about the phone tools changed. Not one line of Mobile MCP is different for Codex. Only the client's config file is. Codex also reads our AGENTS dot M D file, which sends it straight to CLAUDE dot M D, so it gets the same rules too."
   },
@@ -48,24 +59,14 @@
    "kind": "run",
    "run": "codex",
    "showLines": 13,
-   "say": "Let's prove it. Same first question as last time, in Codex this time: list the available mobile devices. And there they are, the same Android emulator and the same iPhone simulator, through the same server."
+   "say": "Let's prove it. I add the server, and Codex says: added global MCP server, mobile MCP. Then the same first question as last time, with codex exec: list the available mobile devices. I've set approval policy to never, because exec can't stop and ask me. Watch what it does. It reads CLAUDE dot M D first, through AGENTS dot M D, exactly as we hoped. Then it calls mobile list available devices, through the same server. And there they are: the same Pixel 8 emulator and the same iPhone simulator. It even ran npm run check, which nobody asked for, because the handbook says to."
   },
   {
    "id": "l25_type",
    "kind": "type",
    "showLines": 25,
    "typeFrom": 13,
-   "say": "Now Cursor. Cursor reads a file called mcp dot JSON, inside a dot cursor folder in your project. And look at it. It's the same shape as our dot MCP dot JSON, line for line: MCP servers, mobile MCP, the command and the arguments."
-  },
-  {
-   "id": "cursor",
-   "kind": "run",
-   "run": "cursor",
-   "showLines": 25,
-   "phones": [
-    {"label": "CURSOR", "src": "21-02/cursor-mcp.png"}
-   ],
-   "say": "And here's Cursor's settings page, with the server switched on and its tools listed underneath. Same tool names as Claude Code saw: list available devices, list elements on screen, and the rest."
+   "say": "Now Cursor. Cursor reads a file called mcp dot JSON, inside a dot cursor folder in your project. And look at it. It's the same shape as our dot MCP dot JSON, line for line: MCP servers, mobile MCP, the command and the arguments. I'll be honest: I don't have Cursor on this machine, so I won't show you its settings page. But that's the whole setup: this file, and switching the server on in Cursor's settings."
   },
   {
    "id": "l28_type",
@@ -95,23 +96,59 @@
  ],
  "terminal": {
   "codex": [
-   {"text": "$ codex exec \"List the available mobile devices\"", "tone": "plain"},
-   {"text": "tool mobile-mcp.mobile_list_available_devices({})", "tone": "ok"},
-   {"text": "  Pixel 8 API 36 (android, emulator, online)"},
-   {"text": "  iPhone 18 Pro (ios, simulator, online)"}
+   {
+    "text": "$ codex mcp add mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest",
+    "tone": "plain"
+   },
+   {
+    "text": "Added global MCP server 'mobile-mcp'.",
+    "tone": "ok"
+   },
+   {
+    "text": "$ codex exec -c 'approval_policy=\"never\"' \\",
+    "tone": "plain"
+   },
+   {
+    "text": "    \"List the available mobile devices\"",
+    "tone": "plain"
+   },
+   {
+    "text": "codex  I'll check which devices the mobile tools can see."
+   },
+   {
+    "text": "exec   cat CLAUDE.md && cat docs/ARCHITECTURE.md   succeeded"
+   },
+   {
+    "text": "mcp    mobile-mcp/mobile_list_available_devices (completed)",
+    "tone": "ok"
+   },
+   {
+    "text": "exec   npm run check   succeeded"
+   },
+   {
+    "text": "codex  Two local mobile devices are online."
+   },
+   {
+    "text": "       | Pixel 8 API 36 | Android 16 | Emulator  |"
+   },
+   {
+    "text": "       | iPhone 18 Pro  | iOS 27.2   | Simulator |"
+   },
+   {
+    "text": "tokens used 23,730"
+   }
   ],
   "cursor": [
-   {"text": "Cursor › Settings › MCP › mobile-mcp: enabled", "tone": "ok"}
+   {
+    "text": "Cursor › Settings › MCP › mobile-mcp: enabled",
+    "tone": "ok"
+   }
   ]
  },
  "recordings": {
   "codex": {
    "cmd": "MANUAL",
-   "what": "With mobile-mcp added to Codex (codex mcp add ... as in the file), run: codex exec \"List the available mobile devices\" from the repo root, both phones online. Capture the real terminal text. Terminal only."
-  },
-  "cursor": {
-   "cmd": "MANUAL",
-   "what": "Open the repo in Cursor with .cursor/mcp.json as in the file (scratch copy, do not commit it). Screenshot Cursor's MCP settings page showing mobile-mcp enabled and its tool list. Save as public/21-02/cursor-mcp.png."
+   "what": "Recorded 2026-12-10, Codex CLI 0.175.0 logged in with ChatGPT, run with a scratch CODEX_HOME (only the auth file linked, so no personal config). Terminal compacted from the real output (CLAUDE.md and ARCHITECTURE.md contents elided)."
   }
  }
 }

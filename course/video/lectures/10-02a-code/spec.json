@@ -1,0 +1,147 @@
+{
+ "lecture": "10-02a",
+ "file": "recorded-cart.spec.ts",
+ "code_from": "course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.draft.ts",
+ "phones": [],
+ "steps": [
+  {
+   "id": "cmd",
+   "kind": "run",
+   "showLines": 0,
+   "say": "Same start as last time: npx mobilewright codegen.",
+   "run": "cmd",
+   "phones": []
+  },
+  {
+   "id": "start",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "I pick the iPhone. Brew Stop is on the sign-in screen, and there's the empty test on the right.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-start.mp4"
+    }
+   ]
+  },
+  {
+   "id": "url",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "First, a device action. The link button over the phone is Open URL. I give it one of Brew Stop's deep links: cart, add items one and two oh one. That's an Espresso and a Butter Croissant. And the app opens straight on the cart, signed in by the link. On a fresh install the iPhone sometimes asks first, open in Brew Stop. This time it didn't.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-url.mp4"
+    }
+   ]
+  },
+  {
+   "id": "assert_text",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Now the check. Assert text, then I click the total. That writes expect, to have text, five dollars. And the button pops back up by itself: one click is one assertion, then we're back to tapping.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-assert_text.mp4"
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Settings tab. I click it twice, quickly, the way you do when the picture is slow. That happens all the time when you record, and it'll matter next lecture.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-settings.mp4"
+    }
+   ]
+  },
+  {
+   "id": "assert_value",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Assert value is for fields. I click the name field, and it writes to have value, Demo.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-assert_value.mp4"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Now watch what happens if I click the clock at the top. There's nothing of our app there. But the iPhone reports the clock as a text element, so Codegen writes a tap on the text one twenty-three P M. Remember that line.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-clock.mp4"
+    }
+   ]
+  },
+  {
+   "id": "geo",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Set location moves the phone's GPS. I'll put it in Tokyo. It writes device dot set geolocation. We'll use this properly in section thirteen, with the store finder.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-geo.mp4"
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Last, the view tree. Every element on the screen, as a list. Hovering a row highlights it on the phone. And Shift-click does the opposite: I Shift-click Save name, and the tree jumps to it, without tapping the phone. Look closely: it picked the text inside the button, the same thing that happened to Large in the last lecture. From the detail pane I could tap, double tap or long press it.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-tree.mp4"
+    }
+   ]
+  },
+  {
+   "id": "copy",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Copy test, and let's read it.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-02/cg-copy.mp4"
+    }
+   ]
+  }
+ ],
+ "terminal": {
+  "cmd": [
+   {
+    "text": "$ npx mobilewright codegen",
+    "tone": "plain"
+   },
+   {
+    "text": "Mobilewright Codegen running at http://127.0.0.1:9400/codegen"
+   }
+  ]
+ },
+ "recordings": {
+  "codegen": {
+   "cmd": "MANUAL",
+   "what": "Recorded 2026-12-10: real Codegen session (npx mobilewright codegen) driven in a Playwright browser with video, iPhone 18 Pro simulator; clips cut per beat from that one recording."
+  },
+  "cmd": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Terminal text of the real `npx mobilewright codegen` start (port 9400) / Ctrl+C."
+  }
+ }
+}

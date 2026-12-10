@@ -1,0 +1,161 @@
+{
+ "lecture": "10-01a",
+ "file": "recorded-order.spec.ts",
+ "code_from": "course/lessons/10-01-recording-a-test-with-codegen/recorded-order.draft.ts",
+ "phones": [],
+ "steps": [
+  {
+   "id": "cmd",
+   "kind": "run",
+   "showLines": 0,
+   "say": "In the terminal, I type npx mobilewright codegen. It starts a small server on my own machine and opens it in the browser. If the browser doesn't open by itself, just copy the address it prints.",
+   "run": "cmd",
+   "phones": []
+  },
+  {
+   "id": "device",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "At the top I choose the device, the iPhone. On the left there's a live picture of the phone. On the right, the code. Look, it already wrote the skeleton: an import, and a test called, well, test. Recording is already on, that's the red Record button.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-device.mp4"
+    }
+   ]
+  },
+  {
+   "id": "target",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "One setting to check: Target. Test Runner writes a test for npx mobilewright test, which is what we want. Library writes a plain script instead.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-target.mp4"
+    }
+   ]
+  },
+  {
+   "id": "email",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Now the email. Here's the one thing that surprises everybody: clicking a field doesn't type into it. To type, I hold Shift and click the field. That selects it without touching the phone, and opens its details in the view tree. I press Fill, type the demo address, and press Fill again. Watch the phone. The email goes in. And on the right, one new line: get by test ID login email, fill.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-email.mp4"
+    }
+   ]
+  },
+  {
+   "id": "password",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Same for the password. Notice it writes the password in plain text, no mask. Keep that in mind, we'll come back to it.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-password.mp4"
+    }
+   ]
+  },
+  {
+   "id": "signin",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Now a normal click on Sign in. Codegen taps the real button, and writes a tap. The picture refreshes by itself, and there's the menu.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-signin.mp4"
+    }
+   ]
+  },
+  {
+   "id": "latte",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Latte. Large. Add to cart. Every click is one line. I'm waiting for the picture to catch up between clicks, and that's worth remembering too. And look at the Large line, it's different from the others. We'll come back to it in the editor.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-latte.mp4"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "And the Cart tab. Large Latte, five dollars. That's our flow.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-cart.mp4"
+    }
+   ]
+  },
+  {
+   "id": "copy",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Copy test puts the whole file on the clipboard. Let's take it to the editor and read what the machine wrote.",
+   "phones": [
+    {
+     "label": "localhost / codegen   (Mobilewright Codegen)",
+     "video": "10-01/cg-copy.mp4"
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "kind": "run",
+   "showLines": 0,
+   "say": "And Control C stops Codegen.",
+   "run": "stop",
+   "phones": []
+  }
+ ],
+ "terminal": {
+  "cmd": [
+   {
+    "text": "$ npx mobilewright codegen",
+    "tone": "plain"
+   },
+   {
+    "text": "Mobilewright Codegen running at http://127.0.0.1:9400/codegen"
+   }
+  ],
+  "stop": [
+   {
+    "text": "$ npx mobilewright codegen",
+    "tone": "plain"
+   },
+   {
+    "text": "Mobilewright Codegen running at http://127.0.0.1:9400/codegen"
+   },
+   {
+    "text": "^C"
+   }
+  ]
+ },
+ "recordings": {
+  "codegen": {
+   "cmd": "MANUAL",
+   "what": "Recorded 2026-12-10: real Codegen session (npx mobilewright codegen) driven in a Playwright browser with video, iPhone 18 Pro simulator; clips cut per beat from that one recording."
+  },
+  "cmd": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Terminal text of the real `npx mobilewright codegen` start (port 9400) / Ctrl+C."
+  },
+  "stop": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "pass",
+   "what": "Terminal text of the real `npx mobilewright codegen` start (port 9400) / Ctrl+C."
+  }
+ }
+}

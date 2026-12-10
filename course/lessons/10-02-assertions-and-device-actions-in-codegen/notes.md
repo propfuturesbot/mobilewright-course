@@ -67,3 +67,9 @@ and update `marks`/`focus` in `10-02-code/spec.json` and the `edit` texts in `10
 - TODO(verify): Assert value on `settings-name` records `toHaveValue('Demo')`.
 - TODO(verify): the Android failure message for the `Open` line (expected: the locator wait times out after
   the 5-second action timeout). Paste the real text into `terminal.fail`.
+
+## Recorded 2026-12-10
+
+- Real Codegen session (npx mobilewright codegen, iPhone 18 Pro simulator) driven in a Playwright Chromium window
+  with video on; clips per beat are the new part a (`<id>a-code`), the IDE part is `<id>b-code`. The draft file now
+  holds Codegen's real output (see the lecture narration for how it differs from the earlier prediction).

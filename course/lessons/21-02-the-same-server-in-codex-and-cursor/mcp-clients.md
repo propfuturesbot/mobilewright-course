@@ -4,13 +4,13 @@
 Already done: .mcp.json in the repo (lecture 21.1).
 
 ## Codex
-codex mcp add mobile-mcp npx "@mobilenext/mobile-mcp@latest"
+codex mcp add mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest
 
 Or by hand, in ~/.codex/config.toml:
 
 [mcp_servers.mobile-mcp]
 command = "npx"
-args = ["@mobilenext/mobile-mcp@latest"]
+args = ["-y", "@mobilenext/mobile-mcp@latest"]
 
 ## Cursor
 In the project, .cursor/mcp.json:

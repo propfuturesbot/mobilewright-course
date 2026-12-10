@@ -16,13 +16,13 @@
   {
    "id": "open",
    "kind": "explain",
-   "showLines": 15,
+   "showLines": 14,
    "say": "Here's what Codegen wrote, pasted into a new file, recorded cart dot spec dot T S. The editor wrapped the long lines when I pasted, so nothing runs off the screen. It's longer than last time, because this time it recorded more than taps. Let's go through the new kinds of line, one by one."
   },
   {
    "id": "link",
    "kind": "method",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
     4,
     4
@@ -43,57 +43,57 @@
   {
    "id": "prompt",
    "kind": "explain",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
-    5,
+    4,
     5
    ],
    "marks": [
     {
-     "line": 5,
-     "text": "{ name: 'Open' }",
-     "note": "iPhone only"
+     "line": 4,
+     "text": "device.openUrl",
+     "note": "no prompt this time"
     }
    ],
-   "say": "Then the tap on Open. Codegen found the button by its role and its name, which is fine. But that button belongs to the iPhone's prompt, open in Brew Stop. An Android phone never asks that question. Keep that in mind for the run."
+   "say": "And notice what's not here. Sometimes, when a link opens an app from outside, the iPhone asks first: open in Brew Stop? This time it didn't ask, so there's nothing to tap and nothing recorded. But it can ask, on another run or another phone, and a recording only knows about the one time you made it. Keep that in mind."
   },
   {
    "id": "assert_text",
    "kind": "method",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
-    6,
-    7
+    5,
+    6
    ],
    "marks": [
     {
-     "line": 7,
+     "line": 6,
      "text": "'$5.00'",
      "note": "Assert text"
     },
     {
-     "line": 6,
-     "text": ".nth(1)",
-     "note": "which of several?"
+     "line": 5,
+     "text": "getByTestId('cart-total')",
+     "note": "by test ID"
     }
    ],
    "method": {
     "signature": "toHaveText(expected: string | RegExp)",
     "text": "Waits until the element's text matches. Codegen fills in the text it saw when you clicked."
    },
-   "say": "Here's our first recorded check. Assert text became expect, to have text, five dollars. Exactly the text the phone showed when I clicked. But look at the end of the locator: dot nth, one. The iPhone reports React Native text twice, so the cart total matched two elements, and Codegen picked one by its position. Position is fragile. We'll deal with it next lecture."
+   "say": "Here's our first recorded check. Assert text became expect, to have text, five dollars. Exactly the text the phone showed when I clicked: an Espresso and a Butter Croissant. And it found the total by its test ID. Good."
   },
   {
    "id": "double",
    "kind": "explain",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
-    8,
-    9
+    7,
+    8
    ],
    "marks": [
     {
-     "line": 9,
+     "line": 8,
      "text": "tab-settings",
      "note": "recorded twice"
     }
@@ -103,14 +103,14 @@
   {
    "id": "assert_value",
    "kind": "method",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
-    10,
-    11
+    9,
+    10
    ],
    "marks": [
     {
-     "line": 11,
+     "line": 10,
      "text": "toHaveValue('Demo')",
      "note": "Assert value"
     }
@@ -124,31 +124,31 @@
   {
    "id": "coords",
    "kind": "explain",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
-    12,
-    12
+    11,
+    11
    ],
    "marks": [
     {
-     "line": 12,
-     "text": "screen.tap(62, 21)",
-     "note": "no element here"
+     "line": 11,
+     "text": "{ name: '1:23 PM' }",
+     "note": "the time I clicked"
     }
    ],
-   "say": "And here's the click on the clock. Screen dot tap, sixty two, twenty one. Coordinates. There was no element under my click, so Codegen wrote down the spot on the glass. On a different phone, that spot is something else. Whenever you see a line like this, stop and ask what it was for."
+   "say": "And here's the click on the clock. I expected coordinates, because our app has nothing up there. But the iPhone reports the status bar clock as a text element, so Codegen found something: get by role text, name, one twenty-three P M. A locator for the time of day. One minute later, that element doesn't exist anymore. Whenever you see a line like this, stop and ask what it was for."
   },
   {
    "id": "geo",
    "kind": "method",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
-    13,
-    14
+    12,
+    13
    ],
    "marks": [
     {
-     "line": 14,
+     "line": 13,
      "text": "35.6595",
      "note": "Tokyo, Shibuya"
     }
@@ -162,19 +162,19 @@
   {
    "id": "limits",
    "kind": "explain",
-   "showLines": 15,
+   "showLines": 14,
    "focus": [
     3,
-    15
+    14
    ],
    "say": "One honest limit before we run it. Codegen records taps, double taps, long presses, fills, the device buttons, links and locations. It doesn't record swipes or scrolling. If your flow needs a scroll, you'll add it by hand, the way we did in section eight. Right, let's run it on both phones."
   },
   {
    "id": "run",
    "kind": "run",
-   "showLines": 15,
+   "showLines": 14,
    "run": "fail",
-   "say": "On the left, the iPhone. The link opens, it asks, the test taps Open, cart, Settings, and it passes. On the right, Android. The link opens the cart straight away, there's no question to answer, and the test sits waiting for an Open button that will never come. Red. So from this we learn the big one: a recording is a picture of one phone. Everything that phone did, the other phone has to do too, or the test breaks."
+   "say": "So let's run it on both phones. The link opens, the total checks out, Settings, the name. And then both phones stop at the same line: no element named one twenty-three P M, because by now the clock says something else. Red, on both. So from this we learn the big one: a recording is a picture of one phone, at one moment. Everything it wrote down has to still be true when the test runs, on every phone."
   },
   {
    "id": "remember",
@@ -184,33 +184,43 @@
     "Assert text and Assert value write expect lines for you.",
     "Open URL and Set location record device actions.",
     "Codegen doesn't record swipes or scrolls.",
-    "A recording shows one phone. Run it on both."
+    "A recording is one phone, one moment. Run it."
    ],
-   "say": "So, to remember. Assert text and Assert value write the expect lines for you, one click each. Open URL and Set location record things you do to the device, not to the screen. Codegen doesn't record swipes or scrolls. And a recording shows one phone, so always run it on both before you trust it."
+   "say": "So, to remember. Assert text and Assert value write the expect lines for you, one click each. Open URL and Set location record things you do to the device, not to the screen. Codegen doesn't record swipes or scrolls. And a recording is one phone at one moment, so always run it, on both, before you trust it."
   },
   {
    "id": "outro",
    "kind": "outro",
    "next": "10.3  Cleaning up recorded code",
-   "say": "In the next lecture, we take this exact file, the dot nth, the coordinates, the double tap and the iPhone-only prompt, and we clean it up until it passes on both phones. Thanks for watching, and I'll see you in the next one."
+   "say": "In the next lecture, we take recorded code like this, the stutters, the accidental clicks and the iPhone-only moments, and we clean it up until it passes on both phones. Thanks for watching, and I'll see you in the next one."
   }
  ],
  "terminal": {
   "fail": [
    {
-    "text": "$ cp course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.draft.ts course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.spec.ts && npx mobilewright test course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.spec.ts; rm course/lessons/10-02-assertions-and-device-actions-in-codegen/recorded-cart.spec.ts",
+    "text": "$ npx mobilewright test recorded-cart.spec.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › recorded-cart.spec.ts:3:1 › test (5.5s)",
+    "text": "  ✘ [android] › recorded-cart.spec.ts:3:1 › test (7.1s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › recorded-cart.spec.ts:3:1 › test (5.9s)",
+    "text": "  ✘ [ios] › recorded-cart.spec.ts:3:1 › test (7.7s)",
     "tone": "bad"
+   },
+   {
+    "text": "    LocatorError: Locator: no matching element found after 5000ms",
+    "tone": "bad"
+   },
+   {
+    "text": "    > 11 |   await screen.getByRole('text', { name: '1:23 PM' }).tap();"
+   },
+   {
+    "text": ""
    },
    {
     "text": "  2 failed",
@@ -237,7 +247,8 @@
     "ios",
     "android"
    ],
-   "expect": "fail (iOS passes, Android fails at the Open line)"
+   "expect": "fail",
+   "what": "Re-recorded 2026-12-10 with the real Codegen output: both phones fail at line 11 (the clock locator '1:23 PM')."
   },
   "codegen": {
    "cmd": "MANUAL",

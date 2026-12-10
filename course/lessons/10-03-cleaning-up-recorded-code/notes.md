@@ -26,3 +26,10 @@ No Codegen recording in this lecture: it edits the file recorded in 10.2.
   10.2 recording really produced `.nth(...)` on `cart-total`.
 - TODO(verify): the `remember` step says "if the recording typed a password, add mask true": that refers to
   10.1's recording (password filled without a mask). Keep it in sync if 10.1 changes.
+
+## Re-recorded 2026-12-10
+
+- 10.2's Codegen output was re-recorded for real: no "Open in Brew Stop?" prompt, no `.nth(1)` on the total, and the
+  clock click became `getByRole('text', { name: '1:23 PM' })` (fails on both phones a minute later). The cleanup
+  steps now start from that file: remove the double tap, the clock line, the location; rename; add the
+  open-if-visible prompt lines. The result equals test.spec.ts exactly, so the existing pass recording stands.

@@ -1,0 +1,254 @@
+{
+ "title": "10-02b",
+ "file": "recorded-cart.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('test', async ({ device, screen }) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  await expect(screen.getByTestId('cart-total'))\n    .toHaveText('$5.00');\n  await screen.getByTestId('tab-settings').tap();\n  await screen.getByTestId('tab-settings').tap();\n  await expect(screen.getByTestId('settings-name'))\n    .toHaveValue('Demo');\n  await screen.getByRole('text', { name: '1:23 PM' }).tap();\n  await device.setGeolocation(\n    { latitude: 35.6595, longitude: 139.7005 });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "10-02/ios-cart.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "10-02/android-cart.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 14,
+   "audio": "10-02b-code/audio/open-14510dabbd3a.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "link",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "device.openUrl",
+     "note": "Open URL button"
+    }
+   ],
+   "method": {
+    "signature": "device.openUrl(url: string): Promise<void>",
+    "text": "Opens a web link or a deep link on the phone, as if the user tapped it."
+   },
+   "audio": "10-02b-code/audio/link-0160d95f6eee.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "prompt",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "device.openUrl",
+     "note": "no prompt this time"
+    }
+   ],
+   "audio": "10-02b-code/audio/prompt-324df929d6d2.wav",
+   "duration": 18.483
+  },
+  {
+   "id": "assert_text",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    5,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "'$5.00'",
+     "note": "Assert text"
+    },
+    {
+     "line": 5,
+     "text": "getByTestId('cart-total')",
+     "note": "by test ID"
+    }
+   ],
+   "method": {
+    "signature": "toHaveText(expected: string | RegExp)",
+    "text": "Waits until the element's text matches. Codegen fills in the text it saw when you clicked."
+   },
+   "audio": "10-02b-code/audio/assert_text-6ae70145218e.wav",
+   "duration": 11.146
+  },
+  {
+   "id": "double",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    7,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "tab-settings",
+     "note": "recorded twice"
+    }
+   ],
+   "audio": "10-02b-code/audio/double-e4012e82c766.wav",
+   "duration": 6.177
+  },
+  {
+   "id": "assert_value",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "toHaveValue('Demo')",
+     "note": "Assert value"
+    }
+   ],
+   "method": {
+    "signature": "toHaveValue(expected: string | RegExp)",
+    "text": "Waits until a field's value matches. Use it for text fields, not for labels."
+   },
+   "audio": "10-02b-code/audio/assert_value-2572aba834fc.wav",
+   "duration": 10.913
+  },
+  {
+   "id": "coords",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    11,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "{ name: '1:23 PM' }",
+     "note": "the time I clicked"
+    }
+   ],
+   "audio": "10-02b-code/audio/coords-c955863743bc.wav",
+   "duration": 20.387
+  },
+  {
+   "id": "geo",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "35.6595",
+     "note": "Tokyo, Shibuya"
+    }
+   ],
+   "method": {
+    "signature": "device.setGeolocation(geo: { latitude, longitude } | null)",
+    "text": "Moves the phone's GPS to these coordinates. null clears the override."
+   },
+   "audio": "10-02b-code/audio/geo-ce08179861db.wav",
+   "duration": 14.071
+  },
+  {
+   "id": "limits",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    3,
+    14
+   ],
+   "audio": "10-02b-code/audio/limits-f6b75c61d804.wav",
+   "duration": 17.694
+  },
+  {
+   "id": "run",
+   "kind": "run",
+   "showLines": 14,
+   "audio": "10-02b-code/audio/run-9586234c0ea4.wav",
+   "duration": 24.845,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test recorded-cart.spec.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › recorded-cart.spec.ts:3:1 › test (7.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › recorded-cart.spec.ts:3:1 › test (7.7s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    LocatorError: Locator: no matching element found after 5000ms",
+      "tone": "bad"
+     },
+     {
+      "text": "    > 11 |   await screen.getByRole('text', { name: '1:23 PM' }).tap();"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "10-02/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "10-02/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Asserting and device actions",
+   "points": [
+    "Assert text and Assert value write expect lines for you.",
+    "Open URL and Set location record device actions.",
+    "Codegen doesn't record swipes or scrolls.",
+    "A recording is one phone, one moment. Run it."
+   ],
+   "audio": "10-02b-code/audio/remember-fc3e1da0c52d.wav",
+   "duration": 18.065
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "10.3  Cleaning up recorded code",
+   "audio": "10-02b-code/audio/outro-a70f4b62487b.wav",
+   "duration": 11.564
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

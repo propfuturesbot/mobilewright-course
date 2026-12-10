@@ -48,3 +48,4 @@ course/production/promo/*.jpg
 course/production/landing/cover-raw.png
 course/production/student-pack/
 course/production/assessments/chunk*.js
+course/video/public/*/cg-*.mp4
