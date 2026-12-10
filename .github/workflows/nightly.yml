@@ -63,7 +63,8 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
       - name: Turn off password AutoFill (and warm up the simulator)
         # A fresh simulator offers to save the password after sign-in; that sheet hides the app.
-        run: npm run setup:ios-simulator
+        # The first connection to a cold simulator can drop, so try once more before failing.
+        run: npm run setup:ios-simulator || npm run setup:ios-simulator
       - run: npx mobilewright test ./tests --project=ios
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
