@@ -1,0 +1,122 @@
+{
+ "title": "19-07",
+ "file": "before-commit.sh",
+ "code": "# package.json \"check\" runs these three, joined with &&,\n# so the first one that fails stops the rest:\nnpm run typecheck        # 1. tsc --noEmit -p .\nnpm run lint:framework   # 2. node tools/check-framework.mjs\nnpm run lint:lessons     # 3. node course/tools/check-lessons.mjs\n\n# The one command, before every commit\nnpm run check --silent\n\n# Optional: let git run it for you before every commit\nprintf '#!/bin/sh\\nnpm run check\\n' > .git/hooks/pre-commit\nchmod +x .git/hooks/pre-commit",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "19-07-code/audio/open-eb05ffb1bf73.wav",
+   "duration": 13.886
+  },
+  {
+   "id": "three_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "19-07-code/audio/three_type-5cd7f6720ef4.wav",
+   "duration": 15.909
+  },
+  {
+   "id": "amp_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    1,
+    2
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "&&",
+     "note": "the first failure stops the rest"
+    }
+   ],
+   "audio": "19-07-code/audio/amp_why-31323afaabee.wav",
+   "duration": 9.056
+  },
+  {
+   "id": "one_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 5,
+   "audio": "19-07-code/audio/one_type-dedf725fac73.wav",
+   "duration": 6.827
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 8,
+   "audio": "19-07-code/audio/run_check-879048842716.wav",
+   "duration": 9.149,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run check --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     },
+     {
+      "text": "✓ 254 lesson(s) follow the format"
+     }
+    ]
+   }
+  },
+  {
+   "id": "same",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    8,
+    8
+   ],
+   "audio": "19-07-code/audio/same-828567c054ad.wav",
+   "duration": 15.418
+  },
+  {
+   "id": "hook_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "audio": "19-07-code/audio/hook_type-61f0459cdcd7.wav",
+   "duration": 16.672
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One command",
+   "points": [
+    "npm run check: typecheck, then rules, then lessons.",
+    "&& stops at the first failure.",
+    "The same command runs locally and in CI.",
+    "Run it before every commit, or let a git hook do it."
+   ],
+   "audio": "19-07-code/audio/remember-6a7533e456de.wav",
+   "duration": 13.189
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "20.1  A chatbot answers. An agent acts.",
+   "audio": "19-07-code/audio/outro-0fc2d551bea5.wav",
+   "duration": 15.743
+  }
+ ],
+ "language": "bash",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 19-07-one-command-before-every-commit",
+  "        before-commit.sh",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

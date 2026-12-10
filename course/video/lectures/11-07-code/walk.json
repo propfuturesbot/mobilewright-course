@@ -1,0 +1,215 @@
+{
+ "title": "11-07",
+ "file": "mobilewright.config.ts",
+ "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testMatch: 'course/lessons/**/*.spec.ts',\n  bundleId: 'com.mwcourse.brewstop',\n  projects: [\n    { name: 'ios', use: {\n      platform: 'ios', deviceName: /iPhone/,\n      installApps: 'apps/BrewStop-sim.zip' } },\n    { name: 'android', use: {\n      platform: 'android',\n      installApps: 'apps/BrewStop.apk' } },\n  ],\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    13
+   ],
+   "audio": "11-07-code/audio/open-1aa55247a793.wav",
+   "duration": 14.768
+  },
+  {
+   "id": "run_hang",
+   "kind": "run",
+   "showLines": 14,
+   "audio": "11-07-code/audio/run_hang-1d520d61ad55.wav",
+   "duration": 15.325,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test 11-07",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › the app opens on the sign-in screen (257ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › test.spec.ts:3:1 › the app opens on the sign-in screen (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Error: device allocation timed out after 900000ms (use.allocationTimeout)",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (15.1m)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "11-07/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "11-07/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "defineConfig",
+     "note": "sets workers: 1"
+    }
+   ],
+   "audio": "11-07-code/audio/why-b8be0a57edf6.wav",
+   "duration": 28.514
+  },
+  {
+   "id": "add",
+   "kind": "edit",
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "workers: 2",
+     "note": "one worker per phone"
+    }
+   ],
+   "audio": "11-07-code/audio/add-bc5c8d847ba8.wav",
+   "duration": 9.799,
+   "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testMatch: 'course/lessons/**/*.spec.ts',\n  bundleId: 'com.mwcourse.brewstop',\n  workers: 2,\n  projects: [\n    { name: 'ios', use: {\n      platform: 'ios', deviceName: /iPhone/,\n      installApps: 'apps/BrewStop-sim.zip' } },\n    { name: 'android', use: {\n      platform: 'android',\n      installApps: 'apps/BrewStop.apk' } },\n  ],\n});"
+  },
+  {
+   "id": "method",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "workers"
+    }
+   ],
+   "method": {
+    "signature": "workers?: number | string",
+    "text": "Number of concurrent workers. Mobilewright's defineConfig defaults it to 1."
+   },
+   "audio": "11-07-code/audio/method-91a61e90b089.wav",
+   "duration": 15.0
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "11-07-code/audio/run_pass-7bddb7a8e81a.wav",
+   "duration": 14.118,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test 11-07",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › the app opens on the sign-in screen (479ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › the app opens on the sign-in screen (250ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (5.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "11-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "11-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "course",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    6,
+    6
+   ],
+   "audio": "11-07-code/audio/course-fb423f17b4a3.wav",
+   "duration": 27.446
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Both phones at once",
+   "points": [
+    "defineConfig defaults to one worker.",
+    "One worker can't cover both phones: it hangs.",
+    "Both projects need workers: 2, one per phone.",
+    "One command with --workers=2, never two commands."
+   ],
+   "audio": "11-07-code/audio/remember-688e168b606e.wav",
+   "duration": 17.833
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.1  beforeEach and afterEach",
+   "audio": "11-07-code/audio/outro-d2b83bf633ba.wav",
+   "duration": 13.56
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

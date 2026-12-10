@@ -178,7 +178,7 @@
     "text": "    iPhone Duo (516F3EEF-F37A-498A-A26F-7D020821D1EF) (Shutdown)"
    },
    {
-    "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Booted)"
+    "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Shutdown)"
    },
    {
     "text": "    iPhone 17e (7EB4DAAD-0E68-479A-ACA7-52D90B87697C) (Shutdown)"
@@ -201,6 +201,9 @@
    {
     "text": "$ open -a Simulator",
     "tone": "plain"
+   },
+   {
+    "text": "Unable to find application named 'Simulator'"
    }
   ],
   "booted": [

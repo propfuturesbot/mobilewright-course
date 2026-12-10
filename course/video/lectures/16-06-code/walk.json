@@ -1,0 +1,223 @@
+{
+ "title": "16-06",
+ "file": "fixtures.spec.ts",
+ "code": "import { test, expect, users, menu, priceOf }\n  from '../../../src/fixtures';\n\ntest('signs in and adds a large latte to the cart',\n  { tag: ['@regression'] },\n  async ({ auth, order, cartScreen }) => {\n  await auth.signInThroughForm(users.standard);\n  await order.addFromMenu(menu.latte, 'Large');\n  await order.openCart();\n\n  await expect(cartScreen.lineName(menu.latte, 'Large'))\n    .toHaveText(`Large ${menu.latte.name}`);\n  await expect(cartScreen.total)\n    .toHaveText(priceOf(menu.latte, 'Large'));\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "16-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "16-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "16-06-code/audio/open-0f50682a8e5e.wav",
+   "duration": 17.322
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "'../../../src/fixtures'",
+     "note": "the one import"
+    }
+   ],
+   "audio": "16-06-code/audio/l2_type-4b97a9853ae9.wav",
+   "duration": 13.05
+  },
+  {
+   "id": "l2_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    1,
+    2
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "test",
+     "note": "a test with more fixtures"
+    }
+   ],
+   "audio": "16-06-code/audio/l2_why-b915fdee3726.wav",
+   "duration": 17.926
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "marks": [
+    {
+     "line": 5,
+     "text": "'@regression'",
+     "note": "every test has a tag"
+    }
+   ],
+   "audio": "16-06-code/audio/l6_type-d34a8e27e6bf.wav",
+   "duration": 10.635
+  },
+  {
+   "id": "l6_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "{ auth, order, cartScreen }",
+     "note": "asked for by name"
+    }
+   ],
+   "method": {
+    "signature": "(fixtures) auth: AuthFlow, order: OrderFlow, cartScreen: CartScreen",
+    "text": "Built by the runner for this test, on this phone, from the screens and flows they need."
+   },
+   "audio": "16-06-code/audio/l6_method-edd9d20ef483.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-06/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-06/android-item.png"
+    }
+   ],
+   "audio": "16-06-code/audio/l9_type-f360bb2f3b24.wav",
+   "duration": 14.582
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-06/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-06/android-cart.png"
+    }
+   ],
+   "audio": "16-06-code/audio/l15_type-3442e5f94c6a.wav",
+   "duration": 10.945
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    7,
+    14
+   ],
+   "audio": "16-06-code/audio/l15_why-19630d4edf06.wav",
+   "duration": 14.118
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 15,
+   "audio": "16-06-code/audio/bridge-22b5c0700f6f.wav",
+   "duration": 2.74
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "16-06-code/audio/run_pass-05eab74a6d9b.wav",
+   "duration": 7.941,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › fixtures.spec.ts:4:1 › signs in and adds a large latte to the cart @regression (10.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › fixtures.spec.ts:4:1 › signs in and adds a large latte to the cart @regression (15.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (19.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "16-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "16-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 15,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "16-06/report-steps.png"
+    }
+   ],
+   "audio": "16-06-code/audio/report-ff95e95abe55.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Architecture 5: fixtures",
+   "points": [
+    "Fixtures answer how a test gets its objects.",
+    "Ask by name; only what you ask for is built.",
+    "One import: test, expect and data from src/fixtures.",
+    "No new SomeScreen() in a test, ever."
+   ],
+   "audio": "16-06-code/audio/remember-e360c3c06b72.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.7  Side by side: the same test five ways",
+   "audio": "16-06-code/audio/outro-aebd7e706747.wav",
+   "duration": 12.074
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

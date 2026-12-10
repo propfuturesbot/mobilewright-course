@@ -218,83 +218,67 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test clear-cart.spec.ts --repeat-each=3",
+    "text": "$ npx mobilewright test --repeat-each=3",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (6.2s)",
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (4.1s)",
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.7s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (4.0s)",
+    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (5.4s)",
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (3.9s)",
+    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (3.8s)",
+    "text": "  ✓ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.6s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  6 passed (31.0s)",
+    "text": "  6 passed (28.3s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test clear-cart.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart … (6.0s)",
-    "tone": "ok"
-   },
-   {
-    "text": "  ✘ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the … (4.2s)",
+    "text": "  ✘ [android] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (2.8s)",
     "tone": "bad"
    },
    {
-    "text": "    Expected: \"Clear cart?\"",
-    "tone": "bad"
-   },
-   {
-    "text": "    Received: \"\"",
+    "text": "  ✓ [ios] › clear-cart.spec.ts:4:3 › Ordering › clearing the cart empties it after confirmation @regression (4.4s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  Expected \"Clear cart?\", but received \"\"",
+    "tone": "bad"
    },
    {
     "text": "  1 failed",
     "tone": "bad"
    },
    {
-    "text": "  1 passed",
+    "text": "  1 passed (11.1s)",
     "tone": "ok"
    }
   ]

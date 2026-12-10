@@ -149,7 +149,12 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "adb : The term 'adb' is not recognized as the name of a",
+    "tone": "bad"
+   },
+   {
+    "text": "cmdlet, function, script file, or operable program.",
+    "tone": "bad"
    }
   ],
   "after": [
@@ -158,21 +163,27 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "C:\\Users\\you\\AppData\\Local\\Android\\Sdk"
    },
    {
     "text": "PS> echo $env:JAVA_HOME",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "C:\\Program Files\\Microsoft\\jdk-17.0.21.103-hotspot"
    },
    {
     "text": "PS> adb version",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record on Windows)"
+    "text": "Android Debug Bridge version 1.0.41"
+   },
+   {
+    "text": "Version 37.0.3-16887417"
+   },
+   {
+    "text": "Installed as C:\\Users\\you\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe"
    }
   ]
  },

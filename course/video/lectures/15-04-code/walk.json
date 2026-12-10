@@ -1,0 +1,360 @@
+{
+ "title": "15-04",
+ "file": "sign-in.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "15-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "15-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "15-04-code/audio/open-bd7df3cba071.wav",
+   "duration": 15.186
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "audio": "15-04-code/audio/l10_type-c5b6163d41dc.wav",
+   "duration": 23.545
+  },
+  {
+   "id": "e1_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-04/ios-off.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-04/android-login.png"
+    }
+   ],
+   "audio": "15-04-code/audio/e1_intro-3248d6c9e822.wav",
+   "duration": 10.449
+  },
+  {
+   "id": "run_nodevice",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "15-04-code/audio/run_nodevice-c6be133768f0.wav",
+   "duration": 29.443,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test sign-in.spec.ts --project=ios",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘  1 [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "    Error: HTTP 503: {\"error\":\"no device matches criteria",
+      "tone": "bad"
+     },
+     {
+      "text": "    {\"platform\":\"ios\",\"deviceNamePattern\":\"iPhone\",",
+      "tone": "bad"
+     },
+     {
+      "text": "    \"deviceType\":\"simulator\",\"installApps\":[\"apps/BrewStop-sim.zip\"]}.",
+      "tone": "bad"
+     },
+     {
+      "text": "    No devices found.\"}",
+      "tone": "bad"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "e2_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "audio": "15-04-code/audio/e2_intro-4228b406ddb1.wav",
+   "duration": 16.533
+  },
+  {
+   "id": "run_bundle",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "15-04-code/audio/run_bundle-25d915adcad4.wav",
+   "duration": 18.994,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ APP_BUNDLE_ID=com.mwcourse.brewstopp npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "e3_edit",
+   "kind": "edit",
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "'login-mail'",
+     "note": "a typo in the test ID"
+    }
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-04/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-04/android-login.png"
+    }
+   ],
+   "audio": "15-04-code/audio/e3_edit-5a49c8cd5909.wav",
+   "duration": 10.124,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-mail').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});"
+  },
+  {
+   "id": "run_notfound",
+   "kind": "run",
+   "audio": "15-04-code/audio/run_notfound-f986b77a7055.wav",
+   "duration": 24.242,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "15-04/notfound-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "15-04/notfound-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "e3_fix",
+   "kind": "edit",
+   "focus": [
+    4,
+    4
+   ],
+   "audio": "15-04-code/audio/e3_fix-51c1096ff3ea.wav",
+   "duration": 2.276,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});"
+  },
+  {
+   "id": "e4_edit",
+   "kind": "edit",
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "getByTestId('login-submit')",
+     "note": "password never filled"
+    }
+   ],
+   "audio": "15-04-code/audio/e4_edit-312b4de5b98b.wav",
+   "duration": 6.362,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});"
+  },
+  {
+   "id": "run_notenabled",
+   "kind": "run",
+   "audio": "15-04-code/audio/run_notenabled-0ff629bdde28.wav",
+   "duration": 21.269,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (8.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "15-04/notenabled-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "15-04/notenabled-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "e4_fix",
+   "kind": "edit",
+   "focus": [
+    5,
+    7
+   ],
+   "audio": "15-04-code/audio/e4_fix-d6626bb19a62.wav",
+   "duration": 2.647,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('signs in and sees the menu', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('coffee123', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});"
+  },
+  {
+   "id": "e5_intro",
+   "kind": "explain",
+   "showLines": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-04/ios-open-prompt.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-04/android-login.png"
+    }
+   ],
+   "audio": "15-04-code/audio/e5_intro-b9acc628dd89.wav",
+   "duration": 15.093
+  },
+  {
+   "id": "run_timeout",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "15-04-code/audio/run_timeout-25f836462224.wav",
+   "duration": 24.474,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --project=ios",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [ios] › ... (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "    launchApp: timed out waiting for \"com.mwcourse.brewstop\" to be in foreground",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › ... (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › ... (1ms)",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "e5_why",
+   "kind": "explain",
+   "showLines": 10,
+   "audio": "15-04-code/audio/e5_why-78f7268b2c22.wav",
+   "duration": 15.929
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The five most common errors",
+   "points": [
+    "No device: boot it. Mobilewright never starts one for you.",
+    "Fails at launch, every test: check the bundle ID and the install.",
+    "Not found means no match. Not enabled means a missing step.",
+    "A timeout is a question: what was it waiting for?"
+   ],
+   "audio": "15-04-code/audio/remember-0445d7978cac.wav",
+   "duration": 20.805
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "15.5  Finding flaky tests",
+   "audio": "15-04-code/audio/outro-17e8af027ea1.wav",
+   "duration": 13.7
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

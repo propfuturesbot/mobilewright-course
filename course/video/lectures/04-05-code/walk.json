@@ -1,0 +1,316 @@
+{
+ "title": "04-05",
+ "file": "first-test.ps1",
+ "code": "# 1. Get the course project, and its Mobilewright\ngit clone <your copy of this repository>\ncd mobilewright-course\nnpm ci\n\n# 2. Check the setup (iOS checks fail on Windows: expected)\nnpx mobilewright doctor\n\n# 3. Is the emulator running?\nnpx mobilewright devices\n\n# 4. The sign-in test from lecture 1.1, on Android only\nnpx mobilewright test `\n  course/lessons/01-01-one-test-two-phones `\n  --project=android\n\n# 5. The smoke tests on Android, then the report\nnpx mobilewright test --project=android --grep \"@smoke\"\nnpm run report",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "04-05/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "04-05-code/audio/open-8c4b6cfe796a.wav",
+   "duration": 7.988
+  },
+  {
+   "id": "repo_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "04-05-code/audio/repo_type-844c0c223b04.wav",
+   "duration": 12.492
+  },
+  {
+   "id": "run_ci",
+   "kind": "run",
+   "showLines": 4,
+   "audio": "04-05-code/audio/run_ci-795d17ea9ce1.wav",
+   "duration": 22.43,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> npm ci",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "added 110 packages, and audited 111 packages in 13s"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "49 packages are looking for funding"
+     },
+     {
+      "text": "  run `npm fund` for details"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "found 0 vulnerabilities",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doctor_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "04-05-code/audio/doctor_type-eb769b3840fc.wav",
+   "duration": 5.382
+  },
+  {
+   "id": "run_doctor",
+   "kind": "run",
+   "showLines": 7,
+   "audio": "04-05-code/audio/run_doctor-cc6c9b28b8f6.wav",
+   "duration": 22.152,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> npx mobilewright doctor",
+      "tone": "plain"
+     },
+     {
+      "text": "  Android"
+     },
+     {
+      "text": "    ✓  Java (JDK)  17.0.21.1",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  JAVA_HOME  C:\\Program Files\\Microsoft\\jdk-17.0.21.103-hotspot",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  ANDROID_HOME  C:\\Users\\you\\AppData\\Local\\Android\\Sdk",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  ADB (Android Debug Bridge)  1.0.41",
+      "tone": "ok"
+     },
+     {
+      "text": "    ✓  Android Emulator  37.3.10.0",
+      "tone": "ok"
+     },
+     {
+      "text": "  Summary  15 ok · 2 warnings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "devices_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 7,
+   "audio": "04-05-code/audio/devices_type-fb2a0b7cc622.wav",
+   "duration": 3.8
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "04-05-code/audio/run_devices-696d47731165.wav",
+   "duration": 4.272,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> npx mobilewright devices",
+      "tone": "plain"
+     },
+     {
+      "text": "ID              Name            Platform  Type      State"
+     },
+     {
+      "text": "---------------------------------------------------------"
+     },
+     {
+      "text": "Pixel_8_API_36  Pixel 8 API 36  android   emulator  online",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "audio": "04-05-code/audio/test_type-f4ab1fbc0463.wav",
+   "duration": 10.449
+  },
+  {
+   "id": "project",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "`",
+     "note": "the line continues"
+    },
+    {
+     "line": 15,
+     "text": "--project=android",
+     "note": "the only phone here"
+    }
+   ],
+   "audio": "04-05-code/audio/project-665f7b819b2b.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "run_test",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "04-05-code/audio/run_test-c0bed1d1dcab.wav",
+   "duration": 12.539,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> npx mobilewright test `",
+      "tone": "plain"
+     },
+     {
+      "text": ">>   course/lessons/01-01-one-test-two-phones `",
+      "tone": "plain"
+     },
+     {
+      "text": ">>   --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Running 1 test using 1 worker"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ok 1 [android] > course\\lessons\\01-01-one-test-two-phones\\test.spec.ts:3:1 > signs in and sees the menu (8.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  1 passed (18.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "04-05/test-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "smoke_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 15,
+   "audio": "04-05-code/audio/smoke_type-ee790ecc7453.wav",
+   "duration": 10.542
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 19,
+   "audio": "04-05-code/audio/run_smoke-d594f7a30a57.wav",
+   "duration": 11.889,
+   "run": {
+    "terminal": [
+     {
+      "text": "PS> npx mobilewright test --project=android --grep \"@smoke\"",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 8 tests using 2 workers"
+     },
+     {
+      "text": "  ok 3 [android] > tests\\auth\\login.spec.ts:4:3 > Sign in > a customer signs in and sees the menu @smoke (8.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ok 4 [android] > tests\\cart\\order.spec.ts:4:3 > Ordering > a customer orders a drink from the menu @smoke (11.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ok 5 [android] > tests\\menu\\menu.spec.ts:8:3 > Menu > shows the whole menu @smoke (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  -  8 [android] > tests\\stores\\nearest-store.spec.ts:15:5 > Nearest store > a customer in tokyo is sent to Brew Stop Shibuya @smoke"
+     },
+     {
+      "text": "  1 skipped"
+     },
+     {
+      "text": "  7 passed (1.4m)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "04-05/smoke-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 19,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "04-05/report.png"
+    }
+   ],
+   "audio": "04-05-code/audio/report-2046e65e4dfd.wav",
+   "duration": 10.635
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Android on Windows",
+   "points": [
+    "npm ci, then always npx: the project's own Mobilewright.",
+    "No iOS section in the doctor: expected on Windows.",
+    "Add --project=android to every test run on Windows."
+   ],
+   "audio": "04-05-code/audio/remember-870189f18ca6.wav",
+   "duration": 15.0
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.6  Your iOS path: a cloud iPhone",
+   "audio": "04-05-code/audio/outro-fdabaf98fbf7.wav",
+   "duration": 8.777
+  }
+ ],
+ "language": "powershell",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -145,38 +145,39 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-05-retries-and-flaky",
+    "text": "$ npx mobilewright test; echo $?",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › fails the first time, passes on a retry",
+    "text": "  ✘ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.3s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › fails the first time, passes on a retry",
+    "text": "  ✓ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (507ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.6s)",
     "tone": "bad"
    },
    {
-    "text": "  ✓ [ios] › fails the first time, passes on a retry (retry #1)",
+    "text": "  ✓ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (267ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › fails the first time, passes on a retry (retry #1)",
-    "tone": "ok"
+    "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+    "tone": "bad"
    },
    {
-    "text": ""
+    "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+    "tone": "bad"
    },
    {
     "text": "  2 flaky",
-    "tone": "bad"
-   },
-   {
-    "text": "$ echo $?",
-    "tone": "plain"
+    "tone": "ok"
    },
    {
     "text": "0",
@@ -185,38 +186,39 @@
   ],
   "strict": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-05-retries-and-flaky --fail-on-flaky-tests",
+    "text": "$ npx mobilewright test --fail-on-flaky-tests; echo $?",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › fails the first time, passes on a retry",
+    "text": "  ✘ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.3s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › fails the first time, passes on a retry",
+    "text": "  ✓ [android] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (472ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (5.4s)",
     "tone": "bad"
    },
    {
-    "text": "  ✓ [ios] › fails the first time, passes on a retry (retry #1)",
+    "text": "  ✓ [ios] › flaky.spec.ts:7:1 › fails the first time, passes on a retry (retry #1) (268ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › fails the first time, passes on a retry (retry #1)",
-    "tone": "ok"
+    "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+    "tone": "bad"
    },
    {
-    "text": ""
+    "text": "  Expected element to have text \"Sign in to Coffee Shop\", but got \"Sign in to Brew Stop\"",
+    "tone": "bad"
    },
    {
     "text": "  2 flaky",
-    "tone": "bad"
-   },
-   {
-    "text": "$ echo $?",
-    "tone": "plain"
+    "tone": "ok"
    },
    {
     "text": "1",
@@ -256,12 +258,13 @@
    ]
   },
   "strict": {
-   "cmd": "npx mobilewright test {spec} --fail-on-flaky-tests; echo $?",
+   "cmd": "npx mobilewright test {spec} --fail-on-flaky-tests; s=$?; echo $s; exit $s",
    "expect": "fail",
    "platforms": [
     "ios",
     "android"
-   ]
+   ],
+   "show": "npx mobilewright test {spec} --fail-on-flaky-tests; echo $?"
   }
  }
 }

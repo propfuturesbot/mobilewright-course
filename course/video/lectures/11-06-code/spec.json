@@ -152,43 +152,38 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test 11-06",
+    "text": "$ npx mobilewright test --workers=2",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 4 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › a link opens the Latte (6.1s)",
+    "text": "  ✓ [android] › links-and-back.spec.ts:16:1 › a link opens the Latte (612ms)",
     "tone": "ok"
    },
    {
-    "text": "  - [ios] › Back closes the drink",
-    "tone": "plain"
-   },
-   {
-    "text": "  ✓ [android] › a link opens the Latte (3.2s)",
+    "text": "  ✓ [ios] › links-and-back.spec.ts:16:1 › a link opens the Latte (2.4s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › Back closes the drink (3.9s)",
-    "tone": "ok"
+    "text": "  ✘ [android] › links-and-back.spec.ts:23:1 › Back closes the drink (5.8s)",
+    "tone": "bad"
    },
    {
-    "text": ""
+    "text": "  Expected element to be visible, but it was not",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
    },
    {
     "text": "  1 skipped",
-    "tone": "plain"
+    "tone": "ok"
    },
    {
-    "text": "  3 passed (15.4s)",
+    "text": "  2 passed (12.9s)",
     "tone": "ok"
    }
   ]

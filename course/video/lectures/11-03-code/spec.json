@@ -183,20 +183,11 @@
     "text": ""
    },
    {
-    "text": "Running 1 test using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (21.7s)",
+    "text": "  ✓ test.spec.ts:3:1 › the app opens on the sign-in screen (291ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed (23.9s)",
+    "text": "  1 passed (4.1s)",
     "tone": "ok"
    }
   ],
@@ -209,28 +200,8 @@
     "text": ""
    },
    {
-    "text": "Running 1 test using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✘ test.spec.ts › the app opens on the sign-in screen (12ms)",
+    "text": "  ✘ test.spec.ts:3:1 › the app opens on the sign-in screen (1ms)",
     "tone": "bad"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "    Error: App file not found:",
-    "tone": "bad"
-   },
-   {
-    "text": "    /Users/you/mobilewright-course/apps/BrewStop.app",
-    "tone": "bad"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  1 failed",
@@ -243,10 +214,6 @@
    {
     "label": "iPHONE",
     "video": "11-03/pass-ios-t.mp4"
-   },
-   {
-    "label": "ANDROID",
-    "src": "11-03/android-login.png"
    }
   ],
   "fail": [
@@ -262,17 +229,19 @@
  },
  "recordings": {
   "pass": {
-   "cmd": "cp course/lessons/11-03-installing-the-app-installapps/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-03; rm lesson.config.ts",
+   "cmd": "cp course/lessons/11-03-installing-the-app-installapps/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-03; s=$?; rm lesson.config.ts; exit $s",
    "platforms": [
     "ios"
    ],
    "expect": "pass",
-   "app": "keep"
+   "app": "keep",
+   "show": "npx mobilewright test 11-03"
   },
   "fail": {
-   "cmd": "sed \"s#apps/BrewStop-sim.zip#apps/BrewStop.app#\" course/lessons/11-03-installing-the-app-installapps/mobilewright.config.ts > lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-03; rm lesson.config.ts",
+   "cmd": "sed \"s#apps/BrewStop-sim.zip#apps/BrewStop.app#\" course/lessons/11-03-installing-the-app-installapps/mobilewright.config.ts > lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-03; s=$?; rm lesson.config.ts; exit $s",
    "platforms": [],
-   "expect": "fail"
+   "expect": "fail",
+   "show": "npx mobilewright test 11-03"
   }
  }
 }

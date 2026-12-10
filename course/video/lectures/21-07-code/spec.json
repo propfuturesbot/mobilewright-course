@@ -101,8 +101,7 @@
     "text": "description = 'Mobilewright MCP server (wraps @mobilenext/mobile-mcp)'"
    },
    {
-    "text": "dependencies = { '@mobilenext/mobile-mcp': '^1.0.16' }",
-    "tone": "ok"
+    "text": "dependencies = { '@mobilenext/mobile-mcp': '^1.0.16' }"
    }
   ]
  },

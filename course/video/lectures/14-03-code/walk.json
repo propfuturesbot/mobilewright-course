@@ -1,0 +1,333 @@
+{
+ "title": "14-03",
+ "file": "help-form.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport { expect as webExpect } from '@playwright/test';\n\ntest('the help page has its heading and its form',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n\n  await webExpect(page.locator('#help-heading'))\n    .toHaveText('Help and feedback');\n  await webExpect(\n    page.getByRole('heading', { name: 'Help and feedback' }),\n  ).toBeVisible();\n  await webExpect(page.getByLabel('Your name')).toBeEmpty();\n  await webExpect(page.getByPlaceholder('Tell us more'))\n    .toBeVisible();\n  await webExpect(page.getByTestId('fb-send'))\n    .toHaveText('Send feedback');\n  await webExpect(page.locator('details')).toHaveCount(2);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "14-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "14-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "14-03-code/audio/open-bcc3362349de.wav",
+   "duration": 10.96
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "14-03/ios-help.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "14-03/android-help.png"
+    }
+   ],
+   "audio": "14-03-code/audio/l10_type-4c15618b10e5.wav",
+   "duration": 27.691
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "screen",
+     "note": "native: blue"
+    },
+    {
+     "line": 10,
+     "text": "page",
+     "note": "web: orange"
+    }
+   ],
+   "audio": "14-03-code/audio/l10_why-ef65eb996e02.wav",
+   "duration": 11.378
+  },
+  {
+   "id": "l13_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "14-03-code/audio/l13_type-ac49d5b2a1d4.wav",
+   "duration": 7.105
+  },
+  {
+   "id": "l13_why",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "locator('#help-heading')",
+     "note": "CSS: any selector"
+    }
+   ],
+   "audio": "14-03-code/audio/l13_why-bff31b70bb85.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 13,
+   "audio": "14-03-code/audio/l16_type-d0dc936a6295.wav",
+   "duration": 7.105
+  },
+  {
+   "id": "l16_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByRole('heading'",
+     "note": "what a user sees"
+    }
+   ],
+   "audio": "14-03-code/audio/l16_why-1554f0f3f1af.wav",
+   "duration": 20.434
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 16,
+   "audio": "14-03-code/audio/l17_type-c84240ac9fd1.wav",
+   "duration": 6.827
+  },
+  {
+   "id": "l17_method",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    17,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "getByLabel('Your name')",
+     "note": "the <label> tag"
+    }
+   ],
+   "method": {
+    "signature": "page.getByLabel(label: string | RegExp, opts?: { exact?: boolean }): Locator",
+    "text": "Finds a form field by the text of its <label>. Inside a WebView this reads the HTML, not the native accessibility label."
+   },
+   "audio": "14-03-code/audio/l17_method-844714a03908.wav",
+   "duration": 16.579
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 17,
+   "audio": "14-03-code/audio/l19_type-6d67e6948047.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 19,
+   "audio": "14-03-code/audio/l21_type-304981d12b81.wav",
+   "duration": 5.433
+  },
+  {
+   "id": "l21_why",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    20,
+    21
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "getByTestId('fb-send')",
+     "note": "reads data-testid"
+    }
+   ],
+   "audio": "14-03-code/audio/l21_why-f2bd8ee7da51.wav",
+   "duration": 18.483
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 21,
+   "audio": "14-03-code/audio/l22_type-6ff38903eea4.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    12,
+    22
+   ],
+   "audio": "14-03-code/audio/l22_why-073d31d19cdd.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 23,
+   "audio": "14-03-code/audio/bridge-84c448322547.wav",
+   "duration": 1.486
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 23,
+   "audio": "14-03-code/audio/run_pass-fd48fa000cbe.wav",
+   "duration": 10.913,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › help-form.spec.ts:4:1 › the help page has its heading and its form (3.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › help-form.spec.ts:4:1 › the help page has its heading and its form (6.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (10.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "14-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "14-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    21,
+    21
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'Send'",
+     "note": "only part of the text"
+    }
+   ],
+   "audio": "14-03-code/audio/break-d1a4b9df6352.wav",
+   "duration": 8.359,
+   "code": "import { test, expect } from '@mobilewright/test';\nimport { expect as webExpect } from '@playwright/test';\n\ntest('the help page has its heading and its form',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://help');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  await expect(screen.getByTestId('help-title')).toBeVisible();\n  const page = await screen.getByWebView().first().page();\n\n  await webExpect(page.locator('#help-heading'))\n    .toHaveText('Help and feedback');\n  await webExpect(\n    page.getByRole('heading', { name: 'Help and feedback' }),\n  ).toBeVisible();\n  await webExpect(page.getByLabel('Your name')).toBeEmpty();\n  await webExpect(page.getByPlaceholder('Tell us more'))\n    .toBeVisible();\n  await webExpect(page.getByTestId('fb-send'))\n    .toHaveText('Send');\n  await webExpect(page.locator('details')).toHaveCount(2);\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "14-03-code/audio/run_fail-1998533d4827.wav",
+   "duration": 15.836,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › help-form.spec.ts:4:1 › the help page has its heading and its form (9.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › help-form.spec.ts:4:1 › the help page has its heading and its form (13.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected: \"Send\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Received: \"Send feedback\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "14-03/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "14-03/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Web locators and assertions",
+   "points": [
+    "Inside the page: locator, getByRole, getByLabel, getByPlaceholder, getByTestId.",
+    "Web getByTestId reads data-testid, not the app's testID.",
+    "Web assertions wait and retry, like native ones."
+   ],
+   "audio": "14-03-code/audio/remember-63e732192e38.wav",
+   "duration": 18.297
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "14.4  click or tap, fill or pressSequentially",
+   "audio": "14-03-code/audio/outro-9dfc9f8d58ca.wav",
+   "duration": 13.235
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

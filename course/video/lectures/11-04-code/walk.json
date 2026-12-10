@@ -1,0 +1,215 @@
+{
+ "title": "11-04",
+ "file": "mobilewright.config.ts",
+ "code": "import { defineConfig } from 'mobilewright';\n\nexport default defineConfig({\n  testMatch: 'course/lessons/**/*.spec.ts',\n  bundleId: 'com.mwcourse.brewstop',\n  projects: [\n    { name: 'ios', use: {\n      platform: 'ios', deviceName: /iPhone/,\n      installApps: 'apps/BrewStop-sim.zip' } },\n    { name: 'android', use: {\n      platform: 'android',\n      installApps: 'apps/BrewStop.apk' } },\n  ],\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "11-04-code/audio/open-06795e5cd208.wav",
+   "duration": 17.09
+  },
+  {
+   "id": "shared_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "11-04-code/audio/shared_type-57528c365e7a.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "shared_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "bundleId",
+     "note": "same on both phones"
+    }
+   ],
+   "audio": "11-04-code/audio/shared_why-24d46b178574.wav",
+   "duration": 15.79
+  },
+  {
+   "id": "projects_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 5,
+   "audio": "11-04-code/audio/projects_type-b44c43622179.wav",
+   "duration": 12.167
+  },
+  {
+   "id": "name_method",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "name: 'ios'",
+     "note": "used by --project"
+    },
+    {
+     "line": 9,
+     "text": "'apps/BrewStop-sim.zip'",
+     "note": "iPhone only"
+    }
+   ],
+   "method": {
+    "signature": "name: string",
+    "text": "Project name — visible in reports and used with --project filter."
+   },
+   "audio": "11-04-code/audio/name_method-6a00260b3e35.wav",
+   "duration": 22.523
+  },
+  {
+   "id": "android_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "audio": "11-04-code/audio/android_type-f285842fe9ca.wav",
+   "duration": 9.381
+  },
+  {
+   "id": "close_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 12,
+   "audio": "11-04-code/audio/close_type-99444aa05268.wav",
+   "duration": 2.276
+  },
+  {
+   "id": "shape",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    13
+   ],
+   "audio": "11-04-code/audio/shape-296bdb13abe4.wav",
+   "duration": 14.814
+  },
+  {
+   "id": "run_both",
+   "kind": "run",
+   "showLines": 14,
+   "audio": "11-04-code/audio/run_both-30b8c4b04f1f.wav",
+   "duration": 20.48,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ cp mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-04 --workers=2; rm lesson.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › the app opens on the sign-in screen (737ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › the app opens on the sign-in screen (288ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (4.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "11-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "11-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_one",
+   "kind": "run",
+   "showLines": 14,
+   "audio": "11-04-code/audio/run_one-93de742456df.wav",
+   "duration": 21.548,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ cp mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-04 --project=android; rm lesson.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › the app opens on the sign-in screen (713ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (2.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "11-04/android-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Projects",
+   "points": [
+    "Shared settings go at the top, once.",
+    "Each project: a name, and a use block for one phone.",
+    "npx mobilewright test runs every test once per project.",
+    "--project=android runs just one."
+   ],
+   "audio": "11-04-code/audio/remember-ccf3bbb262e0.wav",
+   "duration": 14.629
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.5  Overriding settings with test.use",
+   "audio": "11-04-code/audio/outro-e64578c5736f.wav",
+   "duration": 14.211
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

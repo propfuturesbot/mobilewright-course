@@ -85,7 +85,7 @@
    "kind": "run",
    "run": "list",
    "showLines": 8,
-   "say": "Now, is it really connected? claude mcp list starts every configured server and checks it answers. And there's our mobile MCP server, connected. If you see a failure here instead, it's nearly always Node, or the npx download, not your phone."
+   "say": "Now, is it really there? claude mcp list checks every configured server. I've hidden my own personal servers, and there's ours: mobile MCP. Look at the status, though: pending approval. Here's the thing. A server that comes from the project's file doesn't start until you've said yes once, because anyone can put a file in a repo. So run claude in the project, approve mobile MCP when it asks, and from then on it starts with every session. If you see a failure here instead, it's nearly always Node, or the npx download, not your phone."
   },
   {
    "id": "bridge",
@@ -98,7 +98,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 8,
-   "say": "List the available mobile devices. That's the whole prompt. And watch what the agent does. It finds the tool called mobile list available devices, calls it once, and tells us what it found: the Android emulator and the iPhone simulator that are running on this Mac. One tool call. That's Mobile MCP, installed and working."
+   "say": "List the available mobile devices. That's the whole prompt. And watch what the agent does. It finds the tool called mobile list available devices, calls it once, and tells us what it found: the Android emulator and the iPhone simulator that are running on this Mac. One tool call, five seconds, twenty-two cents. That's Mobile MCP, installed and working."
   },
   {
    "id": "remember",
@@ -130,11 +130,27 @@
     "tone": "plain"
    },
    {
-    "text": "Added stdio MCP server mobile-mcp to project config",
+    "text": "Added stdio MCP server mobile-mcp with command: npx -y"
+   },
+   {
+    "text": "  @mobilenext/mobile-mcp@latest to project config",
     "tone": "ok"
    },
    {
     "text": "File modified: .mcp.json"
+   },
+   {
+    "text": "$ cat .mcp.json",
+    "tone": "plain"
+   },
+   {
+    "text": "{ \"mcpServers\": { \"mobile-mcp\": { \"type\": \"stdio\","
+   },
+   {
+    "text": "  \"command\": \"npx\", \"args\": [\"-y\", \"@mobilenext/mobile-mcp@latest\"],"
+   },
+   {
+    "text": "  \"env\": {} } } }"
    }
   ],
   "list": [
@@ -143,26 +159,51 @@
     "tone": "plain"
    },
    {
-    "text": "Checking MCP server health..."
+    "text": "Checking MCP server health…"
    },
    {
     "text": ""
    },
    {
-    "text": "mobile-mcp: npx -y @mobilenext/mobile-mcp@latest - ✓ Connected",
-    "tone": "ok"
+    "text": "  … (my other servers) …"
+   },
+   {
+    "text": "mobile-mcp: npx -y @mobilenext/mobile-mcp@latest - ⏸ Pending approval"
+   },
+   {
+    "text": "  (run `claude` to approve)"
    }
   ],
   "agent": [
    {
-    "text": "● mobile_list_available_devices",
+    "text": "● mobile_list_available_devices"
+   },
+   {
+    "text": "  Two local devices, both online:"
+   },
+   {
+    "text": "  Pixel 8 API 36   Android  Emulator   16    Pixel_8_API_36",
     "tone": "ok"
    },
    {
-    "text": "  Pixel 8 API 36 (android, emulator, online)"
+    "text": "  iPhone 18 Pro    iOS      Simulator  27.2  E3341496-…",
+    "tone": "ok"
    },
    {
-    "text": "  iPhone 18 Pro (ios, simulator, online)"
+    "text": "  3 turns · 5 s · $0.22",
+    "tone": "ok"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> List the available mobile devices. Don't do anything"
+   },
+   {
+    "text": "  else."
    }
   ]
  },

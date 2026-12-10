@@ -189,25 +189,47 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › settings/settings.spec.ts › Settings › shows who is signed in",
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:13:3 › Settings › a new display name shows on the menu @regression (7.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › settings/settings.spec.ts › Settings › shows who is signed in",
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (2.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
-   },
-   {
-    "text": "  ✓ [android] › settings/settings.spec.ts › Settings › cancelling sign-out stays signed in",
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:21:3 › Settings › switches turn on and off @regression (5.1s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:32:3 › Settings › signing out returns to the sign-in form @regression (5.0s)",
+    "tone": "ok"
    },
    {
-    "text": "  10 passed",
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (763ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:13:3 › Settings › a new display name shows on the menu @regression (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:40:3 › Settings › cancelling sign-out stays signed in @regression (4.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:21:3 › Settings › switches turn on and off @regression (3.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:32:3 › Settings › signing out returns to the sign-in form @regression (2.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:40:3 › Settings › cancelling sign-out stays signed in @regression (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  10 passed (47.5s)",
     "tone": "ok"
    }
   ]

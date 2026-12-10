@@ -76,7 +76,7 @@
    "kind": "run",
    "showLines": 10,
    "run": "ci",
-   "say": "It takes a minute or two the first time. When it's done, there's a node modules folder in the project, and Mobilewright is inside it."
+   "say": "On a brand-new Mac this takes a minute or two, because npm has to download everything. Mine had the packages cached already, so it took under a second. A hundred and ten packages, and no vulnerabilities. When it's done, there's a node modules folder in the project, and Mobilewright is inside it."
   },
   {
    "id": "mw_type",
@@ -155,7 +155,27 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify): real npm ci output from a fresh clone"
+    "text": ""
+   },
+   {
+    "text": "added 110 packages, and audited 111 packages in 455ms",
+    "tone": "ok"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "49 packages are looking for funding"
+   },
+   {
+    "text": "  run `npm fund` for details"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "found 0 vulnerabilities",
+    "tone": "ok"
    }
   ],
   "mw": [

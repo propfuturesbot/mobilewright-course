@@ -1,0 +1,207 @@
+{
+ "title": "03-02",
+ "file": "setup.sh",
+ "code": "# 1. Node.js 22.12 or newer (Homebrew: https://brew.sh)\nbrew install node@22\nbrew link --force node@22\nnode -v\nnpm -v\n\n# 2. The course project\ngit clone <your copy of this repository>\ncd mobilewright-course\nnpm ci\n\n# 3. Mobilewright, the copy inside this project\nnpx mobilewright --version",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "03-02-code/audio/open-144c10cbb561.wav",
+   "duration": 18.112
+  },
+  {
+   "id": "node_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "03-02-code/audio/node_type-cf201aa4dc07.wav",
+   "duration": 11.424
+  },
+  {
+   "id": "node_link",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    2,
+    3
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "node@22",
+     "note": "the version we chose"
+    },
+    {
+     "line": 3,
+     "text": "--force",
+     "note": "puts node on PATH"
+    }
+   ],
+   "audio": "03-02-code/audio/node_link-f474d0992fb7.wav",
+   "duration": 16.858
+  },
+  {
+   "id": "run_versions",
+   "kind": "run",
+   "showLines": 5,
+   "audio": "03-02-code/audio/run_versions-d02c0fcfd545.wav",
+   "duration": 11.331,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ node -v",
+      "tone": "plain"
+     },
+     {
+      "text": "v22.23.5",
+      "tone": "ok"
+     },
+     {
+      "text": "$ npm -v",
+      "tone": "plain"
+     },
+     {
+      "text": "10.9.9",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "repo_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 5,
+   "audio": "03-02-code/audio/repo_type-93dae620ae60.wav",
+   "duration": 6.084
+  },
+  {
+   "id": "repo_ci",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    10,
+    10
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "npm ci",
+     "note": "installs the lock file"
+    }
+   ],
+   "audio": "03-02-code/audio/repo_ci-93e1b16a100c.wav",
+   "duration": 16.811
+  },
+  {
+   "id": "run_ci",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "03-02-code/audio/run_ci-ca9c69f893c1.wav",
+   "duration": 15.975,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm ci",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "added 110 packages, and audited 111 packages in 455ms",
+      "tone": "ok"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "49 packages are looking for funding"
+     },
+     {
+      "text": "  run `npm fund` for details"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "found 0 vulnerabilities",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mw_type",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 10,
+   "audio": "03-02-code/audio/mw_type-833278dc8b8c.wav",
+   "duration": 5.062
+  },
+  {
+   "id": "mw_npx",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "npx"
+    }
+   ],
+   "method": {
+    "signature": "npx <command>",
+    "text": "Runs the command from this project's node_modules, so you get the project's version."
+   },
+   "audio": "03-02-code/audio/mw_npx-4ccf6503aede.wav",
+   "duration": 12.864
+  },
+  {
+   "id": "run_mw",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "03-02-code/audio/run_mw-0f405b196e03.wav",
+   "duration": 6.037,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright --version",
+      "tone": "plain"
+     },
+     {
+      "text": "1.0.1",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Node and the course repo",
+   "points": [
+    "Node 22.12 or newer: check with node -v.",
+    "npm ci installs exactly what the lock file says.",
+    "npx runs the Mobilewright inside the project."
+   ],
+   "audio": "03-02-code/audio/remember-7dbb35d670a2.wav",
+   "duration": 11.935
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.3  Xcode and your first iPhone simulator",
+   "audio": "03-02-code/audio/outro-fb066c628f77.wav",
+   "duration": 9.892
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

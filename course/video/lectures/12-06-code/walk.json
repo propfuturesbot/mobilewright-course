@@ -1,0 +1,267 @@
+{
+ "title": "12-06",
+ "file": "parallel.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\n// The tests in this file may run at the same time, on different\n// workers. Each worker still needs a phone of its own.\ntest.describe.configure({ mode: 'parallel' });\n\ntest('shows the sign-in title', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest('the sign-in button starts switched off',\n  async ({ screen }) => {\n  await expect(screen.getByTestId('login-submit')).toBeDisabled();\n});\n\ntest('a wrong password shows an error', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "12-06-code/audio/open-4b97c92643fb.wav",
+   "duration": 14.861
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "12-06-code/audio/l5_type-52b195637e6d.wav",
+   "duration": 12.8
+  },
+  {
+   "id": "l5_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "mode: 'parallel'",
+     "note": "spread over workers"
+    }
+   ],
+   "method": {
+    "signature": "test.describe.configure({ mode: 'default' | 'parallel' | 'serial' })",
+    "text": "parallel: tests in this file may run at once on different workers. serial: in order, and the rest are skipped after a failure."
+   },
+   "audio": "12-06-code/audio/l5_method-822791d101e1.wav",
+   "duration": 19.133
+  },
+  {
+   "id": "l23_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 6,
+   "audio": "12-06-code/audio/l23_type-2580a7014423.wav",
+   "duration": 37.236
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 24,
+   "audio": "12-06-code/audio/bridge-ba22c0891ceb.wav",
+   "duration": 4.133
+  },
+  {
+   "id": "run_one",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "12-06-code/audio/run_one-87242f53bdc7.wav",
+   "duration": 18.344,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --project=android --workers=1",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:7:1 › shows the sign-in title (556ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:12:1 › the sign-in button starts switched off (747ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:17:1 › a wrong password shows an error (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  3 passed (11.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "12-06/one-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_two",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "12-06-code/audio/run_two-98330bc75ca6.wav",
+   "duration": 31.161,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › parallel.spec.ts:7:1 › shows the sign-in title (272ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › parallel.spec.ts:12:1 › the sign-in button starts switched off (274ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:7:1 › shows the sign-in title (455ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:12:1 › the sign-in button starts switched off (491ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:17:1 › a wrong password shows an error (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › parallel.spec.ts:17:1 › a wrong password shows an error (7.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (18.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-06/two-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-06/two-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_queue",
+   "kind": "run",
+   "showLines": 24,
+   "audio": "12-06-code/audio/run_queue-cefc36eb818c.wav",
+   "duration": 18.297,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --project=android --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:12:1 › the sign-in button starts switched off (369ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:7:1 › shows the sign-in title (398ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › parallel.spec.ts:17:1 › a wrong password shows an error (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  3 passed (7.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "12-06/queue-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "serial",
+   "kind": "edit",
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "mode: 'serial'",
+     "note": "in order, stop on failure"
+    }
+   ],
+   "audio": "12-06-code/audio/serial-032e1f247a95.wav",
+   "duration": 12.26,
+   "code": "import { test, expect } from '@mobilewright/test';\n\n// The tests in this file may run at the same time, on different\n// workers. Each worker still needs a phone of its own.\ntest.describe.configure({ mode: 'serial' });\n\ntest('shows the sign-in title', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest('the sign-in button starts switched off',\n  async ({ screen }) => {\n  await expect(screen.getByTestId('login-submit')).toBeDisabled();\n});\n\ntest('a wrong password shows an error', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});"
+  },
+  {
+   "id": "serial_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    5,
+    5
+   ],
+   "audio": "12-06-code/audio/serial_why-d2363670b6c7.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "back",
+   "kind": "edit",
+   "focus": [
+    5,
+    5
+   ],
+   "audio": "12-06-code/audio/back-fb034f15989e.wav",
+   "duration": 3.715,
+   "code": "import { test, expect } from '@mobilewright/test';\n\n// The tests in this file may run at the same time, on different\n// workers. Each worker still needs a phone of its own.\ntest.describe.configure({ mode: 'parallel' });\n\ntest('shows the sign-in title', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest('the sign-in button starts switched off',\n  async ({ screen }) => {\n  await expect(screen.getByTestId('login-submit')).toBeDisabled();\n});\n\ntest('a wrong password shows an error', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill('demo@brewstop.app');\n  await screen.getByTestId('login-password')\n    .fill('not-my-password', { mask: true });\n  await screen.getByTestId('login-submit').tap();\n  await expect(screen.getByTestId('login-error'))\n    .toHaveText('Wrong email or password');\n});"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Workers and parallel",
+   "points": [
+    "One worker drives one phone at a time.",
+    "Both phones in one run? At least two workers.",
+    "More workers than phones just wait for a phone.",
+    "serial: in order, and skips the rest after a failure. Avoid it."
+   ],
+   "audio": "12-06-code/audio/remember-8b24cbcf282f.wav",
+   "duration": 19.691
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.7  Tags and --grep",
+   "audio": "12-06-code/audio/outro-7e949f723998.wav",
+   "duration": 9.752
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

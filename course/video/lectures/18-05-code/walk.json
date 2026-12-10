@@ -1,0 +1,236 @@
+{
+ "title": "18-05",
+ "file": "nearest-store.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  links,\n  places,\n  answerPermissionPrompts,\n} from '../../src/fixtures';\n\ntest.describe('Nearest store', () => {\n  // Known issue, 2026-12-09: on a local Android 16 (API 36)\n  // emulator, Mobilewright 1.0.1's setGeolocation reports success\n  // but the app never receives a location. Tracked in\n  // docs/VERIFIED.md. Remove this line once it passes on Android.\n  test.fixme(\n    ({ os }) => os === 'android',\n    'setGeolocation does not reach the app ' +\n      'on the local Android emulator',\n  );\n\n  test.afterEach(async ({ device }) => {\n    // Give the phone its real location back so the next test is\n    // not affected.\n    await device.setGeolocation(null);\n  });\n\n  for (const [name, place] of Object.entries(places)) {\n    test(\n      `a customer in ${name} is sent to ${place.nearestStore}`,\n      { tag: name === 'tokyo' ? ['@smoke'] : ['@regression'] },\n      async ({ navigator, device, screen, storesScreen }) => {\n        // Set the location BEFORE opening the screen that reads it.\n        await device.setGeolocation({\n          latitude: place.latitude,\n          longitude: place.longitude,\n        });\n        answerPermissionPrompts(screen, 'accept');\n\n        await navigator.open(links.stores);\n        await storesScreen.findNearestStore();\n\n        await expect(storesScreen.nearestName).toHaveText(\n          place.nearestStore,\n        );\n        await expect(storesScreen.nearestCity).toHaveText(\n          place.nearestCity,\n        );\n      },\n    );\n  }\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "18-05-code/audio/open-aaa851533a28.wav",
+   "duration": 18.947
+  },
+  {
+   "id": "imp_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "18-05-code/audio/imp_type-69da9d90fc8d.wav",
+   "duration": 8.731
+  },
+  {
+   "id": "fixme_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 9,
+   "audio": "18-05-code/audio/fixme_type-8c3a1e3db675.wav",
+   "duration": 21.964
+  },
+  {
+   "id": "fixme_method",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    14,
+    18
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "test.fixme("
+    },
+    {
+     "line": 15,
+     "text": "os === 'android'",
+     "note": "Android only"
+    }
+   ],
+   "method": {
+    "signature": "test.fixme(condition: (fixtures) => boolean, description?: string)",
+    "text": "Marks the tests as known to be broken: they are not run, and the report lists them with the reason."
+   },
+   "audio": "18-05-code/audio/fixme_method-cd5a5a3d4171.wav",
+   "duration": 19.737
+  },
+  {
+   "id": "after_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 18,
+   "audio": "18-05-code/audio/after_type-4cbc7eea0f35.wav",
+   "duration": 10.182
+  },
+  {
+   "id": "after_why",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    20,
+    24
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "setGeolocation(null)",
+     "note": "clean up for the next test"
+    }
+   ],
+   "audio": "18-05-code/audio/after_why-24fc8db3e7b3.wav",
+   "duration": 14.814
+  },
+  {
+   "id": "loop_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 24,
+   "audio": "18-05-code/audio/loop_type-21f39daed349.wav",
+   "duration": 14.818
+  },
+  {
+   "id": "loop_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    26,
+    30
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "Object.entries(places)",
+     "note": "one test per place"
+    },
+    {
+     "line": 29,
+     "text": "name === 'tokyo'",
+     "note": "one smoke, three regression"
+    }
+   ],
+   "audio": "18-05-code/audio/loop_why-071761e3a27a.wav",
+   "duration": 15.604
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 49,
+   "typeFrom": 30,
+   "audio": "18-05-code/audio/body_type-8d6133ae0159.wav",
+   "duration": 31.073
+  },
+  {
+   "id": "body_why",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    31,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "answerPermissionPrompts(screen, 'accept')",
+     "note": "accepts any prompt"
+    }
+   ],
+   "audio": "18-05-code/audio/body_why-fefa79be5032.wav",
+   "duration": 18.762
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 49,
+   "audio": "18-05-code/audio/run_pass-7abbdcd61597.wav",
+   "duration": 16.347,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/stores --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in london is sent to Brew Stop Covent Garden @regression (4.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya @smoke (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in bengaluru is sent to Brew Stop Indiranagar @regression (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in reykjavik is sent to Brew Stop Covent Garden @regression (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 skipped",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (27.8s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "18-05/pass-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Store finder tests",
+   "points": [
+    "Set the location first, then open the screen.",
+    "Answer the permission prompt too.",
+    "Clean up in afterEach: setGeolocation(null).",
+    "Known to be broken? test.fixme with a reason."
+   ],
+   "audio": "18-05-code/audio/remember-137b1199d4a8.wav",
+   "duration": 15.0
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "18.6  Settings and help tests",
+   "audio": "18-05-code/audio/outro-9c8c3cc8051a.wav",
+   "duration": 9.892
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▸ auth",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▾ stores",
+  "        nearest-store.spec.ts",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

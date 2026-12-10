@@ -1,0 +1,331 @@
+{
+ "title": "13-04",
+ "file": "nearest-store.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\nconst TOKYO = { latitude: 35.6762, longitude: 139.6503 };\nconst LONDON = { latitude: 51.5074, longitude: -0.1278 };\n\n// The same helper as 13.1: taps the iPhone's \"Open\" prompt.\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\n// Known issue (docs/VERIFIED.md): on the local Android 16 emulator,\n// setGeolocation succeeds but the app never gets a location.\ntest.fixme(({ platform }) => platform === 'android',\n  'setGeolocation does not reach the app on the Android emulator');\n\ntest.afterEach(async ({ device }) => {\n  await device.setGeolocation(null);\n});\n\ntest('finds the nearest store from a fake location',\n  async ({ screen, device }) => {\n  await device.setGeolocation(TOKYO);\n\n  screen.on('dialog', async (dialog) => {\n    if (dialog.type() === 'permission') await dialog.accept();\n  });\n\n  await openLink(device, screen, 'brewstop://stores');\n  await screen.getByTestId('stores-find').tap();\n\n  await expect(screen.getByTestId('stores-nearest-name'))\n    .toHaveText('Brew Stop Shibuya', { timeout: 15_000 });\n  await expect(screen.getByTestId('stores-nearest-distance'))\n    .toHaveText('Less than 1 km away');\n\n  await device.setGeolocation(LONDON);\n  await screen.getByTestId('stores-find').tap();\n  await expect(screen.getByTestId('stores-nearest-name'))\n    .toHaveText('Brew Stop Covent Garden', { timeout: 15_000 });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "13-04-code/audio/open-2e589281e113.wav",
+   "duration": 9.242
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "13-04-code/audio/l5_type-8b012259f008.wav",
+   "duration": 13.127
+  },
+  {
+   "id": "l5_why",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    4,
+    5
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "TOKYO",
+     "note": "a name, not magic numbers"
+    },
+    {
+     "line": 5,
+     "text": "-0.1278",
+     "note": "west is negative"
+    }
+   ],
+   "audio": "13-04-code/audio/l5_why-9c89fff62746.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "l12_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 6,
+   "audio": "13-04-code/audio/l12_type-d4304dd5c243.wav",
+   "duration": 17.327
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 15,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "audio": "13-04-code/audio/l17_type-ff8709ad0762.wav",
+   "duration": 14.545
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    16,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "platform === 'android'",
+     "note": "only this platform"
+    },
+    {
+     "line": 19,
+     "text": "'setGeolocation does not reach the app on the Android emulator'",
+     "note": "the reason, in the report"
+    }
+   ],
+   "audio": "13-04-code/audio/l17_why-0f2e8aa1e91d.wav",
+   "duration": 29.443
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 20,
+   "audio": "13-04-code/audio/l21_type-17587c017d49.wav",
+   "duration": 7.663
+  },
+  {
+   "id": "l21_method",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    21,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "setGeolocation(null)",
+     "note": "back to the real location"
+    }
+   ],
+   "method": {
+    "signature": "device.setGeolocation(geo?: { latitude, longitude } | null): Promise<void>",
+    "text": "Overrides the GPS position the phone reports, for every app. null or nothing clears it. Throws on out-of-range numbers."
+   },
+   "audio": "13-04-code/audio/l21_method-9a17b61cae33.wav",
+   "duration": 22.523
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 24,
+   "audio": "13-04-code/audio/l25_type-4aded81a40d9.wav",
+   "duration": 7.618
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "setGeolocation(TOKYO)",
+     "note": "before the app asks"
+    }
+   ],
+   "audio": "13-04-code/audio/l25_why-94b9daa9d4e4.wav",
+   "duration": 17.833
+  },
+  {
+   "id": "l29_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 28,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-permission.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "audio": "13-04-code/audio/l29_type-231536a35afb.wav",
+   "duration": 6.855
+  },
+  {
+   "id": "l29_why",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    29,
+    31
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "dialog.type() === 'permission'",
+     "note": "only permission prompts"
+    }
+   ],
+   "audio": "13-04-code/audio/l29_why-7e2c2329a92f.wav",
+   "duration": 19.412
+  },
+  {
+   "id": "l37_type",
+   "kind": "type",
+   "showLines": 40,
+   "typeFrom": 32,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-tokyo.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "audio": "13-04-code/audio/l37_type-c3ce834f68dc.wav",
+   "duration": 18.473
+  },
+  {
+   "id": "l37_why",
+   "kind": "explain",
+   "showLines": 40,
+   "focus": [
+    36,
+    39
+   ],
+   "marks": [
+    {
+     "line": 37,
+     "text": "{ timeout: 15_000 }",
+     "note": "getting a fix is slow"
+    },
+    {
+     "line": 38,
+     "text": "stores-nearest-distance",
+     "note": "not right by luck"
+    }
+   ],
+   "audio": "13-04-code/audio/l37_why-00a0c4442aa2.wav",
+   "duration": 19.133
+  },
+  {
+   "id": "l43_type",
+   "kind": "type",
+   "showLines": 45,
+   "typeFrom": 40,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-04/ios-london.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-04/android-fixme.png"
+    }
+   ],
+   "audio": "13-04-code/audio/l43_type-5b00e58dbcc6.wav",
+   "duration": 12.473
+  },
+  {
+   "id": "l43_why",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    41,
+    44
+   ],
+   "audio": "13-04-code/audio/l43_why-5ae24a11754d.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 45,
+   "audio": "13-04-code/audio/bridge-000473353f86.wav",
+   "duration": 2.926
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 45,
+   "audio": "13-04-code/audio/run_pass-d617f9d510cf.wav",
+   "duration": 26.146,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › nearest-store.spec.ts:25:1 › finds the nearest store from a fake location (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 skipped",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (8.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-04/pass-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Geolocation",
+   "points": [
+    "setGeolocation moves the phone. It does not grant permission.",
+    "Clear it in afterEach with setGeolocation(null).",
+    "Answer the permission prompt with screen.on('dialog') + accept.",
+    "Test two places, so you know the app really reads it."
+   ],
+   "audio": "13-04-code/audio/remember-a69d21e6328c.wav",
+   "duration": 17.415
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.5  App data and first-launch screens",
+   "audio": "13-04-code/audio/outro-b616f93d99fc.wav",
+   "duration": 13.143
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

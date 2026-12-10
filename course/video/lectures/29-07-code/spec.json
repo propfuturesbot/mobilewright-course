@@ -189,7 +189,7 @@
  "terminal": {
   "list_ios": [
    {
-    "text": "$ npx mobilewright test tests --project=ios --list",
+    "text": "$ npx mobilewright test ./tests --project=ios --list",
     "tone": "plain"
    },
    {
@@ -229,7 +229,7 @@
  },
  "recordings": {
   "list_ios": {
-   "cmd": "npx mobilewright test tests --project=ios --list",
+   "cmd": "npx mobilewright test ./tests --project=ios --list",
    "platforms": [],
    "expect": "pass"
   },

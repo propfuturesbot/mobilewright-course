@@ -133,31 +133,22 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test 10-04",
+    "text": "$ npx mobilewright test --workers=2 --config lesson.config.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › test.spec.ts › the cart shows two items… (8.9s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › the cart shows two items and their total (2.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › test.spec.ts › the cart shows two items… (6.6s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › the cart shows two items and their total (3.2s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (16.1s)",
+    "text": "  2 passed (8.7s)",
     "tone": "ok"
    }
   ]
@@ -176,12 +167,13 @@
  },
  "recordings": {
   "pass": {
-   "cmd": "cp course/lessons/10-05-turning-animations-off/mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 10-04; rm lesson.config.ts",
+   "cmd": "cp course/lessons/10-05-turning-animations-off/mobilewright.config.ts lesson.config.ts && npx mobilewright test --workers=2 --config lesson.config.ts 10-04; rm lesson.config.ts",
    "platforms": [
     "ios",
     "android"
    ],
-   "expect": "pass"
+   "expect": "pass",
+   "show": "npx mobilewright test --workers=2 --config lesson.config.ts"
   }
  }
 }

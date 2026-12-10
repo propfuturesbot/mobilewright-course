@@ -281,34 +281,22 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-04-geolocation",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › finds the nearest store from a fake location",
+    "text": "  ✓ [ios] › nearest-store.spec.ts:25:1 › finds the nearest store from a fake location (4.8s)",
     "tone": "ok"
    },
    {
-    "text": "  - [android] › finds the nearest store from a fake location",
-    "tone": "plain"
+    "text": "  1 skipped",
+    "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 skipped"
-   },
-   {
-    "text": "  1 passed",
+    "text": "  1 passed (8.9s)",
     "tone": "ok"
    }
   ]
@@ -318,10 +306,6 @@
    {
     "label": "iPHONE",
     "video": "13-04/pass-ios-t.mp4"
-   },
-   {
-    "label": "ANDROID",
-    "src": "13-04/android-fixme.png"
    }
   ]
  },

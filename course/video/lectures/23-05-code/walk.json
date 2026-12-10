@@ -1,0 +1,286 @@
+{
+ "title": "23-05",
+ "file": "SKILL.md",
+ "code": "---\nname: add-screen\ndescription: Add a screen object for an app screen that has none,\n  and wire it into the fixtures. Use when a test needs a screen that\n  src/screens does not cover.\n---\n\n# Add a screen object\n\n1. **Look at the screen.** Open it on a phone (a deep link from\n   `src/utils/deeplinks.ts` is fastest) and read it as text. List\n   every element a test could need, with its test ID. Elements\n   without a test ID go in your report, not in the code.\n\n2. **Create `src/screens/<name>.screen.ts`.** Copy the shape of\n   `login.screen.ts`:\n\n   ```ts\n   import { BaseScreen } from './base.screen';\n\n   export class RewardsScreen extends BaseScreen {\n     protected readonly loadedMarker = 'rewards-title';\n       // on screen exactly when the screen is ready\n\n     get points() { return this.id('rewards-points'); }\n       // locators: getters, no waiting, no asserting\n     get redeem() { return this.id('rewards-redeem'); }\n\n     async redeemPoints(): Promise<void> {\n       // actions: one user action each\n       await this.redeem.tap();\n     }\n   }\n   ```\n\n   - Locators are getters that return `this.id('…')`.\n   - A locator that takes a value is a method: `row(item) { return\n     this.id(\\`row-${item.id}\\`); }`.\n   - No `expect`. No text locators. Platform differences use\n     `this.os`.\n   - A dialog opened by this screen: use `answerDialog` from\n     `src/utils/dialogs.ts` (see `cart.screen.ts`).\n\n3. **Add the fixture** in `src/fixtures/index.ts`: the type entry\n   and `rewardsScreen: async ({ screen, os }, use) => use(new\n   RewardsScreen(screen, os)),`.\n\n4. **Add a deep link** to `src/utils/deeplinks.ts` if the app has\n   one for this screen.\n\n5. **Add one test** in `tests/<feature>/` that opens the screen and\n   checks one thing, so the screen object is proven against a real\n   phone.\n\n6. Run `npm run check`, run the test on each available phone, and\n   report what you added and which elements still need test IDs.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 56,
+   "audio": "23-05-code/audio/open-0ff46b5870ea.wav",
+   "duration": 11.006
+  },
+  {
+   "id": "front",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    1,
+    6
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "name: add-screen",
+     "note": "how you call it"
+    },
+    {
+     "line": 4,
+     "text": "Use when a test needs a screen that",
+     "note": "the trigger"
+    }
+   ],
+   "audio": "23-05-code/audio/front-a27bafd084c2.wav",
+   "duration": 24.892
+  },
+  {
+   "id": "step1",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    10,
+    13
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "read it as text",
+     "note": "not a screenshot"
+    },
+    {
+     "line": 13,
+     "text": "go in your report, not in the code",
+     "note": "no workarounds"
+    }
+   ],
+   "audio": "23-05-code/audio/step1-af33d54491cb.wav",
+   "duration": 18.158
+  },
+  {
+   "id": "step2",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    15,
+    34
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "Copy the shape of",
+     "note": "copy, don't invent"
+    },
+    {
+     "line": 21,
+     "text": "RewardsScreen extends BaseScreen",
+     "note": "the skill's own example"
+    }
+   ],
+   "audio": "23-05-code/audio/step2-9ed8a673e89d.wav",
+   "duration": 13.05
+  },
+  {
+   "id": "marker",
+   "kind": "method",
+   "showLines": 56,
+   "focus": [
+    22,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "loadedMarker = 'rewards-title'"
+    }
+   ],
+   "method": {
+    "signature": "protected abstract readonly loadedMarker: string",
+    "text": "The test ID of an element that is on screen exactly when this screen is ready."
+   },
+   "audio": "23-05-code/audio/marker-1b0717bd3f5a.wav",
+   "duration": 13.653
+  },
+  {
+   "id": "members",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    25,
+    32
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "locators: getters, no waiting, no asserting",
+     "note": "the layer's rules"
+    },
+    {
+     "line": 30,
+     "text": "actions: one user action each"
+    }
+   ],
+   "audio": "23-05-code/audio/members-72795c932257.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "bullets",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    36,
+    42
+   ],
+   "marks": [
+    {
+     "line": 39,
+     "text": "No `expect`. No text locators.",
+     "note": "same as the handbook"
+    },
+    {
+     "line": 41,
+     "text": "`answerDialog`",
+     "note": "reuse what exists"
+    }
+   ],
+   "audio": "23-05-code/audio/bullets-b0e0e73e37d3.wav",
+   "duration": 20.016
+  },
+  {
+   "id": "step3",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    44,
+    46
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "rewardsScreen: async ({ screen, os }, use) => use(new",
+     "note": "one line of wiring"
+    }
+   ],
+   "audio": "23-05-code/audio/step3-607e1fd795fe.wav",
+   "duration": 14.211
+  },
+  {
+   "id": "run_grep",
+   "kind": "run",
+   "showLines": 56,
+   "focus": [
+    44,
+    46
+   ],
+   "audio": "23-05-code/audio/run_grep-f5d56ac0992b.wav",
+   "duration": 14.814,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -n \"Screen(screen, os)\" src/fixtures/index.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "52:  loginScreen: async ({ screen, os }, use) => use(new LoginScreen(screen, os)),"
+     },
+     {
+      "text": "53:  menuScreen: async ({ screen, os }, use) => use(new MenuScreen(screen, os)),"
+     },
+     {
+      "text": "54:  itemScreen: async ({ screen, os }, use) => use(new ItemScreen(screen, os)),"
+     },
+     {
+      "text": "55:  cartScreen: async ({ screen, os }, use) => use(new CartScreen(screen, os)),"
+     },
+     {
+      "text": "56:  storesScreen: async ({ screen, os }, use) => use(new StoresScreen(screen, os)),"
+     },
+     {
+      "text": "57:  settingsScreen: async ({ screen, os }, use) => use(new SettingsScreen(screen,"
+     },
+     {
+      "text": "  os)),"
+     },
+     {
+      "text": "58:  helpScreen: async ({ screen, os }, use) => use(new HelpScreen(screen, os)),"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step45",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    48,
+    53
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "so the screen object is proven against a real",
+     "note": "proof, not coverage"
+    }
+   ],
+   "audio": "23-05-code/audio/step45-d9a6b0dede35.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "step6",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    55,
+    56
+   ],
+   "marks": [
+    {
+     "line": 56,
+     "text": "which elements still need test IDs",
+     "note": "for the app team"
+    }
+   ],
+   "audio": "23-05-code/audio/step6-1884b5c9e82d.wav",
+   "duration": 13.189
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a skill: add-screen",
+   "points": [
+    "A skill is one job, written as steps, in one file.",
+    "The description's 'Use when' decides when it runs.",
+    "Examples in a skill get copied: make them right.",
+    "Missing test IDs go in the report, never in the code."
+   ],
+   "audio": "23-05-code/audio/remember-fc3bd3dc27a7.wav",
+   "duration": 16.347
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.6  Reading a skill: write-test",
+   "audio": "23-05-code/audio/outro-65d8ab0d3847.wav",
+   "duration": 11.656
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▾ add-screen",
+  "          SKILL.md",
+  "      ▸ explore-app",
+  "      ▸ map-framework",
+  "      ▸ review-test",
+  "      ▸ triage-failure",
+  "      ▸ write-test",
+  "  ▸ src",
+  "  ▸ tests",
+  "  AGENTS.md",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

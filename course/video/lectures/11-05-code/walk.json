@@ -1,0 +1,245 @@
+{
+ "title": "11-05",
+ "file": "sign-in-options.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest.use({ screenshot: 'on' });\n\ntest('shows the sign-in screen', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest.describe('the sign-in button', () => {\n  test.use({ viewTree: 'on-failure' });\n  test('starts switched off', async ({ screen }) => {\n    await expect(screen.getByTestId('login-submit')).toBeDisabled();\n  });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-05/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-05/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "11-05-code/audio/open-0e42215daa15.wav",
+   "duration": 18.158
+  },
+  {
+   "id": "use_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "11-05-code/audio/use_type-d7852459c8f4.wav",
+   "duration": 6.177
+  },
+  {
+   "id": "use_method",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "screenshot: 'on'",
+     "note": "for this file only"
+    }
+   ],
+   "method": {
+    "signature": "test.use(options: Fixtures)",
+    "text": "Overrides options for every test in this file, or in this describe block."
+   },
+   "audio": "11-05-code/audio/use_method-e28053fff832.wav",
+   "duration": 12.771
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "audio": "11-05-code/audio/t1_type-7a14eddfd896.wav",
+   "duration": 9.091
+  },
+  {
+   "id": "describe_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "audio": "11-05-code/audio/describe_type-d5b88b7db9a1.wav",
+   "duration": 6.362
+  },
+  {
+   "id": "describe_why",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "viewTree: 'on-failure'",
+     "note": "only inside this block"
+    }
+   ],
+   "audio": "11-05-code/audio/describe_why-e0f035db6924.wav",
+   "duration": 20.852
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "audio": "11-05-code/audio/t2_type-a46e32c815b0.wav",
+   "duration": 8.0
+  },
+  {
+   "id": "what_can",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    3,
+    11
+   ],
+   "audio": "11-05-code/audio/what_can-9d6633e84de4.wav",
+   "duration": 21.362
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "11-05-code/audio/run_pass-3e093bd21232.wav",
+   "duration": 3.529,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › sign-in-options.spec.ts:5:1 › shows the sign-in screen (408ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › sign-in-options.spec.ts:5:1 › shows the sign-in screen (845ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › sign-in-options.spec.ts:12:3 › the sign-in button › starts switched off (496ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › sign-in-options.spec.ts:12:3 › the sign-in button › starts switched off (611ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (9.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "11-05/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "11-05/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 15,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "11-05/report-screenshot-on-pass.png"
+    }
+   ],
+   "audio": "11-05-code/audio/report-2bd050235ba0.wav",
+   "duration": 13.514
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    11,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "screenshot: 'off'",
+     "note": "inside a describe"
+    }
+   ],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "11-05/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "11-05/android-login.png"
+    }
+   ],
+   "audio": "11-05-code/audio/break-9d2d9bbfd3a2.wav",
+   "duration": 12.214,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest.use({ screenshot: 'on' });\n\ntest('shows the sign-in screen', async ({ screen }) => {\n  await expect(screen.getByTestId('login-title'))\n    .toHaveText('Sign in to Brew Stop');\n});\n\ntest.describe('the sign-in button', () => {\n  test.use({ screenshot: 'off' });\n  test('starts switched off', async ({ screen }) => {\n    await expect(screen.getByTestId('login-submit')).toBeDisabled();\n  });\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "11-05-code/audio/run_fail-ea4ec18d47a6.wav",
+   "duration": 23.963,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "11-05/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "11-05/android-login.png"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "test.use",
+   "points": [
+    "test.use at the top of a file changes that file.",
+    "Inside a describe, it changes only that block.",
+    "screenshot must be top-level or in the config.",
+    "animations exists only in the config."
+   ],
+   "audio": "11-05-code/audio/remember-eebe91388ac7.wav",
+   "duration": 18.622
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.6  When a test must differ by platform",
+   "audio": "11-05-code/audio/outro-b485610f6988.wav",
+   "duration": 15.325
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

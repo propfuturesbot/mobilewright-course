@@ -5,4 +5,4 @@ docker run --rm \
   -e MW_TARGET=testingbot \
   -e TESTINGBOT_KEY -e TESTINGBOT_SECRET \
   ghcr.io/mobile-next/mobilewright \
-  test tests --project=android --grep @smoke
+  test ./tests --project=android --grep @smoke

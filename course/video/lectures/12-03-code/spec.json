@@ -239,47 +239,38 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/12-03-writing-your-own-fixture",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › search narrows the menu",
+    "text": "  ✓ [ios] › signed-in.spec.ts:29:1 › the tea filter shows only tea (3.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › search narrows the menu",
+    "text": "  ✓ [ios] › signed-in.spec.ts:23:1 › search narrows the menu (5.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › the tea filter shows only tea",
+    "text": "  ✓ [ios] › signed-in.spec.ts:35:1 › a test that does not ask for it starts signed out (256ms)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the tea filter shows only tea",
+    "text": "  ✓ [android] › signed-in.spec.ts:23:1 › search narrows the menu (3.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › a test that does not ask for it starts signed out",
+    "text": "  ✓ [android] › signed-in.spec.ts:29:1 › the tea filter shows only tea (3.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a test that does not ask for it starts signed out",
+    "text": "  ✓ [android] › signed-in.spec.ts:35:1 › a test that does not ask for it starts signed out (374ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  6 passed",
+    "text": "  6 passed (24.3s)",
     "tone": "ok"
    }
   ]

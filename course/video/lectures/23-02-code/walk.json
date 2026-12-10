@@ -1,0 +1,216 @@
+{
+ "title": "23-02",
+ "file": "CLAUDE.md",
+ "code": "# CLAUDE.md\n\nGuidance for AI agents (Claude Code, and Codex through AGENTS.md)\nworking in this repository.\n\n## What this is\n\nA Mobilewright test framework for iOS and Android. One suite runs on\nboth phones. The app under test is Brew Stop (`demo-app/`, React\nNative). `course/` holds the video course that teaches this\nframework; leave it alone unless asked.\n\n## Commands\n\n```bash\nnpm run check\n  # ALWAYS before you say you are done: types + framework rules +\n    lesson format\nnpm run test:smoke       # fast tests, both phones\nnpm run test:android     # everything on the Android emulator\nnpm run test:ios         # everything on the iPhone simulator\nnpx mobilewright test tests/cart/order.spec.ts --project=android\n  # one file, one phone\nnpx mobilewright devices # which phones are connected\nnpm run report           # open the last HTML report\n```\n\nA phone must already be running. Mobilewright does not start\nsimulators or emulators.\n\n## The layers (import only downwards)\n\n| # | Layer | Folder | Holds | Must not |\n|---|---|---|---|---|\n| 1 | Config | `src/config` | environment variables, device targets\n  | be imported by screens or flows for anything but `env` |\n| 2 | Utils | `src/utils` | dialogs, deep links, platform helpers\n  | know about Brew Stop's screens |\n| 3 | Data | `src/data` | users, menu items, places\n  | contain logic beyond formatting |\n| 4 | Screens | `src/screens`\n  | locators and single actions, one class per screen\n  | assert, or use text locators |\n| 5 | Flows | `src/flows` | tasks that cross screens | assert |\n| 6 | Fixtures | `src/fixtures` | the `test` every spec imports\n  | hold test logic |\n| 7 | Tests | `tests/<feature>` | behaviour and assertions\n  | locate elements or build objects |\n\nFull explanation: `docs/ARCHITECTURE.md`. Reasons for each rule:\n`docs/BEST-PRACTICES.md`.\n\n## Rules (the checker enforces these; do not work around it)\n\n- Tests import only from `src/fixtures`.\n- Tests never call `screen.getBy…`. A new element means a new getter\n  in a screen object.\n- Screens find elements with `this.id('<test id>')`. If an element\n  has no test ID, stop and tell the user which element needs one. Do\n  not fall back to text or coordinates.\n- No `sleep`, `waitForTimeout` or `setTimeout`. Assertions wait by\n  themselves.\n- Screens and flows do not call `expect` (only\n  `BaseScreen.expectLoaded`).\n- Every test has a tag: `@smoke` (runs on every pull request) or\n  `@regression`.\n- Account details come from `users.<role>`; prices from `menu` and\n  `priceOf`. No literals.\n- Only `src/config` reads `process.env`. Deep links live in\n  `src/utils/deeplinks.ts`.\n- Passwords are typed with `fill(value, { mask: true })`.\n- A reviewed exception is marked on its line with `//\n  framework-allow <rule id>: reason`.\n\n## How to work\n\n- To learn what the app does, read the screen as text\n  (`mobile_list_elements_on_screen` or `mobilewright-cli snapshot`).\n  Use screenshots only when layout matters; they cost far more.\n- Start tests in the state they need with a deep link\n  (`auth.startSignedIn()`, `order.startWithCart([...])`). Use the\n  sign-in form only in tests about signing in.\n- A new or changed test must pass 3 times in a row on a local phone\n  before you report it done.\n- If a test fails because the app is wrong, do not bend the\n  assertion. Report a probable bug: the step, what was expected,\n  what happened.\n- Never commit, push, or change CI secrets. Leave changes in the\n  working tree.\n- Never call `app.clearData()` outside\n  `tests/auth/first-launch.spec.ts`.\n\n## Skills\n\n| Skill | Use it when |\n|---|---|\n| `/explore-app`\n  | You need to learn a feature and list its scenarios before\n    automating |\n| `/write-test`\n  | You have a scenario and need a test inside this framework |\n| `/add-screen` | The app has a screen with no screen object yet |\n| `/review-test`\n  | Checking a test (yours or a person's) before a pull request |\n| `/map-framework`\n  | You, or a new team member, need to understand the framework |\n| `/triage-failure` | A test run failed and you need to say why |\n\n## Facts that are easy to get wrong\n\n- Mobilewright 1.0.1, built on Playwright's test runner. Imports:\n  `@mobilewright/test`.\n- `getByTestId` reads the iOS accessibility identifier and the\n  Android resource-id.\n- On iOS `getByText` matches the label, because iOS does not report\n  text separately.\n- `screen.goBack()` is Android only. `ItemScreen.goBack()` hides the\n  difference.\n- `app.clearData()` throws on a real iPhone.\n- Elements inside the help page are web elements: use\n  `helpScreen.page()` and `webExpect`.\n- Demo accounts and deep links: `src/data/users.ts`,\n  `src/utils/deeplinks.ts`.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "23-02-code/audio/open-22b9d2235950.wav",
+   "duration": 13.421
+  },
+  {
+   "id": "what_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 11,
+     "text": "leave it alone unless asked",
+     "note": "keeps it out"
+    }
+   ],
+   "audio": "23-02-code/audio/what_type-b91814144c6e.wav",
+   "duration": 20.382
+  },
+  {
+   "id": "cmd_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 12,
+   "audio": "23-02-code/audio/cmd_type-e958a1d96a6d.wav",
+   "duration": 32.491
+  },
+  {
+   "id": "cmd_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    13,
+    29
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "npm run check",
+     "note": "the finish line"
+    },
+    {
+     "line": 17,
+     "text": "ALWAYS",
+     "note": "in capitals"
+    },
+    {
+     "line": 28,
+     "text": "A phone must already be running",
+     "note": "saves a detour"
+    }
+   ],
+   "audio": "23-02-code/audio/cmd_why-a4f5e38f0bbb.wav",
+   "duration": 17.322
+  },
+  {
+   "id": "layers_type",
+   "kind": "type",
+   "showLines": 52,
+   "typeFrom": 30,
+   "audio": "23-02-code/audio/layers_type-e43345b67d88.wav",
+   "duration": 49.018
+  },
+  {
+   "id": "layers_why",
+   "kind": "explain",
+   "showLines": 52,
+   "focus": [
+    31,
+    51
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "Must not",
+     "note": "the useful column"
+    },
+    {
+     "line": 43,
+     "text": "assert, or use text locators",
+     "note": "layer 4, screens"
+    },
+    {
+     "line": 48,
+     "text": "locate elements or build objects",
+     "note": "layer 7, tests"
+    }
+   ],
+   "audio": "23-02-code/audio/layers_why-58595524da11.wav",
+   "duration": 15.511
+  },
+  {
+   "id": "rules_type",
+   "kind": "type",
+   "showLines": 74,
+   "typeFrom": 52,
+   "audio": "23-02-code/audio/rules_type-b3621b30bbf2.wav",
+   "duration": 52.127
+  },
+  {
+   "id": "rules_stop",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    58,
+    60
+   ],
+   "marks": [
+    {
+     "line": 59,
+     "text": "stop and tell the user",
+     "note": "instead of a workaround"
+    }
+   ],
+   "audio": "23-02-code/audio/rules_stop-405cd13ff81f.wav",
+   "duration": 18.297
+  },
+  {
+   "id": "how_type",
+   "kind": "type",
+   "showLines": 92,
+   "typeFrom": 74,
+   "audio": "23-02-code/audio/how_type-7407b5da58b4.wav",
+   "duration": 42.582
+  },
+  {
+   "id": "how_commit",
+   "kind": "explain",
+   "showLines": 92,
+   "focus": [
+    88,
+    89
+   ],
+   "marks": [
+    {
+     "line": 88,
+     "text": "Never commit, push, or change CI secrets",
+     "note": "you stay in control"
+    }
+   ],
+   "audio": "23-02-code/audio/how_commit-acefd3262434.wav",
+   "duration": 8.777
+  },
+  {
+   "id": "skills_type",
+   "kind": "type",
+   "showLines": 108,
+   "typeFrom": 92,
+   "audio": "23-02-code/audio/skills_type-f7ff144436ee.wav",
+   "duration": 29.273
+  },
+  {
+   "id": "facts_type",
+   "kind": "type",
+   "showLines": 123,
+   "typeFrom": 108,
+   "audio": "23-02-code/audio/facts_type-a95a0a0766b8.wav",
+   "duration": 33.582
+  },
+  {
+   "id": "size",
+   "kind": "explain",
+   "showLines": 123,
+   "audio": "23-02-code/audio/size-15773f07cdf0.wav",
+   "duration": 16.208
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "CLAUDE.md, the project's handbook",
+   "points": [
+    "Claude Code loads CLAUDE.md at the start of every session.",
+    "Commands, layers, rules, how to work, skills, facts.",
+    "Say what to do when stuck: stop and tell the user.",
+    "Keep it short: every line is read, every session."
+   ],
+   "audio": "23-02-code/audio/remember-07ad144dfe84.wav",
+   "duration": 20.062
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.3  AGENTS.md: the same handbook for other agents",
+   "audio": "23-02-code/audio/outro-fb10f385e549.wav",
+   "duration": 11.053
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ demo-app",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  .mcp.json",
+  "  AGENTS.md",
+  "  CLAUDE.md",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

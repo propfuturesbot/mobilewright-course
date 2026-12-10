@@ -32,6 +32,7 @@ class MenuScreen extends ScreenObject {
   item(id: number) { return this.id(`menu-item-${id}`); }
 
   async openItem(id: number) {
+    await this.id('menu-spinner').waitFor({ state: 'hidden' });
     await this.item(id).scrollIntoViewIfNeeded();
     await this.item(id).tap();
   }

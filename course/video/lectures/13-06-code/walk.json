@@ -1,0 +1,198 @@
+{
+ "title": "13-06",
+ "file": "rotation.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\n// The same helper as 13.1: taps the iPhone's \"Open\" prompt.\nasync function openLink(\n  device: Device, screen: Screen, url: string,\n) {\n  await device.openUrl(url);\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest.afterEach(async ({ device }) => {\n  // The phone stays sideways unless we turn it back.\n  await device.setOrientation('portrait');\n});\n\ntest('the menu still works in landscape',\n  async ({ device, screen }) => {\n  await openLink(device, screen, 'brewstop://login?as=demo');\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n  await device.setOrientation('landscape');\n  await expect.poll(() => device.getOrientation())\n    .toBe('landscape');\n\n  await screen.getByTestId('menu-search').fill('latte');\n  await expect(screen.getByTestId('menu-count'))\n    .toHaveText('6 items');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "13-06-code/audio/open-88bef2ab1170.wav",
+   "duration": 6.594
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 0,
+   "audio": "13-06-code/audio/l9_type-57e19dee248a.wav",
+   "duration": 23.327
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "audio": "13-06-code/audio/l14_type-e1d20341b905.wav",
+   "duration": 8.638
+  },
+  {
+   "id": "l14_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    13,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "setOrientation('portrait')",
+     "note": "even if the test failed"
+    }
+   ],
+   "audio": "13-06-code/audio/l14_why-d1d81cff3952.wav",
+   "duration": 12.26
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 17,
+   "audio": "13-06-code/audio/l19_type-ed21042b47e6.wav",
+   "duration": 11.818
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 21,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-06/ios-landscape.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-06/android-landscape.png"
+    }
+   ],
+   "audio": "13-06-code/audio/l22_type-c79607d0d8f2.wav",
+   "duration": 7.345
+  },
+  {
+   "id": "l22_method",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    23,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "setOrientation('landscape')",
+     "note": "turn the phone"
+    },
+    {
+     "line": 24,
+     "text": "expect.poll",
+     "note": "asks until it agrees"
+    }
+   ],
+   "method": {
+    "signature": "device.setOrientation(o: 'portrait' | 'landscape'): Promise<void>",
+    "text": "Rotates the device. Read it back with device.getOrientation()."
+   },
+   "audio": "13-06-code/audio/l22_method-4e70bd64e5b6.wav",
+   "duration": 16.161
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 26,
+   "audio": "13-06-code/audio/l26_type-b8451c26f52e.wav",
+   "duration": 8.273
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    27,
+    29
+   ],
+   "audio": "13-06-code/audio/l26_why-6ef42de282bc.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 30,
+   "audio": "13-06-code/audio/bridge-ada3c1aaa0e0.wav",
+   "duration": 1.207
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 30,
+   "audio": "13-06-code/audio/run_pass-d4dba238579d.wav",
+   "duration": 15.093,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › rotation.spec.ts:18:1 › the menu still works in landscape (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › rotation.spec.ts:18:1 › the menu still works in landscape (5.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (9.8s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "13-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "13-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Rotation",
+   "points": [
+    "device.setOrientation('landscape' | 'portrait') turns the phone.",
+    "getOrientation is a plain value: use expect.poll.",
+    "Turn it back in afterEach."
+   ],
+   "audio": "13-06-code/audio/remember-6776a4b064bb.wav",
+   "duration": 10.635
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.7  Foldable devices",
+   "audio": "13-06-code/audio/outro-2a6a08652483.wav",
+   "duration": 8.731
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

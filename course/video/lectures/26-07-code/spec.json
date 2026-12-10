@@ -136,10 +136,10 @@
     "tone": "plain"
    },
    {
-    "text": "src/config/targets.ts"
+    "text": "src/config/env.ts"
    },
    {
-    "text": "src/config/env.ts"
+    "text": "src/config/targets.ts"
    }
   ],
   "smoke": [
@@ -151,16 +151,16 @@
     "text": "tests/settings/settings.spec.ts:1"
    },
    {
-    "text": "tests/navigation/deep-links.spec.ts:1"
-   },
-   {
     "text": "tests/auth/first-launch.spec.ts:0"
    },
    {
-    "text": "tests/stores/nearest-store.spec.ts:1"
+    "text": "tests/auth/login.spec.ts:1"
    },
    {
-    "text": "tests/auth/login.spec.ts:1"
+    "text": "tests/navigation/deep-links.spec.ts:1"
+   },
+   {
+    "text": "tests/stores/nearest-store.spec.ts:1"
    },
    {
     "text": "tests/menu/menu.spec.ts:1"
@@ -178,10 +178,10 @@
     "tone": "plain"
    },
    {
-    "text": "src/utils/navigator.ts:6: * Opens a deep link. Always use this"
+    "text": "src/utils/navigator.ts:6: * Opens a deep link. Always use this instead of"
    },
    {
-    "text": "  instead of `device.openUrl`."
+    "text": "  `device.openUrl`."
    },
    {
     "text": "src/utils/navigator.ts:21:    await this.device.openUrl(url);"

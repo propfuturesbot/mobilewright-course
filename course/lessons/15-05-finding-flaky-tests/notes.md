@@ -19,11 +19,13 @@
   on retry is reported as flaky. Fix it; do not raise the retry count"; the `--repeat-each=20 --retries=0` command).
 - Never run this while another `mobilewright test` is running (VERIFIED.md: two runs at once break each other).
 
-## TODO(verify)
+## Verified 2026-12-09 (recorded with AutoFill ON)
 
-- The real counts. `terminal.repeat` and `terminal.retry` are guesses (13 failed / 27 passed; 1 failed / 3 flaky /
-  6 passed). Replace them, and adjust `run_repeat` / `run_retry` narration if needed. If 20 iOS runs show NO failure,
-  the sheet may only appear the first time per password: then this lecture needs another flaky example (VERIFIED.md's
-  "same drink in two sizes" iOS failure is unexplained, so not a good substitute) — tell the owner.
-- That Playwright's list reporter prints a separate "flaky" count line in this Playwright version (1.65).
-- The narration says the sheet appears "right after Sign in": confirm in the footage.
+- `repeat`: iPhone 7 passed / 13 failed, Android 20/20 ("13 failed, 27 passed", 5.6 min). The iPhone failures came in
+  streaks (4 in a row, then 7 in a row). An earlier lane run showed 40/40 passed: AutoFill had been left OFF, so the
+  sheet never appeared. Always run `MW_AUTOFILL=on npm run setup:ios-simulator` first, and
+  `npm run setup:ios-simulator` afterwards.
+- `retry`: three recordings (1st: 3 failed / 7 passed; 2nd and 3rd: 1 failed / 9 passed). In all three, every iPhone
+  run that failed also failed its retry, so no "flaky" line appeared. The narration now says exactly that (a retry
+  right after a failure is not an independent try) and explains the flaky line without showing it.
+- The sheet appears right after Sign in (seen in the footage).

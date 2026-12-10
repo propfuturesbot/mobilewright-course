@@ -236,13 +236,13 @@
  },
  "recordings": {
   "bad": {
-   "cmd": "MW_TARGET=nope npx mobilewright test tests --list",
+   "cmd": "MW_TARGET=nope npx mobilewright test ./tests --list",
    "platforms": [],
    "expect": "fail"
   },
   "nokeys": {
-   "cmd": "env -u TESTINGBOT_KEY -u TESTINGBOT_SECRET MW_TARGET=testingbot npx mobilewright test tests --list",
-   "show": "MW_TARGET=testingbot npx mobilewright test tests --list",
+   "cmd": "env -u TESTINGBOT_KEY -u TESTINGBOT_SECRET MW_TARGET=testingbot npx mobilewright test ./tests --list",
+   "show": "MW_TARGET=testingbot npx mobilewright test ./tests --list",
    "platforms": [],
    "expect": "fail"
   }

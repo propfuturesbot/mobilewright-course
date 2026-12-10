@@ -208,59 +208,43 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test help-page.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › help-page.spec.ts › the help page loads inside the app (6.2s)",
+    "text": "  ✓ [android] › help-page.spec.ts:4:1 › the help page loads inside the app (2.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › help-page.spec.ts › the help page loads inside the app (8.4s)",
+    "text": "  ✓ [ios] › help-page.spec.ts:4:1 › the help page loads inside the app (5.3s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (15.1s)",
+    "text": "  2 passed (9.4s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test help-page.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › help-page.spec.ts › the help page loads inside the app",
+    "text": "  ✘ [ios] › help-page.spec.ts:4:1 › the help page loads inside the app (4.9s)",
     "tone": "bad"
    },
    {
-    "text": "  ✓ [ios] › help-page.spec.ts › the help page loads inside the app",
-    "tone": "ok"
-   },
-   {
-    "text": "    Error: no WebView matching testId \"help-webview\"",
+    "text": "  ✘ [android] › help-page.spec.ts:4:1 › the help page loads inside the app (7.6s)",
     "tone": "bad"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 failed, 1 passed",
+    "text": "  2 failed",
     "tone": "bad"
    }
   ]

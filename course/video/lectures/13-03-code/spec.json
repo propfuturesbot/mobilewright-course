@@ -247,87 +247,87 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-03-dialogs",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › placing an order asks first, then confirms",
+    "text": "  ✓ [ios] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (4.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › placing an order asks first, then confirms",
+    "text": "  ✓ [ios] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (4.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › \"Keep items\" leaves the cart alone",
+    "text": "  ✓ [android] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (4.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › \"Keep items\" leaves the cart alone",
+    "text": "  ✓ [ios] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (4.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › a standing answer: clear the cart",
+    "text": "  ✓ [android] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (3.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a standing answer: clear the cart",
+    "text": "  ✓ [android] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (3.8s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  6 passed",
+    "text": "  6 passed (32.3s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-03-dialogs",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › placing an order asks first, then confirms",
+    "text": "  ✘ [ios] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (9.5s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › placing an order asks first, then confirms",
-    "tone": "bad"
-   },
-   {
-    "text": "    Locator: getByTestId('order-number')",
-    "tone": "bad"
-   },
-   {
-    "text": "    Expected substring: \"Order #\"",
-    "tone": "bad"
-   },
-   {
-    "text": "    Received: element not found",
+    "text": "  ✓ [ios] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (4.3s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (4.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [android] › dialogs.spec.ts:19:1 › placing an order asks first, then confirms (8.4s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [android] › dialogs.spec.ts:33:1 › \"Keep items\" leaves the cart alone (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › dialogs.spec.ts:43:1 › a standing answer: clear the cart (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  Expected element to have text \"Order #\", but no matching element was found",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Order #\", but no matching element was found",
+    "tone": "bad"
    },
    {
     "text": "  2 failed",
     "tone": "bad"
    },
    {
-    "text": "  4 passed",
+    "text": "  4 passed (39.1s)",
     "tone": "ok"
    }
   ]

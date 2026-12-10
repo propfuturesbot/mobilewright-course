@@ -1,0 +1,285 @@
+{
+ "title": "12-02",
+ "file": "rename.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\nlet customer = '';\n\ntest.beforeAll(async ({}, workerInfo) => {\n  // Runs ONCE per worker, before its first test. Real projects\n  // create a test account through the backend's API here.\n  customer = `Asha ${workerInfo.workerIndex}`;\n});\n\ntest.afterAll(async () => {\n  // The mirror image: delete what beforeAll created.\n  customer = '';\n});\n\ntest('a new name shows on the menu', async ({ device, screen }) => {\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await screen.getByTestId('settings-name').fill(customer);\n  await screen.getByTestId('settings-save').tap();\n  await expect(screen.getByTestId('settings-saved'))\n    .toHaveText('Name saved');\n\n  await screen.getByTestId('tab-menu').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText(`Hi ${customer}, what would you like?`);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "12-02-code/audio/open-02f0bc2fa2dc.wav",
+   "duration": 10.913
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "12-02-code/audio/l3_type-f1d61d034b9e.wav",
+   "duration": 7.848
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 4,
+   "audio": "12-02-code/audio/l9_type-6e4ed8eefe92.wav",
+   "duration": 12.636
+  },
+  {
+   "id": "l9_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "{}",
+     "note": "no phone fixtures"
+    },
+    {
+     "line": 8,
+     "text": "workerInfo.workerIndex",
+     "note": "which worker"
+    }
+   ],
+   "method": {
+    "signature": "test.beforeAll(fn: (fixtures, workerInfo) => Promise<void>)",
+    "text": "Runs once per worker, before the first test that worker runs in this file."
+   },
+   "audio": "12-02-code/audio/l9_method-6c7f6bd47c2c.wav",
+   "duration": 23.591
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "audio": "12-02-code/audio/l14_type-78dd600e49f8.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "l19_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 15,
+   "audio": "12-02-code/audio/l19_type-0825855194fc.wav",
+   "duration": 14.491
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 20,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-02/ios-saved.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-02/android-saved.png"
+    }
+   ],
+   "audio": "12-02-code/audio/l24_type-10425bc6b068.wav",
+   "duration": 11.436
+  },
+  {
+   "id": "l29_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 25,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-02/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-02/android-menu.png"
+    }
+   ],
+   "audio": "12-02-code/audio/l29_type-aa01b8fa9367.wav",
+   "duration": 9.255
+  },
+  {
+   "id": "l29_why",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    16,
+    29
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "tab-menu",
+     "note": "same test, same app"
+    }
+   ],
+   "audio": "12-02-code/audio/l29_why-cb6409eda1d4.wav",
+   "duration": 12.307
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 29,
+   "audio": "12-02-code/audio/bridge-20c222e0e170.wav",
+   "duration": 1.765
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 29,
+   "audio": "12-02-code/audio/run_pass-a0acce2d1452.wav",
+   "duration": 13.653,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › rename.spec.ts:16:1 › a new name shows on the menu (5.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › rename.spec.ts:16:1 › a new name shows on the menu (7.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (16.0s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    26,
+    31
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "then the menu greets them",
+     "note": "depends on test 1"
+    }
+   ],
+   "audio": "12-02-code/audio/break-78b34fd55c56.wav",
+   "duration": 12.771,
+   "code": "import { test, expect } from '@mobilewright/test';\n\nlet customer = '';\n\ntest.beforeAll(async ({}, workerInfo) => {\n  // Runs ONCE per worker, before its first test. Real projects\n  // create a test account through the backend's API here.\n  customer = `Asha ${workerInfo.workerIndex}`;\n});\n\ntest.afterAll(async () => {\n  // The mirror image: delete what beforeAll created.\n  customer = '';\n});\n\ntest('a new name shows on the menu', async ({ device, screen }) => {\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await screen.getByTestId('settings-name').fill(customer);\n  await screen.getByTestId('settings-save').tap();\n  await expect(screen.getByTestId('settings-saved'))\n    .toHaveText('Name saved');\n\n});\n\ntest('then the menu greets them', async ({ screen }) => {\n  await screen.getByTestId('tab-menu').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText(`Hi ${customer}, what would you like?`);\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "12-02-code/audio/run_fail-b32048f1bdab.wav",
+   "duration": 17.183,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [ios] › rename.spec.ts:28:1 › then the menu greets them (5.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [ios] › rename.spec.ts:16:1 › a new name shows on the menu (5.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › rename.spec.ts:16:1 › a new name shows on the menu (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › rename.spec.ts:28:1 › then the menu greets them (5.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 passed (38.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-02/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-02/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "focus": [
+    16,
+    29
+   ],
+   "audio": "12-02-code/audio/fix-ec60373a5941.wav",
+   "duration": 10.588,
+   "code": "import { test, expect } from '@mobilewright/test';\n\nlet customer = '';\n\ntest.beforeAll(async ({}, workerInfo) => {\n  // Runs ONCE per worker, before its first test. Real projects\n  // create a test account through the backend's API here.\n  customer = `Asha ${workerInfo.workerIndex}`;\n});\n\ntest.afterAll(async () => {\n  // The mirror image: delete what beforeAll created.\n  customer = '';\n});\n\ntest('a new name shows on the menu', async ({ device, screen }) => {\n  await device.openUrl('brewstop://settings');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n\n  await screen.getByTestId('settings-name').fill(customer);\n  await screen.getByTestId('settings-save').tap();\n  await expect(screen.getByTestId('settings-saved'))\n    .toHaveText('Name saved');\n\n  await screen.getByTestId('tab-menu').tap();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText(`Hi ${customer}, what would you like?`);\n});"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "beforeAll and afterAll",
+   "points": [
+    "They run once per worker, not once per run.",
+    "Use them only for work that doesn't touch the app.",
+    "Never let one test depend on another."
+   ],
+   "audio": "12-02-code/audio/remember-59c18c89dbd4.wav",
+   "duration": 13.282
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.3  Writing your own fixture",
+   "audio": "12-02-code/audio/outro-e27fd1b28188.wav",
+   "duration": 10.449
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

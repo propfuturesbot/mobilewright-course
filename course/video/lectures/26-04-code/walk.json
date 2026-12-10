@@ -1,0 +1,289 @@
+{
+ "title": "26-04",
+ "file": "DEPENDENCIES.md",
+ "code": "# Dependency map\n\nWhat this framework needs from outside the repository.\nEvery line names the file it came from.\n\n## Packages (package.json, exact versions)\n\n| Package | Version | Used for |\n|---|---|---|\n| mobilewright | 1.0.1 | the runner and CLI |\n| @mobilewright/test | 1.0.1 | `test`, `expect` |\n| @playwright/test | 1.65.2 | `webExpect`, help page |\n| @testingbot/mobilewright-driver | 0.8.0 | MW_TARGET=testingbot |\n| @saucelabs/mobilewright-driver | 0.1.1 | MW_TARGET=saucelabs |\n| allure-playwright | 3.16.0 | reporter when ALLURE=1 |\n| allure-js-commons | 3.16.0 | Allure API |\n| typescript | 7.0.2 | `npm run typecheck` |\n| @types/node | 26.6.11 | Node types |\n\n- Node 22.12 or newer (package.json, \"engines\").\n- Cloud drivers load only for their MW_TARGET, through\n  `load()` (src/config/targets.ts).\n- @mobilewright/driver-mobilenext is not in package.json.\n  It arrives with mobilewright (package-lock.json).\n- @browserstack/mobilewright and @testmuai/mobilewright are\n  not installed. targets.ts asks for them by name.\n- CI also needs Java 17 (.github/actions/setup/action.yml).\n\n## Phones and app files\n\nLocal (src/config/targets.ts, MW_TARGET=local):\n\n- ios: an iPhone simulator (`deviceName: /iPhone/`).\n- android: an Android emulator.\n- Both must already run. Mobilewright starts neither.\n- 2 workers, 5 s action and expect timeouts.\n\nCloud (same file): 2 workers, 30 s timeouts.\n\n- testingbot: Android emulator, iPhone simulator.\n- saucelabs: Pixel (not Fold), Android 13+;\n  iPhone, iOS 17+.\n- mobilenext: real Android; real iPhone, iOS 17+.\n- browserstack: Pixel 8 or iPhone iOS 17+, one per run.\n- testmu: real Android; real iPhone if an iOS app is set.\n- A real iPhone runs only when a signed .ipa is set.\n\nApp files (src/config/env.ts):\n\n- apps/BrewStop.apk (Android).\n- apps/BrewStop-sim.zip (iPhone simulator).\n- Bundle ID com.mwcourse.brewstop (mobilewright.config.ts).\n- Both built by `npm run build:apps` (package.json).\n\n## Environment variables the code reads\n\nsrc/config/env.ts:\n\n| Variable | Default | Does |\n|---|---|---|\n| MW_TARGET | local | where the phones are |\n| CI | unset | 1 retry, forbidOnly |\n| MW_BUILD | ci-<run id> or local | run name |\n| GITHUB_RUN_ID | set by Actions | MW_BUILD default |\n| APP_BUNDLE_ID | com.mwcourse.brewstop | app ID |\n| ANDROID_APP | apps/BrewStop.apk | Android app |\n| IOS_SIM_APP | apps/BrewStop-sim.zip | sim app |\n| IOS_IPA | unset | real iPhone app |\n| TEST_USER_EMAIL | demo@brewstop.app | standard |\n| TEST_USER_PASSWORD | built-in demo value | standard |\n| LOCKED_USER_EMAIL | locked@brewstop.app | locked |\n| LOCKED_USER_PASSWORD | built-in demo value | locked |\n| ALLURE | unset | 1 adds Allure |\n| MW_BLOB | unset | 1 writes blob reports |\n\nsrc/config/targets.ts:\n\n| Variable | Needed when |\n|---|---|\n| MW_WORKERS | optional, default 2 |\n| TESTINGBOT_KEY, TESTINGBOT_SECRET | testingbot |\n| SAUCE_USERNAME, SAUCE_ACCESS_KEY | saucelabs |\n| MOBILENEXT_API_KEY | mobilenext |\n| BROWSERSTACK_USERNAME | browserstack |\n| BROWSERSTACK_ACCESS_KEY | browserstack |\n| BROWSERSTACK_PLATFORM | browserstack, ios or not |\n| IOS_IPA | browserstack on ios |\n| TESTMU_USERNAME, TESTMU_ACCESS_KEY | testmu |\n| TESTMU_ANDROID_APP | testmu |\n| TESTMU_IOS_APP | testmu, optional |\n\nOutside src/config:\n\n- MW_AUTOFILL (tools/simulator-setup/autofill-off.setup.ts).\n- PLAYWRIGHT_HTML_OUTPUT_DIR, set in nightly.yml and read\n  by the runner, not by this repo's code.\n\n## CI workflows (.github/workflows)\n\n| Workflow | Trigger | Secrets |\n|---|---|---|\n| pr.yml | pull request; push to main | DD_API_KEY (opt.) |\n| nightly.yml | 02:00 UTC daily; by hand | none |\n| cloud.yml | Mon 04:00 UTC; by hand | provider keys |\n| ai-triage.yml | pr.yml fails on a PR | ANTHROPIC_API_KEY |\n| course-canary.yml | 05:00 UTC daily; by hand | none |\n\n- cloud.yml secrets: TESTINGBOT_KEY, TESTINGBOT_SECRET,\n  MOBILENEXT_API_KEY, SAUCE_USERNAME, SAUCE_ACCESS_KEY.\n- ai-triage.yml also uses GITHUB_TOKEN, which GitHub\n  provides. Nobody sets it.\n- Every job: Node 22, Java 17, `npm ci`\n  (.github/actions/setup/action.yml).\n\n## Where code and docs do not match\n\n1. .env.example leaves out MW_BUILD, LOCKED_USER_EMAIL,\n   LOCKED_USER_PASSWORD and MW_BLOB. env.ts reads all four.\n2. docs/ARCHITECTURE.md, docs/BEST-PRACTICES.md and\n   CONTRIBUTING.md say only env.ts reads process.env.\n   targets.ts reads it too (MW_WORKERS, provider keys).\n   CLAUDE.md says \"src/config\", which is true.\n3. tools/simulator-setup/autofill-off.setup.ts reads\n   MW_AUTOFILL, outside src/config.\n4. targets.ts supports browserstack and testmu. cloud.yml\n   runs neither, and docs/CI.md lists none of their secrets.\n5. cloud.yml skips a provider by checking one key only\n   (e.g. SAUCE_ACCESS_KEY). With half a pair set, the job\n   runs and need() throws. docs/CI.md says it skips.\n6. nightly.yml's header says \"@regression\" and \"one Allure\n   report\". It runs every test with no --grep, and never\n   sets ALLURE=1, so no Allure report is made.\n7. docs/CI.md gives course-canary.yml no \"by hand\"; the\n   file has workflow_dispatch. It gives cloud.yml no time;\n   the file says 04:00 UTC.\n8. `npm run allure` calls `allure`, and cloud.yml runs\n   allure-commandline and pr.yml @datadog/datadog-ci with\n   npx --yes. None of the three is in package.json.\n9. docs/CI.md: no workflow has run on GitHub yet.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-04-code/audio/prompt-488a3fbe280e.wav",
+   "duration": 16.161,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Follow map 4 in .claude/skills/map-framework/SKILL.md,"
+     },
+     {
+      "text": "  the dependency map. Read package.json,"
+     },
+     {
+      "text": "  src/config/env.ts, src/config/targets.ts,"
+     },
+     {
+      "text": "  .env.example, .github/workflows/ and docs/CI.md. List"
+     },
+     {
+      "text": "  packages with versions, phones and app files, every"
+     },
+     {
+      "text": "  environment variable the code reads, and each workflow"
+     },
+     {
+      "text": "  with its trigger and the secrets it needs, by name"
+     },
+     {
+      "text": "  only. End with anything that does not match between"
+     },
+     {
+      "text": "  the code and the docs. Write it to"
+     },
+     {
+      "text": "  course/lessons/26-04-the-dependency-"
+     },
+     {
+      "text": "  map/maps/DEPENDENCIES.md. Keep lines under 68"
+     },
+     {
+      "text": "  characters. Do not change any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-04-code/audio/agent-10c174ea3993.wav",
+   "duration": 33.437,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read .claude/skills/map-framework/SKILL.md"
+     },
+     {
+      "text": "● Read package.json"
+     },
+     {
+      "text": "● Read src/config/env.ts"
+     },
+     {
+      "text": "● Read src/config/targets.ts"
+     },
+     {
+      "text": "● Read .env.example"
+     },
+     {
+      "text": "  … 16 more steps"
+     },
+     {
+      "text": "● Grep ^.{68,}$"
+     },
+     {
+      "text": "  24 turns · 65 s · $0.67",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_pkgs",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    6,
+    18
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "exact versions",
+     "note": "pinned, no ^"
+    },
+    {
+     "line": 10,
+     "text": "| mobilewright | 1.0.1",
+     "note": "the runner"
+    }
+   ],
+   "audio": "26-04-code/audio/s_pkgs-87e2448c947b.wav",
+   "duration": 16.625
+  },
+  {
+   "id": "why_pkgs",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    20,
+    27
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "Cloud drivers load only for their MW_TARGET",
+     "note": "cloud only"
+    },
+    {
+     "line": 23,
+     "text": "driver-mobilenext is not in package.json",
+     "note": "comes with mobilewright"
+    }
+   ],
+   "audio": "26-04-code/audio/why_pkgs-4a0a06ce1a5b.wav",
+   "duration": 17.879
+  },
+  {
+   "id": "s_phones",
+   "kind": "explain",
+   "showLines": 53,
+   "focus": [
+    29,
+    46
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "Mobilewright starts neither",
+     "note": "start them yourself"
+    },
+    {
+     "line": 46,
+     "text": "only when a signed .ipa is set",
+     "note": "real iPhones"
+    }
+   ],
+   "audio": "26-04-code/audio/s_phones-9ede9ef24a07.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "s_env",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    55,
+    96
+   ],
+   "marks": [
+    {
+     "line": 57,
+     "text": "src/config/env.ts:",
+     "note": "most of them"
+    },
+    {
+     "line": 76,
+     "text": "src/config/targets.ts:",
+     "note": "the cloud keys"
+    },
+    {
+     "line": 94,
+     "text": "MW_AUTOFILL",
+     "note": "outside src/config"
+    }
+   ],
+   "audio": "26-04-code/audio/s_env-a4580261cbdf.wav",
+   "duration": 19.458
+  },
+  {
+   "id": "s_ci",
+   "kind": "explain",
+   "showLines": 113,
+   "focus": [
+    98,
+    113
+   ],
+   "marks": [
+    {
+     "line": 102,
+     "text": "pull request; push to main",
+     "note": "no required secret"
+    },
+    {
+     "line": 105,
+     "text": "ANTHROPIC_API_KEY",
+     "note": "by name only"
+    }
+   ],
+   "audio": "26-04-code/audio/s_ci-3303c19f459f.wav",
+   "duration": 15.65
+  },
+  {
+   "id": "s_surprises",
+   "kind": "explain",
+   "showLines": 139,
+   "focus": [
+    115,
+    139
+   ],
+   "audio": "26-04-code/audio/s_surprises-ece14592d5bb.wav",
+   "duration": 6.502
+  },
+  {
+   "id": "why_surprises",
+   "kind": "explain",
+   "showLines": 139,
+   "focus": [
+    117,
+    132
+   ],
+   "marks": [
+    {
+     "line": 117,
+     "text": ".env.example leaves out MW_BUILD",
+     "note": "four missing"
+    },
+    {
+     "line": 127,
+     "text": "checking one key only",
+     "note": "half a pair fails"
+    },
+    {
+     "line": 130,
+     "text": "\"one Allure",
+     "note": "never made"
+    }
+   ],
+   "audio": "26-04-code/audio/why_surprises-88cf35218f87.wav",
+   "duration": 25.588
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The dependency map",
+   "points": [
+    "List what the framework needs from outside: packages, phones, variables, CI.",
+    "Exact versions mean everyone runs the same thing.",
+    "Secrets by name, never by value.",
+    "Compare what the code reads with what the docs say."
+   ],
+   "audio": "26-04-code/audio/remember-9805485aa355.wav",
+   "duration": 17.276
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.5  The coverage map",
+   "audio": "26-04-code/audio/outro-d92a333e7ab5.wav",
+   "duration": 8.127
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-04-the-dependency-map",
+  "      ▾ maps",
+  "          DEPENDENCIES.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,162 @@
+{
+ "title": "29-10",
+ "file": "mobilewright.config.ts",
+ "code": "// src/config/env.ts\nreporting: {\n  allure: process.env.ALLURE === '1',\n  /** Set by the sharded CI jobs so the reports can be merged. */\n  blob: process.env.MW_BLOB === '1',\n},\n\n// mobilewright.config.ts\nconst reporters: [string, Record<string, unknown>?][] =\n  env.reporting.blob\n    ? [['blob']] // sharded CI jobs: merged in a later job\n    : [\n        ['list'],\n        ['html', { open: 'never' }],\n        // JUnit XML is what CI dashboards and Datadog read.\n        ['junit', { outputFile: 'test-results/junit.xml' }],\n      ];",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "29-10/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-10-code/audio/open-6514c53d6ad4.wav",
+   "duration": 13.143
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "29-10-code/audio/t_env-367db7cfc0a4.wav",
+   "duration": 10.455
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "process.env.MW_BLOB === '1'",
+     "note": "only the string 1"
+    }
+   ],
+   "audio": "29-10-code/audio/why_env-a7bfa06f9e6d.wav",
+   "duration": 8.498
+  },
+  {
+   "id": "t_cfg",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 6,
+   "audio": "29-10-code/audio/t_cfg-9e233ae856c4.wav",
+   "duration": 20.218
+  },
+  {
+   "id": "why_blob",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    9,
+    17
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "[['blob']]",
+     "note": "raw results only"
+    },
+    {
+     "line": 13,
+     "text": "['list']",
+     "note": "the everyday three"
+    }
+   ],
+   "method": {
+    "signature": "reporter: 'blob'",
+    "text": "Writes the run's raw results as a zip in blob-report/, to be merged into one report later."
+   },
+   "audio": "29-10-code/audio/why_blob-08d1efa09ff2.wav",
+   "duration": 13.7
+  },
+  {
+   "id": "why_env_not_flag",
+   "kind": "explain",
+   "showLines": 17,
+   "audio": "29-10-code/audio/why_env_not_flag-4739c89185f0.wav",
+   "duration": 25.403
+  },
+  {
+   "id": "run_b1",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "29-10-code/audio/run_b1-9b7086058eda.wav",
+   "duration": 17.183,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=1/2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  3 passed (12.7s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "29-10/blob1-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_b2",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "29-10-code/audio/run_b2-aef5515b1d37.wav",
+   "duration": 9.242,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_BLOB=1 npx mobilewright test tests/menu --project=android --shard=2/2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  3 passed (33.2s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "29-10/blob2-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 17,
+   "audio": "29-10-code/audio/bridge-ce855394ec48.wav",
+   "duration": 3.994
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ blob-report",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

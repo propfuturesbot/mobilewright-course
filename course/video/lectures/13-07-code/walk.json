@@ -1,0 +1,212 @@
+{
+ "title": "13-07",
+ "file": "foldable.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\n// Needs a foldable emulator, booted by hand. Run it with:\n//   FOLDABLE=1 npx mobilewright test <this file> --project=android\ntest.skip(({ platform }) =>\n  !process.env.FOLDABLE || platform === 'ios',\n  'Needs a foldable Android emulator');\ntest.use({ deviceName: /Fold/ });\n\ntest.afterEach(async ({ device }) => {\n  // Like orientation, the hinge stays where we left it.\n  await device.setFoldState('open');\n});\n\ntest('the menu works folded and unfolded',\n  async ({ device, screen }) => {\n  await device.openUrl('brewstop://login?as=demo');\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n  await device.setFoldState('folded');\n  // Android locks the outer screen: wait for it, swipe up.\n  await expect(screen.getByText('Swipe up to continue'))\n    .toBeVisible();\n  await screen.swipe('up', { distance: 500 });\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n  const folded = await device.screenSize();\n\n  await device.setFoldState('open');\n  await expect(screen.getByTestId('menu-search')).toBeVisible();\n  const open = await device.screenSize();\n  expect(open.width).toBeGreaterThan(folded.width);\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "13-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "13-07/android-fold-open.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "13-07-code/audio/open-5575f75ee0eb.wav",
+   "duration": 9.892
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "13-07-code/audio/l6_type-18921ec71b3e.wav",
+   "duration": 18.691
+  },
+  {
+   "id": "l6_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    3,
+    8
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "!process.env.FOLDABLE",
+     "note": "off unless asked"
+    },
+    {
+     "line": 8,
+     "text": "deviceName: /Fold/",
+     "note": "pick the foldable"
+    }
+   ],
+   "audio": "13-07-code/audio/l6_why-e97224c3db80.wav",
+   "duration": 21.455
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "audio": "13-07-code/audio/l11_type-1d18292daae7.wav",
+   "duration": 8.273
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 14,
+   "audio": "13-07-code/audio/l16_type-759372dc223a.wav",
+   "duration": 11.327
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 19,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-07/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-07/android-fold-folded.png"
+    }
+   ],
+   "audio": "13-07-code/audio/l20_type-9d4b2c3fd58e.wav",
+   "duration": 31.3
+  },
+  {
+   "id": "l20_method",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    20,
+    26
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "setFoldState('folded')",
+     "note": "close the hinge"
+    },
+    {
+     "line": 26,
+     "text": "device.screenSize()",
+     "note": "width, height, scale"
+    }
+   ],
+   "method": {
+    "signature": "device.setFoldState(state: 'folded' | 'half-open' | 'open' | number): Promise<void>",
+    "text": "Moves the hinge of a foldable: 0 to 180 degrees. Supported on foldable Android emulators and iOS simulators."
+   },
+   "audio": "13-07-code/audio/l20_method-450718ef9306.wav",
+   "duration": 18.53
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 27,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "13-07/ios-login.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "13-07/android-fold-open.png"
+    }
+   ],
+   "audio": "13-07-code/audio/l26_type-a2bc1fc2d087.wav",
+   "duration": 11.655
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    28,
+    31
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "toBeGreaterThan(folded.width)",
+     "note": "proves the fold happened"
+    }
+   ],
+   "audio": "13-07-code/audio/l26_why-bd9744717cc4.wav",
+   "duration": 14.768
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 32,
+   "audio": "13-07-code/audio/bridge-46bc939347ab.wav",
+   "duration": 1.44
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 32,
+   "audio": "13-07-code/audio/run_pass-b3314dea4cd3.wav",
+   "duration": 16.625,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ FOLDABLE=1 npx mobilewright test --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › foldable.spec.ts:15:1 › the menu works folded and unfolded (5.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (7.7s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "13-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Foldables",
+   "points": [
+    "device.setFoldState: 'folded', 'half-open', 'open' or an angle.",
+    "Prove the change happened (compare screenSize), then test the app.",
+    "Unfold it again in afterEach."
+   ],
+   "audio": "13-07-code/audio/remember-7f3cf00e1ff7.wav",
+   "duration": 13.143
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "13.8  Platform differences, in one table",
+   "audio": "13-07-code/audio/outro-c54987271e4e.wav",
+   "duration": 13.235
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,356 @@
+{
+ "title": "23-06",
+ "file": "SKILL.md",
+ "code": "---\nname: write-test\ndescription: Write or extend an automated test inside this\n  Mobilewright framework, following its layers and rules. Use when\n  asked to automate a scenario, add a test, or cover a feature.\n---\n\n# Write a test in this framework\n\n## 1. Know the scenario\n\nYou need: the starting state, the steps, and the expected result. If\nthe request is vague (\"test the cart\"), run `/explore-app` first or\nask which scenario. Check `docs/scenarios/` for a written scenario\nand use its id in the test's `describe` or in a comment.\n\n## 2. Read before writing\n\n- `CLAUDE.md` for the rules.\n- Two existing specs in the same feature folder, to match their\n  style.\n- The screen objects and flows you will use. Reuse before adding.\n\n## 3. Decide what is missing, lowest layer first\n\n| Need | Where it goes |\n|---|---|\n| An element not yet in a screen object\n  | a getter in `src/screens/<screen>.screen.ts` |\n| A single action on one screen | a method in that screen object |\n| A task across screens that several tests will need\n  | a method in `src/flows/` |\n| A new account, item or place | `src/data/` |\n| A new deep link | `src/utils/deeplinks.ts` |\n| A whole new screen | use `/add-screen` |\n\nFind test IDs by reading the screen\n(`mobile_list_elements_on_screen` or `mobilewright-cli snapshot`) or\nthe app source in `demo-app/src`. If the element has no test ID,\nstop and tell the user. Do not use text, coordinates or MCP `ref`\nvalues.\n\n## 4. Write the test\n\n```ts\nimport { test, expect, menu, priceOf } from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  test('changing the quantity changes the total', { tag:\n    ['@regression'] }, async ({ order, cartScreen }) => {\n    await order.startWithCart([menu.espresso]);\n      // arrange: a deep link, not taps\n\n    await cartScreen.increase(menu.espresso);\n      // act: one behaviour\n\n    await expect(cartScreen.total).toHaveText(priceOf(menu.espresso,\n      'Small', 2)); // assert\n  });\n});\n```\n\n- The name says the behaviour, in the customer's words. Not \"test\n  cart 2\".\n- Arrange with flows and deep links. Use the sign-in form only when\n  the test is about sign-in.\n- One behaviour per test. Several assertions about that one\n  behaviour are fine.\n- Tag it: `@smoke` only if the app is unusable without it (keep the\n  smoke set under 10); otherwise `@regression`.\n- Assertions wait by themselves. Never add a pause.\n- If iOS and Android differ, put the difference in the screen object\n  (`this.os`), not in the test.\n\n## 5. Prove it\n\n```bash\nnpm run check\nnpx mobilewright test <file> --project=android\nnpx mobilewright test <file> --project=ios\n```\n\nRun the new test 3 times in a row on each phone that is available\n(`--repeat-each=3`). All runs must pass. If only one platform's\nphone is running, say so in your report; do not claim the other\nplatform.\n\nIf it fails because the app is wrong, do not change the assertion.\nReport the bug.\n\n## 6. Finish\n\n- Update `automated-by` in the scenario file.\n- Report: files changed, which phones it passed on and how many\n  times, anything not verified.\n- Do not commit.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    1,
+    6
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "asked to automate a scenario, add a test, or cover a feature",
+     "note": "the trigger"
+    }
+   ],
+   "audio": "23-06-code/audio/open-286c40d25668.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "step1",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    10,
+    15
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "run `/explore-app` first",
+     "note": "don't guess"
+    },
+    {
+     "line": 15,
+     "text": "use its id",
+     "note": "traces back to it"
+    }
+   ],
+   "audio": "23-06-code/audio/step1-6d4e08ce0bd0.wav",
+   "duration": 17.043
+  },
+  {
+   "id": "step2",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    17,
+    22
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "Two existing specs",
+     "note": "not the whole repo"
+    },
+    {
+     "line": 22,
+     "text": "Reuse before adding."
+    }
+   ],
+   "audio": "23-06-code/audio/step2-675152d66364.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "step3",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    24,
+    35
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "lowest layer first",
+     "note": "the clever bit"
+    },
+    {
+     "line": 35,
+     "text": "use `/add-screen`",
+     "note": "hands over"
+    }
+   ],
+   "audio": "23-06-code/audio/step3-ccc6e3d57314.wav",
+   "duration": 20.573
+  },
+  {
+   "id": "step3_ids",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    37,
+    41
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "stop and tell the user",
+     "note": "same as the handbook"
+    },
+    {
+     "line": 40,
+     "text": "MCP `ref`",
+     "note": "dies with the session"
+    }
+   ],
+   "audio": "23-06-code/audio/step3_ids-02bf54820624.wav",
+   "duration": 19.18
+  },
+  {
+   "id": "step4",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    43,
+    61
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "// arrange: a deep link, not taps",
+     "note": "start with a link"
+    },
+    {
+     "line": 55,
+     "text": "// act: one behaviour",
+     "note": "one thing happens"
+    },
+    {
+     "line": 58,
+     "text": "// assert",
+     "note": "assert last"
+    }
+   ],
+   "audio": "23-06-code/audio/step4-35d3eb767745.wav",
+   "duration": 14.582
+  },
+  {
+   "id": "step4_rules",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    63,
+    73
+   ],
+   "marks": [
+    {
+     "line": 63,
+     "text": "in the customer's words",
+     "note": "how names read"
+    },
+    {
+     "line": 69,
+     "text": "keep the",
+     "note": "smoke stays small"
+    }
+   ],
+   "audio": "23-06-code/audio/step4_rules-b7b030ec2429.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "step5",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    75,
+    89
+   ],
+   "marks": [
+    {
+     "line": 83,
+     "text": "3 times in a row",
+     "note": "the bar"
+    },
+    {
+     "line": 85,
+     "text": "do not claim the other",
+     "note": "honest reports"
+    },
+    {
+     "line": 88,
+     "text": "do not change the assertion",
+     "note": "never bend it"
+    }
+   ],
+   "audio": "23-06-code/audio/step5-f673de5bc804.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "run_three",
+   "kind": "run",
+   "showLines": 96,
+   "focus": [
+    83,
+    84
+   ],
+   "audio": "23-06-code/audio/run_three-ec8f2ea49902.wav",
+   "duration": 12.307,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"changing the quantity\" --repeat-each=3",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (2.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (2.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (1.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (29.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "23-06/three-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "23-06/three-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 96,
+   "focus": [
+    78,
+    78
+   ],
+   "audio": "23-06-code/audio/run_check-0516e1d6aa55.wav",
+   "duration": 9.149,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run check",
+      "tone": "plain"
+     },
+     {
+      "text": "> npm run typecheck && npm run lint:framework && npm run lint:lessons"
+     },
+     {
+      "text": "> tsc --noEmit -p ."
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules",
+      "tone": "ok"
+     },
+     {
+      "text": "> node course/tools/check-lessons.mjs"
+     },
+     {
+      "text": "✓ 254 lesson(s) follow the format",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step6",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    91,
+    96
+   ],
+   "marks": [
+    {
+     "line": 93,
+     "text": "Update `automated-by` in the scenario file.",
+     "note": "remember this line"
+    },
+    {
+     "line": 96,
+     "text": "Do not commit."
+    }
+   ],
+   "audio": "23-06-code/audio/step6-edfdb4cd8250.wav",
+   "duration": 20.434
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a skill: write-test",
+   "points": [
+    "Vague request? Explore or ask. Never guess.",
+    "Missing pieces go in the lowest layer, never in the test.",
+    "Done = npm run check + 3 green runs per phone.",
+    "App wrong? Report the bug. Never bend the assertion."
+   ],
+   "audio": "23-06-code/audio/remember-dc151ed27b33.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.7  Connecting Mobile MCP for the whole team",
+   "audio": "23-06-code/audio/outro-e2dbb00279e6.wav",
+   "duration": 13.235
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▸ add-screen",
+  "      ▸ explore-app",
+  "      ▸ map-framework",
+  "      ▸ review-test",
+  "      ▸ triage-failure",
+  "      ▾ write-test",
+  "          SKILL.md",
+  "  ▸ src",
+  "  ▸ tests",
+  "  AGENTS.md",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

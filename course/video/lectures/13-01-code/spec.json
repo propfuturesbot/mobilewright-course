@@ -204,83 +204,87 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-01-deep-links",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › a link opens one drink",
+    "text": "  ✓ [ios] › deep-links.spec.ts:17:1 › a link opens one drink (2.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a link opens one drink",
+    "text": "  ✓ [ios] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (5.0s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › signed in without the form › search finds the chai",
+    "text": "  ✓ [android] › deep-links.spec.ts:17:1 › a link opens one drink (2.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › signed in without the form › search finds the chai",
+    "text": "  ✓ [ios] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › signed in without the form › the stores tab is one tap away",
+    "text": "  ✓ [android] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (3.7s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › signed in without the form › the stores tab is one tap away",
+    "text": "  ✓ [android] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.3s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  6 passed",
+    "text": "  6 passed (25.4s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-01-deep-links",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [ios] › a link opens one drink",
+    "text": "  ✘ [ios] › deep-links.spec.ts:17:1 › a link opens one drink (7.6s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › a link opens one drink",
-    "tone": "bad"
-   },
-   {
-    "text": "    Expected: \"Latte\"",
-    "tone": "bad"
-   },
-   {
-    "text": "    Received: \"Espresso\"",
+    "text": "  ✓ [ios] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (5.2s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [android] › deep-links.spec.ts:17:1 › a link opens one drink (7.3s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [android] › deep-links.spec.ts:31:3 › signed in without the form › search finds the chai (3.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › deep-links.spec.ts:36:3 › signed in without the form › the stores tab is one tap away (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  Expected element to have text \"Latte\", but got \"Espresso\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  Expected element to have text \"Latte\", but got \"Espresso\"",
+    "tone": "bad"
    },
    {
     "text": "  2 failed",
     "tone": "bad"
    },
    {
-    "text": "  4 passed",
+    "text": "  4 passed (35.6s)",
     "tone": "ok"
    }
   ]

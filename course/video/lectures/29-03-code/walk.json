@@ -1,0 +1,143 @@
+{
+ "title": "29-03",
+ "file": "env.ts",
+ "code": "// src/config/env.ts: where each app file comes from\napps: {\n  bundleId:\n    process.env.APP_BUNDLE_ID ?? 'com.mwcourse.brewstop',\n  android: process.env.ANDROID_APP ?? 'apps/BrewStop.apk',\n  iosSimulator:\n    process.env.IOS_SIM_APP ?? 'apps/BrewStop-sim.zip',\n  /** A signed .ipa. Needed only for real iPhones in a cloud. */\n  iosReal: process.env.IOS_IPA,\n},\n\n// src/config/targets.ts, the local target\n{ name: 'ios', use: { platform: 'ios',\n  deviceType: 'simulator', deviceName: /iPhone/,\n  installApps: env.apps.iosSimulator } },\n{ name: 'android', use: { platform: 'android',\n  deviceType: 'emulator', installApps: env.apps.android } },",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-03-code/audio/open-da84c91d06e9.wav",
+   "duration": 17.787
+  },
+  {
+   "id": "t_apps",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 0,
+   "audio": "29-03-code/audio/t_apps-e46ab0cd48cb.wav",
+   "duration": 20.491
+  },
+  {
+   "id": "why_paths",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    3,
+    9
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "process.env.ANDROID_APP",
+     "note": "a variable wins"
+    },
+    {
+     "line": 5,
+     "text": "'apps/BrewStop.apk'",
+     "note": "else the committed file"
+    }
+   ],
+   "audio": "29-03-code/audio/why_paths-2ab8e850b68d.wav",
+   "duration": 20.434
+  },
+  {
+   "id": "why_ipa",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "process.env.IOS_IPA",
+     "note": "no default: signed app"
+    }
+   ],
+   "audio": "29-03-code/audio/why_ipa-fbceeb2a0d4d.wav",
+   "duration": 8.034
+  },
+  {
+   "id": "t_targets",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 10,
+   "audio": "29-03-code/audio/t_targets-0a2c917f60ae.wav",
+   "duration": 16.127
+  },
+  {
+   "id": "why_install",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    13,
+    17
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "installApps: env.apps.iosSimulator",
+     "note": "install before the test"
+    },
+    {
+     "line": 17,
+     "text": "installApps: env.apps.android",
+     "note": "same for Android"
+    }
+   ],
+   "method": {
+    "signature": "use.installApps: string | string[]",
+    "text": "App files to install on the device before the test runs, unless that app is already installed there."
+   },
+   "audio": "29-03-code/audio/why_install-0fea98caafd3.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "run_ls",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "29-03-code/audio/run_ls-60976d9f2676.wav",
+   "duration": 10.867,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ls -lh apps",
+      "tone": "plain"
+     },
+     {
+      "text": "total 169936"
+     },
+     {
+      "text": "-rw-r--r--@ 1 dev  staff    17M Dec  9 11:33 BrewStop-sim.zip"
+     },
+     {
+      "text": "-rw-r--r--@ 1 dev  staff    66M Dec  9 11:23 BrewStop.apk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 17,
+   "audio": "29-03-code/audio/bridge-62f28a02232f.wav",
+   "duration": 12.864
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ apps",
+  "      BrewStop-sim.zip",
+  "      BrewStop.apk",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  ▸ tools",
+  "  .env.example"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

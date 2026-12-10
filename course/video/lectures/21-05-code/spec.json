@@ -42,14 +42,14 @@
    "kind": "run",
    "run": "text",
    "showLines": 18,
-   "say": "Session A, the element list. Watch how it moves. It reads the list, finds the email and password fields by their refs, types, and taps Sign in by ref. Then it reads the menu's list, and there's the Latte: a button with its price in the label, and its test ID right next to it. Look at the last line in the terminal. That's what this session cost."
+   "say": "Session A, the element list. Watch how it moves. It reads the list, finds the email and password fields by their refs, e9 and e10, types, and taps Sign in by ref. Then it reads the menu's list, and there's the Latte: a button with its price in the label, and its test ID right next to it. Its answer: four dollars, and menu-item-5. And look at the last line in the terminal. Thirteen turns, about twenty-five seconds, forty-three cents."
   },
   {
    "id": "run_pixels",
    "kind": "run",
    "run": "pixels",
    "showLines": 18,
-   "say": "Now session B, pictures only. Same start, same phone. This time it takes a screenshot, and it has to work out from the pixels where the email field is, and tap that position. After every tap, another screenshot, to see what changed. It can read the Latte and its price off the picture. But watch what it says about the test ID."
+   "say": "Now session B, pictures only. Same start, same phone. This time it takes a screenshot, works out from the pixels where the email field is, and taps that position: five hundred and thirty-nine, seven hundred and thirty-eight. After the taps, more screenshots, to see what changed. It reads the Latte and its price off the picture, four dollars. But look what it says about the test ID: it couldn't get it. A test ID is never drawn on the screen, and it was honest enough not to guess. Last line: fourteen turns, twenty-four seconds, thirty-nine cents."
   },
   {
    "id": "compare",
@@ -71,7 +71,7 @@
      "note": "positions break"
     }
    ],
-   "say": "So let's fill in our sheet. The price: both can read it, because it's printed on the screen. The test ID: only the text session can know it, because a test ID is never drawn on the screen. It lives in the element tree. How it tapped: by ref, against guessing a position, and a guessed position is exactly what we never want in a test. And the cost: compare the two last lines yourself. That's the real answer to which one is cheaper, on this screen, today."
+   "say": "So let's fill in our sheet. The price: both got it, because it's printed on the screen. The test ID: only the text session could know it, because a test ID is never drawn on the screen. It lives in the element tree. How it tapped: by ref, against a guessed position, and a guessed position is exactly what we never want in a test. And the cost? On this small screen, the picture session was actually a little cheaper, thirty-nine cents against forty-three, and about as fast. So cost isn't the reason to pick the list. What it can tell you is."
   },
   {
    "id": "rule",
@@ -101,39 +101,130 @@
  "terminal": {
   "text": [
    {
-    "text": "● mobile_list_available_devices  → Pixel 8 API 36",
+    "text": "● mobile_list_available_devices"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen"
+   },
+   {
+    "text": "● mobile_click_on_screen_at_coordinates @e9"
+   },
+   {
+    "text": "● mobile_type_keys demo@brewstop.app"
+   },
+   {
+    "text": "● mobile_click_on_screen_at_coordinates @e10"
+   },
+   {
+    "text": "● mobile_type_keys coffee123"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen"
+   },
+   {
+    "text": "● mobile_click_on_screen_at_coordinates @e13"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen (x2)"
+   },
+   {
+    "text": "\"the Latte costs $4.00 and its test ID is menu-item-5\"",
     "tone": "ok"
    },
    {
-    "text": "● mobile_list_elements_on_screen"
-   },
-   {
-    "text": "● tap @e9 · type · tap @e10 · type · tap @e13"
-   },
-   {
-    "text": "● mobile_list_elements_on_screen"
-   },
-   {
-    "text": "  Latte, $4.00 · id menu-item-5",
+    "text": "  13 turns · 25 s · $0.43",
     "tone": "ok"
    }
   ],
   "pixels": [
    {
-    "text": "● mobile_list_available_devices  → Pixel 8 API 36",
+    "text": "● mobile_list_available_devices"
+   },
+   {
+    "text": "● mobile_take_screenshot"
+   },
+   {
+    "text": "● mobile_click_on_screen_at_coordinates 539 738"
+   },
+   {
+    "text": "● mobile_type_keys demo@brewstop.app"
+   },
+   {
+    "text": "● mobile_click_on_screen_at_coordinates 539 895"
+   },
+   {
+    "text": "● mobile_type_keys coffee123"
+   },
+   {
+    "text": "● mobile_take_screenshot"
+   },
+   {
+    "text": "● mobile_click_on_screen_at_coordinates 539 1166"
+   },
+   {
+    "text": "● mobile_take_screenshot (x3)"
+   },
+   {
+    "text": "\"Latte price: $4.00\" · \"Latte test ID: I couldn't get it.\"",
+    "tone": "bad"
+   },
+   {
+    "text": "  14 turns · 24 s · $0.39",
     "tone": "ok"
+   }
+  ],
+  "text-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
    },
    {
-    "text": "● mobile_take_screenshot"
+    "text": "> Use Mobile MCP on the Android emulator. Brew Stop"
    },
    {
-    "text": "● tap at x,y · type · tap at x,y · type · tap at x,y"
+    "text": "  (com.mwcourse.brewstop) is open on its sign-in screen."
    },
    {
-    "text": "● mobile_take_screenshot"
+    "text": "  Sign in with the demo account shown on the sign-in"
    },
    {
-    "text": "  Latte, $4.00 · test ID: not visible in a screenshot"
+    "text": "  screen, then tell me the price and the test ID of the"
+   },
+   {
+    "text": "  Latte on the menu. See the screen ONLY with"
+   },
+   {
+    "text": "  mobile_list_elements_on_screen. Do not take screenshots."
+   },
+   {
+    "text": "  Do not write any files."
+   }
+  ],
+  "pixels-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Use Mobile MCP on the Android emulator. Brew Stop"
+   },
+   {
+    "text": "  (com.mwcourse.brewstop) is open on its sign-in screen."
+   },
+   {
+    "text": "  Sign in with the demo account shown on the sign-in"
+   },
+   {
+    "text": "  screen, then tell me the price and the test ID of the"
+   },
+   {
+    "text": "  Latte on the menu. See the screen ONLY with"
+   },
+   {
+    "text": "  mobile_take_screenshot. Do not list elements. Do not"
+   },
+   {
+    "text": "  write any files."
    }
   ]
  },

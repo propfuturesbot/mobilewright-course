@@ -1,0 +1,290 @@
+{
+ "title": "29-09",
+ "file": "nightly.yml",
+ "code": "jobs:\n  android-regression:\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    strategy:\n      fail-fast: false\n      matrix:\n        shard: [1, 2, 3]\n    env:\n      MW_BLOB: '1' # write a \"blob\" report that can be merged later\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      # (the KVM step from 29.4)\n      - name: Run shard ${{ matrix.shard }} of 3\n        uses: reactivecircus/android-emulator-runner@v2\n        with:\n          api-level: 35\n          target: google_apis\n          arch: x86_64\n          profile: pixel_8\n          disable-animations: true\n          script: >-\n            npx mobilewright test ./tests --project=android\n            --shard=${{ matrix.shard }}/3\n      - uses: actions/upload-artifact@v4\n        if: ${{ !cancelled() }}\n        with:\n          name: blob-android-${{ matrix.shard }}\n          path: blob-report/\n          retention-days: 3",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-09-code/audio/open-2ccab1e4446e.wav",
+   "duration": 13.746
+  },
+  {
+   "id": "t_job",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "audio": "29-09-code/audio/t_job-6aa8c2d45b88.wav",
+   "duration": 9.2
+  },
+  {
+   "id": "why_matrix",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    5,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "shard: [1, 2, 3]",
+     "note": "three copies of the job"
+    },
+    {
+     "line": 6,
+     "text": "fail-fast: false",
+     "note": "let the others finish"
+    }
+   ],
+   "method": {
+    "signature": "strategy.matrix",
+    "text": "Runs one copy of the job for every value. Inside the job, ${{ matrix.shard }} is that copy's value."
+   },
+   "audio": "29-09-code/audio/why_matrix-f352631ab64b.wav",
+   "duration": 25.031
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 8,
+   "audio": "29-09-code/audio/t_env-14ec3cb31ce6.wav",
+   "duration": 11.273
+  },
+  {
+   "id": "t_script",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 14,
+   "audio": "29-09-code/audio/t_script-abde84715131.wav",
+   "duration": 21.527
+  },
+  {
+   "id": "why_shard",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    15,
+    25
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "Run shard ${{ matrix.shard }} of 3",
+     "note": "names each copy"
+    },
+    {
+     "line": 25,
+     "text": "--shard=${{ matrix.shard }}/3",
+     "note": "1/3, 2/3, 3/3"
+    }
+   ],
+   "audio": "29-09-code/audio/why_shard-caf8e6a1b8fc.wav",
+   "duration": 19.737
+  },
+  {
+   "id": "run_s1",
+   "kind": "run",
+   "showLines": 25,
+   "audio": "29-09-code/audio/run_s1-69b04306dd88.wav",
+   "duration": 6.502,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test ./tests --project=android --shard=1/3 --list",
+      "tone": "plain"
+     },
+     {
+      "text": "Listing tests:"
+     },
+     {
+      "text": "  [android] › tests/auth/first-launch.spec.ts:9:3 › First launch › the welcome"
+     },
+     {
+      "text": "  banner shows once, then never again"
+     },
+     {
+      "text": "  [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees"
+     },
+     {
+      "text": "  the menu"
+     },
+     {
+      "text": "  [android] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an",
+      "tone": "bad"
+     },
+     {
+      "text": "  error and stays on the form",
+      "tone": "bad"
+     },
+     {
+      "text": "  [android] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign"
+     },
+     {
+      "text": "  in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_s2",
+   "kind": "run",
+   "showLines": 25,
+   "audio": "29-09-code/audio/run_s2-7b41c7c84512.wav",
+   "duration": 3.251,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test ./tests --project=android --shard=2/3 --list",
+      "tone": "plain"
+     },
+     {
+      "text": "Listing tests:"
+     },
+     {
+      "text": "  [android] › tests/help/help-webview.spec.ts:15:3 › Help page (a web page inside"
+     },
+     {
+      "text": "  the app) › the page loads inside the app"
+     },
+     {
+      "text": "  [android] › tests/help/help-webview.spec.ts:21:3 › Help page (a web page inside"
+     },
+     {
+      "text": "  the app) › sending feedback reaches the app"
+     },
+     {
+      "text": "  [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu"
+     },
+     {
+      "text": "  [android] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list"
+     },
+     {
+      "text": "  [android] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so"
+     },
+     {
+      "text": "  [android] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_s3",
+   "kind": "run",
+   "showLines": 25,
+   "audio": "29-09-code/audio/run_s3-fb6db87dde70.wav",
+   "duration": 12.307,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test ./tests --project=android --shard=3/3 --list",
+      "tone": "plain"
+     },
+     {
+      "text": "Listing tests:"
+     },
+     {
+      "text": "  [android] › tests/navigation/deep-links.spec.ts:16:3 › Deep links › the link opens"
+     },
+     {
+      "text": "  our app, not another one"
+     },
+     {
+      "text": "  [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed"
+     },
+     {
+      "text": "  in"
+     },
+     {
+      "text": "  [android] › tests/settings/settings.spec.ts:13:3 › Settings › a new display name"
+     },
+     {
+      "text": "  shows on the menu"
+     },
+     {
+      "text": "  [android] › tests/settings/settings.spec.ts:21:3 › Settings › switches turn on and"
+     },
+     {
+      "text": "  off"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 31,
+   "typeFrom": 25,
+   "audio": "29-09-code/audio/t_upload-cbc06d022d57.wav",
+   "duration": 11.273
+  },
+  {
+   "id": "why_upload",
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    29,
+    29
+   ],
+   "marks": [
+    {
+     "line": 29,
+     "text": "blob-android-${{ matrix.shard }}",
+     "note": "one name per shard"
+    }
+   ],
+   "audio": "29-09-code/audio/why_upload-b8bb1bb5eda2.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "why_not_ios",
+   "kind": "explain",
+   "showLines": 31,
+   "audio": "29-09-code/audio/why_not_ios-7da377f0e2d7.wav",
+   "duration": 18.297
+  },
+  {
+   "id": "why_cloud",
+   "kind": "explain",
+   "showLines": 31,
+   "audio": "29-09-code/audio/why_cloud-cab5326af938.wav",
+   "duration": 15.279
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Sharding",
+   "points": [
+    "A matrix runs one copy of a job per value.",
+    "--shard=N/3: each machine runs its third.",
+    "fail-fast: false, so every shard reports.",
+    "Cloud phones: raise MW_WORKERS instead."
+   ],
+   "audio": "29-09-code/audio/remember-68bf7d0c2b52.wav",
+   "duration": 18.901
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.10  Merging reports",
+   "audio": "29-09-code/audio/outro-952cf97de688.wav",
+   "duration": 9.613
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

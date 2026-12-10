@@ -22,7 +22,8 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          script: >-
-            npx mobilewright test tests --project=android
-            --grep @smoke
+          # The launcher can freeze on CI; hide its dialog.
+          script: |
+            adb shell settings put secure anr_show_background 0
+            npm run test:android -- --grep @smoke
       # (then the report upload: see 29.6)

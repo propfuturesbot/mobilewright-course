@@ -1,0 +1,154 @@
+{
+ "title": "30-10",
+ "file": "mobilewright.config.ts",
+ "code": "// NOT in this repo's config: Brew Stop has no server,\n// so it needs no tunnel. This is what you would add.\n\n// TestingBot (from its driver's README)\n// Needs Java, and: npm i -D testingbot-tunnel-launcher\ndriver: new TestingBotDriver({\n  apps: { android: env.apps.android },\n  tunnel: true, // started before the first device\n}),\n\n// ...or use a tunnel you started yourself\ndriver: new TestingBotDriver({\n  apps: { android: env.apps.android },\n  tunnelIdentifier: 'my-tunnel',\n}),\n\n// Sauce Labs (from its driver's README)\ndriver: sauceLabsDriver({\n  sauceConnect: true,\n  sauceConnectOpts: {\n    // optional: only these hosts use the tunnel\n    tunnelDomains: ['.*\\\\.internal'],\n  },\n}),\n\n// In the app: not localhost. The phone's localhost is\n// the phone. Use a name the tunnel can route, e.g.\n// http://localtest.me:3000 (Sauce: proxyLocalhost 'allow')",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-10-code/audio/open-f2e36de00977.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "t_note",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "30-10-code/audio/t_note-1762921d769e.wav",
+   "duration": 6.691
+  },
+  {
+   "id": "t_tb",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 2,
+   "audio": "30-10-code/audio/t_tb-357ef0ddc136.wav",
+   "duration": 12.909
+  },
+  {
+   "id": "why_tb",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    5,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "tunnel: true",
+     "note": "opened before the first phone"
+    },
+    {
+     "line": 5,
+     "text": "testingbot-tunnel-launcher",
+     "note": "plus Java"
+    }
+   ],
+   "audio": "30-10-code/audio/why_tb-4b6d0b26da39.wav",
+   "duration": 21.037
+  },
+  {
+   "id": "t_tbid",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 9,
+   "audio": "30-10-code/audio/t_tbid-23954c3fae52.wav",
+   "duration": 8.982
+  },
+  {
+   "id": "t_sauce",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 15,
+   "audio": "30-10-code/audio/t_sauce-39b4264a4989.wav",
+   "duration": 12.091
+  },
+  {
+   "id": "why_sauce",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    18,
+    23
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "sauceConnect: true",
+     "note": "starts Sauce Connect"
+    },
+    {
+     "line": 22,
+     "text": "tunnelDomains",
+     "note": "only these hosts"
+    }
+   ],
+   "audio": "30-10-code/audio/why_sauce-4b2bf50e39c5.wav",
+   "duration": 16.997
+  },
+  {
+   "id": "t_localhost",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 24,
+   "audio": "30-10-code/audio/t_localhost-095cda100a5b.wav",
+   "duration": 9.909
+  },
+  {
+   "id": "why_localhost",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    26,
+    28
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "localtest.me",
+     "note": "not localhost"
+    }
+   ],
+   "audio": "30-10-code/audio/why_localhost-bf956a1e087d.wav",
+   "duration": 22.616
+  },
+  {
+   "id": "brew_stop",
+   "kind": "explain",
+   "showLines": 28,
+   "audio": "30-10-code/audio/brew_stop-efab563e88a2.wav",
+   "duration": 10.495
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Tunnels",
+   "points": [
+    "A cloud phone can't reach your laptop or your company network.",
+    "A tunnel carries its requests to your side.",
+    "TestingBot: tunnel: true. Sauce Labs: sauceConnect: true.",
+    "Don't use localhost in the app's server address."
+   ],
+   "audio": "30-10-code/audio/remember-9b71ddca88a6.wav",
+   "duration": 17.926
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.11  Choosing a provider",
+   "audio": "30-10-code/audio/outro-b923351e18d5.wav",
+   "duration": 9.427
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      targets.ts",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

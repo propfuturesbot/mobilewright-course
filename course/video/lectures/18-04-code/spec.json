@@ -259,25 +259,55 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › a customer orders a drink from the menu",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (4.0s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › a customer orders a drink from the menu",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (10.0s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
-   },
-   {
-    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › the cart tab shows how many items are in it",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:33:3 › Ordering › taking the last one out removes the line @regression (3.6s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:41:3 › Ordering › cancelling the confirmation keeps the cart @regression (4.4s)",
+    "tone": "ok"
    },
    {
-    "text": "  12 passed",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:50:3 › Ordering › the same drink in two sizes makes two lines @regression (14.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:22:3 › Ordering › changing the quantity changes the total @regression (2.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:33:3 › Ordering › taking the last one out removes the line @regression (1.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:41:3 › Ordering › cancelling the confirmation keeps the cart @regression (2.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:62:3 › Ordering › the cart tab shows how many items are in it @regression (18.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:50:3 › Ordering › the same drink in two sizes makes two lines @regression (11.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:62:3 › Ordering › the cart tab shows how many items are in it @regression (14.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  12 passed (1.6m)",
     "tone": "ok"
    }
   ]

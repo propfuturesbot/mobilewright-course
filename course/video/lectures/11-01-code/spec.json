@@ -206,53 +206,35 @@
  "terminal": {
   "ios": [
    {
-    "text": "$ npx mobilewright test 11-01",
+    "text": "$ cp mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-01; rm lesson.config.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 1 test using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (3.4s)",
+    "text": "  ✓ test.spec.ts:3:1 › the app opens on the sign-in screen (265ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed (5.2s)",
+    "text": "  1 passed (5.5s)",
     "tone": "ok"
    }
   ],
   "android": [
    {
-    "text": "$ npx mobilewright test 11-01",
+    "text": "$ cp mobilewright.config.ts lesson.config.ts && npx mobilewright test --config lesson.config.ts 11-01; rm lesson.config.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 1 test using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ test.spec.ts › the app opens on the sign-in screen (2.6s)",
+    "text": "  ✓ test.spec.ts:3:1 › the app opens on the sign-in screen (408ms)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed (4.1s)",
+    "text": "  1 passed (2.2s)",
     "tone": "ok"
    }
   ]
@@ -261,21 +243,13 @@
   "ios": [
    {
     "label": "iPHONE",
-    "video": "11-01/ios-t.mp4"
-   },
-   {
-    "label": "ANDROID",
-    "src": "11-01/android-login.png"
+    "video": "11-01/ios-ios-t.mp4"
    }
   ],
   "android": [
    {
-    "label": "iPHONE",
-    "src": "11-01/ios-login.png"
-   },
-   {
     "label": "ANDROID",
-    "video": "11-01/android-t.mp4"
+    "video": "11-01/android-android-t.mp4"
    }
   ]
  },

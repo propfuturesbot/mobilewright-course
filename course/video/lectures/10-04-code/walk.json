@@ -1,0 +1,320 @@
+{
+ "title": "10-04",
+ "file": "cart-screenshots.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\ntest('the cart shows two items and their total',\n  async ({ device, screen }, testInfo) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  const total = screen.getByTestId('cart-total');\n  await expect(total).toHaveText('$5.00');\n  const file = testInfo.outputPath('cart.png');\n  await screen.screenshot({ path: file });\n  await testInfo.attach('cart total', {\n    body: await total.screenshot(),\n    contentType: 'image/png',\n  });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "10-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "10-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "10-04-code/audio/open-421ad72e35ba.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "10-04-code/audio/head_type-f7f91128d3f3.wav",
+   "duration": 9.288
+  },
+  {
+   "id": "head_why",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    4,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "testInfo",
+     "note": "this test's own folder"
+    }
+   ],
+   "method": {
+    "signature": "testInfo.outputPath(name: string): string",
+    "text": "A path inside this test's own output folder, under test-results."
+   },
+   "audio": "10-04-code/audio/head_why-72e50833105e.wav",
+   "duration": 11.61
+  },
+  {
+   "id": "link_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "10-04-code/audio/link_type-0a9debcc1e0b.wav",
+   "duration": 11.0
+  },
+  {
+   "id": "total_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 7,
+   "audio": "10-04-code/audio/total_type-93a53f29f83f.wav",
+   "duration": 8.824
+  },
+  {
+   "id": "total_why",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "toHaveText('$5.00')",
+     "note": "check before the picture"
+    }
+   ],
+   "audio": "10-04-code/audio/total_why-eea3c211e844.wav",
+   "duration": 11.424
+  },
+  {
+   "id": "screen_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 9,
+   "audio": "10-04-code/audio/screen_type-3903549f352a.wav",
+   "duration": 9.009
+  },
+  {
+   "id": "screen_method",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "testInfo.outputPath('cart.png')",
+     "note": "not in your project root"
+    }
+   ],
+   "method": {
+    "signature": "screen.screenshot(opts?: { path?, format?, quality?, scale?, clip? }): Promise<Buffer>",
+    "text": "Takes a picture of the whole phone screen. Saves it to path if you give one, and always returns it."
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "10-04/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "10-04/android-cart.png"
+    }
+   ],
+   "audio": "10-04-code/audio/screen_method-efba381f52b3.wav",
+   "duration": 27.214
+  },
+  {
+   "id": "el_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "audio": "10-04-code/audio/el_type-274c06575d3c.wav",
+   "duration": 12.771
+  },
+  {
+   "id": "el_method",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "total.screenshot()",
+     "note": "just this element"
+    }
+   ],
+   "method": {
+    "signature": "locator.screenshot(opts?: { timeout? }): Promise<Buffer>",
+    "text": "Waits for the element to be visible, then returns a cropped PNG of just that element."
+   },
+   "audio": "10-04-code/audio/el_method-68ef582501a5.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "attach_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    12,
+    15
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'cart total'",
+     "note": "shown in the report"
+    }
+   ],
+   "audio": "10-04-code/audio/attach_why-de9d77f8c523.wav",
+   "duration": 11.424
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 16,
+   "audio": "10-04-code/audio/bridge-0a128f235db7.wav",
+   "duration": 5.759
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 16,
+   "audio": "10-04-code/audio/run_pass-827665ed4e0a.wav",
+   "duration": 12.121,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (3.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (7.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "10-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "10-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "kind": "edit",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "'$6.00'",
+     "note": "wrong on purpose"
+    }
+   ],
+   "audio": "10-04-code/audio/break-c1aec7129c1d.wav",
+   "duration": 5.573,
+   "code": "import { test, expect } from '@mobilewright/test';\n\ntest('the cart shows two items and their total',\n  async ({ device, screen }, testInfo) => {\n  await device.openUrl('brewstop://cart?add=1,201');\n  const open = screen.getByRole('button', { name: 'Open' }).first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n  const total = screen.getByTestId('cart-total');\n  await expect(total).toHaveText('$6.00');\n  const file = testInfo.outputPath('cart.png');\n  await screen.screenshot({ path: file });\n  await testInfo.attach('cart total', {\n    body: await total.screenshot(),\n    contentType: 'image/png',\n  });\n});"
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "audio": "10-04-code/audio/run_fail-a5c589f33753.wav",
+   "duration": 11.099,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (7.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › cart-screenshots.spec.ts:3:1 › the cart shows two items and their total (8.0s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"$6.00\", but got \"$5.00\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"$6.00\", but got \"$5.00\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "10-04/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "10-04/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "option",
+   "kind": "explain",
+   "focus": [
+    9,
+    9
+   ],
+   "audio": "10-04-code/audio/option-a096cb410104.wav",
+   "duration": 22.384
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Screenshots",
+   "points": [
+    "screen.screenshot: the whole screen, saved to a path.",
+    "locator.screenshot: one element, returned as bytes.",
+    "Use testInfo.outputPath and testInfo.attach.",
+    "A screenshot on failure is on by default."
+   ],
+   "audio": "10-04-code/audio/remember-2fb88dd656d3.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "10.5  Turning animations off",
+   "audio": "10-04-code/audio/outro-7cdc3b88fb1f.wav",
+   "duration": 9.334
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

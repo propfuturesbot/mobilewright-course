@@ -1,0 +1,161 @@
+{
+ "title": "19-05",
+ "file": "save-password.spec.ts",
+ "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'after signing in, iOS does not offer to save the password',\n  { tag: ['@regression'] },\n  async ({ os, screen, loginScreen, menuScreen }) => {\n    test.skip(os !== 'ios', 'The sheet is iPhone only');\n\n    await loginScreen.signIn(users.standard);\n    await menuScreen.expectLoaded();\n\n    // iOS draws this sheet itself, so it can never have a test ID.\n    await expect(\n      screen.getByRole('button', { name: 'Not Now' }),\n    ).toBeHidden();\n  },\n);",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    3,
+    17
+   ],
+   "audio": "19-05-code/audio/open-7fb773c3bb1c.wav",
+   "duration": 19.551
+  },
+  {
+   "id": "run_flag",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "19-05-code/audio/run_flag-608165eb270e.wav",
+   "duration": 16.115,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✗ tests/auth/save-password.spec.ts:14  [T2] Tests do not locate elements. Add a"
+     },
+     {
+      "text": "  locator to a screen object."
+     },
+     {
+      "text": "1 rule violation(s) in 30 files"
+     }
+    ]
+   }
+  },
+  {
+   "id": "allow",
+   "kind": "edit",
+   "focus": [
+    13,
+    18
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "// framework-allow T2: iOS sheet, no test ID",
+     "note": "the rule, then why"
+    }
+   ],
+   "audio": "19-05-code/audio/allow-470382f2e402.wav",
+   "duration": 8.684,
+   "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'after signing in, iOS does not offer to save the password',\n  { tag: ['@regression'] },\n  async ({ os, screen, loginScreen, menuScreen }) => {\n    test.skip(os !== 'ios', 'The sheet is iPhone only');\n\n    await loginScreen.signIn(users.standard);\n    await menuScreen.expectLoaded();\n\n    // iOS draws this sheet itself, so it can never have a test ID.\n    await expect(\n      screen.getByRole( // framework-allow T2: iOS sheet, no test ID\n        'button',\n        { name: 'Not Now' },\n      ),\n    ).toBeHidden();\n  },\n);"
+  },
+  {
+   "id": "run_allow",
+   "kind": "run",
+   "showLines": 20,
+   "audio": "19-05-code/audio/run_allow-7cf6574c325f.wav",
+   "duration": 11.842,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 30 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "noreason",
+   "kind": "edit",
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "// framework-allow T2",
+     "note": "no reason"
+    }
+   ],
+   "audio": "19-05-code/audio/noreason-10b541aeda71.wav",
+   "duration": 2.322,
+   "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'after signing in, iOS does not offer to save the password',\n  { tag: ['@regression'] },\n  async ({ os, screen, loginScreen, menuScreen }) => {\n    test.skip(os !== 'ios', 'The sheet is iPhone only');\n\n    await loginScreen.signIn(users.standard);\n    await menuScreen.expectLoaded();\n\n    // iOS draws this sheet itself, so it can never have a test ID.\n    await expect(\n      screen.getByRole( // framework-allow T2\n        'button',\n        { name: 'Not Now' },\n      ),\n    ).toBeHidden();\n  },\n);"
+  },
+  {
+   "id": "run_noreason",
+   "kind": "run",
+   "showLines": 20,
+   "audio": "19-05-code/audio/run_noreason-47b89dd34058.wav",
+   "duration": 19.412,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 30 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "restore",
+   "kind": "edit",
+   "focus": [
+    14,
+    14
+   ],
+   "audio": "19-05-code/audio/restore-9e5c106370a2.wav",
+   "duration": 15.186,
+   "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest(\n  'after signing in, iOS does not offer to save the password',\n  { tag: ['@regression'] },\n  async ({ os, screen, loginScreen, menuScreen }) => {\n    test.skip(os !== 'ios', 'The sheet is iPhone only');\n\n    await loginScreen.signIn(users.standard);\n    await menuScreen.expectLoaded();\n\n    // iOS draws this sheet itself, so it can never have a test ID.\n    await expect(\n      screen.getByRole( // framework-allow T2: iOS sheet, no test ID\n        'button',\n        { name: 'Not Now' },\n      ),\n    ).toBeHidden();\n  },\n);"
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "A reviewed exception",
+   "points": [
+    "// framework-allow <id>: reason, on the line itself.",
+    "It covers one rule, on one line.",
+    "The script ignores the reason. Reviewers don't.",
+    "Search framework-allow to list every exception."
+   ],
+   "audio": "19-05-code/audio/remember-8a2bd8689d93.wav",
+   "duration": 16.115
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "19.6  The review checklist and the /review-test skill",
+   "audio": "19-05-code/audio/outro-8040cdc86ff4.wav",
+   "duration": 12.446
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ course",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "        save-password.spec.ts",
+  "  ▸ tools",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

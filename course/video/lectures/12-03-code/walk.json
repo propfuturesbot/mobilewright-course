@@ -1,0 +1,307 @@
+{
+ "title": "12-03",
+ "file": "signed-in.spec.ts",
+ "code": "import { test as base, expect } from '@mobilewright/test';\nimport type { Screen } from '@mobilewright/core';\n\ntype MyFixtures = {\n  /** The screen, already signed in as Demo and on the menu. */\n  signedIn: Screen;\n};\n\nconst test = base.extend<MyFixtures>({\n  signedIn: async ({ device, screen }, use) => {\n    // Setup: everything before use() runs before the test.\n    await device.openUrl('brewstop://login?as=demo');\n    const open = screen.getByRole('button', { name: 'Open' })\n      .first();\n    if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n    await expect(screen.getByTestId('menu-title')).toBeVisible();\n\n    await use(screen);\n    // Teardown: anything here runs after the test, pass or fail.\n  },\n});\n\ntest('search narrows the menu', async ({ signedIn }) => {\n  await signedIn.getByTestId('menu-search').fill('latte');\n  await expect(signedIn.getByTestId('menu-count'))\n    .toHaveText('6 items');\n});\n\ntest('the tea filter shows only tea', async ({ signedIn }) => {\n  await signedIn.getByTestId('menu-filter-tea').tap();\n  await expect(signedIn.getByTestId('menu-count'))\n    .toHaveText('12 items');\n});\n\ntest('a test that does not ask for it starts signed out',\n  async ({ screen }) => {\n  await expect(screen.getByTestId('login-title')).toBeVisible();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "12-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "12-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "12-03-code/audio/open-5f0e1da9a1e5.wav",
+   "duration": 10.867
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test as base",
+     "note": "the original test"
+    }
+   ],
+   "audio": "12-03-code/audio/l2_type-552be928ca00.wav",
+   "duration": 14.675
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "audio": "12-03-code/audio/l7_type-dd597a7500fe.wav",
+   "duration": 10.96
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 8,
+   "audio": "12-03-code/audio/l10_type-557c41bb05a8.wav",
+   "duration": 13.189
+  },
+  {
+   "id": "l10_method",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "base.extend<MyFixtures>",
+     "note": "a new test, with more"
+    },
+    {
+     "line": 10,
+     "text": "{ device, screen }",
+     "note": "fixtures can use fixtures"
+    }
+   ],
+   "method": {
+    "signature": "test.extend<T>(fixtures: { [name]: (deps, use, testInfo) => Promise<void> })",
+    "text": "Returns a new test function that also offers your fixtures. A fixture can ask for other fixtures."
+   },
+   "audio": "12-03-code/audio/l10_method-dfddc38d94c5.wav",
+   "duration": 16.672
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 10,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-03/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-03/android-menu.png"
+    }
+   ],
+   "audio": "12-03-code/audio/l15_type-dde2bfd8ceec.wav",
+   "duration": 18.582
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    16,
+    16
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "toBeVisible()",
+     "note": "ready before the test"
+    }
+   ],
+   "audio": "12-03-code/audio/l15_why-148e96ae27de.wav",
+   "duration": 14.907
+  },
+  {
+   "id": "l20_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 17,
+   "audio": "12-03-code/audio/l20_type-10e2ee4225bd.wav",
+   "duration": 6.145
+  },
+  {
+   "id": "l20_method",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    18,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "await use(screen)",
+     "note": "the test runs here"
+    },
+    {
+     "line": 19,
+     "text": "Teardown",
+     "note": "after the test"
+    }
+   ],
+   "method": {
+    "signature": "use(value: T): Promise<void>",
+    "text": "Gives the value to the test and waits until the test has finished. Code after it is teardown."
+   },
+   "audio": "12-03-code/audio/l20_method-a1c68eb149c3.wav",
+   "duration": 23.731
+  },
+  {
+   "id": "l26_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 22,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "12-03/ios-search.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "12-03/android-search.png"
+    }
+   ],
+   "audio": "12-03-code/audio/l26_type-84930c662804.wav",
+   "duration": 11.709
+  },
+  {
+   "id": "l26_why",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    23,
+    24
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "{ signedIn }",
+     "note": "ask by name"
+    }
+   ],
+   "audio": "12-03-code/audio/l26_why-372066ae5d4a.wav",
+   "duration": 10.031
+  },
+  {
+   "id": "l32_type",
+   "kind": "type",
+   "showLines": 34,
+   "typeFrom": 28,
+   "audio": "12-03-code/audio/l32_type-01c90dc76e80.wav",
+   "duration": 11.873
+  },
+  {
+   "id": "l37_type",
+   "kind": "type",
+   "showLines": 38,
+   "typeFrom": 34,
+   "audio": "12-03-code/audio/l37_type-9506032ec4f9.wav",
+   "duration": 9.091
+  },
+  {
+   "id": "l37_why",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    35,
+    37
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "{ screen }",
+     "note": "no signedIn, no setup"
+    }
+   ],
+   "audio": "12-03-code/audio/l37_why-3d9542a0d866.wav",
+   "duration": 13.886
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 38,
+   "audio": "12-03-code/audio/bridge-4581d23e662d.wav",
+   "duration": 3.111
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 38,
+   "audio": "12-03-code/audio/run_pass-c38816ee2969.wav",
+   "duration": 19.04,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › signed-in.spec.ts:29:1 › the tea filter shows only tea (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › signed-in.spec.ts:23:1 › search narrows the menu (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › signed-in.spec.ts:35:1 › a test that does not ask for it starts signed out (256ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › signed-in.spec.ts:23:1 › search narrows the menu (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › signed-in.spec.ts:29:1 › the tea filter shows only tea (3.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › signed-in.spec.ts:35:1 › a test that does not ask for it starts signed out (374ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (24.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "12-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "12-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Your own fixture",
+   "points": [
+    "test.extend makes a new test with your fixtures added.",
+    "Before use() is setup. After use() is teardown, pass or fail.",
+    "Fixtures are lazy: only tests that ask for one pay for it."
+   ],
+   "audio": "12-03-code/audio/remember-a8946200672f.wav",
+   "duration": 17.647
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "12.4  The five timeouts",
+   "audio": "12-03-code/audio/outro-f1330f2d2e40.wav",
+   "duration": 11.982
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

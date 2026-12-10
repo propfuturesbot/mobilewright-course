@@ -190,31 +190,22 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test 10-01",
+    "text": "$ npx mobilewright test course/lessons/10-01-recording-a-test-with-codegen/test.spec.ts",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › orders a large latte (9.8s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › orders a large latte (9.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › test.spec.ts › orders a large latte (12.4s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › orders a large latte (12.8s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (14.1s)",
+    "text": "  2 passed (20.0s)",
     "tone": "ok"
    }
   ]

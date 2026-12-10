@@ -164,18 +164,15 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › auth/first-launch.spec.ts › First launch › the welcome banner shows once, then never again",
+    "text": "  ✓ [android] › tests/auth/first-launch.spec.ts:9:3 › First launch › the welcome banner shows once, then never again @regression (3.2s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › auth/first-launch.spec.ts › First launch › the welcome banner shows once, then never again",
+    "text": "  ✓ [ios] › tests/auth/first-launch.spec.ts:9:3 › First launch › the welcome banner shows once, then never again @regression (8.4s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed",
+    "text": "  2 passed (13.6s)",
     "tone": "ok"
    }
   ]

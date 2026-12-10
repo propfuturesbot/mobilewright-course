@@ -1,0 +1,247 @@
+{
+ "title": "29-10b",
+ "file": "nightly.yml",
+ "code": "jobs:\n  merge-reports:\n    needs: [android-regression, ios-regression]\n    if: ${{ !cancelled() }}\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      - uses: actions/download-artifact@v4\n        with:\n          pattern: blob-*\n          path: all-blob-reports\n          merge-multiple: true\n      - name: Merge every shard into one HTML report\n        env:\n          PLAYWRIGHT_HTML_OUTPUT_DIR: mobilewright-report\n        run: >-\n          npx mobilewright merge-reports --reporter html\n          ./all-blob-reports\n      - uses: actions/upload-artifact@v4\n        with:\n          name: nightly-report\n          path: mobilewright-report/\n          retention-days: 30",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-10b-code/audio/open-2abf24df9bdb.wav",
+   "duration": 7.291
+  },
+  {
+   "id": "t_needs",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "29-10b-code/audio/t_needs-91b027275f54.wav",
+   "duration": 8.081
+  },
+  {
+   "id": "why_needs",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "needs: [android-regression, ios-regression]",
+     "note": "waits for all four"
+    },
+    {
+     "line": 4,
+     "text": "!cancelled()",
+     "note": "even if a shard failed"
+    }
+   ],
+   "audio": "29-10b-code/audio/why_needs-72c86a95e77a.wav",
+   "duration": 12.632
+  },
+  {
+   "id": "t_download",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 5,
+   "audio": "29-10b-code/audio/t_download-c81ddc4b248b.wav",
+   "duration": 13.291
+  },
+  {
+   "id": "why_download",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    9,
+    13
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "pattern: blob-*",
+     "note": "every blob artifact"
+    },
+    {
+     "line": 13,
+     "text": "merge-multiple: true",
+     "note": "one folder, not four"
+    }
+   ],
+   "method": {
+    "signature": "actions/download-artifact@v4",
+    "text": "Downloads artifacts from this run. pattern picks several by name; merge-multiple puts their files in one folder."
+   },
+   "audio": "29-10b-code/audio/why_download-b6dbc1384721.wav",
+   "duration": 14.35
+  },
+  {
+   "id": "t_merge",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 13,
+   "audio": "29-10b-code/audio/t_merge-082a1ca2143f.wav",
+   "duration": 13.073
+  },
+  {
+   "id": "why_merge",
+   "kind": "method",
+   "showLines": 19,
+   "focus": [
+    14,
+    19
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "PLAYWRIGHT_HTML_OUTPUT_DIR: mobilewright-report",
+     "note": "same folder as a test run"
+    },
+    {
+     "line": 18,
+     "text": "merge-reports --reporter html",
+     "note": "one HTML report"
+    },
+    {
+     "line": 19,
+     "text": "./all-blob-reports",
+     "note": "every blob zip"
+    }
+   ],
+   "method": {
+    "signature": "npx mobilewright merge-reports [dir] --reporter html",
+    "text": "Reads every blob report in dir and writes one combined report with the given reporter."
+   },
+   "audio": "29-10b-code/audio/why_merge-b6d4586f6b34.wav",
+   "duration": 29.489
+  },
+  {
+   "id": "run_merge",
+   "kind": "run",
+   "showLines": 19,
+   "audio": "29-10b-code/audio/run_merge-b2feadef0edf.wav",
+   "duration": 6.223,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ PLAYWRIGHT_HTML_OUTPUT_DIR=mobilewright-report npx mobilewright merge-reports --reporter html ./all-blob-reports",
+      "tone": "plain"
+     },
+     {
+      "text": "merging reports from ./all-blob-reports"
+     },
+     {
+      "text": "extracting: all-blob-reports/report-android-1a0b53d-1.zip"
+     },
+     {
+      "text": "extracting: all-blob-reports/report-android-1a0b53d-2.zip"
+     },
+     {
+      "text": "merging events"
+     },
+     {
+      "text": "processing test events"
+     },
+     {
+      "text": "building final report"
+     },
+     {
+      "text": "finished building report"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_show",
+   "kind": "run",
+   "showLines": 19,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "29-10/merged-report.png"
+    }
+   ],
+   "audio": "29-10b-code/audio/run_show-d7d5a6ff4ce5.wav",
+   "duration": 14.35,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright show-report",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 19,
+   "audio": "29-10b-code/audio/t_upload-2e1aa543f0a6.wav",
+   "duration": 9.036
+  },
+  {
+   "id": "why_thirty",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "name: nightly-report",
+     "note": "the one people read"
+    },
+    {
+     "line": 24,
+     "text": "retention-days: 30",
+     "note": "kept a month"
+    }
+   ],
+   "audio": "29-10b-code/audio/why_thirty-d6064c179ef1.wav",
+   "duration": 8.824
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Merging reports",
+   "points": [
+    "MW_BLOB=1 makes the config write a blob report.",
+    "--reporter on a test run replaces your config's list.",
+    "Download every blob-* into one folder.",
+    "merge-reports --reporter html makes one report."
+   ],
+   "audio": "29-10b-code/audio/remember-46d5dab4ca57.wav",
+   "duration": 18.947
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.11  Secrets, forks and cost",
+   "audio": "29-10b-code/audio/outro-33c1bbb5108b.wav",
+   "duration": 12.585
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "  ▸ mobilewright-report",
+  "  ▸ src",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

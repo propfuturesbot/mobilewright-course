@@ -1,0 +1,231 @@
+{
+ "title": "17-05",
+ "file": "src/data (3 files)",
+ "code": "// ── src/data/users.ts ──\n/** LAYER 3: TEST DATA. Tests ask for a user by role, never by\n *  typing an email. */\nimport { env } from '../config/env';\n\nexport type User = {\n  email: string; password: string; name: string\n};\n\nexport const users = {\n  /** A normal customer who can sign in. */\n  standard: env.users.standard as User,\n  /** An account the app refuses to sign in. */\n  locked: env.users.locked as User,\n  /** A user that does not exist. */\n  unknown: {\n    email: 'nobody@brewstop.app',\n    password: 'wrong-password',\n    name: 'Nobody',\n  } as User,\n};\n\n// ── src/data/menu.ts ──\n/** LAYER 3: TEST DATA. Known menu items and prices, so tests never\n *  contain magic numbers. */\nexport type Size = 'Small' | 'Medium' | 'Large';\nexport type Drink = { id: number; name: string; price: number };\n\nexport const menu = {\n  espresso: { id: 1, name: 'Espresso', price: 3.0 },\n  latte: { id: 5, name: 'Latte', price: 4.0 },\n  masalaChai: { id: 101, name: 'Masala Chai', price: 2.5 },\n  butterCroissant: {\n    id: 201, name: 'Butter Croissant', price: 2.0,\n  },\n  /** The last item in the list. Reaching it needs scrolling. */\n  scone: { id: 212, name: 'Scone', price: 2.25 },\n} satisfies Record<string, Drink>;\n\nexport const sizeExtra: Record<Size, number> = {\n  Small: 0, Medium: 0.5, Large: 1,\n};\n\nexport const counts = { all: 40, coffee: 16, tea: 12, bakery: 12 };\n\n/** Formats money the way the app shows it. */\nexport const money = (amount: number) => `$${amount.toFixed(2)}`;\n\n/** The price the app should show for a drink in a size, times a\n *  quantity. */\nexport const priceOf = (\n  drink: Drink,\n  size: Size = 'Small',\n  quantity = 1,\n) => money((drink.price + sizeExtra[size]) * quantity);\n\n// ── src/data/places.ts ──\n/** LAYER 3: TEST DATA. Places to put the phone, and the store the\n *  app should find there. */\nexport type Place = {\n  latitude: number; longitude: number;\n  nearestStore: string; nearestCity: string\n};\n\nexport const places = {\n  tokyo: {\n    latitude: 35.6595, longitude: 139.7005,\n    nearestStore: 'Brew Stop Shibuya', nearestCity: 'Tokyo',\n  },\n  london: {\n    latitude: 51.5117, longitude: -0.124,\n    nearestStore: 'Brew Stop Covent Garden', nearestCity: 'London',\n  },\n  bengaluru: {\n    latitude: 12.9784, longitude: 77.6408,\n    nearestStore: 'Brew Stop Indiranagar', nearestCity: 'Bengaluru',\n  },\n  /** Reykjavik has no store. London is the closest. */\n  reykjavik: {\n    latitude: 64.1466, longitude: -21.9426,\n    nearestStore: 'Brew Stop Covent Garden', nearestCity: 'London',\n  },\n} satisfies Record<string, Place>;",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "focus": [
+    1,
+    4
+   ],
+   "audio": "17-05-code/audio/open-f8cd2d4a9ec8.wav",
+   "duration": 17.879
+  },
+  {
+   "id": "users",
+   "kind": "explain",
+   "focus": [
+    10,
+    21
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "env.users.standard",
+     "note": "values from config"
+    },
+    {
+     "line": 16,
+     "text": "unknown",
+     "note": "safe to type here"
+    }
+   ],
+   "audio": "17-05-code/audio/users-7f297ad9cded.wav",
+   "duration": 19.505
+  },
+  {
+   "id": "by_role",
+   "kind": "explain",
+   "focus": [
+    10,
+    14
+   ],
+   "audio": "17-05-code/audio/by_role-02c58da3a22f.wav",
+   "duration": 17.229
+  },
+  {
+   "id": "menu",
+   "kind": "explain",
+   "focus": [
+    23,
+    38
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "latte: { id: 5",
+     "note": "its ID: menu-item-5"
+    },
+    {
+     "line": 38,
+     "text": "satisfies Record<string, Drink>",
+     "note": "checked shape"
+    }
+   ],
+   "audio": "17-05-code/audio/menu-a6d93097b4ce.wav",
+   "duration": 21.455
+  },
+  {
+   "id": "counts",
+   "kind": "explain",
+   "focus": [
+    40,
+    47
+   ],
+   "marks": [
+    {
+     "line": 44,
+     "text": "all: 40",
+     "note": "expected counts"
+    },
+    {
+     "line": 47,
+     "text": "toFixed(2)",
+     "note": "like the app shows it"
+    }
+   ],
+   "audio": "17-05-code/audio/counts-6f6da64a6af0.wav",
+   "duration": 14.118
+  },
+  {
+   "id": "priceof",
+   "kind": "method",
+   "focus": [
+    49,
+    55
+   ],
+   "marks": [
+    {
+     "line": 51,
+     "text": "priceOf",
+     "note": "the expected price"
+    }
+   ],
+   "method": {
+    "signature": "priceOf(drink: Drink, size?: Size, quantity?: number): string",
+    "text": "(price + size extra) x quantity, formatted like the app. priceOf(menu.latte, 'Large') is '$5.00'."
+   },
+   "audio": "17-05-code/audio/priceof-6dd643a12a9d.wav",
+   "duration": 19.319
+  },
+  {
+   "id": "logic",
+   "kind": "explain",
+   "focus": [
+    51,
+    55
+   ],
+   "audio": "17-05-code/audio/logic-0eacdee8abb0.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "places",
+   "kind": "explain",
+   "focus": [
+    57,
+    83
+   ],
+   "marks": [
+    {
+     "line": 79,
+     "text": "reykjavik",
+     "note": "no store there"
+    }
+   ],
+   "audio": "17-05-code/audio/places-da907047b98c.wav",
+   "duration": 17.136
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "focus": [
+    16,
+    20
+   ],
+   "audio": "17-05-code/audio/rule-7e316e2f76d8.wav",
+   "duration": 16.393
+  },
+  {
+   "id": "run_where",
+   "kind": "run",
+   "audio": "17-05-code/audio/run_where-18466dd7c521.wav",
+   "duration": 11.61,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -rl \"@brewstop.app\" src tests",
+      "tone": "plain"
+     },
+     {
+      "text": "src/config/env.ts"
+     },
+     {
+      "text": "src/data/users.ts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "audio": "17-05-code/audio/run_lint-030aab0a7cb2.wav",
+   "duration": 3.994,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:framework"
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Layer 3: data",
+   "points": [
+    "Tests ask for users by role: users.locked.",
+    "Prices come from priceOf, never typed by hand.",
+    "Account values come from env, so CI can swap them.",
+    "No logic in data beyond formatting. Rule T6."
+   ],
+   "audio": "17-05-code/audio/remember-ed1328d3133d.wav",
+   "duration": 15.697
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "17.6  Layer 4: BaseScreen",
+   "audio": "17-05-code/audio/outro-059543477b1b.wav",
+   "duration": 10.728
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src",
+  "    ▸ config",
+  "    ▸ utils",
+  "    ▾ data",
+  "        menu.ts",
+  "        places.ts",
+  "        users.ts",
+  "    ▸ screens",
+  "    ▸ flows",
+  "    ▸ fixtures",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

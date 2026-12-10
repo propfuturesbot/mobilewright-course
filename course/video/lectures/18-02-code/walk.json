@@ -1,0 +1,276 @@
+{
+ "title": "18-02",
+ "file": "login.spec.ts",
+ "code": "import { test, expect, users } from '../../src/fixtures';\n\ntest.describe('Sign in', () => {\n  test(\n    'a customer signs in and sees the menu',\n    { tag: ['@smoke'] },\n    async ({ auth, menuScreen }) => {\n      await auth.signInThroughForm(users.standard);\n\n      await expect(menuScreen.title).toHaveText(\n        `Hi ${users.standard.name}, what would you like?`,\n      );\n    },\n  );\n\n  test(\n    'a wrong password shows an error and stays on the form',\n    { tag: ['@regression'] },\n    async ({ loginScreen }) => {\n      await loginScreen.signIn({\n        ...users.standard,\n        password: 'not-the-password',\n      });\n\n      await expect(loginScreen.error).toHaveText(\n        'Wrong email or password',\n      );\n      await expect(loginScreen.submit).toBeVisible();\n    },\n  );\n\n  test(\n    'a locked account cannot sign in',\n    { tag: ['@regression'] },\n    async ({ loginScreen }) => {\n      await loginScreen.signIn(users.locked);\n\n      await expect(loginScreen.error).toHaveText(\n        'This account is locked',\n      );\n    },\n  );\n\n  test(\n    'the button stays off until both fields are filled',\n    { tag: ['@regression'] },\n    async ({ loginScreen }) => {\n      await expect(loginScreen.submit).toBeDisabled();\n\n      await loginScreen.email.fill(users.standard.email);\n      await expect(loginScreen.submit).toBeDisabled();\n\n      await loginScreen.password.fill(users.standard.password, {\n        mask: true,\n      });\n      await expect(loginScreen.submit).toBeEnabled();\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "18-02/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "18-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "18-02-code/audio/open-3fabee05755d.wav",
+   "duration": 21.316
+  },
+  {
+   "id": "l3_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "18-02-code/audio/l3_type-88253c6ba0bd.wav",
+   "duration": 14.536
+  },
+  {
+   "id": "l1_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    1,
+    1
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "users",
+     "note": "accounts by role"
+    }
+   ],
+   "audio": "18-02-code/audio/l1_why-674d0a9e5135.wav",
+   "duration": 13.05
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 3,
+   "audio": "18-02-code/audio/t1_type-9dbea98e8164.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "t1_method",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "auth.signInThroughForm"
+    }
+   ],
+   "method": {
+    "signature": "signInThroughForm(user?: User): Promise<void>",
+    "text": "Waits for the form, signs in, taps Not Now if iOS offers to save the password, and waits for the menu. One named step in the report."
+   },
+   "audio": "18-02-code/audio/t1_method-b2b0b8db27b9.wav",
+   "duration": 20.341
+  },
+  {
+   "id": "t1_expect",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "${users.standard.name}",
+     "note": "name from test data"
+    }
+   ],
+   "audio": "18-02-code/audio/t1_expect-20557124db34.wav",
+   "duration": 12.26
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 14,
+   "audio": "18-02-code/audio/t2_type-02966e0366c2.wav",
+   "duration": 22.673
+  },
+  {
+   "id": "t2_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    20,
+    28
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "...users.standard",
+     "note": "everything else is right"
+    },
+    {
+     "line": 28,
+     "text": "toBeVisible()",
+     "note": "still on the form"
+    }
+   ],
+   "audio": "18-02-code/audio/t2_why-ccd5c1e5ee05.wav",
+   "duration": 19.458
+  },
+  {
+   "id": "t3_type",
+   "kind": "type",
+   "showLines": 42,
+   "typeFrom": 30,
+   "audio": "18-02-code/audio/t3_type-7f824306c55e.wav",
+   "duration": 15.091
+  },
+  {
+   "id": "t3_why",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "users.locked",
+     "note": "a role, not an email"
+    }
+   ],
+   "audio": "18-02-code/audio/t3_why-3cb2172d7ed5.wav",
+   "duration": 7.755
+  },
+  {
+   "id": "t4_type",
+   "kind": "type",
+   "showLines": 59,
+   "typeFrom": 42,
+   "audio": "18-02-code/audio/t4_type-44d5a7cc177a.wav",
+   "duration": 26.055
+  },
+  {
+   "id": "t4_why",
+   "kind": "explain",
+   "showLines": 59,
+   "focus": [
+    48,
+    56
+   ],
+   "marks": [
+    {
+     "line": 48,
+     "text": "toBeDisabled()",
+     "note": "waits, then checks"
+    },
+    {
+     "line": 54,
+     "text": "mask: true",
+     "note": "hidden in the report"
+    }
+   ],
+   "audio": "18-02-code/audio/t4_why-6df4c19c3035.wav",
+   "duration": 19.876
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 59,
+   "audio": "18-02-code/audio/run_pass-64ad3e1c59c1.wav",
+   "duration": 24.845,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/auth/login.spec.ts --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (7.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (10.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (7.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (4.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (5.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:10:3 › Sign in › a wrong password shows an error and stays on the form @regression (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:17:3 › Sign in › a locked account cannot sign in @regression (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:23:3 › Sign in › the button stays off until both fields are filled @regression (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  8 passed (51.5s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "18-02/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "18-02/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 59,
+   "audio": "18-02-code/audio/bridge-0c8477885910.wav",
+   "duration": 9.799
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ apps",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "    ▸ cart",
+  "    ▸ help",
+  "    ▸ menu",
+  "    ▸ navigation",
+  "    ▸ settings",
+  "    ▸ stores",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

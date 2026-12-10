@@ -212,31 +212,22 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test feedback.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › feedback.spec.ts › the feedback body runs in the app (7.4s)",
+    "text": "  ✓ [android] › feedback.spec.ts:13:1 › the feedback body runs in the app (3.7s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › feedback.spec.ts › the feedback body runs in the app (9.6s)",
+    "text": "  ✓ [ios] › feedback.spec.ts:13:1 › the feedback body runs in the app (6.0s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (17.5s)",
+    "text": "  2 passed (10.0s)",
     "tone": "ok"
    }
   ],
@@ -246,24 +237,13 @@
     "tone": "plain"
    },
    {
-    "text": ""
-   },
-   {
     "text": "Running 1 test using 1 worker"
    },
    {
-    "text": ""
+    "text": "  ✓  1 browser.pw.ts:16:1 › the feedback body runs in a browser (181ms)"
    },
    {
-    "text": "  ✓ browser.pw.ts › the feedback body runs in a browser (0.6s)",
-    "tone": "ok"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  1 passed (1.4s)",
-    "tone": "ok"
+    "text": "  1 passed (553ms)"
    }
   ]
  },

@@ -16,7 +16,7 @@
           profile: pixel_8
           disable-animations: true
           script: >-
-            npx mobilewright test tests --project=android
+            npx mobilewright test ./tests --project=android
             --grep @smoke
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
@@ -37,5 +37,6 @@
       - uses: ./.github/actions/setup
       # (a step that boots the newest iPhone: see 29.5)
       - name: Run @smoke on the iPhone simulator
-        run: npx mobilewright test tests --project=ios --grep @smoke
+        run: >-
+          npx mobilewright test ./tests --project=ios --grep @smoke
       # (the same upload step, named report-ios-smoke)

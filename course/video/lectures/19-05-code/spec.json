@@ -127,12 +127,10 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ tests/auth/save-password.spec.ts:14  [T2] Tests do not locate elements. Add a",
-    "tone": "bad"
+    "text": "  ✗ tests/auth/save-password.spec.ts:14  [T2] Tests do not locate elements. Add a"
    },
    {
-    "text": "  locator to a screen object.",
-    "tone": "bad"
+    "text": "  locator to a screen object."
    },
    {
     "text": "1 rule violation(s) in 30 files"
@@ -144,8 +142,7 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 30 files follow the framework rules",
-    "tone": "ok"
+    "text": "✓ 30 files follow the framework rules"
    }
   ],
   "noreason": [
@@ -154,8 +151,7 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 30 files follow the framework rules",
-    "tone": "ok"
+    "text": "✓ 30 files follow the framework rules"
    }
   ]
  },

@@ -1,0 +1,215 @@
+{
+ "title": "11-06",
+ "file": "links-and-back.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport type { Device, Screen } from '@mobilewright/core';\n\ntype Phone = { device: Device; screen: Screen; platform?: string };\n\n// The one place that knows the iPhone asks before a link opens.\nasync function openLink(phone: Phone, url: string) {\n  await phone.device.openUrl(url);\n  if (phone.platform !== 'ios') return;\n  const open = phone.screen\n    .getByRole('button', { name: 'Open' })\n    .first();\n  if (await open.isVisible({ timeout: 2_000 })) await open.tap();\n}\n\ntest('a link opens the Latte',\n  async ({ device, screen, platform }) => {\n  await openLink({ device, screen, platform }, 'brewstop://item/5');\n  await expect(screen.getByTestId('item-name'))\n    .toHaveText('Latte');\n});\n\ntest('Back closes the drink',\n  async ({ device, screen, platform }) => {\n  test.skip(platform === 'ios', 'iPhones have no Back button');\n  await openLink({ device, screen, platform }, 'brewstop://item/5');\n  await screen.goBack();\n  await expect(screen.getByTestId('menu-title')).toBeVisible();\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "11-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "11-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "11-06-code/audio/open-586c080afaec.wav",
+   "duration": 16.718
+  },
+  {
+   "id": "imports_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "11-06-code/audio/imports_type-c0fad413a6d1.wav",
+   "duration": 12.028
+  },
+  {
+   "id": "phone_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 2,
+   "audio": "11-06-code/audio/phone_type-157942348b1f.wav",
+   "duration": 6.269
+  },
+  {
+   "id": "helper_type",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 4,
+   "audio": "11-06-code/audio/helper_type-8157d4548282.wav",
+   "duration": 19.673
+  },
+  {
+   "id": "helper_why",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    14
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "phone.platform !== 'ios'",
+     "note": "the only platform check"
+    }
+   ],
+   "audio": "11-06-code/audio/helper_why-a257a1c44699.wav",
+   "duration": 25.356
+  },
+  {
+   "id": "t1_type",
+   "kind": "type",
+   "showLines": 21,
+   "typeFrom": 14,
+   "audio": "11-06-code/audio/t1_type-3c95ba687658.wav",
+   "duration": 12.909
+  },
+  {
+   "id": "platform_method",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "platform",
+     "note": "which phone am I on?"
+    }
+   ],
+   "method": {
+    "signature": "(fixture) platform: 'ios' | 'android' | undefined",
+    "text": "The platform of the project this test is running in, from the project's use.platform."
+   },
+   "audio": "11-06-code/audio/platform_method-7b92acf882a9.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "t2_type",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 21,
+   "audio": "11-06-code/audio/t2_type-07a142c56411.wav",
+   "duration": 17.164
+  },
+  {
+   "id": "skip_method",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    25,
+    25
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "'iPhones have no Back button'",
+     "note": "shown in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.skip(condition: boolean, description?: string)",
+    "text": "Skips this test when the condition is true. The description is shown in the report."
+   },
+   "audio": "11-06-code/audio/skip_method-bcc3535ef1d8.wav",
+   "duration": 23.917
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 29,
+   "audio": "11-06-code/audio/run_pass-7a1dc7cb8afd.wav",
+   "duration": 15.372,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › links-and-back.spec.ts:16:1 › a link opens the Latte (612ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › links-and-back.spec.ts:16:1 › a link opens the Latte (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › links-and-back.spec.ts:23:1 › Back closes the drink (5.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to be visible, but it was not",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 skipped",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (12.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "11-06/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "11-06/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    16,
+    29
+   ],
+   "audio": "11-06-code/audio/rule-8c3c260a1096.wav",
+   "duration": 17.647
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Platform differences",
+   "points": [
+    "The platform fixture says which phone the test is on.",
+    "Keep differences in one helper, not in every test.",
+    "test.skip(condition, reason) when a test can't apply.",
+    "An if that hides a check is a lie in the report."
+   ],
+   "audio": "11-06-code/audio/remember-38d21e8e3ae3.wav",
+   "duration": 17.508
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "11.7  Both phones at the same time",
+   "audio": "11-06-code/audio/outro-be4576bcd572.wav",
+   "duration": 14.861
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

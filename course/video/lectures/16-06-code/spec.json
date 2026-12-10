@@ -3,58 +3,225 @@
  "file": "fixtures.spec.ts",
  "code_from": "course/lessons/16-06-architecture-5-fixtures-based/test.spec.ts",
  "phones": [
-  {"label": "iPHONE", "src": "16-06/ios-login.png"},
-  {"label": "ANDROID", "src": "16-06/android-login.png"}
+  {
+   "label": "iPHONE",
+   "src": "16-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "16-06/android-login.png"
+  }
  ],
  "steps": [
-  {"id": "open", "kind": "explain", "showLines": 0,
-   "say": "Fifth and last shape. New file, fixtures dot spec dot T S. And this time, everything we need has already been built in the framework's src folder: the screens, the flows, the data, and the fixtures that hand them out. So this file is just the test."},
-  {"id": "l2_type", "kind": "type", "showLines": 2, "typeFrom": 0,
-   "marks": [{"line": 2, "text": "'../../../src/fixtures'", "note": "the one import"}],
-   "say": "One import line. Test and expect, the users, the menu, and price of. And notice where they come from. Not at mobilewright slash test, but the framework's fixtures folder. It's the only import a test in this framework ever needs."},
-  {"id": "l2_why", "kind": "explain", "showLines": 2, "focus": [1, 2],
-   "marks": [{"line": 1, "text": "test", "note": "a test with more fixtures"}],
-   "say": "This test is Mobilewright's test, extended, exactly like the one we built in lecture 12.3. It still knows screen, device and platform. But it also knows every screen object, both flows, and the tab bar. And the data comes along in the same import, so a test has one line at the top, not seven."},
-  {"id": "l6_type", "kind": "type", "showLines": 6, "typeFrom": 2,
-   "marks": [{"line": 5, "text": "'@regression'", "note": "every test has a tag"}],
-   "say": "Same test name as the other four. A tag, regression. You met tags in lecture 12.7, and in this framework every test carries one. And then the line that replaces all that wiring."},
-  {"id": "l6_method", "kind": "method", "showLines": 6, "focus": [6, 6],
-   "marks": [{"line": 6, "text": "{ auth, order, cartScreen }", "note": "asked for by name"}],
-   "method": {"signature": "(fixtures) auth: AuthFlow, order: OrderFlow, cartScreen: CartScreen", "text": "Built by the runner for this test, on this phone, from the screens and flows they need."},
-   "say": "We ask for three things by name: the auth flow, the order flow, and the cart screen. The runner builds them for us, already wired to the right phone. The order flow needs the menu, item and cart screens, and the tab bar, and the runner builds those too. But nothing we didn't ask for. No stores screen, no settings screen."},
-  {"id": "l9_type", "kind": "type", "showLines": 9, "typeFrom": 6,
-   "phones": [{"label": "iPHONE", "src": "16-06/ios-item.png"}, {"label": "ANDROID", "src": "16-06/android-item.png"}],
-   "say": "Three lines of actions. Sign in through the form as the standard user. Add a latte from the menu, in Large. And open the cart. These are the framework's real flows, and they do the same steps our flows did last time, including the Save Password sheet on the iPhone."},
-  {"id": "l15_type", "kind": "type", "showLines": 15, "typeFrom": 9,
-   "phones": [{"label": "iPHONE", "src": "16-06/ios-cart.png"}, {"label": "ANDROID", "src": "16-06/android-cart.png"}],
-   "say": "And the same two checks. The cart line says Large Latte, and the total is the price of a large latte."},
-  {"id": "l15_why", "kind": "explain", "showLines": 15, "focus": [7, 14],
-   "say": "Look at the whole thing. Fifteen lines, and every one of them is about this test. No test IDs. No email. No price worked out by hand. No platform if. No new anything. If you showed this to a product manager, they could tell you what it checks."},
-  {"id": "bridge", "kind": "explain", "showLines": 15,
-   "say": "One last run of our test, on both phones."},
-  {"id": "run_pass", "kind": "run", "showLines": 15, "run": "pass",
-   "say": "Sign in, the latte, Large, added, back to the menu, the cart. Large Latte, five dollars. Two passed. Same behaviour, for the fifth time."},
-  {"id": "report", "kind": "explain", "showLines": 15,
-   "phones": [{"label": "REPORT", "src": "16-06/report-steps.png"}],
-   "say": "And here's a bonus of using flows with fixtures. Open the report, click the test, and the steps have names. Sign in as the demo address. Add Large Latte from the menu. When a test fails six months from now, this is the first thing you'll read, and it tells you which task broke."},
-  {"id": "remember", "kind": "remember", "heading": "Architecture 5: fixtures",
-   "points": ["Fixtures answer how a test gets its objects.", "Ask by name; only what you ask for is built.", "One import: test, expect and data from src/fixtures.", "No new SomeScreen() in a test, ever."],
-   "say": "So, fixtures. They answer how a test gets its objects, not where the code lives. A test asks by name, and only what it asks for is built. There's one import line, from the fixtures folder, for test, expect and the data. And there's never a new some screen in a test."},
-  {"id": "outro", "kind": "outro", "next": "16.7  Side by side: the same test five ways",
-   "say": "You've now seen the same test in five shapes. In the next lecture we put all five side by side, count the lines, and ask what happens to each one when the app changes. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "say": "Fifth and last shape. New file, fixtures dot spec dot T S. And this time, everything we need has already been built in the framework's src folder: the screens, the flows, the data, and the fixtures that hand them out. So this file is just the test."
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "'../../../src/fixtures'",
+     "note": "the one import"
+    }
+   ],
+   "say": "One import line. Test and expect, the users, the menu, and price of. And notice where they come from. Not at mobilewright slash test, but the framework's fixtures folder. It's the only import a test in this framework ever needs."
+  },
+  {
+   "id": "l2_why",
+   "kind": "explain",
+   "showLines": 2,
+   "focus": [
+    1,
+    2
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": "test",
+     "note": "a test with more fixtures"
+    }
+   ],
+   "say": "This test is Mobilewright's test, extended, exactly like the one we built in lecture 12.3. It still knows screen, device and platform. But it also knows every screen object, both flows, and the tab bar. And the data comes along in the same import, so a test has one line at the top, not seven."
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "marks": [
+    {
+     "line": 5,
+     "text": "'@regression'",
+     "note": "every test has a tag"
+    }
+   ],
+   "say": "Same test name as the other four. A tag, regression. You met tags in lecture 12.7, and in this framework every test carries one. And then the line that replaces all that wiring."
+  },
+  {
+   "id": "l6_method",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "{ auth, order, cartScreen }",
+     "note": "asked for by name"
+    }
+   ],
+   "method": {
+    "signature": "(fixtures) auth: AuthFlow, order: OrderFlow, cartScreen: CartScreen",
+    "text": "Built by the runner for this test, on this phone, from the screens and flows they need."
+   },
+   "say": "We ask for three things by name: the auth flow, the order flow, and the cart screen. The runner builds them for us, already wired to the right phone. The order flow needs the menu, item and cart screens, and the tab bar, and the runner builds those too. But nothing we didn't ask for. No stores screen, no settings screen."
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-06/ios-item.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-06/android-item.png"
+    }
+   ],
+   "say": "Three lines of actions. Sign in through the form as the standard user. Add a latte from the menu, in Large. And open the cart. These are the framework's real flows, and they do the same steps our flows did last time, including the Save Password sheet on the iPhone."
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 9,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "16-06/ios-cart.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "16-06/android-cart.png"
+    }
+   ],
+   "say": "And the same two checks. The cart line says Large Latte, and the total is the price of a large latte."
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    7,
+    14
+   ],
+   "say": "Look at the whole thing. Fifteen lines, and every one of them is about this test. No test IDs. No email. No price worked out by hand. No platform if. No new anything. If you showed this to a product manager, they could tell you what it checks."
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 15,
+   "say": "One last run of our test, on both phones."
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "run": "pass",
+   "say": "Sign in, the latte, Large, added, back to the menu, the cart. Large Latte, five dollars. Two passed. Same behaviour, for the fifth time."
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 15,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "16-06/report-steps.png"
+    }
+   ],
+   "say": "And here's a bonus of using flows with fixtures. Open the report, click the test, and the steps have names. Sign in as the demo address. Add Large Latte from the menu. When a test fails six months from now, this is the first thing you'll read, and it tells you which task broke."
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Architecture 5: fixtures",
+   "points": [
+    "Fixtures answer how a test gets its objects.",
+    "Ask by name; only what you ask for is built.",
+    "One import: test, expect and data from src/fixtures.",
+    "No new SomeScreen() in a test, ever."
+   ],
+   "say": "So, fixtures. They answer how a test gets its objects, not where the code lives. A test asks by name, and only what it asks for is built. There's one import line, from the fixtures folder, for test, expect and the data. And there's never a new some screen in a test."
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "16.7  Side by side: the same test five ways",
+   "say": "You've now seen the same test in five shapes. In the next lecture we put all five side by side, count the lines, and ask what happens to each one when the app changes. Thanks for watching, and I'll see you in the next one."
+  }
  ],
  "terminal": {
-  "pass": [{"text": "$ npx mobilewright test course/lessons/16-06-architecture-5-fixtures-based", "tone": "plain"}, {"text": ""},
-           {"text": "Running 2 tests using 1 worker"}, {"text": ""},
-           {"text": "  ✓ [ios] › test.spec.ts › signs in and adds a large latte to the cart @regression (18.1s)", "tone": "ok"},
-           {"text": "  ✓ [android] › test.spec.ts › signs in and adds a large latte to the cart @regression (10.4s)", "tone": "ok"},
-           {"text": ""}, {"text": "  2 passed (29.3s)", "tone": "ok"}]
+  "pass": [
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › fixtures.spec.ts:4:1 › signs in and adds a large latte to the cart @regression (10.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › fixtures.spec.ts:4:1 › signs in and adds a large latte to the cart @regression (15.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (19.4s)",
+    "tone": "ok"
+   }
+  ]
  },
  "videos": {
-  "pass": [{"label": "iPHONE", "video": "16-06/pass-ios-t.mp4"}, {"label": "ANDROID", "video": "16-06/pass-android-t.mp4"}]
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "16-06/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "16-06/pass-android-t.mp4"
+   }
+  ]
  },
  "recordings": {
-  "pass": {"cmd": "npx mobilewright test {spec}", "platforms": ["ios", "android"], "expect": "pass"},
-  "report": {"cmd": "MANUAL", "what": "After the pass run, `npx mobilewright show-report`, open the iOS result of 'signs in and adds a large latte to the cart', expand the test steps so 'Sign in as demo@brewstop.app' and 'Add Large Latte from the menu' are visible. Screenshot to 16-06/report-steps.png.", "platforms": [], "expect": "pass"}
+  "pass": {
+   "cmd": "npx mobilewright test {spec}",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "expect": "pass"
+  },
+  "report": {
+   "cmd": "MANUAL",
+   "what": "After the pass run, `npx mobilewright show-report`, open the iOS result of 'signs in and adds a large latte to the cart', expand the test steps so 'Sign in as demo@brewstop.app' and 'Add Large Latte from the menu' are visible. Screenshot to 16-06/report-steps.png.",
+   "platforms": [],
+   "expect": "pass"
+  }
  }
 }

@@ -66,7 +66,17 @@
     7,
     7
    ],
-   "say": "And this is the moment people reach for a sleep, or a longer timeout. Think about it for a second. Would waiting longer make the sheet go away? No. It waits for a person to tap it. A sleep would just make the test slower, and still red. Fix the cause, not the symptom."
+   "say": "And this is the moment people reach for a sleep, or a longer timeout. Think about it for a second. Would waiting longer make the sheet go away? No. It waits for a person to tap it. A sleep would just make the test slower, and still red. Fix the cause, not the symptom.",
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "15-06/ios-save-password.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "15-06/android-menu.png"
+    }
+   ]
   },
   {
    "id": "setup_intro",
@@ -174,18 +184,22 @@
     "tone": "plain"
    },
    {
-    "text": ""
+    "text": "> mobilewright-framework@1.0.0 setup:ios-simulator"
    },
    {
-    "text": "  ✓ [ios] › autofill-off.setup.ts › turn off AutoFill Passwords on the iPhone simulator (9.8s)",
-    "tone": "ok"
+    "text": "> mobilewright test --config tools/simulator-setup/mobilewright.config.ts"
    },
    {
-    "text": ""
+    "text": "Running 1 test using 1 worker"
    },
    {
-    "text": "  1 passed (12.0s)",
-    "tone": "ok"
+    "text": "  ✓  1 tools/simulator-setup/autofill-off.setup.ts:12:1 › turn off AutoFill"
+   },
+   {
+    "text": "  Passwords on the iPhone simulator (2.8s)"
+   },
+   {
+    "text": "  1 passed (7.2s)"
    }
   ],
   "proved": [
@@ -197,13 +211,164 @@
     "text": ""
    },
    {
-    "text": "Running 40 tests using 2 workers"
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
    },
    {
-    "text": "  ..."
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (7.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (4.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (4.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (4.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+    "tone": "ok"
    },
    {
     "text": "  40 passed (4.6m)",
@@ -212,23 +377,190 @@
   ],
   "guarded": [
    {
-    "text": "$ npx mobilewright test course/lessons/15-06-fixing-flakiness-at-the-cause --repeat-each=20 --retries=0",
+    "text": "$ MW_AUTOFILL=on npm run setup:ios-simulator && npx mobilewright test course/lessons/15-06-fixing-flakiness-at-the-cause --repeat-each=20 --retries=0; npm run setup:ios-simulator",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 40 tests using 2 workers"
+    "text": "  ✓ tools/simulator-setup/autofill-off.setup.ts:12:1 › turn off AutoFill Passwords on the iPhone simulator (3.4s)",
+    "tone": "ok"
    },
    {
-    "text": "  ..."
+    "text": "  1 passed (7.6s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (11.5s)",
+    "tone": "ok"
    },
    {
-    "text": "  40 passed (5.3m)",
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (10.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (10.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (10.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (10.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (10.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › sign-in.spec.ts:3:1 › signs in and sees the menu (9.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › sign-in.spec.ts:3:1 › signs in and sees the menu (5.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  40 passed (6.0m)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ tools/simulator-setup/autofill-off.setup.ts:12:1 › turn off AutoFill Passwords on the iPhone simulator (3.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  1 passed (7.9s)",
     "tone": "ok"
    }
   ]

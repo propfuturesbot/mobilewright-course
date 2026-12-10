@@ -151,31 +151,22 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-06-rotation",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › the menu still works in landscape",
+    "text": "  ✓ [android] › rotation.spec.ts:18:1 › the menu still works in landscape (5.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the menu still works in landscape",
+    "text": "  ✓ [ios] › rotation.spec.ts:18:1 › the menu still works in landscape (5.6s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed",
+    "text": "  2 passed (9.8s)",
     "tone": "ok"
    }
   ]

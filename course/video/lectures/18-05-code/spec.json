@@ -188,25 +188,27 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › stores/nearest-store.spec.ts › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya",
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in london is sent to Brew Stop Covent Garden @regression (4.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
-   },
-   {
-    "text": "  ✓ [ios] › stores/nearest-store.spec.ts › Nearest store › a customer in reykjavik is sent to Brew Stop Covent Garden",
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya @smoke (3.8s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in bengaluru is sent to Brew Stop Indiranagar @regression (3.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in reykjavik is sent to Brew Stop Covent Garden @regression (3.7s)",
+    "tone": "ok"
    },
    {
     "text": "  4 skipped",
     "tone": "ok"
    },
    {
-    "text": "  4 passed",
+    "text": "  4 passed (27.8s)",
     "tone": "ok"
    }
   ]

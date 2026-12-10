@@ -1,0 +1,179 @@
+{
+ "title": "22-01",
+ "file": "install.sh",
+ "code": "# 1. Install the Agent CLI once, for every project\nnpm install -g @mobilewright/cli@latest\n\n# 2. Is it there, and can it see the phones?\nmobilewright-cli --help\nmobilewright-cli devices\n\n# 3. Optional: add the CLI's skill to this project\nmobilewright-cli install",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "22-01-code/audio/open-18e005929945.wav",
+   "duration": 10.635
+  },
+  {
+   "id": "l2_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "22-01-code/audio/l2_type-8c7d2d8256c2.wav",
+   "duration": 14.768
+  },
+  {
+   "id": "install",
+   "kind": "run",
+   "showLines": 2,
+   "audio": "22-01-code/audio/install-0d292fd2b3ee.wav",
+   "duration": 19.458,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm install -g @mobilewright/cli@latest",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "added 10 packages in 1s",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 2,
+   "audio": "22-01-code/audio/l6_type-e67bd5840488.wav",
+   "duration": 11.331
+  },
+  {
+   "id": "help",
+   "kind": "run",
+   "showLines": 6,
+   "audio": "22-01-code/audio/help-da8dd3e7d9e3.wav",
+   "duration": 14.211,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ mobilewright-cli --help",
+      "tone": "plain"
+     },
+     {
+      "text": "Usage: mobilewright-cli [options] [command]"
+     },
+     {
+      "text": "Commands:"
+     },
+     {
+      "text": "  install · devices · apps · app-install · launch · terminate · url"
+     },
+     {
+      "text": "  snapshot · find · tap · doubletap · longpress · fill · type"
+     },
+     {
+      "text": "  press · swipe · fold · screenshot · video-start · video-stop"
+     },
+     {
+      "text": "  logs · expect · help"
+     }
+    ]
+   }
+  },
+  {
+   "id": "devices",
+   "kind": "run",
+   "showLines": 6,
+   "audio": "22-01-code/audio/devices-781e15dd5f30.wav",
+   "duration": 17.09,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ mobilewright-cli devices",
+      "tone": "plain"
+     },
+     {
+      "text": "### Result"
+     },
+     {
+      "text": "Pixel_8_API_36  android  emulator  online  Pixel 8 API 36",
+      "tone": "ok"
+     },
+     {
+      "text": "E3341496-F818-4B8F-AF0C-8EB88D462842  ios  simulator  online  iPhone 18 Pro",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "audio": "22-01-code/audio/l9_type-6292bdceb10e.wav",
+   "duration": 17.508
+  },
+  {
+   "id": "skill",
+   "kind": "run",
+   "showLines": 9,
+   "audio": "22-01-code/audio/skill-909538e400a0.wav",
+   "duration": 17.322,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ mobilewright-cli install",
+      "tone": "plain"
+     },
+     {
+      "text": "✅ Workspace initialized at `.`."
+     },
+     {
+      "text": "✅ Installed skill at `.claude/skills/mobilewright-cli`.",
+      "tone": "ok"
+     },
+     {
+      "text": "$ git status --short",
+      "tone": "plain"
+     },
+     {
+      "text": "?? .claude/skills/mobilewright-cli/"
+     },
+     {
+      "text": "$ ls .claude/skills/mobilewright-cli",
+      "tone": "plain"
+     },
+     {
+      "text": "SKILL.md"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Installing the Agent CLI",
+   "points": [
+    "npm install -g @mobilewright/cli@latest",
+    "The command is mobilewright-cli.",
+    "mobilewright-cli devices: check it sees the phones.",
+    "mobilewright-cli install adds its skill."
+   ],
+   "audio": "22-01-code/audio/remember-6efe3faf5502.wav",
+   "duration": 15.511
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.2  snapshot, then act by reference",
+   "audio": "22-01-code/audio/outro-88687879d162.wav",
+   "duration": 11.471
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -196,39 +196,30 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test course/lessons/13-05-app-data-and-first-launch",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 4 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › the welcome banner shows once, then never again",
+    "text": "  ✓ [ios] › first-launch.spec.ts:27:1 › the welcome banner shows once, then never again (13.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › the welcome banner shows once, then never again",
+    "text": "  ✓ [android] › first-launch.spec.ts:27:1 › the welcome banner shows once, then never again (4.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › a fresh start asks for location again",
+    "text": "  ✓ [android] › first-launch.spec.ts:43:1 › a fresh start asks for location again (5.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › a fresh start asks for location again",
+    "text": "  ✓ [ios] › first-launch.spec.ts:43:1 › a fresh start asks for location again (18.0s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  4 passed",
+    "text": "  4 passed (38.8s)",
     "tone": "ok"
    }
   ]

@@ -169,64 +169,48 @@
  "terminal": {
   "pass": [
    {
-    "text": "$ npx mobilewright test menu-greeting.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › menu-greeting.spec.ts › the menu greets the demo user (4.1s)",
+    "text": "  ✓ [android] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (2.3s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › menu-greeting.spec.ts › the menu greets the demo user (6.0s)",
+    "text": "  ✓ [ios] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (2.5s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (11.2s)",
+    "text": "  2 passed (6.5s)",
     "tone": "ok"
    }
   ],
   "fail": [
    {
-    "text": "$ npx mobilewright test menu-greeting.spec.ts",
+    "text": "$ npx mobilewright test",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✘ [android] › menu-greeting.spec.ts › the menu greets the demo user (9.3s)",
+    "text": "  ✘ [android] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (7.5s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › menu-greeting.spec.ts › the menu greets the demo user (11.0s)",
+    "text": "  ✘ [ios] › menu-greeting.spec.ts:6:1 › the menu greets the demo user (7.7s)",
     "tone": "bad"
    },
    {
-    "text": "    Expected element to have text \"Hi Demo, what would you like?\",",
+    "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
     "tone": "bad"
    },
    {
-    "text": "    but no matching element was found",
+    "text": "  Expected element to have text \"Hi Demo, what would you like?\", but no matching element was found",
     "tone": "bad"
-   },
-   {
-    "text": "    attachment: screenshot-on-failure, view-tree-on-failure",
-    "tone": "plain"
-   },
-   {
-    "text": ""
    },
    {
     "text": "  2 failed",
