@@ -24,6 +24,6 @@ jobs:
           disable-animations: true
           # The launcher can freeze on CI; hide its dialog.
           script: |
-            adb shell settings put secure anr_show_background 0
+            adb shell settings put global hide_error_dialogs 1
             npm run test:android -- --grep @smoke
       # (then the report upload: see 29.6)

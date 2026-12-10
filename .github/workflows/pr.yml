@@ -44,9 +44,9 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          # CI emulators sometimes freeze the launcher; don't let its 'isn't responding' dialog cover the app.
+          # CI emulators starve the launcher; hide its 'isn't responding' dialog so it can't cover the app.
           script: |
-            adb shell settings put secure anr_show_background 0
+            adb shell settings put global hide_error_dialogs 1
             npm run test:android -- --grep @smoke
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
@@ -70,6 +70,9 @@ jobs:
           UDID=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))] | last | .udid')
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
+      - name: Turn off password AutoFill (and warm up the simulator)
+        # A fresh simulator offers to save the password after sign-in; that sheet hides the app.
+        run: npm run setup:ios-simulator
       - name: Run @smoke on the iPhone simulator
         run: npx mobilewright test ./tests --project=ios --grep @smoke
       - uses: actions/upload-artifact@v4
