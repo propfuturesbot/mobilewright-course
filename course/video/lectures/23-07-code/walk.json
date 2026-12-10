@@ -1,0 +1,190 @@
+{
+ "title": "23-07",
+ "file": ".mcp.json",
+ "code": "{\n  \"mcpServers\": {\n    \"mobile-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@mobilenext/mobile-mcp@latest\"]\n    }\n  }\n}",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "23-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "23-07-code/audio/open-6a6264ee707f.wav",
+   "duration": 11.517
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "23-07-code/audio/head_type-bc828e39f0c2.wav",
+   "duration": 8.081
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 3,
+   "audio": "23-07-code/audio/body_type-93829c702c4b.wav",
+   "duration": 14.257
+  },
+  {
+   "id": "name",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "\"mobile-mcp\"",
+     "note": "becomes the tool prefix"
+    }
+   ],
+   "audio": "23-07-code/audio/name-4d2d4b4631c9.wav",
+   "duration": 17.787
+  },
+  {
+   "id": "latest",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "@latest",
+     "note": "newest on every start"
+    }
+   ],
+   "audio": "23-07-code/audio/latest-37a857e42071.wav",
+   "duration": 13.56
+  },
+  {
+   "id": "approve",
+   "kind": "explain",
+   "showLines": 8,
+   "audio": "23-07-code/audio/approve-20832b116958.wav",
+   "duration": 15.325
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 8,
+   "audio": "23-07-code/audio/prompt-f1b7f84292bb.wav",
+   "duration": 13.003,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Use the mobile-mcp server to tell me which phones are"
+     },
+     {
+      "text": "  connected. Then, on the Android emulator, list the"
+     },
+     {
+      "text": "  elements on the screen Brew Stop is showing. Read only:"
+     },
+     {
+      "text": "  don't tap or type anything."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 8,
+   "audio": "23-07-code/audio/agent-9ddbc8f8fc26.wav",
+   "duration": 28.096,
+   "run": {
+    "terminal": [
+     {
+      "text": "● mobile_list_available_devices "
+     },
+     {
+      "text": "● mobile_get_foreground_app "
+     },
+     {
+      "text": "● mobile_list_elements_on_screen "
+     },
+     {
+      "text": "  Two phones are connected, both local and online:"
+     },
+     {
+      "text": "  Pixel 8 API 36 (emulator), iPhone 18 Pro (simulator)"
+     },
+     {
+      "text": "  On the Pixel, Brew Stop is showing the sign-in screen:"
+     },
+     {
+      "text": "  welcome-banner · login-email · login-password"
+     },
+     {
+      "text": "  login-submit: \"Sign in\", disabled"
+     },
+     {
+      "text": "  5 turns · 13 s · $0.27",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "23-07/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Mobile MCP for the whole team",
+   "points": [
+    "The repo's .mcp.json gives everyone the same server.",
+    "The server's name becomes the tools' prefix.",
+    "Claude Code asks once before using a repo's server.",
+    "Pin a version when the team must move together."
+   ],
+   "audio": "23-07-code/audio/remember-1e8602d386a3.wav",
+   "duration": 16.858
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.8  Testing your instructions",
+   "audio": "23-07-code/audio/outro-2f2534fedd3e.wav",
+   "duration": 13.003
+  }
+ ],
+ "language": "json",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude",
+  "  ▸ apps",
+  "  ▸ course",
+  "  ▸ demo-app",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  ▸ tools",
+  "  .mcp.json",
+  "  AGENTS.md",
+  "  CLAUDE.md",
+  "  mobilewright.config.ts",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -138,7 +138,7 @@
    "kind": "run",
    "showLines": 32,
    "run": "start",
-   "say": "Here it boots. The first start is the slow one, so give it a minute. And there's the home screen."
+   "say": "Here it boots. It prints a few lines about itself: the version, the graphics, the system image it found. Then the Google logo, and about half a minute later on this Mac, the home screen. The very first start ever is the slow one, so give it a minute."
   },
   {
    "id": "run_devices",
@@ -222,7 +222,19 @@
     "tone": "plain"
    },
    {
-    "text": "TODO(verify): first lines the emulator prints"
+    "text": "INFO | Android emulator version 37.3.10.0 (build_id 16970787)"
+   },
+   {
+    "text": "INFO | Graphics backend: gfxstream"
+   },
+   {
+    "text": "INFO | Found systemPath .../system-images/android-36/google_apis/arm64-v8a/"
+   },
+   {
+    "text": "INFO | Increasing RAM size to 2560MB"
+   },
+   {
+    "text": "INFO | API level 36 requires GLES 3.1, using ANGLE on Vulkan for GLES."
    }
   ],
   "devices": [
@@ -264,7 +276,7 @@
     "android"
    ],
    "expect": "pass",
-   "what": "Stop the running Pixel_8_API_36 emulator (`adb emu kill`), then start it WITH a window: `emulator -avd Pixel_8_API_36` (in a second terminal; tools/env.sh sourced). Record the Android screen from the first frame to the settled home screen; trim long black stretches. Save the home screen as 03-04/android-home.png. Put the first few lines the emulator prints (max 7) into terminal.start. Afterwards return the emulator to the lane's usual state (the lane normally runs it headless)."
+   "what": "Stop the running Pixel_8_API_36 emulator (`adb emu kill`), then start it WITH a window: `emulator -avd Pixel_8_API_36` (in a second terminal; tools/env.sh sourced). Record the Android screen from the first frame to the settled home screen; trim long black stretches. Save the home screen as 03-04/android-home.png. Put the first few lines the emulator prints (max 7) into terminal.start. Afterwards return the emulator to the lane's usual state (the lane normally runs it headless). DONE 2026-12-10: windowed cold boot (`-no-snapshot-load`), screen via `adb emu screenrecord` started as soon as the console answered (adb shell screenrecord fails that early); 34 s from Google logo to home screen. Terminal = the first real INFO lines (paths shortened). The lane's headless emulator was restarted afterwards with its usual flags."
   },
   "devices": {
    "cmd": "adb devices",

@@ -1,0 +1,246 @@
+{
+ "title": "29-04",
+ "file": "pr.yml",
+ "code": "jobs:\n  # 2. Android emulator on Linux.\n  android-smoke:\n    needs: rules\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      - name: Let the emulator use hardware acceleration\n        run: |\n          echo 'KERNEL==\"kvm\", GROUP=\"kvm\", MODE=\"0666\",' \\\n            'OPTIONS+=\"static_node=kvm\"' \\\n            | sudo tee /etc/udev/rules.d/99-kvm4all.rules\n          sudo udevadm control --reload-rules\n          sudo udevadm trigger --name-match=kvm\n      - name: Run @smoke on an Android emulator\n        uses: reactivecircus/android-emulator-runner@v2\n        with:\n          api-level: 35\n          target: google_apis\n          arch: x86_64\n          profile: pixel_8\n          disable-animations: true\n          # The launcher can freeze on CI and cover the app.\n          # Our tests open the app directly: switch it off.\n          script: |\n            npm run setup:android-emulator\n            npm run test:android -- --grep @smoke\n      # (then the report upload: see 29.6)",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-04-code/audio/open-f1dd53ec8cf9.wav",
+   "duration": 14.118
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "29-04-code/audio/t_head-3a6c162c2976.wav",
+   "duration": 12.091
+  },
+  {
+   "id": "t_kvm",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 9,
+   "audio": "29-04-code/audio/t_kvm-5f3bc9add8a4.wav",
+   "duration": 18.582
+  },
+  {
+   "id": "why_kvm",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    10,
+    16
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "MODE=\"0666\"",
+     "note": "anyone may use it"
+    },
+    {
+     "line": 14,
+     "text": "99-kvm4all.rules",
+     "note": "a rule for /dev/kvm"
+    },
+    {
+     "line": 16,
+     "text": "udevadm trigger",
+     "note": "apply it now"
+    }
+   ],
+   "method": {
+    "signature": "/dev/kvm",
+    "text": "Linux's door to the processor's virtualisation support. An emulator that can open it runs at close to full speed."
+   },
+   "audio": "29-04-code/audio/why_kvm-865a333a98dc.wav",
+   "duration": 29.907
+  },
+  {
+   "id": "t_emu",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 16,
+   "audio": "29-04-code/audio/t_emu-93fc87dabbaa.wav",
+   "duration": 14.764
+  },
+  {
+   "id": "why_emu",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    19,
+    24
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "api-level: 35",
+     "note": "Android 15"
+    },
+    {
+     "line": 22,
+     "text": "arch: x86_64",
+     "note": "matches the runner"
+    },
+    {
+     "line": 23,
+     "text": "profile: pixel_8",
+     "note": "a Pixel 8 screen"
+    },
+    {
+     "line": 24,
+     "text": "disable-animations: true",
+     "note": "nothing mid-slide"
+    }
+   ],
+   "audio": "29-04-code/audio/why_emu-fb46a629f654.wav",
+   "duration": 27.539
+  },
+  {
+   "id": "t_script",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 24,
+   "audio": "29-04-code/audio/t_script-4422e735560e.wav",
+   "duration": 13.509
+  },
+  {
+   "id": "why_script",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    25,
+    29
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "npm run setup:android-emulator",
+     "note": "prepare the phone"
+    },
+    {
+     "line": 29,
+     "text": "npm run test:android -- --grep @smoke",
+     "note": "this machine's only phone"
+    }
+   ],
+   "method": {
+    "signature": "npm run setup:android-emulator",
+    "text": "adb shell settings put global hide_error_dialogs 1, then adb shell pm disable-user the Pixel launcher (com.google.android.apps.nexuslauncher)."
+   },
+   "audio": "29-04-code/audio/why_script-417a1cbcf13c.wav",
+   "duration": 45.186
+  },
+  {
+   "id": "why_order",
+   "kind": "explain",
+   "showLines": 29,
+   "audio": "29-04-code/audio/why_order-ce13ba41342d.wav",
+   "duration": 18.158
+  },
+  {
+   "id": "gh_android",
+   "kind": "run",
+   "showLines": 29,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-04/github-android-smoke.png"
+    }
+   ],
+   "audio": "29-04-code/audio/gh_android-6a45fa5e8155.wav",
+   "duration": 35.991,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run test:android -- --grep @smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › cart/order.spec.ts › a customer orders a drink … (12.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "ERROR | Failed to find ColorBuffer: 179",
+      "tone": "warn"
+     },
+     {
+      "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in … (6.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › menu/menu.spec.ts › shows the whole menu (3.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › navigation/deep-links.spec.ts › a link fills … (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › settings/settings.spec.ts › shows who is signed in (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo …"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  1 skipped"
+     },
+     {
+      "text": "  5 passed (46.9s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Android smoke tests on Linux",
+   "points": [
+    "Android emulators run on cheap Linux runners.",
+    "Turn on KVM first, or the emulator crawls.",
+    "The emulator runner action boots, runs, shuts down.",
+    "--project=android: one phone, one project per job."
+   ],
+   "audio": "29-04-code/audio/remember-aedaaa0b1c8f.wav",
+   "duration": 19.505
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.5  iOS smoke tests on a macOS runner",
+   "audio": "29-04-code/audio/outro-e04c0901bcf3.wav",
+   "duration": 11.006
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -23,3 +23,8 @@ settings screen object: no framework change needed; remember + outro).
 - 33.3's prompt and 33.3's test comment refer to SET-003 as "Save waits for a new name". If the agent numbers it
   differently, update 33.3's prompt, test comment and narration (and 33.4's prompt) to the real ID.
 - `agent` narration lists what it explores; match it to the recording.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (38 turns, 226 s, $1.65), read notes.md and the git draft too (narrated). settings.md has 16 scenarios in wide tables (>68): kept as the agent wrote it; the IDE shows settings.md.txt (68-wide shortened copy; npm run check needs it). It found a real app bug: switches reset after leaving Settings (local useState in SettingsScreen.tsx), SET-010 Blocked; SET-016 a product question.

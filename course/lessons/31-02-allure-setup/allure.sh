@@ -4,7 +4,7 @@ java -version
 allure --version
 
 # 1. Run with the Allure reporter switched on
-ALLURE=1 npx mobilewright test tests/menu --project=android
+ALLURE=1 npx mobilewright test ./tests/menu --project=android
 
 # 2. What it wrote: one result file per test, plus attachments
 ls allure-results | head

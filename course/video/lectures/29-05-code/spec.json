@@ -130,41 +130,65 @@
    "say": "Then two commands. Sim C T L boot switches that simulator on. But switched on isn't the same as ready. Boot status, dash B, waits until the simulator has completely finished booting. Skip that line, and the first test can start while the phone is still on the Apple logo."
   },
   {
+   "id": "t_auto",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 17,
+   "say": "Then a step our Mac setup never needed: turn off password AutoFill. The comment says why. A fresh simulator offers to save the password after you sign in, and that sheet slides up over the app."
+  },
+  {
+   "id": "why_auto",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    18,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "npm run setup:ios-simulator:ci",
+     "note": "up to 3 tries"
+    }
+   ],
+   "say": "On my Mac, I ran the setup script once, back in section three, and the simulator remembered. On CI, every simulator is brand new, so the job does it every time. And the CI version retries, up to three times. The first connection to a cold simulator can drop, and rather than let one flaky setup fail the whole pull request, the script stops the old device server and tries again. Note what it retries: the setup, never the tests."
+  },
+  {
    "id": "t_run",
    "kind": "type",
-   "showLines": 21,
-   "typeFrom": 17,
+   "showLines": 27,
+   "typeFrom": 23,
    "say": "And the tests themselves: npx mobilewright test, the tests folder, the iOS project, grep at smoke."
   },
   {
    "id": "why_run",
    "kind": "explain",
-   "showLines": 21,
+   "showLines": 27,
    "focus": [
-    19,
-    20
+    24,
+    26
    ],
    "marks": [
     {
-     "line": 20,
+     "line": 26,
      "text": "--project=ios",
      "note": "the iPhone project only"
     }
    ],
-   "say": "Notice what's not here. No step installs the app. The iOS project's install apps setting points at the simulator build in our apps folder, so Mobilewright installs it on this fresh simulator by itself. And one more thing we've met before. On a fresh simulator, iOS offers to save the password after sign-in. On my Mac I switched that off with the setup script. Here, we don't, and our sign-in flow taps Not Now when the sheet appears. So the same test works on both."
+   "say": "Notice what's not here. No step installs the app. The iOS project's install apps setting points at the simulator build in our apps folder, so Mobilewright installs it on this fresh simulator by itself."
   },
   {
    "id": "gh_ios",
    "kind": "run",
    "run": "gh_ios",
-   "showLines": 21,
+   "showLines": 27,
    "phones": [
     {
      "label": "GITHUB",
      "src": "29-05/github-ios-smoke.png"
     }
    ],
-   "say": "And on GitHub. Open the iOS smoke job. The boot step finishes, then the same smoke tests run on the iPhone simulator, and you get the same summary you'd see on your Mac."
+   "say": "And on GitHub, a real run from a pull request. Open the iOS smoke job. The boot step finishes, AutoFill goes off, then the same six smoke tests run on the iPhone simulator. Six passed, including the Tokyo store, which can run here because the simulator can fake a location. One point eight minutes, on a machine that costs about ten times the Linux one per minute."
   },
   {
    "id": "remember",
@@ -173,10 +197,10 @@
    "points": [
     "iPhone simulators need a macOS runner.",
     "Pick a simulator that's already installed.",
-    "bootstatus -b waits until it's really ready.",
+    "A fresh simulator: bootstatus -b, then AutoFill off.",
     "Mac minutes are pricey: smoke only on PRs."
    ],
-   "say": "So, the iPhone half. Simulators need a macOS runner, and there's no way around that. GitHub's Macs already have simulators, so we pick one instead of creating it. Boot status dash B waits until it's really ready. And Mac minutes are expensive, so pull requests only get the smoke tests."
+   "say": "So, the iPhone half. Simulators need a macOS runner, and there's no way around that. GitHub's Macs already have simulators, so we pick one instead of creating it. Boot status dash B waits until it's really ready, and a fresh simulator needs AutoFill switched off. And Mac minutes are expensive, so pull requests only get the smoke tests."
   },
   {
    "id": "outro",
@@ -213,17 +237,34 @@
     "text": ""
    },
    {
-    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the …",
+    "text": "  ✓ [ios] › cart/order.spec.ts › a customer orders a drink … (30.0s)",
     "tone": "ok"
    },
    {
-    "text": "  …"
+    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in … (13.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › menu/menu.spec.ts › shows the whole menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › navigation/deep-links.spec.ts › a link fills … (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › settings/settings.spec.ts › shows who is signed in (3.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › stores/nearest-store.spec.ts › a customer in tokyo … (6.0s)",
+    "tone": "ok"
    },
    {
     "text": ""
    },
    {
-    "text": "  6 passed",
+    "text": "  6 passed (1.8m)",
     "tone": "ok"
    }
   ]

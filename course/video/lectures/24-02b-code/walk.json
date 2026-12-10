@@ -1,0 +1,175 @@
+{
+ "title": "24-02b",
+ "file": "report.md",
+ "code": "# Report: exploring the Menu\n\nExplored on the Android emulator (Pixel 8, API 36) on 10 December\n2026: the list, search, the category filters and favourites.\nScenarios: [menu.md](menu.md).\n\n## Numbers\n\n- **34 scenarios** written, MENU-001 to MENU-034.\n- **2 are P1** (MENU-001, MENU-002). Both are already automated, so\n  **0 P1 scenarios are not automated**.\n- 7 are automated, 23 are not automated, 4 are blocked (1 by missing\n  test IDs, 3 by a product decision).\n- By priority: P1 2, P2 13, P3 19.\n\n## Probable bugs\n\n| # | Step | Expected | Actual | Scenario |\n| --- | --- | --- | --- | --- |\n| 1 | Type \"esp\" (or \"chai\", or \"ccino\") in the search box.\n  | The count shows \"1 item\". | The count shows \"1 items\".\n  | MENU-017 |\n| 2\n  | Tap \"Tea\", type \"chai\", open Masala Chai, go back with the Back\n    button or \"Back to menu\".\n  | The menu still shows \"Tea\", \"chai\" and the same scroll position.\n  | Search empty, \"All\" selected, list scrolled to the top. The\n    customer has to search again. | MENU-026 |\n| 3\n  | Sign in with \"Remember me\" on, mark Flat White as a favourite,\n    close the app and open it again.\n  | Flat White still shows a star.\n  | The customer is still signed in, but the star is gone. Leaving\n    with the Back button loses it too. | MENU-033 |\n\nBugs 2 and 3 might be intended. A person should decide before these\nscenarios are automated. Related, and also possibly intended:\nswitching tabs resets the filter to \"All\" (MENU-027), and search\nmatches item names only, so \"tea\" does not find Masala Chai\n(MENU-016).\n\nSmaller things, not bugs:\n\n- No way to clear the search in one tap. A 140-character search\n  takes 140 Backspaces or a long press and Cut.\n- In landscape the fixed header leaves room for only about one and a\n  half rows (MENU-034).\n- A favourite has no feedback beyond the star, and there is no way\n  to see only favourites.\n- Outside this feature: the Scone page offers Small, Medium and\n  Large sizes, as drinks do.\n\n## Elements that need a test ID\n\n| Element | Where | Why it matters | Suggested ID |\n| --- | --- | --- | --- |\n| Item name text in a row | every menu row\n  | MENU-003. Today the name is reachable only through the row's\n    spoken label. | `menu-item-<id>-name` |\n| Price text in a row | every menu row | MENU-003\n  | `menu-item-<id>-price` |\n| Category text in a row | every menu row\n  | MENU-003 is blocked by this. MENU-021 cannot check that every\n    row says \"Tea\". | `menu-item-<id>-category` |\n| Favourite star | before the name in a favourite row\n  | `MenuScreen.favoriteRow` finds favourites by spoken label, the\n    one text locator in the screen object. A star with its own ID,\n    or a \"selected\" state on the row, would remove it.\n  | `menu-item-<id>-favorite` |\n\nEverything else used here already has an ID: `menu-title`,\n`menu-search`, `menu-filter-*`, `menu-count`, `menu-list`,\n`menu-empty`, `menu-spinner`, `menu-item-<id>`, `item-back`,\n`tab-*`.\n\n## What to automate first\n\n1. **MENU-029 (removing a favourite) and MENU-032 (a favourite stays\n   marked).** P2, nothing in the way, and they reuse\n   `toggleFavorite`. Today only marking is tested, so a favourite\n   that never comes off would go unnoticed.\n2. **MENU-018 (search and filter together) and MENU-023 (\"All\"\n   brings everything back).** P2, two short tests with existing\n   getters. These are the combinations customers actually use, and\n   neither is tested.\n3. **MENU-005 and MENU-006 (back to the menu, on-screen button and\n   Back button).** P2. Every order passes through this.\n   `ItemScreen.goBack()` already covers both phones.\n4. **MENU-017 (\"1 item\").** P3, but one line, and it should fail\n   today until the app is fixed. Write it once the bug is filed, so\n   the test tracks the fix.\n\nLeave MENU-026, MENU-027 and MENU-033 until someone decides what the\napp should do. Leave MENU-003 until the row texts have IDs.\n\n## How I explored\n\n- Signed in through the form, because I needed to test with and\n  without \"Remember me\". I signed out at the end, so the emulator is\n  not left signed in.\n- Read screens as text throughout. I took screenshots only for the\n  empty state, the long search, landscape layout and to confirm the\n  keyboard was covering the tab bar.\n- Not tried: denying a permission (the menu asks for none), slow\n  loading or a network failure (the menu has no network error state\n  to reach), and iOS.",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "24-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    1,
+    5
+   ],
+   "marks": [],
+   "audio": "24-02b-code/audio/report-ff2a45c5f9e9.wav",
+   "duration": 11.61
+  },
+  {
+   "id": "counts",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    7,
+    14
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "34 scenarios"
+    },
+    {
+     "line": 11,
+     "text": "0 P1 scenarios are not automated"
+    }
+   ],
+   "audio": "24-02b-code/audio/counts-ef0b10240872.wav",
+   "duration": 16.997
+  },
+  {
+   "id": "bug",
+   "kind": "explain",
+   "showLines": 40,
+   "focus": [
+    16,
+    34
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "\"1 items\""
+    },
+    {
+     "line": 28,
+     "text": "MENU-026"
+    },
+    {
+     "line": 34,
+     "text": "MENU-033"
+    }
+   ],
+   "audio": "24-02b-code/audio/bug-e64d9032d594.wav",
+   "duration": 19.644
+  },
+  {
+   "id": "choice",
+   "kind": "explain",
+   "showLines": 40,
+   "focus": [
+    36,
+    40
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "Bugs 2 and 3 might be intended"
+    }
+   ],
+   "audio": "24-02b-code/audio/choice-9a260912d1f4.wav",
+   "duration": 11.935
+  },
+  {
+   "id": "ids",
+   "kind": "explain",
+   "showLines": 74,
+   "focus": [
+    53,
+    74
+   ],
+   "marks": [
+    {
+     "line": 53,
+     "text": "## Elements that need a test ID"
+    },
+    {
+     "line": 66,
+     "text": "`MenuScreen.favoriteRow`"
+    }
+   ],
+   "audio": "24-02b-code/audio/ids-8300392036b9.wav",
+   "duration": 16.625
+  },
+  {
+   "id": "first",
+   "kind": "explain",
+   "showLines": 94,
+   "focus": [
+    76,
+    94
+   ],
+   "marks": [
+    {
+     "line": 78,
+     "text": "MENU-029"
+    },
+    {
+     "line": 93,
+     "text": "Leave MENU-026, MENU-027 and MENU-033"
+    }
+   ],
+   "audio": "24-02b-code/audio/first-a53922d0b075.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "how",
+   "kind": "explain",
+   "showLines": 106,
+   "focus": [
+    96,
+    106
+   ],
+   "marks": [
+    {
+     "line": 104,
+     "text": "Not tried"
+    }
+   ],
+   "audio": "24-02b-code/audio/how-abe854fe7f5c.wav",
+   "duration": 9.056
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The explore-app skill",
+   "points": [
+    "explore-app walks a feature and writes scenarios, not code.",
+    "It reads screens as text and goes past the obvious path.",
+    "Its report: bugs, missing test IDs, what to automate first.",
+    "The agent drafts. You decide."
+   ],
+   "audio": "24-02b-code/audio/remember-ed0be92edb45.wav",
+   "duration": 16.486
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.3  From exploration to scenarios",
+   "audio": "24-02b-code/audio/outro-19e42e571e3c.wav",
+   "duration": 11.424
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ 24-02-the-explore-app-skill",
+  "    menu.md",
+  "    report.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -18,3 +18,8 @@
   Android runs in parallel, the session will show WebSocket 1006 errors: that is real and worth one honest sentence,
   but then re-record with a prompt line "run one phone at a time".
 - Fix the `-g` pattern to the real test names.
+
+
+## Recorded 2026-12-10
+
+- AGENT 20 turns, 203 s, $0.43: nothing failed. 6/6 per test per phone, then it noticed 2 workers shared one phone and re-ran with --workers=1: 6/6 again (24 passes per phone pair). Catalog: both Automated in row + entry. My pass run: 4 passed. Narration says nothing failed; outro says 24 green runs. The CourseSmith opener still pictures a failure and a fix (not changed).

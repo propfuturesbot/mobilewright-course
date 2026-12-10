@@ -114,7 +114,7 @@
      "src": "29-06/github-artifacts.png"
     }
    ],
-   "say": "So here's a run on GitHub. Scroll to the bottom of the run's summary page, and there's the artifacts list: report Android smoke and report I O S smoke, each a zip you can download with one click."
+   "say": "So here's a real run on GitHub. Scroll to the bottom of the run's summary page, and there's the artifacts list: report Android smoke and report I O S smoke, about three hundred kilobytes each, each a zip you can download with one click."
   },
   {
    "id": "download",
@@ -127,7 +127,7 @@
      "src": "29-06/report-from-ci.png"
     }
    ],
-   "say": "Or from the terminal. G H run download, the run's number, dash N with the artifact's name, and dash capital D for the folder to put it in. Then npx mobilewright show report, pointed at the mobilewright report folder inside it. And there it is in the browser, the report from a machine that doesn't exist anymore: every step, and for a failed test, the screenshot and the element tree."
+   "say": "Or from the terminal. G H run download, the run's number, dash N with the artifact's name, and dash capital D for the folder to put it in. Inside: the mobilewright report folder and test results. Then npx mobilewright show report, pointed at the report folder. And there it is in the browser, the report from a machine that doesn't exist anymore. This run was green: five passed, and the Tokyo test skipped on Android. If one had failed, you'd click it and get every step, the screenshot and the element tree."
   },
   {
    "id": "remember",
@@ -158,16 +158,22 @@
     "text": ""
    },
    {
-    "text": "report-android-smoke   … MB"
+    "text": "report-android-smoke   312 KB"
    },
    {
-    "text": "report-ios-smoke       … MB"
+    "text": "report-ios-smoke       312 KB"
    }
   ],
   "download": [
    {
-    "text": "$ gh run download <run-id> -n report-android-smoke -D report-android-smoke",
+    "text": "$ gh run download 48575944930 -n report-android-smoke -D report-android-smoke",
     "tone": "plain"
+   },
+   {
+    "text": "$ ls report-android-smoke"
+   },
+   {
+    "text": "mobilewright-report  test-results"
    },
    {
     "text": "$ npx mobilewright show-report report-android-smoke/mobilewright-report",
@@ -192,7 +198,7 @@
    "cmd": "MANUAL",
    "platforms": [],
    "expect": "pass",
-   "what": "In a scratch folder (not the repo root): `gh run download <run-id> -n report-android-smoke -D report-android-smoke` for a real pr.yml run, then `ls report-android-smoke` (check the zip holds mobilewright-report/ and test-results/), then `npx mobilewright show-report report-android-smoke/mobilewright-report` run FROM THE REPO (path adjusted). Capture both commands' real terminal text into terminal.download (keep <run-id> as a placeholder or use the real id). Screenshot the report in the browser, ideally a run with one failed test opened to its screenshot, to public/29-06/report-from-ci.png. Ctrl+C the server."
+   "what": "Done 2026-12-10: run 48575944930 artifact downloaded by main; report opened locally with show-report and screenshotted (5 passed, 1 skipped). Terminal uses the real artifact contents; the port line is the CLI's default."
   }
  }
 }

@@ -20,3 +20,8 @@
 - `fail`: confirm iOS really passes with the title assertion. The narration says "The iPhone reads the title fine".
   If iOS fails too, change `run_fail`'s narration.
 - Terminal texts are guesses; replace them with the real output (keep it to ~10 lines).
+
+
+## Recorded 2026-12-10
+
+- Recorded: pass 6 passed (repeat-each=3, both phones); fail: Android 'Expected "Clear cart?", but received ""', iOS passes (narration confirmed).

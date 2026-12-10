@@ -16,3 +16,11 @@
   owner). Check: the image's entrypoint is `mobilewright` (the args start with `test`), it runs on Apple silicon,
   and the mounted repo's node_modules (installed on macOS) do not break it inside Linux.
 - Terminal is a placeholder.
+
+## Recorded 2026-12-10
+
+- Image: `mobilewright:1.0.1`, built by main from mobile-next's Dockerfile with the owner's approval (the ghcr image
+  is "unauthorized"). docker.sh.txt rewritten: build comment, `--entrypoint npx`, local tag. Real run in `docker`
+  (expect fail): 1 passed, 5 failed (TestingBot openUrl + resetGeolocation), 52 s. First try with the image's own
+  entrypoint failed at load (two Playwright Test copies): narrated in `why_image`. docs/CI.md + VERIFIED 41 updated.
+- The CourseSmith opener may still name the ghcr image as pullable: not changed (openers are another lane's).

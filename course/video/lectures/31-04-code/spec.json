@@ -152,7 +152,7 @@
    "id": "report_trend",
    "kind": "run",
    "run": "trend",
-   "say": "Open the report, and there it is. The trend chart on the overview has two bars now, one per run. In CI, every run adds one more, and after a few weeks, that chart tells you whether the suite is getting healthier or not.",
+   "say": "Open the report, and there it is. Two lectures ago, the trend box said there is nothing to show. Now it has a chart: two runs, both passed, drawn as green from the first run to the second. In CI, every run adds one more point, and after a few weeks, that chart tells you whether things are getting better or worse.",
    "showLines": 38,
    "phones": [
     {
@@ -183,43 +183,35 @@
  "terminal": {
   "run1": [
    {
-    "text": "$ ALLURE=1 npx mobilewright test cart.spec.ts --project=android && allure generate ...",
+    "text": "$ ALLURE=1 npx mobilewright test cart.spec.ts --project=android && allure generate allure-results --clean -o allure-report",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✓ [android] › cart.spec.ts › adds a small Espresso to the cart (9.0s)",
+    "text": "  ✓ [android] › cart.spec.ts:4:1 › adds a small Espresso to the cart (7.5s)",
     "tone": "ok"
    },
    {
-    "text": "  1 passed (10.2s)",
-    "tone": "ok"
-   },
-   {
-    "text": "Report successfully generated to allure-report",
+    "text": "  1 passed (9.4s)",
     "tone": "ok"
    }
   ],
   "run2": [
    {
-    "text": "$ ALLURE=1 npx mobilewright test ... && cp -r allure-report/history ... && allure generate ...",
+    "text": "$ ALLURE=1 npx mobilewright test cart.spec.ts --project=android && cp -r allure-report/history allure-results/history && allure generate allure-results --clean -o allure-report",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✓ [android] › cart.spec.ts › adds a small Espresso to the cart (8.7s)",
+    "text": "  ✓ [android] › cart.spec.ts:4:1 › adds a small Espresso to the cart (7.9s)",
     "tone": "ok"
    },
    {
-    "text": "  1 passed (9.9s)",
-    "tone": "ok"
-   },
-   {
-    "text": "Report successfully generated to allure-report",
+    "text": "  1 passed (9.8s)",
     "tone": "ok"
    }
   ],

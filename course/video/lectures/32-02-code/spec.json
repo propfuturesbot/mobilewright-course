@@ -34,7 +34,7 @@
    "id": "run_junit",
    "kind": "run",
    "run": "junit",
-   "say": "There it is. A test case with the test's name, and the project, android. And a failure element with the error inside: the locator it was looking for, and that it never found it. This is the first thing any triage reads, because it's the list of what needs explaining.",
+   "say": "There it is. A test case with the test's name, and properties for the device: android, the Pixel. And then an error element. Notice it's an error, not a failure, because the locator gave up rather than an assertion. Its message says no matching element after five seconds. It doesn't say which locator, but the source below it does: item size short. This is the first thing any triage reads, because it's the list of what needs explaining.",
    "showLines": 4
   },
   {
@@ -48,7 +48,7 @@
    "id": "run_context",
    "kind": "run",
    "run": "context",
-   "say": "One folder, named after the test and the phone. And error context: the test's name, the error, and then the part I like most. The test's own source, with an arrow at the exact line that failed. So even without the repo checked out, you can see what the test was trying to do.",
+   "say": "One folder, named after the test and the phone, and in it just one file: error context. The test's name, the error, and then the part I like most. The test's own source, with an arrow at the exact line that failed. So even without the repo checked out, you can see what the test was trying to do. Notice what's not in this folder: the screenshot. That lives in the report.",
    "showLines": 8
   },
   {
@@ -61,7 +61,7 @@
   {
    "id": "why_viewtree",
    "kind": "method",
-   "say": "Remember view tree on failure, from section 15? When a test fails, Mobilewright saves the whole element tree of the screen as JSON, next to the screenshot. For a test ID problem, the tree is the evidence. You can search it for item size short, see that it isn't there, and see what is there instead.",
+   "say": "Remember view tree on failure, from section 15? When a test fails, Mobilewright saves the whole element tree of the screen as JSON, and attaches it to the report, next to the screenshot. For a test ID problem, the tree is the evidence. You can search it for item size short, see that it isn't there, and see what is there instead.",
    "showLines": 11,
    "focus": [
     10,
@@ -145,15 +145,16 @@
     "text": ""
    },
    {
-    "text": "  ✘ [android] › cart.spec.ts › adds a small Espresso to the cart (8.2s)",
+    "text": "  ✘ [android] › cart.spec.ts:3:1 › adds a small Espresso to the cart (11.4s)",
     "tone": "bad"
    },
    {
-    "text": "    Error: getByTestId('item-size-short'): no matching element",
+    "text": "    LocatorError: Locator: no matching element found after 5000ms",
     "tone": "bad"
    },
    {
-    "text": ""
+    "text": "    > 10 |   await screen.getByTestId('item-size-short').tap();",
+    "tone": "bad"
    },
    {
     "text": "  1 failed",
@@ -166,16 +167,26 @@
     "tone": "plain"
    },
    {
-    "text": "<testsuites tests=\"1\" failures=\"1\">"
+    "text": "<testsuites id=\"\" name=\"\" tests=\"1\" failures=\"0\" skipped=\"0\" errors=\"1\" ...>"
    },
    {
-    "text": "  <testsuite name=\"cart.spec.ts\" ...>"
+    "text": "<testcase name=\"adds a small Espresso to the cart\" classname=\"cart.spec.ts\" time=\"11.404\">"
    },
    {
-    "text": "    <testcase name=\"adds a small Espresso to the cart\" ...>"
+    "text": "<property name=\"device.platform\" value=\"android\">"
    },
    {
-    "text": "      <failure message=\"... getByTestId('item-size-short') ...\"",
+    "text": "<property name=\"device.id\" value=\"Pixel_8_API_36\">"
+   },
+   {
+    "text": "[[ATTACHMENT|course-lessons-32-02-the-e-14cc1--small-Espresso-to-the-cart-android/error-context.md]]"
+   },
+   {
+    "text": "<error message=\"Locator: no matching element found after 5000ms\" type=\"LocatorError\">",
+    "tone": "bad"
+   },
+   {
+    "text": "  > 10 |   await screen.getByTestId('item-size-short').tap();",
     "tone": "bad"
    }
   ],
@@ -185,16 +196,22 @@
     "tone": "plain"
    },
    {
-    "text": "cart-adds-a-small-Espresso-to-the-cart-android"
+    "text": "course-lessons-32-02-the-e-14cc1--small-Espresso-to-the-cart-android"
    },
    {
     "text": "junit.xml"
    },
    {
+    "text": "# Test info"
+   },
+   {
+    "text": "- Name: cart.spec.ts >> adds a small Espresso to the cart"
+   },
+   {
     "text": "# Error details"
    },
    {
-    "text": "Error: getByTestId('item-size-short') ...",
+    "text": "LocatorError: Locator: no matching element found after 5000ms",
     "tone": "bad"
    },
    {
@@ -237,8 +254,16 @@
   },
   "report": {
    "cmd": "MANUAL",
-   "what": "Right after `context` (the reports of the `fail` run must still be on disk), run `npx mobilewright show-report` and capture 32-02/report-attachments.png: the failed Android test 'adds a small Espresso to the cart', scrolled so the error, the screenshot (Espresso screen with the three size buttons) and the `view-tree-on-failure` attachment are visible; if possible open the attachment and show the item-size-small/-medium/-large nodes. Terminal block: the show-report output. Ctrl+C after.",
+   "what": "Right after `context` (the reports of the `fail` run must still be on disk), run `npx mobilewright show-report` and capture 32-02/report-attachments.png: the failed Android test 'adds a small Espresso to the cart', scrolled so the error, the screenshot (Espresso screen with the three size buttons) and the `view-tree-on-failure` attachment are visible; if possible open the attachment and show the item-size-small/-medium/-large nodes. Terminal block: the show-report output. Ctrl+C after. DONE 2026-12-10: report shows Errors, the Screenshots section (Espresso with Small/Medium/Large) and Attachments error-context + view-tree-on-failure; local paths in the stack trace were shortened in the page before the screenshot. The view tree JSON contains item-size-small/-medium/-large, no -short (checked).",
    "platforms": []
   }
+ },
+ "videos": {
+  "fail": [
+   {
+    "label": "ANDROID",
+    "video": "32-02/fail-android-t.mp4"
+   }
+  ]
  }
 }

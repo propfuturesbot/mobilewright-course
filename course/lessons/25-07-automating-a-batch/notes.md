@@ -22,3 +22,11 @@
 - Rewrite `agent`, `table`, `cost` from the real session and its `report.md`; real counts in `diffstat`.
 - `cost` has a bracketed placeholder: the real time and cost of this batch and of 25.2, from the result lines.
 - Fix the `-g` pattern to the real test names.
+
+## Recorded 2026-12-10
+
+- AGENT 47 turns, 786 s, $1.40: all five automated, 3/3 per phone; ORD-012 wobbled once on Android (a timeout
+  waiting for the "Place order?" dialog in placeOrderAnd) and passed the next batch; it wrote that into the Status.
+  ORD-010 waits for "Cart (2)" before leaving the item screen (VERIFIED issue 4). ordering-summary.md(.txt)
+  regenerated from the worktree catalog. pass: 10 passed. diffstat: 3 files, 179+/24-. The `cost` step now uses
+  the real numbers (25.2: 33 s, $0.34; batch: 786 s, $1.40).

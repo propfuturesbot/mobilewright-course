@@ -28,7 +28,7 @@
    "kind": "run",
    "run": "without",
    "showLines": 0,
-   "say": "First, the copy without a handbook. Everything you see here is the real session. The agent looks around the tests folder, opens a test or two, goes looking for the test IDs it needs, and writes the file. It's quick, and it sounds very sure of itself."
+   "say": "First, the copy without a handbook: no CLAUDE dot M D, no AGENTS dot M D, no skills folder. Everything you see here is the real session. It lists the project, and then it reads. The sign-in tests, the login screen object, the test data, the sign-in scenarios, the fixtures, the app's own login screen, and the contributing guide. Then it writes the file, updates the scenario, and runs npm run check. Nineteen turns, thirty-two seconds."
   },
   {
    "id": "l1_type",
@@ -38,58 +38,51 @@
    "marks": [
     {
      "line": 1,
-     "text": "'@mobilewright/test'",
-     "note": "not our fixtures"
+     "text": "'../../src/fixtures'",
+     "note": "our fixtures"
     }
    ],
-   "say": "Here's what it wrote. Line one imports test and expect straight from at mobilewright slash test. That's what every Mobilewright example on the internet does, so honestly, it's a sensible guess."
+   "say": "Here's what it wrote. And this is where my prediction fell over. I expected line one to import from at mobilewright slash test, like every example on the internet. It doesn't. Test, expect and users, from our fixtures."
   },
   {
    "id": "body_type",
    "kind": "type",
-   "showLines": 17,
+   "showLines": 18,
    "typeFrom": 1,
-   "say": "Then a describe block, and one test. It fills in an email, fills in a password, taps Sign in, and expects the error to say: wrong email or password. Read on its own, that's a decent test."
+   "say": "Then a comment naming the scenario, sign six, and why the message must be the same: so the app doesn't reveal which emails have accounts. A describe block, the test, with a tag. Sign in through the login screen object, as users dot unknown. And two checks: the error, and that we're still on the form."
   },
   {
    "id": "review",
    "kind": "explain",
-   "showLines": 17,
+   "showLines": 18,
    "focus": [
-    4,
-    16
+    8,
+    17
    ],
    "marks": [
     {
      "line": 10,
-     "text": "getByTestId('login-password')",
-     "note": "locator in the test"
+     "text": "'@regression'"
     },
     {
-     "line": 9,
-     "text": "'nobody@example.com'",
-     "note": "account typed in"
-    },
-    {
-     "line": 4,
-     "text": "test('unknown email",
-     "note": "no tag"
+     "line": 12,
+     "text": "loginScreen.signIn(users.unknown)"
     }
    ],
-   "say": "But let's read it the way a reviewer on our team would. Every element is found right here in the test, with get by test ID. The email is typed in as a string. And there's no tag, so CI wouldn't know whether to run it on every pull request or at night. None of that is bad Mobilewright. It's just not our framework."
+   "say": "So let's read it the way a reviewer on our team would. No locator in the test: the screen object finds everything. No account typed in: users dot unknown, from our test data. A tag. That's our framework, written by an agent that never saw our handbook."
   },
   {
    "id": "run_lint",
    "kind": "run",
    "run": "lint-without",
    "showLines": 17,
-   "say": "And we don't have to argue about it. Let's hand it to the judge: npm run lint colon framework, inside that same copy. Red. T1: it didn't import from the fixtures. T2: locators in a test. T6: an account typed in. T8: no tag. Every one of those rules is written down in our handbook. The agent just never saw it."
+   "say": "And let's hand it to the judge anyway: npm run lint colon framework, inside that same copy. Clean. Thirty files follow the rules, and the thirtieth is the new test."
   },
   {
    "id": "bridge",
    "kind": "explain",
    "showLines": 17,
-   "say": "So that's the copy without the handbook. Now, the exact same prompt, in the real repo."
+   "say": "So why did it get it right? Because this repo teaches its rules in more places than the handbook. Every existing test looks the same. The contributing guide spells the rules out. And there's a checker it could run, and did. Now, the exact same prompt, in the copy with the handbook."
   }
  ],
  "terminal": {
@@ -116,20 +109,31 @@
   ],
   "without": [
    {
-    "text": "● Bash ls tests tests/auth"
+    "text": "● Bash List project files"
    },
    {
-    "text": "● Read login.spec.ts"
+    "text": "● Glob **/*"
    },
    {
-    "text": "● Grep testID=\"login-"
+    "text": "● Read tests/auth/login.spec.ts"
    },
    {
-    "text": "● Write unknown-email.spec.ts",
-    "tone": "ok"
+    "text": "● Read src/screens/login.screen.ts"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "● Read src/data/users.ts"
+   },
+   {
+    "text": "● Read docs/scenarios/sign-in.md"
+   },
+   {
+    "text": "  … 11 more steps"
+   },
+   {
+    "text": "● Bash Run typecheck and framework lint rules"
+   },
+   {
+    "text": "  19 turns · 32 s · $0.37",
     "tone": "ok"
    }
   ],
@@ -139,27 +143,13 @@
     "tone": "plain"
    },
    {
-    "text": "  ✗ tests/auth/unknown-email.spec.ts:1  [T1] Tests import only from src/fixtures.",
-    "tone": "bad"
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
    },
    {
-    "text": "  ✗ tests/auth/unknown-email.spec.ts:10  [T2] Tests do not locate elements.",
-    "tone": "bad"
+    "text": "> node tools/check-framework.mjs"
    },
    {
-    "text": "  ✗ tests/auth/unknown-email.spec.ts:9  [T6] No account literals in tests.",
-    "tone": "bad"
-   },
-   {
-    "text": "  ✗ tests/auth/unknown-email.spec.ts:4  [T8] Every test needs a tag.",
-    "tone": "bad"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  6 rule violation(s) in 30 files",
-    "tone": "bad"
+    "text": "✓ 30 files follow the framework rules"
    }
   ]
  },

@@ -18,3 +18,8 @@
   scenario's Expected still names the title "Clear cart?". Adjust to what the agent really reported. If it reports a
   real must-fix, keep it in the video and tell the writer (27.3's test and 27.5's PR.md may need to change).
 - Smoke terminal test names are placeholders.
+
+
+## Recorded 2026-12-10
+
+- Prompt changed: the test is already on main, so no diff (the repo now has git history). smoke re-recorded with `npx mobilewright test ./tests --grep @smoke` shown as `npm run test:smoke` (terminal_lines needs 'mobilewright test' in the cmd): 11 passed, 1 skipped, 1.0 m, both phones at once. Review AGENT (18 turns): must-fix = scenario title wording; real find: tools/check-framework.mjs does not scan course/lessons, so only the typecheck covered the lesson file. It also ran the test 3x on both phones itself.

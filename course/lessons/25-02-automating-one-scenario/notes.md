@@ -65,3 +65,8 @@ git -C "$WT" -c user.name=scratch -c user.email=scratch@localhost commit -qm "sc
   tag, fixtures, assertions. If it asserted the dialog's TITLE, the Android run in 25.4 will fail on it: keep that,
   it's the story of 25.4 (and change step `title` here to "notice it checks the title; hold that thought").
 - `reuse` has a bracketed placeholder for the real time and cost.
+
+
+## Recorded 2026-12-10
+
+- Recorded in git worktree ../mw-scratch/25 (branch lane/section-25, nothing committed; ORD-014/015 appended to its catalog and STAGED with `git add` so the agents' `git diff` shows only their work; course/ hidden there with skip-worktree except course/tools). Clean session (--setting-sources project --strict-mcp-config). AGENT 16 turns, 33 s, $0.34: the test is the predicted one, with the comment citing docs/VERIFIED.md issue 1 and `.toHaveText` on its own line; it updated Automated by + Status (not the summary row). order.spec.ts.txt replaced with the real test.

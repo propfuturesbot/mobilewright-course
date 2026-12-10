@@ -17,71 +17,130 @@
  "steps": [
   {
    "id": "report",
-   "kind": "type",
-   "showLines": 14,
-   "typeFrom": 0,
-   "say": "When it's done, it writes two files: the scenarios, which we'll read properly in the next lecture, and the report. Here's the report. It's short, and every line is something you can act on."
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    1,
+    5
+   ],
+   "say": "When it's done, it writes two files: the scenarios, which we'll read properly in the next lecture, and the report. Here's the report, re-wrapped to fit this screen. Every line is something you can act on.",
+   "marks": []
   },
   {
    "id": "counts",
    "kind": "explain",
    "showLines": 14,
    "focus": [
-    3,
-    4
+    7,
+    14
    ],
+   "say": "First, the numbers. Thirty-four scenarios. Two are P1, and both already have a test. Twenty-three with no test yet, and four blocked: one by missing test IDs, three waiting for a product decision. Those numbers tell you how big the next job is, before you've read a single scenario.",
    "marks": [
     {
-     "line": 3,
-     "text": "12 (MENU-001 to MENU-012)",
-     "note": "the size of the job"
+     "line": 9,
+     "text": "34 scenarios"
+    },
+    {
+     "line": 11,
+     "text": "0 P1 scenarios are not automated"
     }
-   ],
-   "say": "First, the numbers. Twelve scenarios. One P1, and it already has a test. Six with no test yet. Those numbers tell you how big the next job is, before you've read a single scenario."
+   ]
   },
   {
    "id": "bug",
    "kind": "explain",
-   "showLines": 14,
+   "showLines": 40,
    "focus": [
-    5,
-    8
+    16,
+    34
    ],
+   "say": "Then, three probable bugs, each one written as step, expected, actual. The first is real and small: search for esp, and the count says one items. I checked the app's code: it always adds an s. The second: pick Tea, search, open a drink, go back, and the search and the filter are gone. The third: a favourite disappears when you restart the app.",
    "marks": [
     {
-     "line": 5,
-     "text": "Looks like a bug, or a choice",
-     "note": "a person decides"
+     "line": 21,
+     "text": "\"1 items\""
+    },
+    {
+     "line": 28,
+     "text": "MENU-026"
+    },
+    {
+     "line": 34,
+     "text": "MENU-033"
     }
+   ]
+  },
+  {
+   "id": "choice",
+   "kind": "explain",
+   "showLines": 40,
+   "focus": [
+    36,
+    40
    ],
-   "say": "Then, something that looks like a bug. Or a choice. Search for latte, pick Tea, open a drink, go back, and the search and the filter are gone. The menu starts over. Notice it's written exactly the way the skill asked: the steps, what it expected, what actually happened. Whether that's a bug isn't the agent's call. It's a question for the product owner."
+   "say": "And notice this line. Bugs two and three might be intended. A person should decide. That's exactly right. An agent can see that the menu forgets your search. It can't know whether the designers wanted that.",
+   "marks": [
+    {
+     "line": 36,
+     "text": "Bugs 2 and 3 might be intended"
+    }
+   ]
   },
   {
    "id": "ids",
    "kind": "explain",
-   "showLines": 14,
+   "showLines": 74,
    "focus": [
-    9,
-    11
+    53,
+    74
    ],
+   "say": "Next, elements without a test ID. The name, the price and the category on each row don't have their own, and the favourite star doesn't either. It even noticed that our screen object finds favourites by their spoken label, the one text locator in the framework. This list goes straight to the app developers.",
    "marks": [
     {
-     "line": 9,
-     "text": "Elements without a test ID",
-     "note": "for the app team"
+     "line": 53,
+     "text": "## Elements that need a test ID"
+    },
+    {
+     "line": 66,
+     "text": "`MenuScreen.favoriteRow`"
     }
-   ],
-   "say": "Next, elements without a test ID. The price and the category on each row don't have their own. This list goes straight to the app developers, before anyone needs those elements in a test."
+   ]
   },
   {
    "id": "first",
    "kind": "explain",
-   "showLines": 14,
+   "showLines": 94,
    "focus": [
-    12,
-    14
+    76,
+    94
    ],
-   "say": "And what to automate first, with a reason. A search and a filter together, and Android Back. Things customers do every day, with no test yet. That's a recommendation, not a decision. In this section, the decisions stay with you."
+   "say": "And what to automate first, with a reason for each. Removing a favourite. Search and filter together. Back to the menu. And the one items bug, once it's filed, so a test tracks the fix. And what to leave alone until someone decides. That's a recommendation, not a decision. In this section, we make the decisions.",
+   "marks": [
+    {
+     "line": 78,
+     "text": "MENU-029"
+    },
+    {
+     "line": 93,
+     "text": "Leave MENU-026, MENU-027 and MENU-033"
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "kind": "explain",
+   "showLines": 106,
+   "focus": [
+    96,
+    106
+   ],
+   "say": "And last, how it explored, and what it didn't try: permissions, a slow network, and iOS. Knowing what wasn't tested is as useful as knowing what was.",
+   "marks": [
+    {
+     "line": 104,
+     "text": "Not tried"
+    }
+   ]
   },
   {
    "id": "remember",

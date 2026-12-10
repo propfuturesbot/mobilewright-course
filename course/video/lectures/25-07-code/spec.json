@@ -39,7 +39,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "This is the longest session in the course, so it's sped up a lot. One scenario at a time. Keeping items when asked to clear. The same drink twice. An empty cart. Done after an order. And signing out. Each one written, run three times on Android and three on the iPhone, and its catalog entry updated, before the next one starts. [TODO(verify): the real order, any failures and what it changed.]"
+   "say": "This is the longest session in the course, so it's sped up a lot. One scenario at a time. Keeping items when asked to clear. The same drink twice. An empty cart. Done after an order. And signing out. Each one written, run three times on Android and three on the iPhone, and its catalog entry updated, before the next. One honest wobble: the Done test passed only two of three on Android the first time. One run timed out waiting for the place order dialog, in a setup step. The next batch passed three of three, and it wrote the wobble into the scenario's status instead of hiding it. Forty-seven turns, thirteen minutes, a dollar forty."
   },
   {
    "id": "table",
@@ -47,41 +47,39 @@
    "showLines": 34,
    "focus": [
     16,
-    33
+    34
    ],
    "marks": [
     {
      "line": 18,
-     "text": "| ORD-008",
-     "note": "one of today's five"
+     "text": "| ORD-008"
     },
     {
      "line": 34,
-     "text": "Blocked: app bug",
-     "note": "from lecture 25.6"
+     "text": "Automated (fails: probable app bug)"
     }
    ],
-   "say": "And here's the catalog's summary table at the end of the day. Zero zero seven to zero fourteen: automated. Zero fifteen: blocked, app bug. Every row matches reality, and nobody has to go back and tidy up afterwards. That's the point of labelling each loaf as it comes out."
+   "say": "And here's the catalog's summary table at the end of the section. Zero zero seven to zero fourteen: automated. Zero fifteen: automated, but failing, with the probable app bug named. Every row matches its test, and every test matches its row."
   },
   {
    "id": "run_diff",
    "kind": "run",
    "run": "diffstat",
    "showLines": 34,
-   "say": "git diff stat, in the scratch copy: everything this section has done. Three files. The catalog, the cart screen with its one new getter, and the ordering spec. That's a pull request a person can actually read."
+   "say": "git diff stat, in the scratch copy: everything this section has done. Three files. The catalog, the cart screen with its one new getter and its done method, and the ordering spec, with a hundred and forty-eight new lines. That's a pull request a person can actually read."
   },
   {
    "id": "run_pass",
    "kind": "run",
    "run": "pass",
    "showLines": 34,
-   "say": "And my own check: the five new tests, on both phones. The cart clears and keeps, the quantity goes up, the empty cart, Done, and signing out. Ten passed."
+   "say": "And my own check: the five new tests, on both phones. Keeping items, the quantity going up, the empty cart, Done, and signing out. Ten passed."
   },
   {
    "id": "cost",
    "kind": "explain",
    "showLines": 34,
-   "say": "So what did a batch cost, next to one scenario? [TODO(verify): the batch's time and cost from its result line, next to 25.2's single scenario, said honestly.]"
+   "say": "So what did a batch cost, next to one scenario? The single scenario in lecture twenty-five point two: thirty-three seconds and thirty-four cents, and it didn't touch a phone. This batch of five, with thirty runs on phones: thirteen minutes and a dollar forty. About twenty-eight cents a scenario, including the runs. Batching similar work is cheap, because the agent reads the same files once."
   },
   {
    "id": "caution",
@@ -138,31 +136,31 @@
   ],
   "agent": [
    {
-    "text": "● Skill write-test"
+    "text": "● Bash Read ordering scenarios, current diff, and folder layout"
    },
    {
-    "text": "● Read docs/scenarios/ordering.md"
+    "text": "● Bash Read spec, screens, flows, fixtures, data and utils"
    },
    {
-    "text": "● Edit order.spec.ts  (ORD-008)",
-    "tone": "ok"
+    "text": "● Bash Read app cart screen source and verified notes"
    },
    {
-    "text": "● Bash npx mobilewright test ... --repeat-each=3"
+    "text": "● Bash Read spec, screens, flows, fixtures, data and utils"
    },
    {
-    "text": "● Edit ordering.md  (ORD-008)",
-    "tone": "ok"
+    "text": "● Bash Read spec, screens, flows, fixtures, data and utils"
    },
    {
-    "text": "  … the same for ORD-010, ORD-011, ORD-012, ORD-013"
+    "text": "● Bash Check app sign-out logic, lesson report format, devices"
    },
    {
-    "text": "● Write report.md",
-    "tone": "ok"
+    "text": "  … 39 more steps"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "● Bash Run the lesson format check again"
+   },
+   {
+    "text": "  47 turns · 786 s · $1.40",
     "tone": "ok"
    }
   ],
@@ -172,16 +170,16 @@
     "tone": "plain"
    },
    {
-    "text": " docs/scenarios/ordering.md | [TODO(verify)]"
+    "text": " docs/scenarios/ordering.md |  48 +++++++--------"
    },
    {
-    "text": " src/screens/cart.screen.ts |  1 +"
+    "text": " src/screens/cart.screen.ts |   7 +++"
    },
    {
-    "text": " tests/cart/order.spec.ts   | [TODO(verify)]"
+    "text": " tests/cart/order.spec.ts   | 148 +++++++++++++++++++++++++++++++++++++++++++++"
    },
    {
-    "text": " 3 files changed"
+    "text": " 3 files changed, 179 insertions(+), 24 deletions(-)"
    }
   ],
   "pass": [
@@ -193,13 +191,47 @@
     "text": ""
    },
    {
-    "text": "  ..."
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:108:3 › Ordering › adding the same drink and size twice raises the quantity @regression (7.8s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:92:3 › Ordering › keeping items when asked to clear leaves the cart unchanged @regression (4.3s)",
+    "tone": "ok"
    },
    {
-    "text": "  10 passed",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:133:3 › Ordering › an empty cart says so and offers no order button @regression (2.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:146:3 › Ordering › \"Done\" after an order returns to an empty cart @regression (5.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:92:3 › Ordering › keeping items when asked to clear leaves the cart unchanged @regression (2.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:108:3 › Ordering › adding the same drink and size twice raises the quantity @regression (5.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:133:3 › Ordering › an empty cart says so and offers no order button @regression (744ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:162:3 › Ordering › signing out empties the cart @regression (10.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:146:3 › Ordering › \"Done\" after an order returns to an empty cart @regression (3.1s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:162:3 › Ordering › signing out empties the cart @regression (5.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  10 passed (51.9s)",
     "tone": "ok"
    }
   ]
@@ -249,7 +281,8 @@
    "writes": "course/lessons/25-07-automating-a-batch/report.md",
    "collect": {
     "course/lessons/25-07-automating-a-batch/report.md": "course/lessons/25-07-automating-a-batch/report.md"
-   }
+   },
+   "timeout": 3600
   },
   "diffstat": {
    "cmd": "git diff --stat",

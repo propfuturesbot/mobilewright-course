@@ -20,34 +20,80 @@
  "steps": [
   {
    "id": "rep_type",
-   "kind": "type",
-   "showLines": 8,
-   "typeFrom": 0,
-   "say": "And here's the agent's report. It reads like a good bug report, because the handbook asked for exactly this: the test, the runs, the step, what was expected, and what actually happened."
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    1,
+    16
+   ],
+   "say": "And here's the agent's report. The first lines are the ones I most wanted to read. The test is right; the app is wrong. So the assertion was not changed. Three runs on each phone, three failed on each, all at the same last step.",
+   "marks": [
+    {
+     "line": 5,
+     "text": "The test is"
+    },
+    {
+     "line": 7,
+     "text": "assertion was not changed."
+    }
+   ]
   },
   {
    "id": "evidence",
-   "kind": "type",
-   "showLines": 12,
-   "typeFrom": 8,
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    18,
+    38
+   ],
+   "say": "Then the probable bug, written like a good bug report: the step, what was expected, what actually happened, and the cause, from the app's source: set order number, one zero four two, on every order. And the real error, on both phones: expected not to have the text, but got exactly that text.",
    "marks": [
     {
-     "line": 10,
-     "text": "`setOrderNumber(1042)`",
-     "note": "the evidence"
+     "line": 28,
+     "text": "`setOrderNumber(1042)`"
     },
     {
-     "line": 11,
-     "text": "I did not change the assertion.",
-     "note": "the battery stays in"
+     "line": 35,
+     "text": "NOT to have text"
     }
+   ]
+  },
+  {
+   "id": "changed",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    40,
+    56
    ],
-   "say": "Then the evidence: the line in the app's source that sets one zero four two for every order. And the two sentences I most wanted to read. I did not change the assertion. And the scenario's status is now: blocked, app bug, every order is one zero four two."
+   "say": "Then what it changed, and how the test works. One thing I'd have asked about in review: it added a done method to the cart screen, tap Done and wait for the cart. A small, honest addition to the framework, in the right layer, and it says so.",
+   "marks": [
+    {
+     "line": 44,
+     "text": "new `done()` method"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "kind": "explain",
+   "showLines": 77,
+   "focus": [
+    58,
+    77
+   ],
+   "say": "And at the end, what it didn't do. No commit. The app wasn't fixed, and it shouldn't be: that's not the tester's job. And here's how to check the fix when it comes. One more thing: in the catalog, it marked zero fifteen as automated, but failing, with the probable bug in its status. Not blocked, not skipped. Honest.",
+   "marks": [
+    {
+     "line": 75,
+     "text": "The app was not fixed"
+    }
+   ]
   },
   {
    "id": "person",
    "kind": "explain",
-   "showLines": 12,
+   "showLines": 77,
    "say": "So what happens now is a person's job. You file the bug with the app team, with this report pasted in. The test stays in the suite, red, until the app is fixed. And the day someone fixes it, this test turns green by itself, and proves the fix. That's a test earning its keep."
   },
   {
@@ -58,9 +104,9 @@
     "A failing test is an alarm: find the cause.",
     "Never bend an assertion to match a bug.",
     "Report it: step, expected, actual, evidence.",
-    "Status: Blocked, and say by what."
+    "Say in the catalog that it fails, and why."
    ],
-   "say": "So, four things to remember. A failing test is an alarm, so go and find the cause. Never bend an assertion to match a bug. Report it: the step, expected, actual, and the evidence. And mark the scenario blocked, and say by what."
+   "say": "So, four things to remember. A failing test is an alarm, so go and find the cause. Never bend an assertion to match a bug. Report it: the step, expected, actual, and the evidence. And say in the catalog that the test fails, and why."
   },
   {
    "id": "outro",

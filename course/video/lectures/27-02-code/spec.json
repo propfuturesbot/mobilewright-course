@@ -26,97 +26,173 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "It reads the scenario first, so it knows what it's looking for. Then the fixtures, the order flow, the cart screen and the dialog helper. Then it searches the tests, to see whether clear and or the empty message are already used anywhere. And then it reads the verified doc, which is a good sign. That's where the platform quirks are written down."
+   "say": "It searches for the scenario first, so it knows what it's looking for. Then the fixtures, the order flow, the cart screen, the dialog helper and the deep links. Then the existing order tests, and the app's own source, to see what the cart really does. At the end it runs the project's checker. Twenty turns, forty-three seconds."
   },
   {
-   "id": "t_head",
-   "kind": "type",
+   "id": "s_head",
+   "kind": "explain",
    "showLines": 4,
-   "typeFrom": 0,
-   "say": "It opens with the scenario, in plain words: clearing the cart empties it after confirmation. And it links the scenario, so we can read it again."
+   "focus": [
+    1,
+    4
+   ],
+   "say": "It opens with the scenario, in plain words: clearing the cart empties it after confirmation. And it links the scenario, file and line, so we can read it again.",
+   "marks": []
   },
   {
-   "id": "t_arrange",
-   "kind": "type",
-   "showLines": 12,
-   "typeFrom": 4,
-   "say": "Then it goes through the scenario part by part. Arrange: two different items in the cart. Start with cart, with an espresso and a butter croissant. That's a deep link. No taps at all."
+   "id": "s_fixtures",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    6,
+    11
+   ],
+   "say": "Then the fixtures: the one import line, and the two fixtures this test will ask for, order and cart screen.",
+   "marks": [
+    {
+     "line": 10,
+     "text": "order fixture."
+    },
+    {
+     "line": 11,
+     "text": "cartScreen fixture."
+    }
+   ]
+  },
+  {
+   "id": "s_arrange",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    13,
+    23
+   ],
+   "say": "Then it goes through the scenario part by part. Arrange: two different items in the cart. Start with cart, with an espresso and a butter croissant. That's a deep link. No taps at all. And it checked something I wouldn't have: the link signs the demo user in by itself, so we don't need a sign-in step either.",
+   "marks": [
+    {
+     "line": 15,
+     "text": "order.startWithCart([menu.espresso, menu.butterCroissant])"
+    },
+    {
+     "line": 20,
+     "text": "The link signs the demo user in first"
+    }
+   ]
   },
   {
    "id": "why_arrange",
    "kind": "explain",
-   "showLines": 12,
+   "showLines": 23,
    "focus": [
-    6,
-    12
+    15,
+    17
    ],
+   "say": "And look, it's the exact same call our traced test used in section 26. We already know what it does, all the way down to the phone. That's the nice thing about reading before writing: the second time you meet something, it's familiar.",
    "marks": [
     {
-     "line": 8,
-     "text": "order.startWithCart([menu.espresso, menu.butterCroissant])",
-     "note": "traced in 26.3"
+     "line": 17,
+     "text": "src/flows/order.flow.ts:35"
     }
-   ],
-   "say": "And look, it's the exact same call our traced test used in section 26. We already know what it does, all the way down to the phone. That's the nice thing about reading before writing: the second time you meet something, it's familiar."
+   ]
   },
   {
-   "id": "t_act",
-   "kind": "type",
-   "showLines": 20,
-   "typeFrom": 12,
-   "say": "Act: tap Clear cart, then Clear. And here's the find of the day. Clear and, on the cart screen, already exists. It taps the button, answers the dialog, and gives back what the dialog said."
+   "id": "s_act",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    25,
+    33
+   ],
+   "say": "Act: tap Clear cart, then Clear. And here's the find of the day. Clear and, on the cart screen, already exists. It taps the button, accepts the dialog, and gives back what the dialog said.",
+   "marks": [
+    {
+     "line": 27,
+     "text": "cartScreen.clearAnd('accept')"
+    }
+   ]
   },
   {
    "id": "why_clear",
-   "kind": "method",
-   "showLines": 20,
+   "kind": "explain",
+   "showLines": 33,
    "focus": [
-    14,
-    20
+    30,
+    31
    ],
+   "say": "This is the method I'd have written myself, and probably worse. It uses answer dialog, which starts waiting for the dialog before it taps, so it can never miss it. That's a real timing bug that's already been solved for us. Writing my own would mean solving it again.",
    "marks": [
     {
-     "line": 16,
-     "text": "cartScreen.clearAnd('accept')",
-     "note": "already exists"
+     "line": 30,
+     "text": "answerDialog, which starts waiting before the"
     }
+   ]
+  },
+  {
+   "id": "s_assert",
+   "kind": "explain",
+   "showLines": 40,
+   "focus": [
+    35,
+    40
    ],
-   "method": {
-    "signature": "clearAnd(answer: 'accept' | 'dismiss'): Promise<DialogSeen>",
-    "text": "Taps Clear cart, answers the confirmation, and returns its type, title, message and buttons."
-   },
-   "say": "This is the method I'd have written myself, and probably worse. Clear and starts listening for the dialog before it taps, so it can never miss it. That's a real timing bug that's already been solved for us. Writing my own would mean solving it again."
+   "say": "Assert: the cart's empty message, which already has a getter, cart empty. And the dialog's message: this removes every item. It found that text in the app's own source.",
+   "marks": [
+    {
+     "line": 37,
+     "text": "cartScreen.emptyMessage"
+    },
+    {
+     "line": 39,
+     "text": "dialog.message is \"This removes every item.\""
+    }
+   ]
   },
   {
-   "id": "t_assert",
-   "kind": "type",
-   "showLines": 27,
-   "typeFrom": 20,
-   "say": "Assert: the cart's empty message, which already has a getter. And a warning carried over from the verified doc: check the dialog's message, not its title."
+   "id": "s_missing",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    42,
+    49
+   ],
+   "say": "And the section I asked for. What's missing? No new getter, flow, util or data. Just one gap, and it's a good catch. The scenario expects the dialog's title, clear cart. But the verified doc says Android reports an alert's title as empty. So check the message on both phones.",
+   "marks": [
+    {
+     "line": 44,
+     "text": "No new getter, flow, util or data is needed."
+    },
+    {
+     "line": 46,
+     "text": "Android reports an alert title as empty"
+    }
+   ]
   },
   {
-   "id": "t_missing",
-   "kind": "type",
-   "showLines": 33,
-   "typeFrom": 27,
-   "say": "And the last section is the one I asked for. What's missing? Nothing. No new getter, no new flow, no new data. And the closest test to copy is the one that takes the last item out of the cart."
+   "id": "s_copy",
+   "kind": "explain",
+   "showLines": 57,
+   "focus": [
+    51,
+    57
+   ],
+   "say": "And last, the closest test to copy: cancelling the confirmation keeps the cart. Same start with cart, then a cart screen dialog helper. Take the empty-cart check from one test and the message check from another.",
+   "marks": [
+    {
+     "line": 53,
+     "text": "\"cancelling the confirmation keeps the cart\""
+    }
+   ]
   },
   {
    "id": "why_nothing",
    "kind": "explain",
-   "showLines": 33,
+   "showLines": 57,
    "focus": [
-    29,
-    33
+    42,
+    47
    ],
-   "marks": [
-    {
-     "line": 31,
-     "text": "Nothing.",
-     "note": "no new code in src/"
-    }
-   ],
-   "say": "Nothing missing. That's the best possible answer on a first ticket. It means my pull request will touch one test file and one scenario line, and nothing in the framework itself. A reviewer will love that. And it means the agent saved me from writing three helpers that already exist."
+   "say": "Nothing missing in the framework. That's the best possible answer on a first ticket. It means my pull request touches one test file, and nothing in the framework itself. A reviewer will love that. And the agent saved me from writing helpers that already exist, and from a check that would fail on Android.",
+   "marks": []
   },
   {
    "id": "remember",
@@ -173,30 +249,59 @@
   ],
   "agent": [
    {
-    "text": "● Read docs/scenarios/ordering.md",
+    "text": "● Grep ORD-007"
+   },
+   {
+    "text": "● Bash List framework source, tests and lesson folder"
+   },
+   {
+    "text": "● Grep ORD-007"
+   },
+   {
+    "text": "● Read course/lessons/27-02-reuse-first/REUSE.md"
+   },
+   {
+    "text": "● Read course/lessons/27-02-reuse-first/notes.md"
+   },
+   {
+    "text": "● Bash Print framework files with line numbers"
+   },
+   {
+    "text": "  … 12 more steps"
+   },
+   {
+    "text": "● Bash Run the project checker"
+   },
+   {
+    "text": "  20 turns · 43 s · $0.50",
     "tone": "ok"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
    },
    {
-    "text": "● Read src/fixtures/index.ts"
+    "text": "> I need to automate ORD-007 from"
    },
    {
-    "text": "● Read src/flows/order.flow.ts"
+    "text": "  docs/scenarios/ordering.md. Before writing anything,"
    },
    {
-    "text": "● Read src/screens/cart.screen.ts"
+    "text": "  list the fixtures, flows, screen methods, utils and data"
    },
    {
-    "text": "● Read src/utils/dialogs.ts"
+    "text": "  I should reuse for its arrange, act and assert, each"
    },
    {
-    "text": "● Grep \"clearAnd|emptyMessage\" tests"
+    "text": "  with file and line. Then say what is missing, if"
    },
    {
-    "text": "● Read docs/VERIFIED.md"
+    "text": "  anything, and which existing test is the closest one to"
    },
    {
-    "text": "● Write REUSE.md",
-    "tone": "ok"
+    "text": "  copy. Write the list to course/lessons/27-02-reuse-"
    }
   ]
  },

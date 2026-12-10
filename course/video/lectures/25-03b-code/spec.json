@@ -44,14 +44,14 @@
   {
    "id": "body_type",
    "kind": "type",
-   "showLines": 26,
+   "showLines": 27,
    "typeFrom": 16,
-   "say": "The body is three short blocks. Start with an espresso in the cart, with a deep link. Place the order and accept the confirmation. Then expect the heading to say Order placed, and the order number to contain Order hash."
+   "say": "The body is three short blocks. Start with an espresso in the cart, with a deep link. Place the order and accept the confirmation. Then expect the heading to say Order placed, and the order number to match a pattern: Order, a hash, some digits, is being prepared. It checked the app's source for that sentence. And it used a pattern for the number, so the test doesn't care which number the app picks."
   },
   {
    "id": "uses",
    "kind": "explain",
-   "showLines": 26,
+   "showLines": 27,
    "focus": [
     21,
     22
@@ -69,7 +69,7 @@
    "id": "run_check",
    "kind": "run",
    "run": "check",
-   "showLines": 26,
+   "showLines": 27,
    "say": "npm run check, in the scratch copy. The typecheck, and the rule checker, which now reads the new getter and the new test. All green. Still not run on a phone; that's the next lecture."
   },
   {
@@ -98,15 +98,31 @@
     "tone": "plain"
    },
    {
+    "text": "> mobilewright-framework@1.0.0 check"
+   },
+   {
+    "text": "> npm run typecheck && npm run lint:framework && npm run lint:lessons"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 typecheck"
+   },
+   {
     "text": "> tsc --noEmit -p ."
    },
    {
-    "text": "✓ 29 files follow the framework rules",
-    "tone": "ok"
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
    },
    {
-    "text": "✓ [TODO(verify)] lesson(s) follow the format",
-    "tone": "ok"
+    "text": "> node tools/check-framework.mjs"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 lint:lessons"
+   },
+   {
+    "text": "> node course/tools/check-lessons.mjs"
    }
   ]
  },

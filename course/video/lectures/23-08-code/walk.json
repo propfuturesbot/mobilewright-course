@@ -1,0 +1,376 @@
+{
+ "title": "23-08",
+ "file": "SKILL.md",
+ "code": "---\nname: write-test\ndescription: Write or extend an automated test inside this\n  Mobilewright framework, following its layers and rules. Use when\n  asked to automate a scenario, add a test, or cover a feature.\n---\n\n# Write a test in this framework\n\n<!-- steps 1 to 5: lecture 23.6 -->\n\n## 6. Finish\n\n- Update `automated-by` in the scenario file.\n- Report: files changed, which phones it passed on and how many\n  times, anything not verified.\n- Do not commit.",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "23-08/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    12,
+    17
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "Update `automated-by` in the scenario file.",
+     "note": "the line under test"
+    }
+   ],
+   "audio": "23-08-code/audio/open-f38008b39fb7.wav",
+   "duration": 22.988
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "23-08-code/audio/prompt-2297da355f24.wav",
+   "duration": 15.279,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /write-test Automate SIGN-009 from docs/scenarios/sign-"
+     },
+     {
+      "text": "  in.md. Keep every line 68 characters or fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "before",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "23-08-code/audio/before-9c4a427f2626.wav",
+   "duration": 18.901,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Grep SIGN-009"
+     },
+     {
+      "text": "● Bash List tests, sources and connected phones"
+     },
+     {
+      "text": "● Read tests/auth/login.spec.ts"
+     },
+     {
+      "text": "● Read src/screens/login.screen.ts"
+     },
+     {
+      "text": "● Read src/data/users.ts"
+     },
+     {
+      "text": "● Read src/flows/auth.flow.ts"
+     },
+     {
+      "text": "  … 8 more steps"
+     },
+     {
+      "text": "● Bash Re-run checks and show changed files"
+     },
+     {
+      "text": "  16 turns · 95 s · $0.34",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "23-08/before-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "diff_before",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "23-08-code/audio/diff_before-41b49cfe28e1.wav",
+   "duration": 21.362,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ git diff -U0 docs/scenarios/sign-in.md",
+      "tone": "plain"
+     },
+     {
+      "text": "@@ the table at the top @@"
+     },
+     {
+      "text": "-| SIGN-009 | The email is accepted in any letter case … | P3 |",
+      "tone": "bad"
+     },
+     {
+      "text": "   Not automated |",
+      "tone": "bad"
+     },
+     {
+      "text": "+| SIGN-009 | The email is accepted in any letter case … | P3 |",
+      "tone": "ok"
+     },
+     {
+      "text": "   Automated |",
+      "tone": "ok"
+     },
+     {
+      "text": "@@ ### SIGN-009 @@"
+     },
+     {
+      "text": "-| Automated by | — |",
+      "tone": "bad"
+     },
+     {
+      "text": "-| Status | Not automated |",
+      "tone": "bad"
+     },
+     {
+      "text": "+| Automated by | `tests/auth/login.spec.ts` ›",
+      "tone": "ok"
+     },
+     {
+      "text": "   the email is accepted in any case and with spaces around it |",
+      "tone": "ok"
+     },
+     {
+      "text": "+| Status | Automated |",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gap",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "`automated-by`",
+     "note": "names one place"
+    }
+   ],
+   "audio": "23-08-code/audio/gap-19cc878d806d.wav",
+   "duration": 18.576
+  },
+  {
+   "id": "fix",
+   "kind": "edit",
+   "focus": [
+    14,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "in three places",
+     "note": "say all of them"
+    }
+   ],
+   "audio": "23-08-code/audio/fix-3c6642606c2b.wav",
+   "duration": 19.691,
+   "code": "---\nname: write-test\ndescription: Write or extend an automated test inside this\n  Mobilewright framework, following its layers and rules. Use when\n  asked to automate a scenario, add a test, or cover a feature.\n---\n\n# Write a test in this framework\n\n<!-- steps 1 to 5: lecture 23.6 -->\n\n## 6. Finish\n\n- Update the scenario file in three places: its row in the table\n  at the top, `Automated by`, and `Status`.\n- Report: files changed, which phones it passed on and how many\n  times, anything not verified.\n- Do not commit."
+  },
+  {
+   "id": "after",
+   "kind": "run",
+   "showLines": 18,
+   "audio": "23-08-code/audio/after-05bd2f74c923.wav",
+   "duration": 13.978,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Read scenario file and list framework folders"
+     },
+     {
+      "text": "● Bash Read existing specs, screens, flows, data, fixtures"
+     },
+     {
+      "text": "● Bash Check env, app email handling, and checker rules"
+     },
+     {
+      "text": "● Bash Check app email normalisation and check script"
+     },
+     {
+      "text": "● Edit login.spec.ts",
+      "tone": "ok"
+     },
+     {
+      "text": "● Edit login.spec.ts",
+      "tone": "ok"
+     },
+     {
+      "text": "  … 8 more steps"
+     },
+     {
+      "text": "● Bash Re-run project checks"
+     },
+     {
+      "text": "  16 turns · 111 s · $0.43",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "23-08/after-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "diff_after",
+   "kind": "run",
+   "showLines": 18,
+   "audio": "23-08-code/audio/diff_after-b2dbdb00b10f.wav",
+   "duration": 20.991,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ git diff -U0 docs/scenarios/sign-in.md",
+      "tone": "plain"
+     },
+     {
+      "text": "@@ the table at the top @@"
+     },
+     {
+      "text": "-| SIGN-009 | The email is accepted in any letter case … | P3 |",
+      "tone": "bad"
+     },
+     {
+      "text": "   Not automated |",
+      "tone": "bad"
+     },
+     {
+      "text": "+| SIGN-009 | The email is accepted in any letter case … | P3 |",
+      "tone": "ok"
+     },
+     {
+      "text": "   Automated |",
+      "tone": "ok"
+     },
+     {
+      "text": "@@ ### SIGN-009 @@"
+     },
+     {
+      "text": "-| Automated by | — |",
+      "tone": "bad"
+     },
+     {
+      "text": "-| Status | Not automated |",
+      "tone": "bad"
+     },
+     {
+      "text": "+| Automated by | `tests/auth/login.spec.ts` ›",
+      "tone": "ok"
+     },
+     {
+      "text": "   the email ignores letter case and spaces around it |",
+      "tone": "ok"
+     },
+     {
+      "text": "+| Status | Automated. The test types the standard user's",
+      "tone": "ok"
+     },
+     {
+      "text": "   email in capitals (` DEMO@BREWSTOP.APP `), not mixed case. |",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pass",
+   "kind": "run",
+   "showLines": 18,
+   "audio": "23-08-code/audio/pass-7bd81cf80287.wav",
+   "duration": 8.127,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/auth -g \"letter case and spaces\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:24:3 › Sign in › the email ignores letter case and spaces around it @regression (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:24:3 › Sign in › the email ignores letter case and spaces around it @regression (10.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (14.6s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "23-08/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "23-08/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Testing your instructions",
+   "points": [
+    "You only know an instruction works when someone follows it.",
+    "Read what the agent did, not only whether it passed.",
+    "Write what you mean: don't rely on the agent guessing.",
+    "Same task before and after: that's the test."
+   ],
+   "audio": "23-08-code/audio/remember-69c8785fa1b1.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.1  Scenarios before scripts",
+   "audio": "23-08-code/audio/outro-514b05f8a773.wav",
+   "duration": 15.0
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▸ add-screen",
+  "      ▸ explore-app",
+  "      ▾ write-test",
+  "          SKILL.md",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        sign-in.md",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

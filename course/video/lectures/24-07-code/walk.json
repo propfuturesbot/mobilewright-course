@@ -1,0 +1,160 @@
+{
+ "title": "24-07",
+ "file": "CartScreen.tsx",
+ "code": "export function CartScreen({\n  lines,\n  onChangeQuantity,\n  onClear,\n}: Props) {\n  const [orderNumber, setOrderNumber] = useState<number | null>(\n    null,\n  );\n  const total = lines.reduce((sum, l) => sum + lineTotal(l), 0);\n\n  // Native alerts: the system draws these, not the app.\n  // Mobilewright sees them as dialogs.\n  const confirmOrder = () =>\n    Alert.alert('Place order?', `Your total is ${money(total)}.`, [\n      { text: 'Cancel', style: 'cancel' },\n      {\n        text: 'Place order',\n        onPress: () => {\n          setOrderNumber(1042);\n          onClear();\n        },\n      },\n    ]);\n\n  const confirmClear = () =>\n    Alert.alert('Clear cart?', 'This removes every item.', [\n      { text: 'Keep items', style: 'cancel' },\n      { text: 'Clear', style: 'destructive', onPress: onClear },\n    ]);\n\n  if (orderNumber !== null && lines.length === 0) {\n    return (\n      <View style={styles.screen} testID=\"order-screen\">\n        <Heading testID=\"order-title\">Order placed</Heading>\n        <Text testID=\"order-number\" style={styles.text}>\n          Order #{orderNumber} is being prepared\n        </Text>\n        <Button\n          testID=\"order-done\"\n          title=\"Done\"\n          onPress={() => setOrderNumber(null)}\n        />\n      </View>\n    );\n  }",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "24-07-code/audio/prompt-8864581da393.wav",
+   "duration": 25.681,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Read the ordering code in demo-app/App.tsx and demo-"
+     },
+     {
+      "text": "  app/src/screens/CartScreen.tsx. List the rules about the"
+     },
+     {
+      "text": "  cart and ordering that a customer cannot see on the"
+     },
+     {
+      "text": "  screen, and compare them with"
+     },
+     {
+      "text": "  docs/scenarios/ordering.md. Write each missing one as a"
+     },
+     {
+      "text": "  new scenario, ORD-014 and up, in the catalog's format"
+     },
+     {
+      "text": "  …"
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "24-07-code/audio/agent-48d0f5329949.wav",
+   "duration": 22.245,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Check file sizes and lesson folder"
+     },
+     {
+      "text": "● Read demo-app/App.tsx"
+     },
+     {
+      "text": "● Read demo-app/src/screens/CartScreen.tsx"
+     },
+     {
+      "text": "● Read docs/scenarios/ordering.md"
+     },
+     {
+      "text": "● Bash Read menu data, catalog format, item add code"
+     },
+     {
+      "text": "● Bash Check how tests use deep links"
+     },
+     {
+      "text": "  … 5 more steps"
+     },
+     {
+      "text": "● Bash Run the project checks"
+     },
+     {
+      "text": "  13 turns · 112 s · $0.68",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "code",
+   "kind": "explain",
+   "showLines": 45,
+   "audio": "24-07-code/audio/code-3fb13eed0bcb.wav",
+   "duration": 10.449
+  },
+  {
+   "id": "order",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    13,
+    23
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "'Place order?'",
+     "note": "the dialog's title"
+    },
+    {
+     "line": 19,
+     "text": "setOrderNumber(1042);",
+     "note": "every order?"
+    }
+   ],
+   "audio": "24-07-code/audio/order-41007c85fb5f.wav",
+   "duration": 20.805
+  },
+  {
+   "id": "clear",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    25,
+    29
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "'Clear cart?'",
+     "note": "already ORD-007"
+    }
+   ],
+   "audio": "24-07-code/audio/clear-00270d593c17.wav",
+   "duration": 10.217
+  },
+  {
+   "id": "screen",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    31,
+    45
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "testID=\"order-title\">Order placed",
+     "note": "nothing checks this"
+    }
+   ],
+   "audio": "24-07-code/audio/screen-9d7089c56561.wav",
+   "duration": 11.146
+  }
+ ],
+ "tree": [
+  "▾ demo-app",
+  "  ▾ src",
+  "    ▾ screens",
+  "        CartScreen.tsx",
+  "        MenuScreen.tsx",
+  "    data.ts",
+  "  App.tsx"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

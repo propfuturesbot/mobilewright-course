@@ -101,7 +101,7 @@ def fill_stills(lid: str):
     print(f"{lid}: stills ok" + (f"; MISSING (capture by hand): {', '.join(missing)}" if missing else ""))
 
 
-def record_cmd(cmd: str, out: Path, name: str, platforms, timeout: int = 600) -> tuple:
+def record_cmd(cmd: str, out: Path, name: str, platforms, timeout: int = 600, cwd: Path = None) -> tuple:
     """Runs one command while recording the chosen phone screens. Returns (exit code, output)."""
     import time
     procs = {}
@@ -116,7 +116,7 @@ def record_cmd(cmd: str, out: Path, name: str, platforms, timeout: int = 600) ->
     import os
     env = {**os.environ, "PW_TEST_HTML_REPORT_OPEN": "never"}  # a failing run must never wait on a report server
     try:
-        r = subprocess.run(cmd, shell=True, cwd=L.ROOT, capture_output=True, text=True, env=env, timeout=timeout)
+        r = subprocess.run(cmd, shell=True, cwd=cwd or L.ROOT, capture_output=True, text=True, env=env, timeout=timeout)
     except subprocess.TimeoutExpired as e:
         r = subprocess.CompletedProcess(cmd, 124, (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or ""),
                                         f"TIMED OUT after {timeout} s")
@@ -151,7 +151,7 @@ def agent_lines(stream: Path, limit: int = 9) -> list:
             if c.get("type") != "tool_use":
                 continue
             name, inp = c["name"].replace("mcp__mobile-mcp__", ""), c.get("input", {})
-            inp = json.loads(json.dumps(inp).replace(str(L.ROOT) + "/", ""))
+            inp = json.loads(re.sub(re.escape(str(L.ROOT.parent)) + r"/mw-scratch/[^/\"]+/", "", json.dumps(inp).replace(str(L.ROOT) + "/", "")))
             if name in ("ToolSearch",):
                 continue
             if name == "Bash":
@@ -177,10 +177,26 @@ def agent_lines(stream: Path, limit: int = 9) -> list:
         lines.append({"text": f"  {r.get('num_turns', '?')} turns · {r.get('duration_ms', 0) / 1000:.0f} s · ${r.get('total_cost_usd', 0):.2f}", "tone": "ok"})
     root = str(L.ROOT) + "/"  # never show the owner's machine paths to students
     for l in lines:
+        l["text"] = re.sub(re.escape(str(L.ROOT.parent)) + r"/mw-scratch/[^/ ]+/", "", l["text"])
         l["text"] = l["text"].replace(root, "").replace(str(Path.home()), "~")
     if len(lines) > limit:  # keep the start and the end, which are what the narration talks about
         lines = lines[:limit - 3] + [{"text": f"  … {len(lines) - limit + 1} more steps"}] + lines[-2:]
     return lines
+
+
+def run_dir(rc: dict) -> Path:
+    """Where a recording runs: the repo root, or a scratch copy / worktree named by "cwd" (relative to the repo)."""
+    return (L.ROOT / rc["cwd"]).resolve() if rc.get("cwd") else L.ROOT
+
+
+def collect(rc: dict):
+    """Copy files the session wrote in its scratch copy back into the course repo ("collect": {src: dst})."""
+    import shutil
+    for src, dst in (rc.get("collect") or {}).items():
+        s, d = run_dir(rc) / src, L.ROOT / dst
+        if s.exists():
+            d.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(s, d)
 
 
 def record_agent(rc: dict, out: Path, name: str) -> tuple:
@@ -198,8 +214,12 @@ def record_agent(rc: dict, out: Path, name: str) -> tuple:
     tools = rc.get("allowedTools", ["mcp__mobile-mcp__*", "Read", "Write"])
     cmd = (["claude", "-p", rc["prompt"], "--mcp-config", ".mcp.json", "--allowedTools", *tools,
             "--output-format", "stream-json", "--verbose"])
+    if rc.get("clean", True):
+        # A clean session: only this project's settings and the .mcp.json servers. Without this, the recording Mac's
+        # user-level CLAUDE.md, permission rules and personal MCP servers leaked into sessions (seen 2026-12-10).
+        cmd += ["--setting-sources", "project", "--strict-mcp-config"]
     with open(stream, "w") as fh:
-        r = subprocess.run(cmd, cwd=L.ROOT, stdout=fh, stderr=subprocess.PIPE, text=True, timeout=1500)
+        r = subprocess.run(cmd, cwd=run_dir(rc), stdout=fh, stderr=subprocess.PIPE, text=True, timeout=rc.get("timeout", 1500))
     if rec:
         L.sh(["adb", "emu", "screenrecord", "stop"], capture_output=True)
         time.sleep(2)
@@ -208,7 +228,7 @@ def record_agent(rc: dict, out: Path, name: str) -> tuple:
     # Free the phone for the next run: Mobile MCP leaves a mobilecli daemon behind that blocks device allocation.
     subprocess.run("pkill -f mobilecli-darwin; pkill -f mobile-mcp", shell=True)
     time.sleep(2)
-    ok = r.returncode == 0 and (not rc.get("writes") or (L.ROOT / rc["writes"]).exists())
+    ok = r.returncode == 0 and (not rc.get("writes") or (run_dir(rc) / rc["writes"]).exists())
     return (0 if ok else 1), stream
 
 
@@ -243,6 +263,7 @@ def lecture(lid: str):
             continue
         if rc.get("cmd") == "AGENT":
             code, stream = record_agent(rc, out, name)
+            collect(rc)
             prompt = rc["prompt"]
             import textwrap
             spec.setdefault("terminal", {})[f"{name}"] = agent_lines(stream)
@@ -277,7 +298,8 @@ def lecture(lid: str):
             # allocated and the run hangs (docs/VERIFIED.md, known issue 10).
             cmd = cmd.replace("mobilewright test", "mobilewright test --workers=2", 1)
         try:
-            code, text = record_cmd(cmd, out, name, plats, rc.get("timeout", 600))
+            code, text = record_cmd(cmd, out, name, plats, rc.get("timeout", 600), run_dir(rc))
+            collect(rc)
         finally:
             if target != lesson:
                 target.unlink()
@@ -288,6 +310,7 @@ def lecture(lid: str):
             sys.exit(f"{lid}/{name}: a phone could not be allocated. Stopping the lane: fix the devices, then re-run from {lid}.")
         ok = (code == 0) == (rc.get("expect", "pass") == "pass")
         # Never show the owner's machine paths to students: make every path relative, then show just the file name.
+        text = re.sub(re.escape(str(L.ROOT.parent)) + r"/mw-scratch/[^/ ]+/", "", text)
         text = text.replace(str(L.ROOT) + "/", "").replace(str(Path.home()), "~")
         text = re.sub(r"(course/lessons/[^ ]+/)?zz-broken", lesson.stem.split(".")[0], text)
         text = re.sub(r"course/lessons/[\w.-]+/", "", text)

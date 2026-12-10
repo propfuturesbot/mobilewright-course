@@ -98,7 +98,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 8,
-   "say": "And here's the real session. It asks for the available devices and finds the Android emulator. Then it reads the screen as a list of elements, with their test IDs: the welcome banner, the email field, the password, the Sign in button. No screenshot, and not a single tap. Exactly what I asked for, through the server the repo gave it."
+   "say": "And here's the real session. It asks for the available devices, and finds both phones: the Pixel emulator and the iPhone simulator. It checks which app is in front on the emulator: Brew Stop. Then it reads the screen as a list of elements, with their test IDs: the welcome banner, the email field, the password, and the Sign in button, still disabled. No screenshot, and not a single tap. Five turns, thirteen seconds. Exactly what I asked for, through the server the repo gave it."
   },
   {
    "id": "remember",
@@ -140,17 +140,31 @@
   ],
   "agent": [
    {
-    "text": "● mobile_list_available_devices  → Pixel 8 API 36",
-    "tone": "ok"
+    "text": "● mobile_list_available_devices "
    },
    {
-    "text": "● mobile_list_elements_on_screen"
+    "text": "● mobile_get_foreground_app "
    },
    {
-    "text": "  welcome-banner · login-email · login-password · login-submit"
+    "text": "● mobile_list_elements_on_screen "
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "  Two phones are connected, both local and online:"
+   },
+   {
+    "text": "  Pixel 8 API 36 (emulator), iPhone 18 Pro (simulator)"
+   },
+   {
+    "text": "  On the Pixel, Brew Stop is showing the sign-in screen:"
+   },
+   {
+    "text": "  welcome-banner · login-email · login-password"
+   },
+   {
+    "text": "  login-submit: \"Sign in\", disabled"
+   },
+   {
+    "text": "  5 turns · 13 s · $0.27",
     "tone": "ok"
    }
   ]

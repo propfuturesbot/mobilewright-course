@@ -156,7 +156,7 @@
    "id": "agent",
    "kind": "run",
    "run": "agent",
-   "say": "And here's what it did, as it happened. It reads the skill first. Then the JUnit file, and the error context with the test's source. It looks in the report folder for the view tree, and searches it for the size buttons. Then it writes its diagnosis. And at the bottom: how many turns it took, how long, and what the session cost. Keep that number in mind. We'll come back to it in lecture 32.6.",
+   "say": "And here's what it did, as it happened. It reads the skill first. Then it lists what's on disk, reads the JUnit file, the error context, the failed test file, and the report's data files, and it does open the screenshot. Then it goes into the code: the framework's item screen, and the app's own item screen, to see how the size IDs are built. And then it writes the diagnosis. No tests run, no code changed. At the bottom: fifteen turns, forty seconds, forty-four cents. Keep that number in mind. We'll come back to it in lecture 32.6.",
    "showLines": 64
   },
   {
@@ -176,11 +176,7 @@
     "text": ""
    },
    {
-    "text": "  ✘ [android] › cart.spec.ts › adds a small Espresso to the cart (8.2s)",
-    "tone": "bad"
-   },
-   {
-    "text": "    Error: getByTestId('item-size-short'): no matching element",
+    "text": "  ✘ [android] › cart.spec.ts:3:1 › adds a small Espresso to the cart (10.2s)",
     "tone": "bad"
    },
    {
@@ -211,34 +207,45 @@
   ],
   "agent": [
    {
-    "text": "● Read SKILL.md",
-    "tone": "ok"
+    "text": "● Read .claude/skills/triage-failure/SKILL.md"
+   },
+   {
+    "text": "● Glob ourse/lessons/32-03-the-triage-failure-skill/**/*}"
    },
    {
     "text": "● Read test-results/junit.xml"
    },
    {
-    "text": "● Glob test-results/**/error-context.md"
+    "text": "● Read mall-Espresso-to-the-cart-android/error-context.md"
    },
    {
-    "text": "● Read error-context.md"
+    "text": "● Read essons/32-03-the-triage-failure-skill/cart.spec.ts"
    },
    {
-    "text": "● Grep item-size mobilewright-report/data"
+    "text": "● Read t/data/28773207e0fa113979d11e2e6bd8db6e022d9213.md"
+   },
+   {
+    "text": "  … 7 more steps"
    },
    {
     "text": "● Write diagnosis.md",
     "tone": "ok"
    },
    {
-    "text": "  8 turns · 41 s · $0.21",
+    "text": "  15 turns · 40 s · $0.44",
     "tone": "ok"
+   }
+  ],
+  "cleanup": [
+   {
+    "text": "$ rm -f course/lessons/32-03-the-triage-failure-skill/cart.spec.ts; for f in notes.md opener.md; do mv course/video/public/32-03/hidden/$f course/lessons/32-03-the-triage-failure-skill/; done",
+    "tone": "plain"
    }
   ]
  },
  "recordings": {
   "fail": {
-   "cmd": "sed 's/item-size-small/item-size-short/' course/lessons/01-02-an-ai-agent-writes-the-next-test/cart.spec.ts > course/lessons/32-03-the-triage-failure-skill/cart.spec.ts && npx mobilewright test course/lessons/32-03-the-triage-failure-skill/cart.spec.ts --project=android",
+   "cmd": "sed 's/item-size-small/item-size-short/' course/lessons/01-02-an-ai-agent-writes-the-next-test/cart.spec.ts > course/lessons/32-03-the-triage-failure-skill/cart.spec.ts && npx mobilewright test course/lessons/32-03-the-triage-failure-skill/cart.spec.ts --project=android; s=$?; mkdir -p course/video/public/32-03/hidden && (cd course/lessons/32-03-the-triage-failure-skill && mv notes.md opener.md diagnosis.md ../../../course/video/public/32-03/hidden/ 2>/dev/null); exit $s",
    "platforms": [
     "android"
    ],
@@ -261,12 +268,21 @@
     "Write"
    ],
    "expect": "pass",
-   "writes": "course/lessons/32-03-the-triage-failure-skill/diagnosis.md"
+   "writes": "course/lessons/32-03-the-triage-failure-skill/diagnosis.md",
+   "note": "The lesson's notes.md and opener.md (and 32-05's make-failures.sh) are moved out of the folder during the agent session: they spell out the planted bugs, and a first take on 2026-12-10 read them."
   },
   "cleanup": {
-   "cmd": "rm -f course/lessons/32-03-the-triage-failure-skill/cart.spec.ts",
+   "cmd": "rm -f course/lessons/32-03-the-triage-failure-skill/cart.spec.ts; for f in notes.md opener.md; do mv course/video/public/32-03/hidden/$f course/lessons/32-03-the-triage-failure-skill/; done",
    "platforms": [],
    "expect": "pass"
   }
+ },
+ "videos": {
+  "fail": [
+   {
+    "label": "ANDROID",
+    "video": "32-03/fail-android-t.mp4"
+   }
+  ]
  }
 }

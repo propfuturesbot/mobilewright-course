@@ -19,3 +19,8 @@ No TestingBot account yet: the one recording is MANUAL and must not be faked. Ph
 - The whole run: CLOUD.md says no provider has been run from this repo. If it fails, the narration must change.
 - Which cloud provider is cheapest for students: not confirmed (COURSE.md section 4 "Verify on device").
 - Terminal output and the claim "slower, every tap crosses the internet" against the real run.
+
+
+## Recorded 2026-12-10
+
+- Recorded from macOS (same command as PowerShell; narration says so): `npx mobilewright test ./tests --project=ios --grep "@smoke"` on TestingBot (free plan): 5 passed, 1 failed (tokyo: setGeolocation 'Method is not implemented' on TestingBot iOS simulators; narrated in why_smoke). Video = TestingBot session video via REST API (/v1/tests/<id>). Shown path uses ./tests (issue 13).

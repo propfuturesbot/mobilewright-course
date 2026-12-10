@@ -1,0 +1,289 @@
+{
+ "title": "29-05",
+ "file": "pr.yml",
+ "code": "jobs:\n  # 3. iPhone simulator. Simulators only run on macOS.\n  ios-smoke:\n    needs: rules\n    runs-on: macos-latest\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: ./.github/actions/setup\n      - name: Boot the newest iPhone simulator\n        run: |\n          UDID=$(xcrun simctl list devices available --json \\\n            | jq -r '[.devices[][]\n                | select(.name | startswith(\"iPhone\"))]\n                | last | .udid')\n          xcrun simctl boot \"$UDID\"\n          xcrun simctl bootstatus \"$UDID\" -b\n      - name: Turn off password AutoFill\n        # A fresh simulator offers to save the password\n        # after sign-in, and that sheet hides the app.\n        # A cold simulator can drop the first try,\n        # so this script retries up to 3 times.\n        run: npm run setup:ios-simulator:ci\n      - name: Run @smoke on the iPhone simulator\n        run: >-\n          npx mobilewright test ./tests --project=ios --grep @smoke\n      # (then the report upload, named report-ios-smoke: see 29.6)",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-05-code/audio/open-cc7277716ea5.wav",
+   "duration": 11.331
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "29-05-code/audio/t_head-3184b9920ad5.wav",
+   "duration": 12.964
+  },
+  {
+   "id": "why_mac",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "runs-on: macos-latest",
+     "note": "simulators need macOS"
+    }
+   ],
+   "audio": "29-05-code/audio/why_mac-856a724adb6b.wav",
+   "duration": 18.53
+  },
+  {
+   "id": "t_boot",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 9,
+   "audio": "29-05-code/audio/t_boot-cf2244982c82.wav",
+   "duration": 18.691
+  },
+  {
+   "id": "why_pick",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    12,
+    15
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "xcrun simctl list devices available --json",
+     "note": "every simulator, as JSON"
+    },
+    {
+     "line": 14,
+     "text": "startswith(\"iPhone\")",
+     "note": "iPhones only, no iPads"
+    },
+    {
+     "line": 15,
+     "text": "last | .udid",
+     "note": "the last one's ID"
+    }
+   ],
+   "method": {
+    "signature": "jq -r '<filter>'",
+    "text": "Reads JSON and prints what the filter selects. -r prints plain text, without quotes."
+   },
+   "audio": "29-05-code/audio/why_pick-6e0d04ccce60.wav",
+   "duration": 22.709
+  },
+  {
+   "id": "why_last",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "last",
+     "note": "usually the newest"
+    }
+   ],
+   "audio": "29-05-code/audio/why_last-d639bf12941d.wav",
+   "duration": 17.369
+  },
+  {
+   "id": "run_pick",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "29-05-code/audio/run_pick-ee016989b1c4.wav",
+   "duration": 8.406,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ xcrun simctl list devices available --json | jq -r '…'",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "iPhone 18 Pro  1A2B3C4D-…"
+     }
+    ]
+   }
+  },
+  {
+   "id": "why_boot",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "xcrun simctl boot \"$UDID\"",
+     "note": "switch it on"
+    },
+    {
+     "line": 17,
+     "text": "bootstatus \"$UDID\" -b",
+     "note": "wait until it's ready"
+    }
+   ],
+   "audio": "29-05-code/audio/why_boot-fd930498c238.wav",
+   "duration": 16.208
+  },
+  {
+   "id": "t_auto",
+   "kind": "type",
+   "showLines": 23,
+   "typeFrom": 17,
+   "audio": "29-05-code/audio/t_auto-a46a32789c0e.wav",
+   "duration": 16.836
+  },
+  {
+   "id": "why_auto",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    18,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "npm run setup:ios-simulator:ci",
+     "note": "up to 3 tries"
+    }
+   ],
+   "audio": "29-05-code/audio/why_auto-04ce60ac07c2.wav",
+   "duration": 24.102
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 23,
+   "audio": "29-05-code/audio/t_run-a969c861a047.wav",
+   "duration": 11.655
+  },
+  {
+   "id": "why_run",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    24,
+    26
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "--project=ios",
+     "note": "the iPhone project only"
+    }
+   ],
+   "audio": "29-05-code/audio/why_run-094899b6bc8e.wav",
+   "duration": 10.867
+  },
+  {
+   "id": "gh_ios",
+   "kind": "run",
+   "showLines": 27,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "29-05/github-ios-smoke.png"
+    }
+   ],
+   "audio": "29-05-code/audio/gh_ios-4937026a76f2.wav",
+   "duration": 21.595,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test ./tests --project=ios --grep @smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › cart/order.spec.ts › a customer orders a drink … (30.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in … (13.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › menu/menu.spec.ts › shows the whole menu (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › navigation/deep-links.spec.ts › a link fills … (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › settings/settings.spec.ts › shows who is signed in (3.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › stores/nearest-store.spec.ts › a customer in tokyo … (6.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  6 passed (1.8m)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "iOS smoke tests on macOS",
+   "points": [
+    "iPhone simulators need a macOS runner.",
+    "Pick a simulator that's already installed.",
+    "A fresh simulator: bootstatus -b, then AutoFill off.",
+    "Mac minutes are pricey: smoke only on PRs."
+   ],
+   "audio": "29-05-code/audio/remember-e8a7fef62d3d.wav",
+   "duration": 19.505
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.6  Reports as artifacts",
+   "audio": "29-05-code/audio/outro-73f1b046b546.wav",
+   "duration": 11.099
+  }
+ ],
+ "language": "yaml",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "    ▸ actions",
+  "    ▾ workflows",
+  "        nightly.yml",
+  "        pr.yml",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

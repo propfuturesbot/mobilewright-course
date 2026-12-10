@@ -120,7 +120,7 @@
    "id": "agent",
    "kind": "run",
    "run": "agent",
-   "say": "And off it goes. The skill, the JUnit file with three failures, and the three error contexts. Then it goes looking around the repo, and that's exactly what we want it to do. Let's see what it concluded.",
+   "say": "And off it goes. The skill, then the folders on disk, the three spec files, the JUnit file and the error contexts. Then it goes looking around the repo: the price of an espresso in the app's data, our data and the scenario catalog, the config's timeout, the bundle ID. No tests run. Eighteen turns, a bit over a minute, seventy cents. Let's see what it concluded.",
    "showLines": 19
   }
  ],
@@ -134,19 +134,20 @@
     "text": ""
    },
    {
-    "text": "  ✘ [android] › old-app.spec.ts › signs in and sees the menu",
+    "text": "  ✘ [android] › old-app.spec.ts:5:1 › signs in and sees the menu (1ms)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › quick.spec.ts › signs in and sees the menu",
+    "text": "  ✘ [android] › quick.spec.ts:3:1 › signs in and sees the menu (3.2s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [android] › total.spec.ts › adds a small Espresso to the cart",
+    "text": "  ✘ [android] › total.spec.ts:3:1 › adds a small Espresso to the cart (12.7s)",
     "tone": "bad"
    },
    {
-    "text": ""
+    "text": "  Expected element to have text \"$3.50\", but got \"$3.00\"",
+    "tone": "bad"
    },
    {
     "text": "  3 failed",
@@ -176,37 +177,45 @@
   ],
   "agent": [
    {
-    "text": "● Read SKILL.md",
+    "text": "● Read .claude/skills/triage-failure/SKILL.md"
+   },
+   {
+    "text": "● Bash List lesson, results and report folders"
+   },
+   {
+    "text": "● Bash Print specs, junit and error contexts"
+   },
+   {
+    "text": "● Bash Print specs, junit and error contexts"
+   },
+   {
+    "text": "● Grep (?i)espresso|small|sizeDelta|priceOf"
+   },
+   {
+    "text": "● Grep (?i)espresso|small|size.*(price|delta|extra)"
+   },
+   {
+    "text": "  … 10 more steps"
+   },
+   {
+    "text": "● Edit diagnosis.md",
     "tone": "ok"
    },
    {
-    "text": "● Read test-results/junit.xml"
-   },
-   {
-    "text": "● Glob test-results/**/error-context.md"
-   },
-   {
-    "text": "● Read error-context.md (x3)"
-   },
-   {
-    "text": "● Grep Espresso docs/scenarios"
-   },
-   {
-    "text": "● Read docs/scenarios/ordering.md"
-   },
-   {
-    "text": "● Write diagnosis.md",
+    "text": "  18 turns · 69 s · $0.70",
     "tone": "ok"
-   },
+   }
+  ],
+  "cleanup": [
    {
-    "text": "  14 turns · 74 s · $0.38",
-    "tone": "ok"
+    "text": "$ rm -f course/lessons/32-05-reading-a-diagnosis/total.spec.ts course/lessons/32-05-reading-a-diagnosis/quick.spec.ts course/lessons/32-05-reading-a-diagnosis/old-app.spec.ts; for f in notes.md opener.md make-failures.sh; do mv course/video/public/32-05/hidden/$f course/lessons/32-05-reading-a-diagnosis/; done",
+    "tone": "plain"
    }
   ]
  },
  "recordings": {
   "fail": {
-   "cmd": "bash course/lessons/32-05-reading-a-diagnosis/make-failures.sh && npx mobilewright test course/lessons/32-05-reading-a-diagnosis --project=android",
+   "cmd": "bash course/lessons/32-05-reading-a-diagnosis/make-failures.sh && npx mobilewright test course/lessons/32-05-reading-a-diagnosis --project=android; s=$?; mkdir -p course/video/public/32-05/hidden && (cd course/lessons/32-05-reading-a-diagnosis && mv notes.md opener.md make-failures.sh diagnosis.md ../../../course/video/public/32-05/hidden/ 2>/dev/null); exit $s",
    "platforms": [
     "android"
    ],
@@ -229,12 +238,21 @@
     "Write"
    ],
    "expect": "pass",
-   "writes": "course/lessons/32-05-reading-a-diagnosis/diagnosis.md"
+   "writes": "course/lessons/32-05-reading-a-diagnosis/diagnosis.md",
+   "note": "The lesson's notes.md and opener.md (and 32-05's make-failures.sh) are moved out of the folder during the agent session: they spell out the planted bugs, and a first take on 2026-12-10 read them."
   },
   "cleanup": {
-   "cmd": "rm -f course/lessons/32-05-reading-a-diagnosis/total.spec.ts course/lessons/32-05-reading-a-diagnosis/quick.spec.ts course/lessons/32-05-reading-a-diagnosis/old-app.spec.ts",
+   "cmd": "rm -f course/lessons/32-05-reading-a-diagnosis/total.spec.ts course/lessons/32-05-reading-a-diagnosis/quick.spec.ts course/lessons/32-05-reading-a-diagnosis/old-app.spec.ts; for f in notes.md opener.md make-failures.sh; do mv course/video/public/32-05/hidden/$f course/lessons/32-05-reading-a-diagnosis/; done",
    "platforms": [],
    "expect": "pass"
   }
+ },
+ "videos": {
+  "fail": [
+   {
+    "label": "ANDROID",
+    "video": "32-05/fail-android-t.mp4"
+   }
+  ]
  }
 }

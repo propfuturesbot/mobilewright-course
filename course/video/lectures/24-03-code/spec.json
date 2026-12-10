@@ -16,134 +16,142 @@
   {
    "id": "open",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
     1,
-    28
+    32
    ],
+   "say": "Here's the menu catalog the agent wrote in the last lecture, re-wrapped to fit this screen, in the same format as our other catalogs. At the top, what the menu holds, and the prices it'll use. Then a summary table: every scenario's id, title, priority and status. Thirty-four of them. Seven already have a test. Then one section per scenario.",
    "marks": [
     {
-     "line": 6,
-     "text": "| ID | Title | Priority | Status |",
-     "note": "the summary at the top"
+     "line": 15,
+     "text": "| ID | Title | Priority | Status |"
     }
-   ],
-   "say": "Here's the menu catalog the agent wrote, in the same format as our other catalogs. At the top, a summary table: every scenario's id, title, priority and status, on one line each. Twelve of them. Six already have a test, six don't. Then one section per scenario."
+   ]
   },
   {
    "id": "reuse",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    30,
-    41
+    82,
+    95
    ],
+   "say": "And look at the first one. Automated by points at a real test: menu dot spec, shows the whole menu. That's step two of the skill paying off. It read the existing tests before writing anything, so the catalog knows what's covered.",
    "marks": [
     {
-     "line": 40,
-     "text": "`tests/menu/menu.spec.ts` › shows the whole menu",
-     "note": "found the real test"
+     "line": 94,
+     "text": "`tests/menu/menu.spec.ts` › shows the whole menu"
     }
-   ],
-   "say": "And look at the first one. Automated by points at a real test: menu dot spec, shows the whole menu. That's step two of the skill paying off. It read the existing tests before writing anything, so the catalog knows what's covered."
+   ]
   },
   {
    "id": "functional",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    142,
-    153
+    347,
+    360
    ],
+   "say": "Let's sort them. Functional first: the feature doing its job. Seventeen of those. My favourite is eighteen: a search and a category filter together. Type latte, tap Tea. Expected: two items, Matcha Latte and Turmeric Latte, and the search box still says latte. It's a real thing customers do, and look how exact the expected result is. You could check it by hand in ten seconds.",
    "marks": [
     {
-     "line": 151,
-     "text": "\"2 items\" is shown: Matcha Latte and Turmeric Latte.",
-     "note": "an exact expected result"
+     "line": 357,
+     "text": "\"2 items\": Matcha Latte and Turmeric Latte"
     }
-   ],
-   "say": "Let's sort them. Functional first: the feature doing its job. My favourite here is nine: a search and a category filter together. Type latte, tap Tea. Expected: two items, Matcha Latte and Turmeric Latte. It's a real thing customers do, and look how exact the expected result is. You could check it by hand in ten seconds."
+   ]
   },
   {
    "id": "negative",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    58,
-    70
+    270,
+    283
    ],
+   "say": "Negative: the user asks for something that isn't there. A search for pizza. The app shouldn't go blank or crash. It should say: nothing matches your search. Exact text, because that's what the user reads. And here's something to notice: this is the only negative scenario in the whole catalog. One box is almost empty. That's worth a question in review.",
    "marks": [
     {
-     "line": 67,
-     "text": "\"Nothing matches your search\"",
-     "note": "exact text"
+     "line": 279,
+     "text": "\"Nothing matches your search\""
     }
-   ],
-   "say": "Negative: the user asks for something that isn't there. A search for pizza. The app shouldn't go blank or crash. It should say: nothing matches your search. Exact text, because that's what the user reads."
+   ]
   },
   {
    "id": "edge",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    116,
-    140
+    217,
+    265
    ],
+   "say": "Edge: odd input, and there are fourteen of those. Capitals: LATTE should find the same six items as latte. Only spaces should show the whole menu, not an empty list. Emoji, a very long search. These came straight from the skill's list: spaces only, emoji, the wrong thing. Nobody had to think of them on the day.",
    "marks": [
     {
-     "line": 124,
-     "text": "\"LATTE\"",
-     "note": "in capitals"
+     "line": 225,
+     "text": "\"LATTE\""
     },
     {
-     "line": 137,
-     "text": "three spaces",
-     "note": "only spaces"
+     "line": 252,
+     "text": "three spaces"
     }
-   ],
-   "say": "Edge: odd input. Capitals: LATTE should find the same six items as latte. And only spaces should show the whole menu, not an empty list. These came straight from the skill's list: spaces only, emoji, the wrong thing. Nobody had to think of them on the day."
+   ]
   },
   {
    "id": "platform",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    168,
-    181
+    165,
+    178
    ],
+   "say": "And platform, just two. Android's hardware Back button, from a drink back to the menu. The iPhone doesn't have that button, so it says so: Android only, and the on-screen button scenario covers iPhones.",
    "marks": [
     {
-     "line": 174,
+     "line": 171,
      "text": "| Type | Platform |"
     },
     {
-     "line": 175,
-     "text": "Android only."
-    },
-    {
-     "line": 178,
-     "text": "The search box is empty",
-     "note": "not what you'd guess"
+     "line": 177,
+     "text": "Android only; iPhones"
     }
+   ]
+  },
+  {
+   "id": "choice",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    476,
+    495
    ],
-   "say": "And platform: Android's hardware Back button, from a drink back to the menu. The iPhone doesn't have that button, so this one only exists on one platform. And read the expected result. The search box is empty, and All is selected. The menu starts over. Is that right? That's the question from the report, and we'll come back to it."
+   "say": "And one more, because it's the question from the report. Twenty-six: search, filter and scroll are kept after opening a drink. Today they're not. The menu starts over. So the status says blocked, waiting for a product decision. The agent described the app correctly. Whether the app is right is not its call.",
+   "marks": [
+    {
+     "line": 493,
+     "text": "Blocked: product decision. Today the menu"
+    }
+   ]
   },
   {
    "id": "priority",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    8,
-    25
+    15,
+    24
    ],
+   "say": "Last, the priorities. Only two P1s: the menu shows every item, and tapping an item opens it. Without those, nobody can order anything. Search and filters are mostly P2. Capitals, spaces and emoji are P3: nice to have. And remember, in our catalog, P1 means at smoke. So the agent's priorities decide what runs on every pull request. That's exactly why a person reviews them.",
    "marks": [
     {
-     "line": 8,
-     "text": "| P1 |",
-     "note": "one P1 only"
+     "line": 17,
+     "text": "| P1 |"
+    },
+    {
+     "line": 18,
+     "text": "| P1 |"
     }
-   ],
-   "say": "Last, the priorities. Only one P1: the menu shows every item. Without that, nobody can order anything. Search and filters are P2: important. Capitals, spaces and emoji are P3: nice to have. And remember, in our catalog, P1 means at smoke. So the agent's priorities decide what runs on every pull request. That's exactly why a person reviews them."
+   ]
   },
   {
    "id": "remember",

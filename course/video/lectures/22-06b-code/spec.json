@@ -3,8 +3,14 @@
  "file": "greeting.spec.ts",
  "code_from": "course/lessons/22-06-the-write-tests-skill/greeting.spec.ts",
  "phones": [
-  {"label": "iPHONE", "src": "22-06b/ios-login.png"},
-  {"label": "ANDROID", "src": "22-06b/android-login.png"}
+  {
+   "label": "iPHONE",
+   "src": "22-06b/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "22-06b/android-login.png"
+  }
  ],
  "steps": [
   {
@@ -24,10 +30,21 @@
    "id": "l4_why",
    "kind": "explain",
    "showLines": 4,
-   "focus": [3, 4],
+   "focus": [
+    3,
+    4
+   ],
    "marks": [
-    {"line": 3, "text": "process.env.BREWSTOP_EMAIL", "note": "step 7: no secrets in code"},
-    {"line": 4, "text": "process.env.BREWSTOP_PASSWORD", "note": "set outside the repo"}
+    {
+     "line": 3,
+     "text": "process.env.BREWSTOP_EMAIL",
+     "note": "step 7: no secrets in code"
+    },
+    {
+     "line": 4,
+     "text": "process.env.BREWSTOP_PASSWORD",
+     "note": "set outside the repo"
+    }
    ],
    "say": "That's step seven, followed to the letter. While exploring, it used the demo account printed on the screen. But in the test, there's no email and no password anywhere in the file. They come from the environment, so the same test can run with a different account in CI, and nothing secret ever gets committed."
   },
@@ -42,27 +59,45 @@
    "id": "l10_why",
    "kind": "explain",
    "showLines": 10,
-   "focus": [7, 10],
+   "focus": [
+    7,
+    10
+   ],
    "marks": [
-    {"line": 7, "text": "getByTestId('login-email')", "note": "read from the element list"},
-    {"line": 9, "text": "{ mask: true }", "note": "hidden in the report"}
+    {
+     "line": 7,
+     "text": "getByTestId('login-email')",
+     "note": "read from the element list"
+    },
+    {
+     "line": 9,
+     "text": "{ mask: true }",
+     "note": "hidden in the report"
+    }
    ],
    "say": "Every locator is a test ID, the first choice in the skill's own table, and each one came from the element list it read while exploring. No coordinates, and no refs from the session. And the password is filled with mask true. That's the skill's common-mistakes table, avoided."
   },
   {
    "id": "l14_type",
    "kind": "type",
-   "showLines": 14,
+   "showLines": 15,
    "typeFrom": 10,
-   "say": "And the check. Expect the menu title to have the text, Hi Demo, what would you like. It checks what the user sees, which is exactly what the skill asks for."
+   "say": "And the checks. First that the menu screen is visible, then that the menu title has the text, Hi Demo, what would you like. It checks what the user sees, which is exactly what the skill asks for."
   },
   {
    "id": "review",
    "kind": "explain",
-   "showLines": 14,
-   "focus": [12, 13],
+   "showLines": 15,
+   "focus": [
+    13,
+    14
+   ],
    "marks": [
-    {"line": 13, "text": "'Hi Demo, what would you like?'", "note": "tied to the demo account"}
+    {
+     "line": 14,
+     "text": "'Hi Demo, what would you like?'",
+     "note": "tied to the demo account"
+    }
    ],
    "say": "Now, one thing I'd raise in review. The greeting has the name Demo in it. If CI uses a different test account, this check fails, even though the app is fine. I'd either keep the demo account for this test, or check something that doesn't depend on the name. That's not the agent breaking a rule. It's a judgement call, and judgement calls are what the reviewer is for."
   },
@@ -70,7 +105,7 @@
    "id": "run_pass",
    "kind": "run",
    "run": "pass",
-   "showLines": 14,
+   "showLines": 15,
    "say": "The agent verified it on Android only, because that's the phone it explored on, and the skill says so. So the iPhone is my job. npx mobilewright test, both phones. Sign in, the menu, and two passed."
   },
   {
@@ -94,23 +129,46 @@
  ],
  "terminal": {
   "pass": [
-   {"text": "$ npx mobilewright test", "tone": "plain"},
-   {"text": ""},
-   {"text": "  ✓ [android] › greeting.spec.ts:6:1 › signs in and sees the menu greeting", "tone": "ok"},
-   {"text": "  ✓ [ios] › greeting.spec.ts:6:1 › signs in and sees the menu greeting", "tone": "ok"},
-   {"text": "  2 passed", "tone": "ok"}
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [android] › greeting.spec.ts:6:1 › signing in shows the menu greeting (4.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › greeting.spec.ts:6:1 › signing in shows the menu greeting (7.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (13.3s)",
+    "tone": "ok"
+   }
   ]
  },
  "videos": {
   "pass": [
-   {"label": "iPHONE", "video": "22-06b/pass-ios-t.mp4"},
-   {"label": "ANDROID", "video": "22-06b/pass-android-t.mp4"}
+   {
+    "label": "iPHONE",
+    "video": "22-06b/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "22-06b/pass-android-t.mp4"
+   }
   ]
  },
  "recordings": {
   "pass": {
    "cmd": "npx mobilewright test {spec}",
-   "platforms": ["ios", "android"],
+   "platforms": [
+    "ios",
+    "android"
+   ],
    "expect": "pass"
   }
  }

@@ -16,3 +16,12 @@
   TestingBot README troubleshooting row. Confirm on the real account, or soften.
 - The opener's scene 1 error text ("Timed out 5000ms waiting for menu-title") is illustrative: check the CourseSmith
   label matches Mobilewright's real timeout message format.
+
+## Recorded 2026-12-10
+
+- Re-planned for the TestingBot free plan (2 parallel sessions): `run_parallel` uses the real iOS smoke run from
+  30.4 (2 workers, 6 tests, 5 passed, tokyo fails: setGeolocation not implemented); new `dashboard` step = that
+  build's page ("used 95% of 2 slots at its peak"). plan_limit narrates the real 3-worker warning.
+- A full iOS suite with 2 workers (build brew-stop-parallel, 4.5 min): 11 passed, 20 failed. After the first
+  failure in a worker (a 30 s locator timeout), most later sessions failed in ~7 s with "Missing parameter:
+  appIdKey". Mentioned in the narration as a warning; not shown. About 20 TestingBot minutes are used up.

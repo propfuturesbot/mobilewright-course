@@ -19,3 +19,8 @@
   the turns/time/cost line are replaced by the lane.
 - Section 21 lectures are written by another writer; the opener only says "we connected Mobile MCP to Claude Code
   on one machine". Check it matches how 21.1 actually installed it.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (5 turns, 13 s): list devices (both phones), foreground app, element list; terminal shows the answer lines.

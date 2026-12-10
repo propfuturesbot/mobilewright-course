@@ -39,3 +39,18 @@ What differed from the script / narration:
 - Terminal cuts: `installs` keeps only the agreement prompt and the final line per package, and the JDK "Found" line
   is shortened with "..." (full: `Found Microsoft Build of OpenJDK with Hotspot 17 [Microsoft.OpenJDK.17] Version
   17.0.21.103`). `checks` drops the 2nd and 3rd lines of `java -version`.
+
+## Desktop lane (2026-12-10): wizard and SDK Manager, VERIFIED
+
+- EC2 m8i.2xlarge, Windows Server 2025, a real desktop (auto-logon + loopback RDP session at 1920x1080, driven by
+  screenshots and clicks). `winget install --id Google.AndroidStudio -e --source winget` (Android Studio Rabbit 3,
+  2026.2.3). Licence accepted with the owner's approval.
+- First launch: "Help improve Android Studio" (answered Don't send), then the wizard. Standard downloads 2.68 GB:
+  Android Emulator, Build-Tools 36, **Platform 37.0 (Android 17)**, Platform-Tools 37.0.3, Google Play x86_64
+  system image (API 37.0), Sources 37.0, and it **creates an AVD "Medium_Phone_API_37.0"** by itself.
+- SDK Tools tab after the wizard: Emulator 37.3.10 and Platform-Tools installed, Build-Tools partly ("Update
+  available: 38.0.0 rc1"); Command-line Tools NOT installed. No SDK Tools box needs ticking for this course.
+- API 36 is NOT installed by default: ticked Android 16.0 (36.0) by hand, OK -> Platform 36 r2 + Sources 36.
+  Still `studio-sdk-manager.png` = SDK Platforms with 36.0 ticked. Narration of `wizard` rewritten accordingly.
+- The window title says "(Administrator)" because the lane ran elevated; the stills are the Settings dialog, which
+  does not show it.

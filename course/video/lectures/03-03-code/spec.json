@@ -73,7 +73,7 @@
    "kind": "type",
    "showLines": 17,
    "typeFrom": 12,
-   "say": "Step four. Sim C-T-L boot, and the name of one iPhone from that list. Then open dash A Simulator shows its window. And the last line lists what's booted right now."
+   "say": "Step four. Sim C-T-L boot, and the name of one iPhone from that list. Then sim C-T-L boot status, with the same name. It waits until the phone has finished starting, so the next command never runs too early. And the last line lists what's booted right now."
   },
   {
    "id": "boot_name",
@@ -97,7 +97,7 @@
    "kind": "run",
    "showLines": 17,
    "run": "boot",
-   "say": "And here it comes. The very first boot takes a little while, just like a new phone. Then we're on the home screen."
+   "say": "Boot prints nothing when it works. Boot status reports the start-up, and then: finished. And on the right, there it is. The very first boot takes a little while, just like a new phone. Then we're on the home screen. Now, you may have seen guides say open dash A Simulator, to show the phone in a window. That works when your Xcode has the Simulator app. This Mac's Xcode doesn't, and that's fine: Mobilewright doesn't need a window. The phone runs either way."
   },
   {
    "id": "run_booted",
@@ -135,7 +135,7 @@
    "kind": "run",
    "showLines": 20,
    "run": "autofill",
-   "say": "Watch the iPhone. Settings opens, then General, then AutoFill and Passwords, and the switch goes off. One passed. That's Mobilewright driving a phone on your Mac, and it wasn't even our app."
+   "say": "Watch the iPhone. Settings opens, then General, then AutoFill and Passwords, and there's the switch, off. On my simulator it was already off, so the script just made sure. Run it twice, and nothing breaks. One passed. That's Mobilewright driving a phone on your Mac, and it wasn't even our app."
   },
   {
    "id": "remember",
@@ -143,10 +143,10 @@
    "heading": "Xcode and the iPhone simulator",
    "points": [
     "xcode-select -s points the terminal at the full Xcode.",
-    "Boot it yourself: simctl boot, then open -a Simulator.",
+    "Boot it yourself: simctl boot, then simctl bootstatus.",
     "Run npm run setup:ios-simulator once per new simulator."
    ],
-   "say": "So, from this lecture. X code select dash S points your terminal at the full Xcode. You boot the iPhone yourself, with sim C-T-L boot and open dash A Simulator. And on every new simulator, run npm run setup colon iOS simulator once."
+   "say": "So, from this lecture. X code select dash S points your terminal at the full Xcode. You boot the iPhone yourself, with sim C-T-L boot, and boot status tells you when it's ready. And on every new simulator, run npm run setup colon iOS simulator once."
   },
   {
    "id": "outro",
@@ -199,11 +199,24 @@
     "tone": "plain"
    },
    {
-    "text": "$ open -a Simulator",
+    "text": "$ xcrun simctl bootstatus \"iPhone 18 Pro\"",
     "tone": "plain"
    },
    {
-    "text": "Unable to find application named 'Simulator'"
+    "text": "Monitoring boot status for iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842)."
+   },
+   {
+    "text": "[2026-12-10 12:37:20 +0000] Status=2, isTerminal=NO, Elapsed=00:00."
+   },
+   {
+    "text": "\tWaiting on Data Migration"
+   },
+   {
+    "text": "[2026-12-10 12:37:20 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01."
+   },
+   {
+    "text": "\tFinished",
+    "tone": "ok"
    }
   ],
   "booted": [
@@ -221,8 +234,7 @@
     "text": "-- iOS 27.2 --"
    },
    {
-    "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Booted)",
-    "tone": "ok"
+    "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Booted)"
    }
   ],
   "autofill": [
@@ -231,24 +243,22 @@
     "tone": "plain"
    },
    {
-    "text": ""
+    "text": "> mobilewright-framework@1.0.0 setup:ios-simulator"
+   },
+   {
+    "text": "> mobilewright test --config tools/simulator-setup/mobilewright.config.ts"
    },
    {
     "text": "Running 1 test using 1 worker"
    },
    {
-    "text": ""
+    "text": "  ✓  1 tools/simulator-setup/autofill-off.setup.ts:12:1 › turn off AutoFill"
    },
    {
-    "text": "  ✓ autofill-off.setup.ts › turn off AutoFill Passwords on the iPhone simulator",
-    "tone": "ok"
+    "text": "  Passwords on the iPhone simulator (3.2s)"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  1 passed",
-    "tone": "ok"
+    "text": "  1 passed (12.5s)"
    }
   ]
  },
@@ -268,14 +278,16 @@
  },
  "recordings": {
   "version": {
-   "cmd": "xcodebuild -version",
+   "cmd": "MANUAL",
    "platforms": [],
-   "expect": "pass"
+   "expect": "pass",
+   "what": "Captured 2026-12-09 with the iPhone shut down (keep: re-running now would show it Booted)."
   },
   "iphones": {
-   "cmd": "xcrun simctl list devices available | grep iPhone",
+   "cmd": "MANUAL",
    "platforms": [],
-   "expect": "pass"
+   "expect": "pass",
+   "what": "Captured 2026-12-09 with the iPhone shut down (keep: re-running now would show it Booted)."
   },
   "boot": {
    "cmd": "MANUAL",
@@ -283,7 +295,7 @@
     "ios"
    ],
    "expect": "pass",
-   "what": "Shut the iPhone 18 Pro simulator down first (`xcrun simctl shutdown \"iPhone 18 Pro\"`, and quit the Simulator app). Then run `xcrun simctl boot \"iPhone 18 Pro\"` and `open -a Simulator` and record the iPhone screen from the first frame of the window to the settled home screen (trim long black stretches). Save the settled home screen as 03-03/ios-home.png. Terminal: neither command is expected to print anything on success; replace terminal.boot with whatever really printed."
+   "what": "Recorded 2026-12-10: simulator shut down, `xcrun simctl boot` then `xcrun simctl bootstatus`, screen via `xcrun simctl io recordVideo` (this Xcode 27.2 has no Simulator.app, so no window). Terminal text is the real output."
   },
   "booted": {
    "cmd": "xcrun simctl list devices booted",

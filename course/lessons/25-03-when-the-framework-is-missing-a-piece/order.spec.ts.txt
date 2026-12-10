@@ -20,7 +20,8 @@ test.describe('Ordering', () => {
 
       await expect(cartScreen.orderTitle)
         .toHaveText('Order placed');
-      await expect(cartScreen.orderNumber).toContainText('Order #');
+      await expect(cartScreen.orderNumber)
+        .toHaveText(/^Order #\d+ is being prepared$/);
     },
   );
 });

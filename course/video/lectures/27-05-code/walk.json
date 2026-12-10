@@ -1,0 +1,152 @@
+{
+ "title": "27-05",
+ "file": "PR.md",
+ "code": "## What this changes\n\nAutomates ORD-007: clearing the cart empties it after\nconfirmation.\n\n- tests/cart/order.spec.ts: one new @regression test,\n  \"clearing the cart empties it after confirmation\".\n- docs/scenarios/ordering.md: ORD-007 is now Automated.\n\nIt reuses order.startWithCart and cartScreen.clearAnd.\nNo new getters, flows or data.\n\n## Evidence\n\n- `npm run check` passes.\n- `--repeat-each=3` on the iPhone simulator and the\n  Android emulator: 6 of 6 passed.\n- `npm run test:smoke`: no smoke test broke.\n- `/review-test`: nothing to fix.\n\n## For the reviewer\n\n- The test checks the dialog's message, not its title,\n  like its neighbours: Android reports alert titles as\n  empty (docs/VERIFIED.md, known issue 1). ORD-007's\n  Expected still names the title \"Clear cart?\". Shall I\n  reword it in this pull request?\n\n## Checklist\n\n- [x] `npm run check` passes (types, framework rules,\n  lesson format)\n- [x] Each new or changed test passed 3 times in a row\n  on a local phone\n- [x] Each new test has a tag: `@smoke` or `@regression`\n- [x] New locators are in a screen object and use test IDs\n- [x] No fixed waits, no coordinates, no account details\n  in test files\n- [x] If an agent wrote this: a person read every line\n  and ran it",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "27-05-code/audio/open-57b15c009d2e.wav",
+   "duration": 10.542
+  },
+  {
+   "id": "t_what",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 0,
+   "audio": "27-05-code/audio/t_what-f6b965b5d75b.wav",
+   "duration": 19.345
+  },
+  {
+   "id": "why_what",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    1,
+    11
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "Automates ORD-007",
+     "note": "the scenario, by ID"
+    },
+    {
+     "line": 8,
+     "text": "ORD-007 is now Automated.",
+     "note": "the catalog, same PR"
+    }
+   ],
+   "audio": "27-05-code/audio/why_what-fb8e0dd8179a.wav",
+   "duration": 13.7
+  },
+  {
+   "id": "t_evidence",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 11,
+   "audio": "27-05-code/audio/t_evidence-03f9b787851f.wav",
+   "duration": 11.982
+  },
+  {
+   "id": "why_evidence",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    13,
+    19
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "6 of 6 passed",
+     "note": "both phones, three times"
+    }
+   ],
+   "audio": "27-05-code/audio/why_evidence-ad38c86a69bd.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "t_reviewer",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 19,
+   "audio": "27-05-code/audio/t_reviewer-91e7852c66a4.wav",
+   "duration": 15.745
+  },
+  {
+   "id": "why_question",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    21,
+    27
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "Shall I",
+     "note": "ask, don't decide"
+    }
+   ],
+   "audio": "27-05-code/audio/why_question-fc4b66f5eb28.wav",
+   "duration": 12.028
+  },
+  {
+   "id": "t_checklist",
+   "kind": "type",
+   "showLines": 40,
+   "typeFrom": 27,
+   "audio": "27-05-code/audio/t_checklist-cba64e09d594.wav",
+   "duration": 23.491
+  },
+  {
+   "id": "github",
+   "kind": "explain",
+   "showLines": 40,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "27-05/github-pr.png"
+    }
+   ],
+   "audio": "27-05-code/audio/github-57df32c7c200.wav",
+   "duration": 22.848
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "A pull request reviewers approve",
+   "points": [
+    "Small, with one purpose.",
+    "Name the scenario.",
+    "Show the evidence: what ran, where, how often.",
+    "Say what you are not sure about."
+   ],
+   "audio": "27-05-code/audio/remember-d37691fe8d8a.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.6  When you think the framework is wrong",
+   "audio": "27-05-code/audio/outro-d99235f73010.wav",
+   "duration": 10.681
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .github",
+  "      pull_request_template.md",
+  "  ▾ course/lessons",
+  "    ▾ 27-05-a-pull-request-reviewers-approve",
+  "        PR.md",
+  "  ▸ docs/scenarios",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

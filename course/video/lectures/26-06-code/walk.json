@@ -1,0 +1,269 @@
+{
+ "title": "26-06",
+ "file": "GLOSSARY.md",
+ "code": "# Glossary and unwritten rules\n\nBuilt from src/, tests/, tools/check-framework.mjs and docs/.\nEvery entry names the file where the word shows up.\n\n## Part 1: the words\n\n### Layers and code\n\n- **Layer**: one of the folders the code is stacked in; a\n  layer imports only from layers below it.\n  `docs/ARCHITECTURE.md`\n- **Screen object**: one class per app screen, holding its\n  locators and single actions.\n  `src/screens/login.screen.ts`\n- **BaseScreen**: the parent of every screen object; it\n  gives `id()`, `loadedMarker`, `expectLoaded()` and `os`.\n  `src/screens/base.screen.ts`\n- **`this.id()`**: shorthand for \"find by test ID\", the\n  only way screens are meant to locate elements.\n  `src/screens/base.screen.ts`\n- **Test ID**: React Native's `testID`; iOS reports it as\n  the accessibility identifier, Android as the resource-id.\n  `docs/ARCHITECTURE.md`\n- **Locator**: a getter (or small method) on a screen that\n  returns an element finder; it never waits or asserts.\n  `src/screens/cart.screen.ts`\n- **Action**: a screen method that does one user action,\n  like `choose(size)` or `add()`.\n  `src/screens/item.screen.ts`\n- **Loaded marker**: the test ID that is on screen exactly\n  when the screen is ready.\n  `src/screens/base.screen.ts`\n- **`expectLoaded()`**: waits for the loaded marker; the\n  one assertion a screen or flow may make.\n  `src/screens/base.screen.ts`\n- **Component**: a screen object for a part shared by many\n  screens; the tab bar is the only one.\n  `src/screens/tab-bar.ts`\n- **Flow**: a task that crosses screens, like \"start with\n  these drinks in the cart\"; it sets up, it never checks.\n  `src/flows/order.flow.ts`\n- **`test.step`**: wraps a flow method so the report shows\n  the task by name, like \"Sign in as demo@...\".\n  `src/flows/auth.flow.ts`\n- **Fixture**: something a test asks for by name, like\n  `cartScreen`, built for the right phone by the runner.\n  `src/fixtures/index.ts`\n- **`os`**: the fixture that says `'ios'` or `'android'`;\n  screens receive it too.\n  `src/fixtures/index.ts`\n- **`screen`, `device`, `app`**: Mobilewright's own\n  fixtures: the phone's UI, the phone, and the app.\n  `tests/navigation/deep-links.spec.ts`\n- **`deviceType`**: Mobilewright fixture: `simulator`,\n  `emulator` or `real`.\n  `tests/auth/first-launch.spec.ts`\n- **WebView**: a web page shown inside the app; the help\n  page is one.\n  `src/screens/help.screen.ts`\n- **`page()`**: returns the help page's web content, where\n  web selectors like `#thanks` work.\n  `src/screens/help.screen.ts`\n- **`webExpect`**: Playwright's `expect`, for assertions\n  on elements inside a WebView.\n  `src/fixtures/index.ts`\n\n### Test data\n\n- **Role (user)**: a test account named by what it is for:\n  `users.standard`, `users.locked`, `users.unknown`.\n  `src/data/users.ts`\n- **`menu`**: known drinks, each with the app's id, name\n  and price, like `menu.latte`.\n  `src/data/menu.ts`\n- **Drink, Size**: the data types for a menu item and for\n  `'Small' | 'Medium' | 'Large'`.\n  `src/data/menu.ts`\n- **`priceOf()`**: the price the app should show for a\n  drink, size and quantity, already formatted.\n  `src/data/menu.ts`\n- **`money()`**: formats a number the way the app shows\n  money, like `$5.00`.\n  `src/data/menu.ts`\n- **`counts`**: how many items each menu category holds.\n  `src/data/menu.ts`\n- **`places`**: coordinates, and the store the app should\n  find from each.\n  `src/data/places.ts`\n- **Magic number**: a price or count typed as a literal in\n  a test; the data layer exists to remove them.\n  `docs/BEST-PRACTICES.md`\n\n### Utils\n\n- **Deep link**: a `brewstop://` address that opens a\n  screen in a known state.\n  `src/utils/deeplinks.ts`\n- **`links`**: every deep link the app understands, like\n  `links.signedIn` and `links.cart([ids])`.\n  `src/utils/deeplinks.ts`\n- **Navigator**: opens deep links, and taps Open on iOS's\n  \"Open in 'Brew Stop'?\" prompt.\n  `src/utils/navigator.ts`\n- **`answerDialog`**: starts waiting for a dialog, taps,\n  answers it, and returns what it said.\n  `src/utils/dialogs.ts`\n- **DialogSeen**: what a dialog said: type, title,\n  message and buttons.\n  `src/utils/dialogs.ts`\n- **`answerPermissionPrompts`**: answers every permission\n  prompt for the rest of a test.\n  `src/utils/dialogs.ts`\n- **`byPlatform`**: picks a value by platform, so a value\n  difference needs no `if`.\n  `src/utils/platform.ts`\n- **\"Save Password?\" sheet**: iOS's offer after sign-in\n  that hides the app; a screen action dismisses it.\n  `src/screens/login.screen.ts`\n\n### Config and running\n\n- **`env`**: the typed object with every setting; the only\n  code that reads environment variables builds it.\n  `src/config/env.ts`\n- **`.env`**: a local file of settings, loaded if present;\n  CI uses secrets instead.\n  `src/config/env.ts`\n- **Target**: where the phones are, chosen with\n  `MW_TARGET`: `local` or a cloud provider.\n  `src/config/env.ts`\n- **`resolveTarget()`**: turns the target into a driver,\n  projects, timeouts and a worker count.\n  `src/config/targets.ts`\n- **Driver**: the package that talks to a cloud's phones,\n  loaded only when that cloud is chosen.\n  `src/config/targets.ts`\n- **Project**: one platform's run of the suite, `ios` or\n  `android`; one test runs once per project.\n  `src/config/targets.ts`\n- **Worker**: one test process; locally there is one per\n  phone (`MW_WORKERS`, default 2).\n  `src/config/targets.ts`\n- **Bundle ID**: the app's id on the phone,\n  `com.mwcourse.brewstop` by default.\n  `src/config/env.ts`\n- **Build name**: the label a run gets in cloud dashboards\n  (`MW_BUILD`, or `ci-<run id>`).\n  `src/config/env.ts`\n- **`mask`**: an option on `fill()` that hides the typed\n  value in report step titles.\n  `src/screens/login.screen.ts`\n\n### Tags, CI and reports\n\n- **`@smoke`**: the tag for tests whose failure means the\n  app is broken for everyone; runs on every pull request.\n  `docs/BEST-PRACTICES.md`\n- **`@regression`**: the tag for every other test; runs\n  nightly.\n  `docs/BEST-PRACTICES.md`\n- **Shard**: one slice of the suite on one CI machine,\n  like `--shard=2/3`.\n  `docs/CI.md`\n- **Blob report**: a shard's raw results (`MW_BLOB=1`),\n  merged afterwards with `merge-reports`.\n  `docs/REPORTING.md`\n- **Allure**: an optional report with history across runs\n  (`ALLURE=1`).\n  `docs/REPORTING.md`\n- **View tree**: the screen's elements as JSON, saved when\n  a test fails; it shows whether a test ID was there.\n  `docs/REPORTING.md`\n- **Flaky**: a test that fails, then passes on its retry;\n  treated as a bug.\n  `docs/BEST-PRACTICES.md`\n- **`--repeat-each`**: runs a test many times in a row to\n  prove it is stable.\n  `docs/BEST-PRACTICES.md`\n- **`test.fixme`**: marks a test as known broken on a\n  platform, with a reason; it does not run there.\n  `tests/stores/nearest-store.spec.ts`\n- **`test.skip`**: skips a test where it can never work,\n  like clearing data on a real iPhone.\n  `tests/auth/first-launch.spec.ts`\n- **Known issue**: a numbered, verified problem with the\n  tools or phones, and its workaround.\n  `docs/VERIFIED.md`\n- **mobilecli**: the program Mobilewright runs to control\n  phones; its daemon causes several known issues.\n  `docs/VERIFIED.md`\n\n### The checker\n\n- **`npm run check`**: types, framework rules and lesson\n  format; must pass before any pull request.\n  `docs/ONBOARDING.md`\n- **Rule id**: the checker's short name for a rule; a\n  failure prints it, like `[C3]`.\n  `tools/check-framework.mjs`\n- **T1-T8**: test rules: import only fixtures (T1), no\n  locating (T2), no fixed waits (T3), no coordinates\n  (T4), no `.only` (T5), no account literals (T6), no\n  `new ...Screen` (T7), a tag on every test (T8).\n  `tools/check-framework.mjs`\n- **S1, S2**: screen rules: no `expect` outside\n  `base.screen.ts` (S1), no `getByText` (S2).\n  `tools/check-framework.mjs`\n- **F1**: flows do not call `expect`.\n  `tools/check-framework.mjs`\n- **C1-C3**: only `src/config` reads `process.env` (C1);\n  `brewstop://` only in `deeplinks.ts` (C2); `openUrl`\n  only in `navigator.ts` (C3).\n  `tools/check-framework.mjs`\n- **`framework-allow`**: a comment on a line that marks\n  one reviewed exception to one rule id.\n  `tools/check-framework.mjs`\n\n### Scenarios and agents\n\n- **Scenario**: one thing a user does and what should\n  happen, written before any code.\n  `docs/scenarios/README.md`\n- **Scenario ID**: a feature prefix and a number, like\n  `ORD-002`; never reused.\n  `docs/scenarios/README.md`\n- **Priority**: P1 (becomes `@smoke`), P2 (`@regression`)\n  or P3 (nice to have).\n  `docs/scenarios/README.md`\n- **Status**: Automated, Not automated, Blocked or Won't\n  automate, each with a reason where needed.\n  `docs/scenarios/README.md`\n- **Skill**: a Markdown recipe an agent runs by name, like\n  `/write-test`.\n  `docs/AI-WORKFLOW.md`\n- **Mobile MCP**: a tool server an agent calls to read and\n  drive a phone.\n  `docs/AI-WORKFLOW.md`\n- **`mobilewright-cli`**: a command-line way for an agent\n  to read a screen; prints Mobilewright code per action.\n  `docs/AI-WORKFLOW.md`\n\n## Part 2: unwritten rules\n\nConventions the code follows that CLAUDE.md,\ndocs/BEST-PRACTICES.md and docs/ARCHITECTURE.md do not\nstate. An agent inferred these from patterns; each one\nnames the file to check it against.\n\n1. **A dialog action is named `<verb>And(answer)`.** It\n   takes `'accept' | 'dismiss'` and returns the\n   DialogSeen: `placeOrderAnd`, `clearAnd`,\n   `signOutAnd`. The docs say dialog actions return\n   something; the name is not written down.\n   `src/screens/cart.screen.ts:29`,\n   `src/screens/settings.screen.ts:29`\n2. **Assert a dialog's message, never its title.** Both\n   specs that check a dialog carry the same comment:\n   Android reports the title as empty. The docs still\n   show `expect(dialog.title)` as the good example.\n   `tests/cart/order.spec.ts:17`,\n   `tests/settings/settings.spec.ts:35`\n   (docs/BEST-PRACTICES.md:151 says the opposite)\n3. **One `test.describe` per spec file, named for the\n   feature in plain words:** 'Ordering', 'Settings',\n   'Nearest store'.\n   `tests/cart/order.spec.ts:3`\n4. **Data for prices and accounts; literals for words.**\n   Prices, counts and emails come from data, but text the\n   app shows is typed as is: 'Your cart is empty',\n   'Name saved'.\n   `tests/cart/order.spec.ts:38`\n5. **A wrong-input case is a spread of a real role.** A\n   bad password is `{ ...users.standard, password: ... }`,\n   not a new account.\n   `tests/auth/login.spec.ts:11`\n6. **A fixed element is a getter; a repeated one is a\n   method that takes data.** `item(drink)`,\n   `lineTotal(drink, size)`: the test ID is built from\n   `drink.id`, never from a raw number in the test.\n   `src/screens/cart.screen.ts:15`\n7. **Size defaults to 'Small'**, in screen methods and\n   flows alike, matching the cart deep link's size.\n   `src/screens/cart.screen.ts:16`,\n   `src/utils/deeplinks.ts:9`\n8. **Getters are nouns; actions are verbs, and the action\n   gets the longer name** when both exist: `search` and\n   `searchFor`, `findNearest` and `findNearestStore`,\n   `placeOrder` and `placeOrderAnd`.\n   `src/screens/menu.screen.ts:10`,\n   `src/screens/stores.screen.ts:6`\n9. **Text the app shows as feedback ends in `Message`:**\n   `emptyMessage`, `addedMessage`, `savedMessage`,\n   `deniedMessage`, `errorMessage`, `receivedMessage`.\n   `src/screens/stores.screen.ts:11`\n10. **The loaded marker is usually `<screen>-title`**\n    (`cart-title`, `menu-title`, `login-title`, ...).\n    The exceptions are `item-name` and `tab-menu`.\n    `src/screens/cart.screen.ts:6`,\n    `src/screens/item.screen.ts:5`\n11. **The phone's own UI is found by role and name, and\n    tapped only if it shows.** iOS prompts have no test\n    ID, so the code waits briefly with\n    `.then(() => true).catch(() => false)` and moves on.\n    `src/utils/navigator.ts:23`,\n    `src/screens/login.screen.ts:36`\n12. **`fixme` for \"should work, does not yet\"; `skip` for\n    \"can never work\".** A fixme line has a dated \"Known\n    issue\" comment, points to docs/VERIFIED.md and says\n    when to remove it.\n    `tests/help/help-webview.spec.ts:4`,\n    `tests/auth/first-launch.spec.ts:7`\n13. **A start state shared by a whole file goes in\n    `beforeEach`:** open the deep link, then wait for the\n    screen.\n    `tests/settings/settings.spec.ts:4`\n14. **A test reads start, act, check, with a blank line\n    between each part.**\n    `tests/cart/order.spec.ts:33`\n15. **Data-driven tests loop over a data object, and one\n    case carries `@smoke`;** the rest are `@regression`.\n    `tests/stores/nearest-store.spec.ts:14`\n16. **A workaround comment names the platform and the\n    reason, and often what did not work.** \"On Android an\n    open keyboard covers the tab bar\".\n    `src/screens/tab-bar.ts:12`,\n    `src/screens/settings.screen.ts:19`\n\n### Read these with care\n\nThese were inferred, not quoted. Two places where the code\ndoes not match its own docs:\n\n- `OrderFlow.openCart()` has no `test.step`, although\n  docs/ARCHITECTURE.md says every flow method has one.\n  `src/flows/order.flow.ts:42`\n- `byPlatform` is documented but no file calls it.\n  `src/utils/platform.ts:5`",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-06-code/audio/prompt-0186a03106d2.wav",
+   "duration": 13.003,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Follow map 5 in .claude/skills/map-framework/SKILL.md,"
+     },
+     {
+      "text": "  the glossary. Collect every term a newcomer will meet"
+     },
+     {
+      "text": "  in src/, tests/, tools/check-framework.mjs and docs/,"
+     },
+     {
+      "text": "  each in one sentence with the file where it shows up."
+     },
+     {
+      "text": "  Then add a section \"Unwritten rules\": conventions that"
+     },
+     {
+      "text": "  the tests and screen objects follow but that no rules"
+     },
+     {
+      "text": "  doc states, each with a file as evidence. Write it to"
+     },
+     {
+      "text": "  course/lessons/26-06-a-glossary-and-the-unwritten-"
+     },
+     {
+      "text": "  rules/maps/GLOSSARY.md. Keep lines under 68"
+     },
+     {
+      "text": "  characters. Do not change any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-06-code/audio/agent-dd8aa9e3e7b9.wav",
+   "duration": 22.384,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Read skill and list framework files"
+     },
+     {
+      "text": "● Bash Read existing glossary and lesson notes"
+     },
+     {
+      "text": "● Bash Read existing glossary and lesson notes"
+     },
+     {
+      "text": "● Read -glossary-and-the-unwritten-rules/maps/GLOSSARY.md"
+     },
+     {
+      "text": "● Read /26-06-a-glossary-and-the-unwritten-rules/notes.md"
+     },
+     {
+      "text": "● Read 26-06-a-glossary-and-the-unwritten-rules/opener.md"
+     },
+     {
+      "text": "  … 15 more steps"
+     },
+     {
+      "text": "● Bash Run the framework check"
+     },
+     {
+      "text": "  23 turns · 133 s · $1.41",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_head",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    1,
+    12
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "**Layer**"
+    },
+    {
+     "line": 12,
+     "text": "`docs/ARCHITECTURE.md`"
+    }
+   ],
+   "audio": "26-06-code/audio/s_head-2c0e443c7f4e.wav",
+   "duration": 14.071
+  },
+  {
+   "id": "why_words",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    31,
+    36
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "**Loaded marker**"
+    },
+    {
+     "line": 34,
+     "text": "**`expectLoaded()`**"
+    }
+   ],
+   "audio": "26-06-code/audio/why_words-afd79ededb82.wav",
+   "duration": 10.403
+  },
+  {
+   "id": "why_c3",
+   "kind": "explain",
+   "showLines": 214,
+   "focus": [
+    195,
+    214
+   ],
+   "marks": [
+    {
+     "line": 198,
+     "text": "**Rule id**"
+    },
+    {
+     "line": 212,
+     "text": "`openUrl`"
+    }
+   ],
+   "audio": "26-06-code/audio/why_c3-fba79d1bb1ca.wav",
+   "duration": 11.424
+  },
+  {
+   "id": "t_unwritten",
+   "kind": "explain",
+   "showLines": 256,
+   "focus": [
+    243,
+    256
+   ],
+   "marks": [
+    {
+     "line": 247,
+     "text": "An agent inferred these from patterns"
+    },
+    {
+     "line": 250,
+     "text": "`<verb>And(answer)`"
+    }
+   ],
+   "audio": "26-06-code/audio/t_unwritten-32af18a327eb.wav",
+   "duration": 20.016
+  },
+  {
+   "id": "why_unwritten",
+   "kind": "explain",
+   "showLines": 263,
+   "focus": [
+    257,
+    263
+   ],
+   "marks": [
+    {
+     "line": 257,
+     "text": "Assert a dialog's message, never its title"
+    },
+    {
+     "line": 263,
+     "text": "says the opposite"
+    }
+   ],
+   "audio": "26-06-code/audio/why_unwritten-4d2cc17bc162.wav",
+   "duration": 19.598
+  },
+  {
+   "id": "t_last",
+   "kind": "explain",
+   "showLines": 339,
+   "focus": [
+    323,
+    338
+   ],
+   "marks": [
+    {
+     "line": 323,
+     "text": "A workaround comment names the platform"
+    },
+    {
+     "line": 337,
+     "text": "documented but no file calls it"
+    }
+   ],
+   "audio": "26-06-code/audio/t_last-7d35fcd74f9d.wav",
+   "duration": 15.511
+  },
+  {
+   "id": "check_it",
+   "kind": "explain",
+   "showLines": 263,
+   "focus": [
+    257,
+    263
+   ],
+   "marks": [
+    {
+     "line": 262,
+     "text": "`tests/settings/settings.spec.ts:35`"
+    }
+   ],
+   "audio": "26-06-code/audio/check_it-c2bb92750a4d.wav",
+   "duration": 18.204
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "A glossary and the unwritten rules",
+   "points": [
+    "A glossary: every term, one sentence, one file.",
+    "Unwritten rules are found by comparing files.",
+    "An inferred rule is a hunch until you open the file."
+   ],
+   "audio": "26-06-code/audio/remember-a9e5373e9245.wav",
+   "duration": 11.378
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.7  Checking the maps",
+   "audio": "26-06-code/audio/outro-c00e3a89f6da.wav",
+   "duration": 11.424
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-06-a-glossary-and-the-unwritten-rules",
+  "      ▾ maps",
+  "          GLOSSARY.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

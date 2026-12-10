@@ -16,3 +16,8 @@
   `test.info()`); if the labels don't show in Behaviors, stop and tell the writer.
 - `test.step` titles show as Allure steps, with the actions inside (the `report_steps` narration).
 - Run it once alone on both phones before recording: this exact file has not run on a device.
+
+## Recorded 2026-12-10
+
+- Labels work: Behaviors shows Ordering > Add a drink to the cart > 2 results (android, ios); Severity: critical;
+  the three test.step titles appear as Allure steps (Add a small Espresso: 3 taps + toBeVisible). 2 passed.

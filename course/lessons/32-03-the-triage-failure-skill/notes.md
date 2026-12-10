@@ -27,3 +27,8 @@ diagnosis the agent wrote, then remember + outro).
   buttons, writes") is a prediction; match it to the real tool calls in the terminal.
 - The cost line at the end of the agent's terminal is real (record.py); 32.6 refers to "that number".
 - If the view tree isn't saved (see 32.2 TODO), the agent can't cite it: expect a lower confidence and adjust.
+
+
+## Recorded 2026-12-10
+
+- First take (2026-12-10) read this folder's notes.md (which names the break). Recordings now move notes.md/opener.md out of the folder during the agent run (fail cmd) and back in cleanup. Clean take: 15 turns, 40 s, test bug high; it could not find the view tree on disk (it lives inside the report page). 32-03b re-authored to the real diagnosis.

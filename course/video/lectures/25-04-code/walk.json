@@ -1,0 +1,203 @@
+{
+ "title": "25-04",
+ "file": "order.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  menu,\n  money,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  // ... the six tests that were already here ...\n\n  // ORD-007\n  test(\n    'clearing the cart empties it after confirmation',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([\n        menu.espresso,\n        menu.butterCroissant,\n      ]);\n\n      const dialog = await cartScreen.clearAnd('accept');\n\n      // Assert the message, not the title: Android reports\n      // this alert's title as empty (docs/VERIFIED.md, 1).\n      expect(dialog.message).toBe('This removes every item.');\n      await expect(cartScreen.emptyMessage)\n        .toHaveText('Your cart is empty');\n    },\n  );\n\n  // ORD-014\n  test(\n    'placing an order shows the confirmation screen',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([menu.espresso]);\n\n      await cartScreen.placeOrderAnd('accept');\n\n      await expect(cartScreen.orderTitle)\n        .toHaveText('Order placed');\n      await expect(cartScreen.orderNumber)\n        .toHaveText(/^Order #\\d+ is being prepared$/);\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 47,
+   "audio": "25-04-code/audio/prompt-47899ab0cb58.wav",
+   "duration": 18.344,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Finish /write-test for the two tests that git diff shows"
+     },
+     {
+      "text": "  in tests/cart/order.spec.ts (ORD-007 and ORD-014): run"
+     },
+     {
+      "text": "  each one three times in a row on each phone, fix the"
+     },
+     {
+      "text": "  cause of anything that fails, run npm run check, and"
+     },
+     {
+      "text": "  update both scenarios in docs/scenarios/ordering.md."
+     },
+     {
+      "text": "  Report how many runs passed on each phone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 47,
+   "audio": "25-04-code/audio/agent-30a09c282469.wav",
+   "duration": 30.325,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Skill write-test Finish ORD-007 and ORD-014 in tests/cart/order.spec.ts"
+     },
+     {
+      "text": "● Bash Show working tree changes"
+     },
+     {
+      "text": "● Bash Inspect staged changes, cart screen, app IDs, devices"
+     },
+     {
+      "text": "● Bash Run both tests 3 times on Android"
+     },
+     {
+      "text": "● Bash Run both tests 3 times on iOS"
+     },
+     {
+      "text": "● Bash Show test runner config"
+     },
+     {
+      "text": "  … 11 more steps"
+     },
+     {
+      "text": "● Bash Re-run checks after doc edits"
+     },
+     {
+      "text": "  20 turns · 203 s · $0.43",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "25-04/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "kind": "explain",
+   "showLines": 47,
+   "focus": [
+    12,
+    46
+   ],
+   "audio": "25-04-code/audio/after-6a109062a904.wav",
+   "duration": 20.341
+  },
+  {
+   "id": "report",
+   "kind": "explain",
+   "showLines": 47,
+   "audio": "25-04-code/audio/report-3dc28362572f.wav",
+   "duration": 22.059
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 47,
+   "audio": "25-04-code/audio/run_pass-3c3fc1b7c671.wav",
+   "duration": 11.517,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"empties it after confirmation|shows the confirmation screen\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:92:3 › Ordering › placing an order shows the confirmation screen @regression (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:72:3 › Ordering › clearing the cart empties it after confirmation @regression (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:72:3 › Ordering › clearing the cart empties it after confirmation @regression (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:92:3 › Ordering › placing an order shows the confirmation screen @regression (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  4 passed (17.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "25-04/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "25-04/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "why3",
+   "kind": "explain",
+   "showLines": 47,
+   "audio": "25-04-code/audio/why3-79ad0bb00892.wav",
+   "duration": 16.3
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Three green runs on both phones",
+   "points": [
+    "A test isn't done until it has run on a phone.",
+    "Three green runs in a row, on each phone.",
+    "A failure means: find the cause. Never a sleep.",
+    "Check the report's numbers yourself."
+   ],
+   "audio": "25-04-code/audio/remember-813c6e6b57f1.wav",
+   "duration": 12.632
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.5  Reviewing agent-written tests",
+   "audio": "25-04-code/audio/outro-449c05b50cd6.wav",
+   "duration": 10.077
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

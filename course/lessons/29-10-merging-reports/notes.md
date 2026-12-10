@@ -22,3 +22,13 @@
 - Where `merge-reports --reporter html` writes: the workflow uploads `mobilewright-report/`; confirm that folder
   appears in the repo root after `merge` (it is git-ignored).
 - BLOCKER for the GitHub job: nightly.yml has never run.
+
+## Recorded 2026-12-10
+
+- Both zips were in /tmp/mw-all-blob-reports (report-android-<hash>-1.zip and -2.zip: names differ per shard).
+- `merge-reports --reporter html` writes to **playwright-report/**, not mobilewright-report/, and `npx mobilewright
+  show-report` then says "No report found at mobilewright-report". Fixed in merge-reports.yml (and nightly.yml) with
+  `env: PLAYWRIGHT_HTML_OUTPUT_DIR: mobilewright-report` on the merge step; the `why_merge` narration explains it.
+- `merge` terminal is the real output (folder shown as ./all-blob-reports). `show`: real show-report line; the
+  REPORT still is a screenshot of the served report (6 menu tests from both shards, all passed).
+- 29-10b rendered and 29-10 re-joined (opener + 29-10 + 29-10b).

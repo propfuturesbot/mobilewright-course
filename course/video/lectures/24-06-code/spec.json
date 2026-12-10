@@ -44,47 +44,88 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "No phone needed. It runs the test list, reads both catalogs and the verified file, compares them, and writes what it found."
+   "say": "No phone needed. It lists the catalogs, reads both of them and docs slash verified, runs the test list, and compares them, line by line. Then it writes what it found. Nineteen turns, about a minute and a quarter."
   },
   {
    "id": "gaps_type",
-   "kind": "type",
-   "showLines": 19,
-   "typeFrom": 0,
-   "say": "Here's the result. First, the gaps: the same five as our grep, which is reassuring. And one line I like: no P1 scenario is without a test. That's the sentence your team lead actually wants to hear."
+   "kind": "explain",
+   "showLines": 34,
+   "focus": [
+    7,
+    34
+   ],
+   "say": "Here's the result, re-wrapped to fit this screen. First, the gaps: the same five as our grep, which is reassuring, each with a note for whoever writes the test. Look at clearing the cart: it knows lesson 27.3's test lives outside the tests folder, so it doesn't count. And one line I like: no P1 scenario is without a test. That's the sentence your team lead actually wants to hear.",
+   "marks": [
+    {
+     "line": 20,
+     "text": "is outside `./tests`, so it does not count"
+    },
+    {
+     "line": 29,
+     "text": "No P1 scenario is without a test"
+    }
+   ]
   },
   {
    "id": "self_type",
-   "kind": "type",
-   "showLines": 26,
-   "typeFrom": 19,
+   "kind": "explain",
+   "showLines": 47,
+   "focus": [
+    36,
+    47
+   ],
+   "say": "Then, where the catalog disagrees with itself. O R D zero zero nine: its automated by is a dash, but its status names a test. And that test exists. So a grep for automated by would call it a gap, and it isn't one. It found two smaller ones too: a feature folder that's wrong for one scenario, and a feature field that never holds a folder.",
    "marks": [
     {
-     "line": 23,
-     "text": "\"Automated by\" is \"—\"",
-     "note": "says no test"
+     "line": 38,
+     "text": "\"Automated by\" is \"—\""
     }
-   ],
-   "say": "Then, where the catalog disagrees with itself. O R D zero zero nine: its automated by is a dash, but its status names a test. And that test exists. So the grep would have been right by luck, and anyone reading only the automated by field would have written a second test for it."
+   ]
   },
   {
    "id": "stale_type",
-   "kind": "type",
-   "showLines": 36,
-   "typeFrom": 26,
+   "kind": "explain",
+   "showLines": 69,
+   "focus": [
+    49,
+    69
+   ],
+   "say": "And where it's out of date. Four scenarios still say their dialog or tab text isn't verified on a device. Docs slash verified says those tests pass. The catalog was written before the device runs, and nobody went back. And then something I didn't ask for: two places where a test checks less than its scenario promises.",
    "marks": [
     {
-     "line": 29,
-     "text": "ORD-001, ORD-004",
-     "note": "dialog line is stale"
+     "line": 51,
+     "text": "ORD-001, ORD-004"
+    },
+    {
+     "line": 63,
+     "text": "ORD-001:"
     }
+   ]
+  },
+  {
+   "id": "also",
+   "kind": "explain",
+   "showLines": 79,
+   "focus": [
+    71,
+    79
    ],
-   "say": "And where it's out of date. Three scenarios still say their dialog or tab text isn't verified on a device. Docs slash verified says those tests pass on both phones. The catalog was written before the device runs, and nobody went back."
+   "say": "And at the end, two things outside the question. Our own verified doc disagrees with itself about one iPhone failure, and twelve tests have no scenario at all. It even caught us out.",
+   "marks": [
+    {
+     "line": 73,
+     "text": "`docs/VERIFIED.md` disagrees with itself"
+    },
+    {
+     "line": 77,
+     "text": "12 of the 31 tests have no scenario"
+    }
+   ]
   },
   {
    "id": "fix",
    "kind": "explain",
-   "showLines": 36,
+   "showLines": 79,
    "say": "None of this is dramatic. But a catalog that's slightly wrong in four places is a catalog people stop trusting, and then it's worthless. The fix is boring, on purpose: a person updates those lines, in the same pull request as the next test. Changing the catalog is changing what the team believes about its own app. So a person does it."
   },
   {
@@ -113,19 +154,30 @@
     "tone": "plain"
    },
    {
-    "text": "| SIGN-006 | An unknown email shows the same error as a wrong password | P2 | Not automated |"
-   },
-   {
-    "text": "| SIGN-007 | \"Remember me\" keeps the customer signed in after a restart | P2 | Not automated |"
-   },
-   {
     "text": "| ORD-007 | Clearing the cart empties it after confirmation | P2 | Not automated |"
    },
    {
-    "text": "| ORD-010 | Adding the same drink and size twice raises the quantity | P2 | Not automated |"
+    "text": "| ORD-010 | Adding the same drink and size twice raises the quantity | P2 | Not"
+   },
+   {
+    "text": "  automated |"
    },
    {
     "text": "| ORD-013 | Signing out empties the cart | P2 | Not automated |"
+   },
+   {
+    "text": "| SIGN-006 | An unknown email shows the same error as a wrong password | P2 | Not",
+    "tone": "bad"
+   },
+   {
+    "text": "  automated |",
+    "tone": "bad"
+   },
+   {
+    "text": "| SIGN-007 | \"Remember me\" keeps the customer signed in after a restart | P2 | Not"
+   },
+   {
+    "text": "  automated |"
    }
   ],
   "agent-prompt": [
@@ -157,23 +209,31 @@
   ],
   "agent": [
    {
-    "text": "● Bash npx mobilewright test --list"
+    "text": "● Bash List scenario catalog and lesson folder"
    },
    {
-    "text": "● Read docs/scenarios/sign-in.md"
+    "text": "● Bash Read scenario catalog"
    },
    {
-    "text": "● Read docs/scenarios/ordering.md"
+    "text": "● Bash Read VERIFIED.md and list tests"
+   },
+   {
+    "text": "● Bash Read rest of VERIFIED tables and relevant notes"
+   },
+   {
+    "text": "● Bash Read known issues and the test list"
    },
    {
     "text": "● Read docs/VERIFIED.md"
    },
    {
-    "text": "● Write gaps.md",
-    "tone": "ok"
+    "text": "  … 11 more steps"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "● Bash Run types, framework rules and lesson format check"
+   },
+   {
+    "text": "  19 turns · 74 s · $0.66",
     "tone": "ok"
    }
   ]

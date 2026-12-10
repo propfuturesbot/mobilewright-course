@@ -1,0 +1,268 @@
+{
+ "title": "25-07",
+ "file": "ordering.md",
+ "code": "# Scenarios: ordering\n\n| ID | Title | Priority | Status |\n| --- | --- | --- | --- |\n| ORD-001 | A customer orders a drink from the menu | P1\n  | Automated |\n| ORD-002 | Changing the quantity changes the total | P2\n  | Automated |\n| ORD-003 | Taking the last one out removes the line | P2\n  | Automated |\n| ORD-004 | Cancelling the confirmation keeps the cart | P2\n  | Automated |\n| ORD-005 | The cart tab shows how many items are in it | P2\n  | Automated |\n| ORD-006 | A link fills the cart | P1 | Automated |\n| ORD-007 | Clearing the cart empties it after confirmation | P2\n  | Automated |\n| ORD-008\n  | Keeping items when asked to clear leaves the cart unchanged\n  | P3 | Automated |\n| ORD-009 | The same drink in two sizes makes two lines | P2\n  | Automated |\n| ORD-010\n  | Adding the same drink and size twice raises the quantity | P2\n  | Automated |\n| ORD-011 | An empty cart says so and offers no order button | P3\n  | Automated |\n| ORD-012 | \"Done\" after an order returns to an empty cart | P3\n  | Automated |\n| ORD-013 | Signing out empties the cart | P2 | Automated |\n| ORD-014 | Placing an order shows the confirmation screen | P3\n  | Automated |\n| ORD-015 | Each order gets its own number | P2\n  | Automated (fails: probable app bug) |",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-07-code/audio/prompt-bc8c23c34bd3.wav",
+   "duration": 30.604,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /write-test Automate ORD-008, ORD-010, ORD-011, ORD-012"
+     },
+     {
+      "text": "  and ORD-013 from docs/scenarios/ordering.md, one"
+     },
+     {
+      "text": "  scenario at a time. For each one: write the test, run it"
+     },
+     {
+      "text": "  three times in a row on each phone, and update the"
+     },
+     {
+      "text": "  scenario in three places (its row in the table at the"
+     },
+     {
+      "text": "  top, Automated by, Status) before you start the next."
+     },
+     {
+      "text": "  …"
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-07-code/audio/agent-eee7b73159d7.wav",
+   "duration": 36.13,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Read ordering scenarios, current diff, and folder layout"
+     },
+     {
+      "text": "● Bash Read spec, screens, flows, fixtures, data and utils"
+     },
+     {
+      "text": "● Bash Read app cart screen source and verified notes"
+     },
+     {
+      "text": "● Bash Read spec, screens, flows, fixtures, data and utils"
+     },
+     {
+      "text": "● Bash Read spec, screens, flows, fixtures, data and utils"
+     },
+     {
+      "text": "● Bash Check app sign-out logic, lesson report format, devices"
+     },
+     {
+      "text": "  … 39 more steps"
+     },
+     {
+      "text": "● Bash Run the lesson format check again"
+     },
+     {
+      "text": "  47 turns · 786 s · $1.40",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "25-07/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "kind": "explain",
+   "showLines": 34,
+   "focus": [
+    16,
+    34
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "| ORD-008"
+    },
+    {
+     "line": 34,
+     "text": "Automated (fails: probable app bug)"
+    }
+   ],
+   "audio": "25-07-code/audio/table-159bc63eb2e2.wav",
+   "duration": 14.071
+  },
+  {
+   "id": "run_diff",
+   "kind": "run",
+   "showLines": 34,
+   "audio": "25-07-code/audio/run_diff-61551488f131.wav",
+   "duration": 14.303,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ git diff --stat",
+      "tone": "plain"
+     },
+     {
+      "text": " docs/scenarios/ordering.md |  48 +++++++--------"
+     },
+     {
+      "text": " src/screens/cart.screen.ts |   7 +++"
+     },
+     {
+      "text": " tests/cart/order.spec.ts   | 148 +++++++++++++++++++++++++++++++++++++++++++++"
+     },
+     {
+      "text": " 3 files changed, 179 insertions(+), 24 deletions(-)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 34,
+   "audio": "25-07-code/audio/run_pass-2dbe760521a2.wav",
+   "duration": 8.127,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"keeping items|same drink and size twice|empty cart says so|returns to an empty cart|signing out empties\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:108:3 › Ordering › adding the same drink and size twice raises the quantity @regression (7.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:92:3 › Ordering › keeping items when asked to clear leaves the cart unchanged @regression (4.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:133:3 › Ordering › an empty cart says so and offers no order button @regression (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:146:3 › Ordering › \"Done\" after an order returns to an empty cart @regression (5.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:92:3 › Ordering › keeping items when asked to clear leaves the cart unchanged @regression (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:108:3 › Ordering › adding the same drink and size twice raises the quantity @regression (5.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:133:3 › Ordering › an empty cart says so and offers no order button @regression (744ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:162:3 › Ordering › signing out empties the cart @regression (10.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:146:3 › Ordering › \"Done\" after an order returns to an empty cart @regression (3.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:162:3 › Ordering › signing out empties the cart @regression (5.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  10 passed (51.9s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "25-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "25-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "kind": "explain",
+   "showLines": 34,
+   "audio": "25-07-code/audio/cost-0604525efc65.wav",
+   "duration": 22.338
+  },
+  {
+   "id": "caution",
+   "kind": "explain",
+   "showLines": 34,
+   "audio": "25-07-code/audio/caution-4a24b1a461eb.wav",
+   "duration": 15.0
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Automating a batch",
+   "points": [
+    "Batch small, similar scenarios, one at a time.",
+    "Each: write, 3 runs per phone, update the catalog.",
+    "Keep the catalog right as you go, not afterwards.",
+    "Read the summary, then check it yourself."
+   ],
+   "audio": "25-07-code/audio/remember-483444dc3716.wav",
+   "duration": 14.443
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.8  Keeping cost under control",
+   "audio": "25-07-code/audio/outro-9e44e08c6d3d.wav",
+   "duration": 9.149
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,222 @@
+{
+ "title": "31-05",
+ "file": "pr.yml",
+ "code": "  # 4. Optional: send results to Datadog.\n  #    Skipped when the secret is not set.\n  datadog:\n    needs: [android-smoke, ios-smoke]\n    if: ${{ !cancelled() }}\n    runs-on: ubuntu-latest\n    env:\n      DD_API_KEY: ${{ secrets.DD_API_KEY }}\n    steps:\n      - uses: actions/download-artifact@v4\n        if: env.DD_API_KEY != ''\n        with:\n          pattern: report-*\n          path: reports\n      - name: Upload JUnit results to Datadog\n        if: env.DD_API_KEY != ''\n        run: |\n          npx --yes @datadog/datadog-ci junit upload \\\n            --service brew-stop-mobile-tests \\\n            --tags platform:android \\\n            reports/report-android-smoke/test-results/junit.xml \\\n            || true\n          npx --yes @datadog/datadog-ci junit upload \\\n            --service brew-stop-mobile-tests \\\n            --tags platform:ios \\\n            reports/report-ios-smoke/test-results/junit.xml \\\n            || true",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "31-05-code/audio/open-cbef82d91e29.wav",
+   "duration": 10.635
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 0,
+   "audio": "31-05-code/audio/t_head-78d419360a29.wav",
+   "duration": 14.545
+  },
+  {
+   "id": "why_head",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    4,
+    8
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "needs: [android-smoke, ios-smoke]",
+     "note": "after both phones"
+    },
+    {
+     "line": 5,
+     "text": "!cancelled()",
+     "note": "even after a failure"
+    },
+    {
+     "line": 8,
+     "text": "secrets.DD_API_KEY",
+     "note": "a secret, not a file"
+    }
+   ],
+   "audio": "31-05-code/audio/why_head-b10ab0bab1c1.wav",
+   "duration": 11.656
+  },
+  {
+   "id": "t_download",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "audio": "31-05-code/audio/t_download-dbb38a73b803.wav",
+   "duration": 9.474
+  },
+  {
+   "id": "why_skip",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    11,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "env.DD_API_KEY != ''",
+     "note": "no key: skip"
+    }
+   ],
+   "audio": "31-05-code/audio/why_skip-a1158e688236.wav",
+   "duration": 12.214
+  },
+  {
+   "id": "t_upload",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 14,
+   "audio": "31-05-code/audio/t_upload-a22686de9451.wav",
+   "duration": 30.091
+  },
+  {
+   "id": "why_upload",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    18,
+    22
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "--tags platform:android",
+     "note": "split by phone"
+    },
+    {
+     "line": 22,
+     "text": "|| true",
+     "note": "never fails the build"
+    }
+   ],
+   "method": {
+    "signature": "datadog-ci junit upload --service <name> --tags <key:value> <files>",
+    "text": "Sends JUnit XML results to Datadog, under a service name, with tags you can filter by."
+   },
+   "audio": "31-05-code/audio/why_upload-78d136db6fa5.wav",
+   "duration": 19.365
+  },
+  {
+   "id": "what_goes",
+   "kind": "explain",
+   "showLines": 27,
+   "audio": "31-05-code/audio/what_goes-eb408b0e4ed7.wav",
+   "duration": 12.167
+  },
+  {
+   "id": "run_junit",
+   "kind": "run",
+   "showLines": 27,
+   "audio": "31-05-code/audio/run_junit-90a12d94052e.wav",
+   "duration": 11.889,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android && grep -o '<testcase[^>]*>' test-results/junit.xml",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (5.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "<testcase name=\"signs in and sees the menu\" classname=\"course/lessons/01-01-one-test-two-phones/test.spec.ts\" time=\"3.742\">"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dd_tests",
+   "kind": "run",
+   "showLines": 27,
+   "phones": [
+    {
+     "label": "DATADOG",
+     "src": "31-05/datadog-tests.png"
+    }
+   ],
+   "audio": "31-05-code/audio/dd_tests-3312e608f728.wav",
+   "duration": 26.564,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx @datadog/datadog-ci junit upload --service brew-stop-mobile-tests --tags platform:android test-results/junit.xml",
+      "tone": "plain"
+     },
+     {
+      "text": "Will upload jUnit XML file test-results/junit.xml"
+     },
+     {
+      "text": "service: brew-stop-mobile-tests"
+     },
+     {
+      "text": "Uploading jUnit XML test report file in test-results/junit.xml"
+     },
+     {
+      "text": "✅ Uploaded 1 files in 0.199 seconds.",
+      "tone": "ok"
+     },
+     {
+      "text": "✅ Synced git metadata in 0.502 seconds.",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dd_flaky",
+   "kind": "explain",
+   "showLines": 27,
+   "phones": [
+    {
+     "label": "DATADOG",
+     "src": "31-05/datadog-flaky.png"
+    }
+   ],
+   "audio": "31-05-code/audio/dd_flaky-b593bbc7355a.wav",
+   "duration": 18.669
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Datadog",
+   "points": [
+    "Datadog reads the JUnit file, tagged by platform.",
+    "No DD_API_KEY: the job skips itself.",
+    "It stores results, not screenshots.",
+    "Its value is trends: flaky and slow, over weeks."
+   ],
+   "audio": "31-05-code/audio/remember-b33737fb0796.wav",
+   "duration": 19.04
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.6  Checkly",
+   "audio": "31-05-code/audio/outro-ce45c1db906a.wav",
+   "duration": 9.009
+  }
+ ],
+ "language": "yaml",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,164 @@
+{
+ "title": "32-03b",
+ "file": "diagnosis.md",
+ "code": "# Diagnosis: cart.spec.ts on Android\n\n1 test failed, 1 distinct problem: a test bug, a wrong test ID\n(`item-size-short`; the app's ID is `item-size-small`).\n\n## Problem 1: the test taps a size button that does not exist\n\n**What failed:** \"adds a small Espresso to the cart\", project\nandroid (Pixel_8_API_36 emulator, Android 16), line 10:\n`screen.getByTestId('item-size-short').tap()`.\n\n**Expected and actual:** the test expected an element with test\nID `item-size-short`. The report says:\n`LocatorError: Locator: no matching element found after 5000ms`.\n\n**Class and confidence:** test bug, high.\n\n- Steps 1-9 passed: sign-in worked and `menu-item-1` opened the\n  item screen. The failure screenshot shows the Espresso screen\n  loaded, with sizes Small, Medium and Large, Small selected,\n  $3.00 and \"Add to cart\". No spinner, no dialog.\n- The app builds the ID as `item-size-${s.toLowerCase()}` from\n  Small, Medium, Large (`demo-app/src/screens/ItemScreen.tsx:29`),\n  so the IDs are `item-size-small`, `-medium`, `-large`.\n  `item-size-short` is not one of them.\n- The screen object builds the same IDs\n  (`src/screens/item.screen.ts:13`). The test did not use it.\n\nNot an app bug: the element is there with the right label.\nNot flaky or environment: the device ran, the app launched, and\nthe screen was fully loaded when the step timed out.\n\n**Next step:** test owner. Smallest fix: change line 10 to\n`item-size-small`. Better, rewrite the test inside the framework,\nbecause it breaks several rules and that is how the wrong ID got\nin:\n\n- import `test` from `src/fixtures`, not `@mobilewright/test`;\n- start signed in with a deep link (`auth.startSignedIn()` or\n  `order.startWithCart([...])`), not the sign-in form;\n- use the item screen object (`itemScreen.choose('Small')`)\n  instead of `screen.getByTestId`;\n- take the account from `users.<role>` and the price from\n  `menu` / `priceOf`, not `'coffee123'` and `'$3.00'`;\n- add a tag, `@smoke` or `@regression`.\n\nDo not raise the 5000ms timeout: waiting longer cannot find an\nelement that does not exist.\n\n## What I could not determine\n\n- The view tree attachment was not on disk (the report's data\n  folder holds only the screenshot and error-context.md), so the\n  missing ID is confirmed from the app source and screenshot,\n  not from the tree.\n- Whether the last steps pass: the run stopped at line 10, so\n  `item-add`, `tab-cart` and the `$3.00` cart total are untested.\n- iOS: this run was Android only. The ID is the same on both\n  phones, so expect the same failure on iOS.\n- No diff or retry data, so no history to compare against.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "32-03b-code/audio/open-1a7c59c146b4.wav",
+   "duration": 4.551
+  },
+  {
+   "id": "t_summary",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    1,
+    4
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "1 test failed, 1 distinct problem"
+    }
+   ],
+   "audio": "32-03b-code/audio/t_summary-51a893bcb067.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "t_what",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    14
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "item-size-short"
+    },
+    {
+     "line": 14,
+     "text": "no matching element found after 5000ms"
+    }
+   ],
+   "audio": "32-03b-code/audio/t_what-ba50aba65150.wav",
+   "duration": 13.421
+  },
+  {
+   "id": "t_class",
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    16,
+    31
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "test bug, high"
+    },
+    {
+     "line": 25,
+     "text": "`item-size-short` is not one of them."
+    }
+   ],
+   "audio": "32-03b-code/audio/t_class-d8e6a7836207.wav",
+   "duration": 17.183
+  },
+  {
+   "id": "why_evidence",
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    22,
+    27
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "item-size-${s.toLowerCase()}"
+    }
+   ],
+   "audio": "32-03b-code/audio/why_evidence-bc63ac9e3847.wav",
+   "duration": 16.347
+  },
+  {
+   "id": "s_fix",
+   "kind": "explain",
+   "showLines": 48,
+   "focus": [
+    33,
+    48
+   ],
+   "marks": [
+    {
+     "line": 34,
+     "text": "`item-size-small`"
+    },
+    {
+     "line": 47,
+     "text": "Do not raise the 5000ms timeout"
+    }
+   ],
+   "audio": "32-03b-code/audio/s_fix-0b38b33d0152.wav",
+   "duration": 20.201
+  },
+  {
+   "id": "t_unknown",
+   "kind": "explain",
+   "showLines": 60,
+   "focus": [
+    50,
+    60
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "The view tree attachment was not on disk"
+    }
+   ],
+   "audio": "32-03b-code/audio/t_unknown-3cd08763829c.wav",
+   "duration": 19.783
+  },
+  {
+   "id": "grade",
+   "kind": "explain",
+   "showLines": 60,
+   "focus": [
+    52,
+    55
+   ],
+   "marks": [],
+   "audio": "32-03b-code/audio/grade-ef224271c8b6.wav",
+   "duration": 26.239
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The triage-failure skill",
+   "points": [
+    "Collect the evidence, classify, write it up.",
+    "Four classes: app, test, flaky, environment.",
+    "Every verdict needs evidence and a confidence.",
+    "It works locally. No CI needed."
+   ],
+   "audio": "32-03b-code/audio/remember-30a8cb505032.wav",
+   "duration": 17.229
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "32.4  Running Claude Code in GitHub Actions",
+   "audio": "32-03b-code/audio/outro-61a515270b61.wav",
+   "duration": 10.495
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,280 @@
+{
+ "title": "03-04",
+ "file": "setup.sh",
+ "code": "# 1. Java 17\nbrew install openjdk@17\n\n# 2. The Android SDK command line tools\nbrew install --cask android-commandlinetools\n\n# 3. Add to ~/.zshrc, then open a new terminal\nexport JAVA_HOME=/opt/homebrew/opt/openjdk@17\nexport ANDROID_HOME=/opt/homebrew/share/android-commandlinetools\nexport PATH=\"$JAVA_HOME/bin:$PATH\"\nexport PATH=\"$ANDROID_HOME/platform-tools:$PATH\"\nexport PATH=\"$ANDROID_HOME/emulator:$PATH\"\n\n# 4. Licences, then the packages (arm64 = Apple silicon)\nsdkmanager --licenses\nsdkmanager \"platform-tools\" \"emulator\" \\\n  \"platforms;android-36\" \"build-tools;36.0.0\" \\\n  \"system-images;android-36;google_apis;arm64-v8a\"\n\n# 5. Create the emulator\navdmanager create avd -n Pixel_8_API_36 -d pixel_8 \\\n  -k \"system-images;android-36;google_apis;arm64-v8a\"\n\n# 6. Check\njava -version\necho $ANDROID_HOME\nadb version\nemulator -list-avds\n\n# 7. Start it in a second terminal, and leave it running\nemulator -avd Pixel_8_API_36\nadb devices",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "03-04/android-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "03-04-code/audio/open-b8c1f71e4250.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "java_type",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "03-04-code/audio/java_type-c0a620f97299.wav",
+   "duration": 8.452
+  },
+  {
+   "id": "sdk_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 2,
+   "audio": "03-04-code/audio/sdk_type-326491291066.wav",
+   "duration": 13.282
+  },
+  {
+   "id": "env_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 5,
+   "audio": "03-04-code/audio/env_type-d6018c9f94b8.wav",
+   "duration": 16.345
+  },
+  {
+   "id": "env_why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    8,
+    12
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "JAVA_HOME",
+     "note": "where Java is"
+    },
+    {
+     "line": 9,
+     "text": "ANDROID_HOME",
+     "note": "where the SDK is"
+    },
+    {
+     "line": 11,
+     "text": "platform-tools",
+     "note": "adb lives here"
+    },
+    {
+     "line": 12,
+     "text": "emulator",
+     "note": "the emulator command"
+    }
+   ],
+   "audio": "03-04-code/audio/env_why-b5c4569fa7ab.wav",
+   "duration": 20.712
+  },
+  {
+   "id": "pkgs_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 12,
+   "audio": "03-04-code/audio/pkgs_type-c5e495de3c6a.wav",
+   "duration": 12.745
+  },
+  {
+   "id": "pkgs_why",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    15,
+    18
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "--licenses",
+     "note": "answer y to each"
+    },
+    {
+     "line": 18,
+     "text": "arm64-v8a",
+     "note": "Apple silicon"
+    }
+   ],
+   "audio": "03-04-code/audio/pkgs_why-6c5efff9473b.wav",
+   "duration": 22.616
+  },
+  {
+   "id": "avd_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 18,
+   "audio": "03-04-code/audio/avd_type-3c2dba6decc6.wav",
+   "duration": 14.582
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 22,
+   "audio": "03-04-code/audio/check_type-3dbbc204411a.wav",
+   "duration": 9.706
+  },
+  {
+   "id": "run_java",
+   "kind": "run",
+   "showLines": 28,
+   "audio": "03-04-code/audio/run_java-c63e4e0238e7.wav",
+   "duration": 11.471,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ java -version",
+      "tone": "plain"
+     },
+     {
+      "text": "openjdk version \"17.0.21.1\" 2026-11-17",
+      "tone": "ok"
+     },
+     {
+      "text": "OpenJDK Runtime Environment Homebrew (build 17.0.21.1+0)"
+     },
+     {
+      "text": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)"
+     },
+     {
+      "text": "$ echo $ANDROID_HOME",
+      "tone": "plain"
+     },
+     {
+      "text": "/opt/homebrew/share/android-commandlinetools",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_sdk",
+   "kind": "run",
+   "showLines": 28,
+   "audio": "03-04-code/audio/run_sdk-f0b783cb8c67.wav",
+   "duration": 6.734,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ adb version",
+      "tone": "plain"
+     },
+     {
+      "text": "Android Debug Bridge version 1.0.41"
+     },
+     {
+      "text": "Version 37.0.3-16887417"
+     },
+     {
+      "text": "Installed as /opt/homebrew/share/android-commandlinetools/platform-tools/adb"
+     },
+     {
+      "text": "Running on Darwin 27.0.0 (arm64)"
+     },
+     {
+      "text": "$ emulator -list-avds",
+      "tone": "plain"
+     },
+     {
+      "text": "Pixel_8_API_36",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "start_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 28,
+   "audio": "03-04-code/audio/start_type-b0cd0a0fb01e.wav",
+   "duration": 9.056
+  },
+  {
+   "id": "run_start",
+   "kind": "run",
+   "showLines": 32,
+   "audio": "03-04-code/audio/run_start-255d806cf906.wav",
+   "duration": 13.328,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ emulator -avd Pixel_8_API_36",
+      "tone": "plain"
+     },
+     {
+      "text": "INFO | Android emulator version 37.3.10.0 (build_id 16970787)"
+     },
+     {
+      "text": "INFO | Graphics backend: gfxstream"
+     },
+     {
+      "text": "INFO | Found systemPath .../system-images/android-36/google_apis/arm64-v8a/"
+     },
+     {
+      "text": "INFO | Increasing RAM size to 2560MB"
+     },
+     {
+      "text": "INFO | API level 36 requires GLES 3.1, using ANGLE on Vulkan for GLES."
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "03-04/start-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_devices",
+   "kind": "run",
+   "showLines": 32,
+   "audio": "03-04-code/audio/run_devices-db009595e83d.wav",
+   "duration": 7.988,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ adb devices",
+      "tone": "plain"
+     },
+     {
+      "text": "List of devices attached"
+     },
+     {
+      "text": "emulator-5554\tdevice",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Java, the SDK and an emulator",
+   "points": [
+    "Java 17 first, then the Android SDK.",
+    "ANDROID_HOME and PATH go in ~/.zshrc; open a new terminal.",
+    "Start the emulator yourself, and leave it running."
+   ],
+   "audio": "03-04-code/audio/remember-cb9244770f66.wav",
+   "duration": 11.564
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.5  doctor and devices",
+   "audio": "03-04-code/audio/outro-f10ea3247e48.wav",
+   "duration": 10.077
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

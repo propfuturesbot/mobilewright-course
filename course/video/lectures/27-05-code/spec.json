@@ -115,7 +115,7 @@
      "src": "27-05/github-pr.png"
     }
    ],
-   "say": "And here's how it looks on GitHub. The description at the top, and the three checks underneath, rules, android smoke and iOS smoke, all green. That's a pull request someone can approve in five minutes."
+   "say": "And here's how it looks on GitHub, for real. The description on the left: what changed, the evidence, and the one question for the reviewer. And on the right, every check green: rules, android smoke, iOS smoke, and the Datadog upload. All checks have passed, no conflicts. That's a pull request someone can approve in five minutes, and this one was merged."
   },
   {
    "id": "remember",

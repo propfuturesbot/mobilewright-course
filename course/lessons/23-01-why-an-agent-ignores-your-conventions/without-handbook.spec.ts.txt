@@ -1,17 +1,18 @@
-import { test, expect } from '@mobilewright/test';
+import { test, expect, users } from '../../src/fixtures';
+
+// SIGN-006. The error must not reveal whether the email has an
+// account, so it is the same text a wrong password gets (SIGN-002).
+const WRONG_DETAILS = 'Wrong email or password';
 
 test.describe('Sign in', () => {
-  test('unknown email shows the wrong password error', async ({
-    screen,
-  }) => {
-    await screen
-      .getByTestId('login-email')
-      .fill('nobody@example.com');
-    await screen.getByTestId('login-password').fill('secret123');
-    await screen.getByTestId('login-submit').tap();
+  test(
+    'an unknown email shows the same error as a wrong password',
+    { tag: ['@regression'] },
+    async ({ loginScreen }) => {
+      await loginScreen.signIn(users.unknown);
 
-    await expect(screen.getByTestId('login-error')).toHaveText(
-      'Wrong email or password',
-    );
-  });
+      await expect(loginScreen.error).toHaveText(WRONG_DETAILS);
+      await expect(loginScreen.submit).toBeVisible();
+    },
+  );
 });

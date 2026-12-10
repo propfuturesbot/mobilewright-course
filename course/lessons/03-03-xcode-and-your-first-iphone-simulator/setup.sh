@@ -11,9 +11,9 @@ xcodebuild -downloadPlatform iOS
 xcodebuild -version
 xcrun simctl list devices available | grep iPhone
 
-# 4. Boot one iPhone, and show its window
+# 4. Boot one iPhone, and wait until it is ready
 xcrun simctl boot "iPhone 18 Pro"
-open -a Simulator
+xcrun simctl bootstatus "iPhone 18 Pro"
 xcrun simctl list devices booted
 
 # 5. Once per simulator: no "Save Password?" sheets

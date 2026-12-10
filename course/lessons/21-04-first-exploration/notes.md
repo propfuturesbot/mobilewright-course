@@ -27,3 +27,8 @@
 - `terminal["agent-prompt"]` in the spec is a shortened paraphrase of the prompt. `record.py` only writes that key
   when it is missing (`setdefault`), so delete it before recording to show the real prompt (first 7 wrapped lines),
   or keep the paraphrase if it still matches what the narration reads out.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (9 turns, 38 s): it dismissed the welcome banner first. menu-notes.md 44 lines; review step uses android-end.png and narrates the search box: notes say 'Search the menu' (accessibilityLabel) while the phone shows 'Search drinks and bakes' (placeholder).

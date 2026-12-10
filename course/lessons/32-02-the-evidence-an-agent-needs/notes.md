@@ -21,3 +21,8 @@
   name ends in `-android`.
 - 01-02's `cart.spec.ts` will be replaced by the agent's real file after 1.2 is recorded. If it no longer contains
   `item-size-small`, the sed does nothing and the run passes: the lane will report UNEXPECTED. Then pick another ID.
+
+
+## Recorded 2026-12-10
+
+- Recorded: JUnit has <error type="LocatorError"> (not <failure>), message without the locator; test-results/<test>/ holds only error-context.md. The screenshot and view-tree-on-failure attachment are in the HTML report (view tree contains item-size-small/medium/large, no short). Report still: local paths in the stack trace shortened in the page before capture.

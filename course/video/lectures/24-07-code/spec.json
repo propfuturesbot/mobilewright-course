@@ -25,7 +25,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "No phone this time. Just reading. It opens the two source files and the catalog, compares them, and writes its findings. And reading is cheap: a few files of plain text, no screens, no screenshots."
+   "say": "No phone this time. Just reading. It opens the app's main file, the cart screen and the ordering catalog, then the menu data and the catalog format, and checks how our tests use deep links. Then it writes its findings. Thirteen turns, under two minutes, sixty-eight cents. And reading is cheap: a few files of plain text, no screens, no screenshots."
   },
   {
    "id": "code",
@@ -120,20 +120,31 @@
   ],
   "agent": [
    {
-    "text": "● Read demo-app/src/screens/CartScreen.tsx"
+    "text": "● Bash Check file sizes and lesson folder"
    },
    {
     "text": "● Read demo-app/App.tsx"
    },
    {
+    "text": "● Read demo-app/src/screens/CartScreen.tsx"
+   },
+   {
     "text": "● Read docs/scenarios/ordering.md"
    },
    {
-    "text": "● Write ordering-from-source.md",
-    "tone": "ok"
+    "text": "● Bash Read menu data, catalog format, item add code"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "● Bash Check how tests use deep links"
+   },
+   {
+    "text": "  … 5 more steps"
+   },
+   {
+    "text": "● Bash Run the project checks"
+   },
+   {
+    "text": "  13 turns · 112 s · $0.68",
     "tone": "ok"
    }
   ]

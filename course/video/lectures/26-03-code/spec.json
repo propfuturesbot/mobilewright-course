@@ -29,100 +29,207 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "Watch the order it reads things in. It starts at the test, then follows each call down, one file at a time. Fixtures, the order flow, the navigator, the deep links, the cart screen, the base screen. And at the end, it searches the app's source for the test ID. That's the last hop: from our code into the app."
+   "say": "Watch how it reads. It starts at the skill and the test, then follows each call down, a few files at a time. Fixtures, the order flow, the utils, the screens, the data. And then it does the thing I asked for: it opens the app's own source, the cart screen and the deep-link handling, and searches for where the test ID is set. That's the last hop, from our code into the app. Sixteen turns, about eighty seconds."
   },
   {
-   "id": "t_head",
-   "kind": "type",
-   "showLines": 4,
-   "typeFrom": 0,
-   "say": "The map starts with the test's name and where it lives, file and line. So the first thing you do is open that line, and keep it next to the map."
+   "id": "s_head",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    1,
+    6
+   ],
+   "say": "The map starts with the test's name and where it lives, file and line. And a promise I like: every file and line below was read, not guessed. So the first thing you do is open that test, and keep it next to the map.",
+   "marks": [
+    {
+     "line": 4,
+     "text": "tests/cart/order.spec.ts:22"
+    },
+    {
+     "line": 6,
+     "text": "read, not guessed"
+    }
+   ]
   },
   {
-   "id": "t_seq",
-   "kind": "type",
-   "showLines": 22,
-   "typeFrom": 4,
-   "say": "Then the sequence diagram. Six columns, from the test on the left to the phone on the right. And the arrows go down the page in the order things actually happen."
+   "id": "s_seq",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    10,
+    25
+   ],
+   "say": "Then a sequence diagram. Six columns, from the spec on the left to the Brew Stop app on the right, and the arrows go down the page in the order things happen. The spec asks the fixtures for order and cart screen. The flow builds a deep link with the espresso and the croissant, and the navigator hands it to the phone.",
+   "marks": [
+    {
+     "line": 22,
+     "text": "links.cart([1, 201])"
+    },
+    {
+     "line": 25,
+     "text": "device.openUrl(url)"
+    }
+   ]
   },
   {
    "id": "why_seq",
    "kind": "explain",
-   "showLines": 22,
-   "focus": [
-    7,
-    21
-   ],
-   "marks": [
-    {
-     "line": 17,
-     "text": "N->>P: openUrl brewstop://cart?add=1,201",
-     "note": "first touch of the phone"
-    },
-    {
-     "line": 20,
-     "text": "C->>P: tap getByTestId('cart-plus-1-small')",
-     "note": "second touch"
-    }
-   ],
-   "say": "Read it top to bottom, and it's the whole story in eight arrows. The test asks for two fixtures. The flow opens a deep link with the espresso and the croissant already in the cart. The navigator hands it to the phone. Then the test taps plus on the espresso line, and checks the total. Notice that only two arrows actually reach the phone. Everything else is our code talking to our code."
-  },
-  {
-   "id": "t_steps1",
-   "kind": "type",
-   "showLines": 33,
-   "typeFrom": 22,
-   "say": "Under the diagram, the same steps in words, each with its file and line. The first four get us into the cart: build the fixtures, open the link, answer iOS's open prompt, and wait for the cart's loaded marker."
-  },
-  {
-   "id": "why_fixtures",
-   "kind": "explain",
-   "showLines": 33,
+   "showLines": 37,
    "focus": [
     26,
-    27
+    37
    ],
+   "say": "On iOS only, it taps Open if the phone asks. The app fills the cart. The cart screen waits for its title. Then the one action in the whole test: tap the plus button with the test ID cart plus one small. And the checks: quantity two, line total six dollars, total eight.",
    "marks": [
     {
      "line": 26,
-     "text": "builds only the fixtures the test names",
-     "note": "nothing extra is built"
+     "text": "iOS only"
+    },
+    {
+     "line": 33,
+     "text": "tap getByTestId('cart-plus-1-small')"
     }
-   ],
-   "say": "Step one has a detail that surprises people. The runner builds only the fixtures this test names. It asks for order and cart screen, so the stores screen, the help screen and the rest are never created. Asking for a fixture is how you say what you need."
+   ]
   },
   {
-   "id": "t_steps2",
-   "kind": "type",
-   "showLines": 41,
-   "typeFrom": 33,
-   "say": "Steps five to eight are the tap and the check. The screen object builds the test ID from the drink and the size. Base screen turns it into get by test ID. The app's own source shows where that ID comes from. And the expected eight dollars comes from the data layer, not from a typed-in number."
+   "id": "s_fixtures",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    39,
+    56
+   ],
+   "say": "Under the diagram, the same trip in words, step by step, each line with its file and line number. Step one: the spec names two fixtures, order and cart screen, and imports everything else from source slash fixtures. Step two: the fixtures build those objects. So asking for a fixture by name is how a test says what it needs.",
+   "marks": [
+    {
+     "line": 43,
+     "text": "{ order, cartScreen }"
+    },
+    {
+     "line": 54,
+     "text": "new OrderFlow(...)"
+    }
+   ]
+  },
+  {
+   "id": "s_link",
+   "kind": "explain",
+   "showLines": 79,
+   "focus": [
+    57,
+    79
+   ],
+   "say": "Steps three and four get us into the cart. The flow turns the two drinks into their IDs, one and two oh one, and opens a deep link. The navigator opens it, and on iOS it looks for the system Open button, by role, because it's iOS's prompt, not the app's.",
+   "marks": [
+    {
+     "line": 67,
+     "text": "links.cart([1, 201])"
+    },
+    {
+     "line": 76,
+     "text": "on iOS it looks for the"
+    }
+   ]
+  },
+  {
+   "id": "s_app",
+   "kind": "explain",
+   "showLines": 99,
+   "focus": [
+    80,
+    99
+   ],
+   "say": "And this is where most traces stop, but this one keeps going, into the app. Step five: the app's own code reads the link and adds both items. Step six: the flow waits for the cart's loaded marker, cart title, and the map shows the exact line in the app that sets that test ID.",
+   "marks": [
+    {
+     "line": 82,
+     "text": "demo-app/App.tsx:115"
+    },
+    {
+     "line": 97,
+     "text": "<Heading testID=\"cart-title\">"
+    }
+   ]
+  },
+  {
+   "id": "s_action",
+   "kind": "explain",
+   "showLines": 127,
+   "focus": [
+    109,
+    127
+   ],
+   "say": "Steps eight and nine are the tap. The screen object builds the test ID from the part, the drink's ID and the size, so it's cart plus one small. Base screen turns that into get by test ID, which reads the accessibility identifier on iOS and the resource ID on Android.",
+   "marks": [
+    {
+     "line": 121,
+     "text": "cart-${part}-${drink.id}-${size.toLowerCase()}"
+    },
+    {
+     "line": 122,
+     "text": "cart-plus-1-small"
+    }
+   ]
   },
   {
    "id": "why_id",
-   "kind": "method",
-   "showLines": 41,
+   "kind": "explain",
+   "showLines": 139,
    "focus": [
-    34,
-    39
+    128,
+    139
    ],
+   "say": "And step ten is the hop most people never make: from our locator into the app. The app builds its key the same way, the item ID and the size, and gives exactly that ID to its plus button. When a locator ever stops working, this is the chain you follow, in this order.",
    "marks": [
     {
-     "line": 35,
-     "text": "cart-plus-1-small",
-     "note": "built by the screen object"
+     "line": 131,
+     "text": "${l.item.id}-${l.size.toLowerCase()}"
     },
     {
-     "line": 39,
-     "text": "CartScreen.tsx:78",
-     "note": "set by the app"
+     "line": 133,
+     "text": "testID={`cart-plus-${key}`}"
     }
+   ]
+  },
+  {
+   "id": "s_after",
+   "kind": "explain",
+   "showLines": 158,
+   "focus": [
+    140,
+    158
    ],
-   "method": {
-    "signature": "getByTestId(testId: string): Locator",
-    "text": "Reads the iOS accessibility identifier and the Android resource-id: the testID the app set."
-   },
-   "say": "Here's the hop most people never make: from our locator into the app. The test ID cart plus one small isn't magic. It's built by the screen object, and the app gives exactly that ID to its plus button. When a locator ever stops working, this is the chain you follow, in this order."
+   "say": "Then the checks after the tap, each one traced to its getter, its test ID and its element. And a detail I didn't ask for: it checked that our data layer's prices match the app's own prices. So eight dollars isn't a number someone typed in. It's three times two, plus two.",
+   "marks": [
+    {
+     "line": 153,
+     "text": "money(3.0 * 2 + 2.0)"
+    },
+    {
+     "line": 158,
+     "text": "so the data layer matches the app"
+    }
+   ]
+  },
+  {
+   "id": "s_notice",
+   "kind": "explain",
+   "showLines": 171,
+   "focus": [
+    160,
+    171
+   ],
+   "say": "And it ends with what to notice. The spec never locates an element. The test ID is built the same way in our code and in the app. Only two calls act on the phone: the deep link and the tap. Everything else reads the screen and retries, and there's no sleep anywhere. And the one platform difference is hidden in the navigator.",
+   "marks": [
+    {
+     "line": 162,
+     "text": "The spec never locates an element"
+    },
+    {
+     "line": 167,
+     "text": "Only two calls act on the phone"
+    }
+   ]
   },
   {
    "id": "remember",
@@ -185,33 +292,59 @@
   ],
   "agent": [
    {
-    "text": "● Read tests/cart/order.spec.ts",
+    "text": "● Bash Read skill, lesson folder and spec"
+   },
+   {
+    "text": "● Bash Read existing map, notes, src tree"
+   },
+   {
+    "text": "● Bash Read fixture, flow, utils, screens, data"
+   },
+   {
+    "text": "● Bash Read fixture, flow, utils, screens, data"
+   },
+   {
+    "text": "● Bash Read app CartScreen and deep-link handling"
+   },
+   {
+    "text": "● Grep testID=\\{testID\\}|function Button|function Heading"
+   },
+   {
+    "text": "  … 8 more steps"
+   },
+   {
+    "text": "● Bash Show changed files"
+   },
+   {
+    "text": "  16 turns · 79 s · $0.75",
     "tone": "ok"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
    },
    {
-    "text": "● Read src/fixtures/index.ts"
+    "text": "> Follow map 3 in .claude/skills/map-framework/SKILL.md,"
    },
    {
-    "text": "● Read src/flows/order.flow.ts"
+    "text": "  one test end to end, for the test \"changing the quantity"
    },
    {
-    "text": "● Read src/utils/navigator.ts"
+    "text": "  changes the total\" in tests/cart/order.spec.ts. Trace"
    },
    {
-    "text": "● Read src/utils/deeplinks.ts"
+    "text": "  every call: the spec line, the fixture, the flow method,"
    },
    {
-    "text": "● Read src/screens/cart.screen.ts"
+    "text": "  the util, the screen method, the locator, the test ID,"
    },
    {
-    "text": "● Read src/screens/base.screen.ts"
+    "text": "  and the element in demo-app/src. Give a Mermaid sequence"
    },
    {
-    "text": "● Grep \"cart-plus\" demo-app/src"
-   },
-   {
-    "text": "● Write maps/ONE-TEST.md",
-    "tone": "ok"
+    "text": "  diagram, then each step with file and line. Write it to"
    }
   ]
  },

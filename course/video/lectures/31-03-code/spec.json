@@ -192,24 +192,15 @@
     "text": ""
    },
    {
-    "text": "Running 2 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › cart.spec.ts › adds a small Espresso to the cart (9.1s)",
+    "text": "  ✓ [android] › cart.spec.ts:4:1 › adds a small Espresso to the cart (8.0s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › cart.spec.ts › adds a small Espresso to the cart (12.4s)",
+    "text": "  ✓ [ios] › cart.spec.ts:4:1 › adds a small Espresso to the cart (11.5s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  2 passed (13.0s)",
+    "text": "  2 passed (15.8s)",
     "tone": "ok"
    }
   ],
@@ -247,5 +238,17 @@
    "what": "After `pass`, run `allure generate allure-results --clean -o allure-report && allure open allure-report` and capture: 31-03/allure-behaviors.png (Behaviors tab: Ordering > Add a drink to the cart > the test, one result per platform), 31-03/allure-steps.png (one result opened: Severity critical in the header, the three steps 'Sign in as the demo user', 'Add a small Espresso', 'The cart shows the price', the middle one expanded). Terminal block: the generate + open output. Ctrl+C after.",
    "platforms": []
   }
+ },
+ "videos": {
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "31-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "31-03/pass-android-t.mp4"
+   }
+  ]
  }
 }

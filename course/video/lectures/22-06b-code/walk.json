@@ -1,0 +1,174 @@
+{
+ "title": "22-06b",
+ "file": "greeting.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\nconst email = process.env.BREWSTOP_EMAIL!;\nconst password = process.env.BREWSTOP_PASSWORD!;\n\ntest('signing in shows the menu greeting', async ({ screen }) => {\n  await screen.getByTestId('login-email').fill(email);\n  await screen.getByTestId('login-password')\n    .fill(password, { mask: true });\n  await screen.getByTestId('login-submit').tap();\n\n  await expect(screen.getByTestId('menu-screen')).toBeVisible();\n  await expect(screen.getByTestId('menu-title'))\n    .toHaveText('Hi Demo, what would you like?');\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "22-06b/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "22-06b/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "22-06b-code/audio/open-a6ee78d597f9.wav",
+   "duration": 9.938
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "22-06b-code/audio/l4_type-85553399b022.wav",
+   "duration": 13.746
+  },
+  {
+   "id": "l4_why",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "process.env.BREWSTOP_EMAIL",
+     "note": "step 7: no secrets in code"
+    },
+    {
+     "line": 4,
+     "text": "process.env.BREWSTOP_PASSWORD",
+     "note": "set outside the repo"
+    }
+   ],
+   "audio": "22-06b-code/audio/l4_why-eeaf996fbf5e.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "l10_type",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 4,
+   "audio": "22-06b-code/audio/l10_type-3e126e06c6b5.wav",
+   "duration": 14.655
+  },
+  {
+   "id": "l10_why",
+   "kind": "explain",
+   "showLines": 10,
+   "focus": [
+    7,
+    10
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "getByTestId('login-email')",
+     "note": "read from the element list"
+    },
+    {
+     "line": 9,
+     "text": "{ mask: true }",
+     "note": "hidden in the report"
+    }
+   ],
+   "audio": "22-06b-code/audio/l10_why-d4c6f4ad9aa0.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "l14_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 10,
+   "audio": "22-06b-code/audio/l14_type-bf6a54ad91ab.wav",
+   "duration": 10.356
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 15,
+   "focus": [
+    13,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "'Hi Demo, what would you like?'",
+     "note": "tied to the demo account"
+    }
+   ],
+   "audio": "22-06b-code/audio/review-9d8b4e76f8d1.wav",
+   "duration": 19.598
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 15,
+   "audio": "22-06b-code/audio/run_pass-ade1ea133e28.wav",
+   "duration": 13.793,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › greeting.spec.ts:6:1 › signing in shows the menu greeting (4.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › greeting.spec.ts:6:1 › signing in shows the menu greeting (7.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (13.3s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "22-06b/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "22-06b/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The write-tests skill",
+   "points": [
+    "It ships in the mobilewright package, or as a plugin.",
+    "Detect, adapt, explore, then write.",
+    "Secrets from process.env, filled with mask: true.",
+    "Done means three passing runs in a row."
+   ],
+   "audio": "22-06b-code/audio/remember-473f25896583.wav",
+   "duration": 19.551
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.7  An agent writes a first suite",
+   "audio": "22-06b-code/audio/outro-800ff7cedb99.wav",
+   "duration": 13.886
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

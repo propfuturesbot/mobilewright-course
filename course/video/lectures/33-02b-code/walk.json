@@ -1,0 +1,82 @@
+{
+ "title": "33-02b",
+ "file": "settings.screen.ts",
+ "code": "// src/screens/settings.screen.ts (the top of the file)\nimport { answerDialog, type DialogSeen } from '../utils/dialogs';\nimport { BaseScreen } from './base.screen';\n\nexport class SettingsScreen extends BaseScreen {\n  protected readonly loadedMarker = 'settings-title';\n\n  get signedInAs() { return this.id('settings-email'); }\n  get displayName() { return this.id('settings-name'); }\n  get saveName() { return this.id('settings-save'); }\n  get savedMessage() { return this.id('settings-saved'); }\n  get orderUpdates() { return this.id('settings-order-updates'); }\n  get marketingEmails() { return this.id('settings-marketing'); }\n  get help() { return this.id('settings-help'); }\n  get signOut() { return this.id('settings-signout'); }\n  get version() { return this.id('settings-version'); }",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "33-02b-code/audio/open-5ab87cf9471e.wav",
+   "duration": 6.084
+  },
+  {
+   "id": "t_class",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "33-02b-code/audio/t_class-8fddca1bd904.wav",
+   "duration": 15.473
+  },
+  {
+   "id": "t_getters",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 6,
+   "audio": "33-02b-code/audio/t_getters-ccaec9b62eba.wav",
+   "duration": 29.273
+  },
+  {
+   "id": "reuse",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    9,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "displayName",
+     "note": "already there"
+    },
+    {
+     "line": 10,
+     "text": "saveName",
+     "note": "already there"
+    }
+   ],
+   "audio": "33-02b-code/audio/reuse-2b1b1dc77d49.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "if_missing",
+   "kind": "explain",
+   "showLines": 16,
+   "audio": "33-02b-code/audio/if_missing-9ab6c30a4db8.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Part 1: scenarios and the framework",
+   "points": [
+    "The agent explores and writes the catalog.",
+    "Check every 'Automated' against a real test.",
+    "Reuse first: the screen object already had it."
+   ],
+   "audio": "33-02b-code/audio/remember-8d49723ec62f.wav",
+   "duration": 14.907
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "33.3  Walkthrough part 2: tests on both phones",
+   "audio": "33-02b-code/audio/outro-9344d60e32b9.wav",
+   "duration": 10.728
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,131 @@
+{
+ "title": "25-05b",
+ "file": "order.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  menu,\n  money,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  test(\n    'a customer orders a drink from the menu',\n    { tag: ['@smoke'] },\n    async ({ auth, order, itemScreen, menuScreen, cartScreen }) => {\n      await auth.startSignedIn();\n\n      await menuScreen.openItem(menu.latte);\n      await itemScreen.choose('Large');\n      await expect(itemScreen.price).toHaveText(\n        priceOf(menu.latte, 'Large'),\n      );\n      await itemScreen.add();\n      await expect(itemScreen.addedMessage).toHaveText(\n        `Added Large ${menu.latte.name} to your cart`,\n      );\n\n      await order.openCart();\n      await expect(cartScreen.total).toHaveText(\n        priceOf(menu.latte, 'Large'),\n      );\n\n      const dialog = await cartScreen.placeOrderAnd('accept');\n      // Assert the message, not the title: Android reports this\n      // alert's title as empty.\n      expect(dialog.message).toBe(\n        `Your total is ${priceOf(menu.latte, 'Large')}.`,\n      );\n      await expect(cartScreen.orderNumber).toContainText('Order #');\n    },\n  );\n\n  // ... four more tests that were already here ...\n\n  // ORD-007\n  test(\n    'clearing the cart empties it after confirmation',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([\n        menu.espresso,\n        menu.butterCroissant,\n      ]);\n\n      const dialog = await cartScreen.clearAnd('accept');\n\n      // Assert the message, not the title: Android reports\n      // this alert's title as empty (docs/VERIFIED.md, 1).\n      expect(dialog.message).toBe('This removes every item.');\n      await expect(cartScreen.emptyMessage)\n        .toHaveText('Your cart is empty');\n    },\n  );\n\n  // ORD-014\n  test(\n    'placing an order shows the confirmation screen',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([menu.espresso]);\n\n      await cartScreen.placeOrderAnd('accept');\n\n      await expect(cartScreen.orderTitle)\n        .toHaveText('Order placed');\n      await expect(cartScreen.orderNumber)\n        .toHaveText(/^Order #\\d+ is being prepared$/);\n    },\n  );\n});",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    11,
+    41
+   ],
+   "audio": "25-05b-code/audio/open-4a0e4a14f5be.wav",
+   "duration": 9.242
+  },
+  {
+   "id": "q1",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    43,
+    59
+   ],
+   "marks": [
+    {
+     "line": 53,
+     "text": "cartScreen.clearAnd('accept')"
+    },
+    {
+     "line": 58,
+     "text": "cartScreen.emptyMessage"
+    }
+   ],
+   "audio": "25-05b-code/audio/q1-add20f9d805f.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "q2",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    59,
+    59
+   ],
+   "audio": "25-05b-code/audio/q2-aaf0a31a32ae.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "q2b",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    37,
+    75
+   ],
+   "marks": [
+    {
+     "line": 37,
+     "text": "toContainText('Order #')"
+    },
+    {
+     "line": 75,
+     "text": ".toHaveText(/^Order #\\d+ is being prepared$/)"
+    }
+   ],
+   "audio": "25-05b-code/audio/q2b-b6d68d471015.wav",
+   "duration": 24.102
+  },
+  {
+   "id": "q3",
+   "kind": "explain",
+   "showLines": 78,
+   "focus": [
+    63,
+    77
+   ],
+   "marks": [
+    {
+     "line": 72,
+     "text": "cartScreen.orderTitle"
+    }
+   ],
+   "audio": "25-05b-code/audio/q3-9ab6252b8553.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "outcome",
+   "kind": "explain",
+   "showLines": 78,
+   "audio": "25-05b-code/audio/outcome-89a9eb6dc6e1.wav",
+   "duration": 24.149
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reviewing agent-written tests",
+   "points": [
+    "First /review-test, then your own reading.",
+    "Ask: could it pass if the feature were broken?",
+    "Look for duplicates of tests you already have.",
+    "The agent advises. The reviewer decides."
+   ],
+   "audio": "25-05b-code/audio/remember-341062a71e1e.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.6  When the test fails because the app is wrong",
+   "audio": "25-05b-code/audio/outro-ad7f44185342.wav",
+   "duration": 10.913
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

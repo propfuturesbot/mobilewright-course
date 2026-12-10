@@ -1,0 +1,170 @@
+{
+ "title": "31-06",
+ "file": "checkly.ts",
+ "code": "// 1. Install the reporter (one time)\n//    npm i -D @checkly/playwright-reporter\n\n// 2. src/config/env.ts: the only file that reads the environment\n  reporting: {\n    allure: process.env.ALLURE === '1',\n    checkly: process.env.CHECKLY === '1',\n    blob: process.env.MW_BLOB === '1',\n  },\n\n// 3. mobilewright.config.ts: add it the same way as Allure\nif (env.reporting.checkly) {\n  reporters.push(['@checkly/playwright-reporter']);\n}\n\n// 4. Run it. Checkly's keys come from .env, never from code.\n//    CHECKLY=1 npm test",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "31-06-code/audio/open-c65396d4843b.wav",
+   "duration": 12.446
+  },
+  {
+   "id": "t_install",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "31-06-code/audio/t_install-0d3534172aba.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 2,
+   "audio": "31-06-code/audio/t_env-86fe95fdb8a3.wav",
+   "duration": 12.091
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    4,
+    9
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "the only file that reads the environment",
+     "note": "one place for settings"
+    },
+    {
+     "line": 7,
+     "text": "process.env.CHECKLY === '1'",
+     "note": "off by default"
+    }
+   ],
+   "audio": "31-06-code/audio/why_env-6defd8889786.wav",
+   "duration": 13.886
+  },
+  {
+   "id": "t_config",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 9,
+   "audio": "31-06-code/audio/t_config-3f71f49f7b05.wav",
+   "duration": 8.6
+  },
+  {
+   "id": "why_push",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    12,
+    14
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "'@checkly/playwright-reporter'",
+     "note": "added, not swapped"
+    }
+   ],
+   "method": {
+    "signature": "reporters.push([name, options?])",
+    "text": "Adds one more reporter to the list. list, html and junit keep running."
+   },
+   "audio": "31-06-code/audio/why_push-d580c7635423.wav",
+   "duration": 10.031
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 14,
+   "audio": "31-06-code/audio/t_run-580b9197e6d7.wav",
+   "duration": 14.211
+  },
+  {
+   "id": "honest",
+   "kind": "explain",
+   "showLines": 17,
+   "audio": "31-06-code/audio/honest-59f292e89c3f.wav",
+   "duration": 26.424
+  },
+  {
+   "id": "checkly",
+   "kind": "run",
+   "showLines": 17,
+   "phones": [
+    {
+     "label": "CHECKLY",
+     "src": "31-06/checkly-session.png"
+    }
+   ],
+   "audio": "31-06-code/audio/checkly-5f9091913949.wav",
+   "duration": 16.579,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ CHECKLY=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --workers=2",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (14.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "│ Project  │ Total │ Pass │    Rate │"
+     },
+     {
+      "text": "│ android  │     1 │    1 │ 100.00% │"
+     },
+     {
+      "text": "│ ios      │     1 │    1 │ 100.00% │"
+     },
+     {
+      "text": "│ Checkly Reporter v1.15.0  •  Playwright v1.65.2 │"
+     },
+     {
+      "text": "│ Test Session: https://chkly.link/l/HsNtG │",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Checkly",
+   "points": [
+    "Any Playwright reporter can plug into Mobilewright.",
+    "Add it behind a switch in env.ts, like Allure.",
+    "Keys live in .env or CI secrets, never in code.",
+    "An add-on: not wired into this repo."
+   ],
+   "audio": "31-06-code/audio/remember-19fd0928241b.wav",
+   "duration": 15.325
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.7  What to measure",
+   "audio": "31-06-code/audio/outro-b6323996cc28.wav",
+   "duration": 10.449
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

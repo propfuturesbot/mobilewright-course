@@ -4,7 +4,10 @@
  "language": "markdown",
  "code_from": "course/lessons/21-06-logs-and-crashes/log-notes.md",
  "phones": [
-  {"label": "ANDROID", "src": "21-06/android-login.png"}
+  {
+   "label": "ANDROID",
+   "src": "21-06/android-login.png"
+  }
  ],
  "steps": [
   {
@@ -25,53 +28,65 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "And off it goes. It finds the phone, reads the sign-in screen, and types the email and a wrong password. Then the important bit: it taps Sign in and starts reading the device log straight after, in the same batch, filtered to Brew Stop's process. Then it reads the screen again, and lists the crash reports on the device. And last, it writes its notes."
+   "say": "And off it goes. It finds the phone, reads the sign-in screen, and types the email and the wrong password. Then the important bit: in one batch, it taps Sign in and starts reading the device log straight after, filtered to Brew Stop's process. Then it reads the screen again, and lists the crash reports on the device. And last, it writes its notes. Eleven turns, a bit over a minute."
   },
   {
    "id": "l7_type",
    "kind": "type",
-   "showLines": 7,
+   "showLines": 11,
    "typeFrom": 0,
-   "say": "Let's read the report. First, the steps it took, in order. That's what you'd want from any bug report, and from a person too: what exactly did you do."
+   "say": "Let's read the report. The device, then the steps it took, in order. That's what you'd want from any bug report, and from a person too: what exactly did you do."
   },
   {
    "id": "l11_type",
    "kind": "type",
-   "showLines": 11,
-   "typeFrom": 7,
-   "say": "Then what the screen said. Wrong email or password, the element with the test ID login error, and we're still on the form. So the app noticed the problem and told the user."
+   "showLines": 15,
+   "typeFrom": 11,
+   "say": "Then what the screen said. Wrong email or password, the element with the test ID login error, and we're still on the sign-in screen. So the app noticed the problem and told the user."
   },
   {
    "id": "l17_type",
    "kind": "type",
-   "showLines": 17,
-   "typeFrom": 11,
-   "say": "Then the two flight recorders. The device log from the tap onwards: nothing alarming, no errors, no exceptions. And the crash reports: none for Brew Stop."
+   "showLines": 27,
+   "typeFrom": 15,
+   "say": "Then the two flight recorders. The device log from the tap onwards: just two entries, and both are about the keyboard animation. No exceptions, no stack traces, nothing about sign-in. And the crash reports: none at all."
   },
   {
    "id": "l17_why",
    "kind": "explain",
-   "showLines": 17,
-   "focus": [13, 14],
-   "marks": [
-    {"line": 13, "text": "process com.mwcourse.brewstop", "note": "only our app"},
-    {"line": 14, "text": "after the tap", "note": "logs start at the call"}
+   "showLines": 27,
+   "focus": [
+    17,
+    24
    ],
-   "say": "Two details here are worth a pause. It filtered the log to our app's process. A phone's log is a fire hose: thousands of lines from the system and every other app. Filtering is what makes it readable, and cheap. And it says after the tap, which is honest. This log can't tell us anything about what happened before the agent started listening."
+   "marks": [
+    {
+     "line": 17,
+     "text": "process com.mwcourse.brewstop"
+    },
+    {
+     "line": 23,
+     "text": "frame-timing noise from the system"
+    }
+   ],
+   "say": "Two details here are worth a pause. It filtered the log to our app's process. A phone's log is a fire hose: thousands of lines from the system and every other app. Filtering is what makes it readable, and cheap. And it didn't panic at the word error in the first line. It read it, saw a keyboard animation timing out, and called it system noise. That's a judgement call, and it's the right one here. But it's exactly the kind of call you should double-check."
   },
   {
    "id": "l21_type",
    "kind": "type",
-   "showLines": 21,
-   "typeFrom": 17,
-   "say": "And the verdict. Working as designed: a wrong password shows an error. No crash, and no bug."
+   "showLines": 32,
+   "typeFrom": 27,
+   "say": "And the verdict. Working as designed: a wrong password shows a clear error, and the app stays up. Not a bug."
   },
   {
    "id": "review",
    "kind": "explain",
-   "showLines": 21,
-   "focus": [19, 21],
-   "say": "Now, is that the end of the ticket? Not quite, and this is where you come in. The agent has ruled out a crash, and shown that a wrong password gives a clear error. That's useful, and it's work I didn't have to do. But only you can go back to the user and ask: which password did you type? The agent narrows the search. A person closes the ticket."
+   "showLines": 32,
+   "focus": [
+    30,
+    32
+   ],
+   "say": "Now, is that the end of the ticket? Not quite, and the agent says so itself: ask the user which password they typed. That's where you come in. The agent has ruled out a crash, and shown that a wrong password gives a clear error. That's useful, and it's work I didn't have to do. But only a person can go back to the user. The agent narrows the search. A person closes the ticket."
   },
   {
    "id": "remember",
@@ -94,26 +109,63 @@
  ],
  "terminal": {
   "agent-prompt": [
-   {"text": "$ claude", "tone": "plain"},
-   {"text": "> A user says sign-in doesn't work. Reproduce it with"},
-   {"text": "  the demo email and a wrong password. Read Brew Stop's"},
-   {"text": "  device logs from the moment you tap Sign in, then"},
-   {"text": "  check crash reports. Write what you found and your"},
-   {"text": "  verdict to log-notes.md."}
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> A user says sign-in doesn't work. Reproduce it with"
+   },
+   {
+    "text": "  the demo email and a wrong password. Read Brew Stop's"
+   },
+   {
+    "text": "  device logs from the moment you tap Sign in, then"
+   },
+   {
+    "text": "  check crash reports. Write what you found and your"
+   },
+   {
+    "text": "  verdict to log-notes.md."
+   }
   ],
   "agent": [
-   {"text": "● mobile_list_available_devices  → Pixel 8 API 36", "tone": "ok"},
-   {"text": "● mobile_list_elements_on_screen"},
-   {"text": "● tap login-email · type · tap login-password · type"},
-   {"text": "● tap login-submit · mobile_get_device_logs"},
-   {"text": "● mobile_list_elements_on_screen"},
-   {"text": "● mobile_list_crashes"},
-   {"text": "● Write log-notes.md", "tone": "ok"}
+   {
+    "text": "● mobile_list_available_devices "
+   },
+   {
+    "text": "● mobile_list_elements_on_screen "
+   },
+   {
+    "text": "● tap · type demo@brewstop.app · tap · type"
+   },
+   {
+    "text": "● tap · get_device_logs"
+   },
+   {
+    "text": "● mobile_list_elements_on_screen "
+   },
+   {
+    "text": "● mobile_list_crashes "
+   },
+   {
+    "text": "  … 2 more steps"
+   },
+   {
+    "text": "● Bash Check for lines over 68 characters"
+   },
+   {
+    "text": "  11 turns · 68 s · $0.40",
+    "tone": "ok"
+   }
   ]
  },
  "videos": {
   "agent": [
-   {"label": "ANDROID", "video": "21-06/agent-android-t.mp4"}
+   {
+    "label": "ANDROID",
+    "video": "21-06/agent-android-t.mp4"
+   }
   ]
  },
  "recordings": {
@@ -124,8 +176,14 @@
   "agent": {
    "cmd": "AGENT",
    "prompt": "Use Mobile MCP on the Android emulator. Brew Stop (com.mwcourse.brewstop) is open on its sign-in screen. A user says sign-in doesn't work. Reproduce it: type demo@brewstop.app and the wrong password wrong-password-123. Mobile MCP's device log tool only captures logs from the moment it is called, so in ONE mobile_batch_commands call, tap Sign in and then call mobile_get_device_logs filtered to process=com.mwcourse.brewstop with a limit of 50. Then read the screen with mobile_list_elements_on_screen and list the crash reports with mobile_list_crashes. Write what you did, what the screen said, what the logs and crash reports showed, and your verdict to course/lessons/21-06-logs-and-crashes/log-notes.md as short Markdown, every line 68 characters or fewer. Do not change any other file.",
-   "platforms": ["android"],
-   "allowedTools": ["mcp__mobile-mcp__*", "Read", "Write"],
+   "platforms": [
+    "android"
+   ],
+   "allowedTools": [
+    "mcp__mobile-mcp__*",
+    "Read",
+    "Write"
+   ],
    "expect": "pass",
    "writes": "course/lessons/21-06-logs-and-crashes/log-notes.md"
   }

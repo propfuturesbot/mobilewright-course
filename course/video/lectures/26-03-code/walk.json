@@ -1,0 +1,340 @@
+{
+ "title": "26-03",
+ "file": "ONE-TEST.md",
+ "code": "# One test, end to end\n\nTest: \"changing the quantity changes the total\"\nSpec: tests/cart/order.spec.ts:22, tag @regression\nTraced from the working tree at commit af4fc40 (2026-12-10).\nEvery file and line below was read, not guessed.\n\n## The whole trip\n\n```mermaid\nsequenceDiagram\n  participant S as order.spec.ts\n  participant F as fixtures\n  participant O as OrderFlow\n  participant U as links + Navigator\n  participant C as CartScreen\n  participant A as Brew Stop app\n  S->>F: asks for order and cartScreen\n  F->>C: new CartScreen(screen, os)\n  F->>O: new OrderFlow(navigator, ..., cartScreen)\n  S->>O: startWithCart([espresso, butterCroissant])\n  O->>U: links.cart([1, 201])\n  U-->>O: brewstop://cart?add=1,201\n  O->>U: navigator.open(url)\n  U->>A: device.openUrl(url)\n  U->>A: iOS only: tap \"Open\" if asked\n  A->>A: handleLink adds 1 and 201, Small\n  O->>C: expectLoaded()\n  C->>A: wait for getByTestId('cart-title')\n  S->>C: expect(total) is $5.00\n  S->>C: increase(menu.espresso)\n  C->>C: line('plus', espresso, 'Small')\n  C->>A: tap getByTestId('cart-plus-1-small')\n  A->>A: onChangeQuantity(0, 1)\n  S->>C: expect qty 2 and line total $6.00\n  S->>C: expect(total) is $8.00\n```\n\n## Step by step\n\n### 1. The spec asks for two fixtures\n\n- `tests/cart/order.spec.ts:22` names `{ order, cartScreen }`.\n- `tests/cart/order.spec.ts:1` imports `test`, `expect`,\n  `menu`, `money` and `priceOf` from `src/fixtures` only.\n\n### 2. The fixtures build the objects\n\n- `src/fixtures/index.ts:55` cartScreen is\n  `new CartScreen(screen, os)`.\n- `src/fixtures/index.ts:47` os is the project's platform.\n- `src/fixtures/index.ts:61` navigator is\n  `new Navigator(device, screen, os)`.\n- `src/fixtures/index.ts:64` order is `new OrderFlow(...)`,\n  given navigator, menuScreen, itemScreen, cartScreen, tabs.\n\n### 3. The flow starts the test in a cart\n\n- `tests/cart/order.spec.ts:23` calls\n  `order.startWithCart([menu.espresso, menu.butterCroissant])`.\n- `src/flows/order.flow.ts:35` startWithCart. Line 36 wraps\n  it in a report step: \"Start with Espresso, Butter\n  Croissant in the cart\".\n- `src/data/menu.ts:6` espresso is id 1, price 3.0.\n- `src/data/menu.ts:9` butterCroissant is id 201, price 2.0.\n- `src/flows/order.flow.ts:37` maps the drinks to ids and\n  calls `navigator.open(links.cart([1, 201]))`.\n\n### 4. The utils open the deep link\n\n- `src/utils/deeplinks.ts:12` links.cart returns\n  `brewstop://cart?add=1,201`.\n- `src/utils/navigator.ts:20` open(url).\n- `src/utils/navigator.ts:21` `device.openUrl(url)`.\n- `src/utils/navigator.ts:22` on Android it stops here.\n- `src/utils/navigator.ts:23` on iOS it looks for the\n  system \"Open\" button by role (iOS's prompt, not the app's),\n  waits up to 2 s (line 25) and taps it if shown (line 28).\n\n### 5. The app fills the cart\n\n- `demo-app/App.tsx:115` the url listener calls handleLink.\n- `demo-app/App.tsx:38` parseLink splits out `add=1,201`.\n- `demo-app/App.tsx:83` signs the demo user in if needed.\n- `demo-app/App.tsx:89` the cart branch adds each id as\n  Small through addToCart (line 61), then shows the cart\n  tab (line 95).\n\n### 6. The flow waits for the cart screen\n\n- `src/flows/order.flow.ts:38` `this.cart.expectLoaded()`.\n- `src/screens/base.screen.ts:30` expectLoaded asserts\n  `this.id(this.loadedMarker)` is visible (line 31).\n- `src/screens/cart.screen.ts:6` loadedMarker is\n  `cart-title`.\n- `demo-app/src/screens/CartScreen.tsx:53` is\n  `<Heading testID=\"cart-title\">`.\n- `demo-app/src/ui.tsx:56` Heading puts testID on its Text.\n\n### 7. The first assertion: total before\n\n- `tests/cart/order.spec.ts:24` expects `cartScreen.total`\n  to read `money(3.0 + 2.0)`, which is `$5.00`.\n- `src/screens/cart.screen.ts:9` total is\n  `this.id('cart-total')`.\n- `demo-app/src/screens/CartScreen.tsx:85` the Text with\n  `testID=\"cart-total\"` shows `money(total)` (line 86).\n\n### 8. The action: tap plus on the espresso line\n\n- `tests/cart/order.spec.ts:26`\n  `cartScreen.increase(menu.espresso)`.\n- `src/screens/cart.screen.ts:20` increase; size defaults\n  to Small.\n- `src/screens/cart.screen.ts:21`\n  `this.line('plus', drink, size).tap()`.\n\n### 9. The locator and the test ID\n\n- `src/screens/cart.screen.ts:15` line() builds\n  `cart-${part}-${drink.id}-${size.toLowerCase()}`,\n  so the test ID is `cart-plus-1-small`.\n- `src/screens/base.screen.ts:25` id(testId) returns\n  `this.screen.getByTestId(testId)` (line 26).\n- getByTestId reads the iOS accessibility identifier and\n  the Android resource-id (CLAUDE.md, \"Facts\").\n\n### 10. The element in the app\n\n- `demo-app/src/screens/CartScreen.tsx:62` key is\n  `${l.item.id}-${l.size.toLowerCase()}`, so `1-small`.\n- `demo-app/src/screens/CartScreen.tsx:78` is\n  ``<Button testID={`cart-plus-${key}`} title=\"+\" ...>``.\n- `demo-app/src/ui.tsx:30` Button passes testID to a\n  Pressable with role button and label \"+\" (lines 33-35).\n- The tap runs `onChangeQuantity(i, 1)`\n  (`demo-app/src/screens/CartScreen.tsx:78`).\n- `demo-app/App.tsx:180` adds 1 to that line's quantity.\n\n### 11. The assertions after the tap\n\n- `tests/cart/order.spec.ts:28` quantity is `'2'`.\n  Getter `src/screens/cart.screen.ts:18`, test ID\n  `cart-qty-1-small`, element\n  `demo-app/src/screens/CartScreen.tsx:75`.\n- `tests/cart/order.spec.ts:29` line total is\n  `priceOf(menu.espresso, 'Small', 2)`, which is `$6.00`.\n  priceOf is `src/data/menu.ts:22`. Getter\n  `src/screens/cart.screen.ts:17`, test ID\n  `cart-line-total-1-small`, element\n  `demo-app/src/screens/CartScreen.tsx:69`.\n- `tests/cart/order.spec.ts:30` total is\n  `money(3.0 * 2 + 2.0)`, which is `$8.00`.\n- `src/data/menu.ts:19` money formats like the app's own\n  `demo-app/src/data.ts:70`.\n- The app's prices come from `demo-app/src/data.ts:44`\n  (coffee from id 1 at 3.0) and line 46 (bakery from\n  id 201 at 2.0), so the data layer matches the app.\n\n## What to notice\n\n- The spec never locates an element. Every test ID lives\n  in `src/screens/cart.screen.ts`.\n- The test ID is built the same way on both sides: drink\n  id plus lower-case size (cart.screen.ts:15 and\n  CartScreen.tsx:62).\n- Only two calls act on the phone: `device.openUrl` and\n  the tap. expectLoaded and each `expect` read the screen\n  and retry until they pass; there is no sleep anywhere.\n- The iOS \"Open\" prompt is the one platform difference,\n  and it is hidden in `src/utils/navigator.ts`.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-03-code/audio/prompt-c31c16deec05.wav",
+   "duration": 18.901,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Follow map 3 in .claude/skills/map-framework/SKILL.md,"
+     },
+     {
+      "text": "  one test end to end, for the test \"changing the"
+     },
+     {
+      "text": "  quantity changes the total\" in"
+     },
+     {
+      "text": "  tests/cart/order.spec.ts. Trace every call: the spec"
+     },
+     {
+      "text": "  line, the fixture, the flow method, the util, the"
+     },
+     {
+      "text": "  screen method, the locator, the test ID, and the"
+     },
+     {
+      "text": "  element in demo-app/src. Give a Mermaid sequence"
+     },
+     {
+      "text": "  diagram, then each step with file and line. Write it"
+     },
+     {
+      "text": "  to course/lessons/26-03-one-test-end-to-end/maps/ONE-"
+     },
+     {
+      "text": "  TEST.md. Keep lines under 68 characters. Do not change"
+     },
+     {
+      "text": "  any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-03-code/audio/agent-59b4c1e88b22.wav",
+   "duration": 26.424,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Read skill, lesson folder and spec"
+     },
+     {
+      "text": "● Bash Read existing map, notes, src tree"
+     },
+     {
+      "text": "● Bash Read fixture, flow, utils, screens, data"
+     },
+     {
+      "text": "● Bash Read fixture, flow, utils, screens, data"
+     },
+     {
+      "text": "● Bash Read app CartScreen and deep-link handling"
+     },
+     {
+      "text": "● Grep testID=\\{testID\\}|function Button|function Heading"
+     },
+     {
+      "text": "  … 8 more steps"
+     },
+     {
+      "text": "● Bash Show changed files"
+     },
+     {
+      "text": "  16 turns · 79 s · $0.75",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_head",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    1,
+    6
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "tests/cart/order.spec.ts:22"
+    },
+    {
+     "line": 6,
+     "text": "read, not guessed"
+    }
+   ],
+   "audio": "26-03-code/audio/s_head-b0c657473904.wav",
+   "duration": 12.121
+  },
+  {
+   "id": "s_seq",
+   "kind": "explain",
+   "showLines": 25,
+   "focus": [
+    10,
+    25
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "links.cart([1, 201])"
+    },
+    {
+     "line": 25,
+     "text": "device.openUrl(url)"
+    }
+   ],
+   "audio": "26-03-code/audio/s_seq-f41272b94709.wav",
+   "duration": 17.136
+  },
+  {
+   "id": "why_seq",
+   "kind": "explain",
+   "showLines": 37,
+   "focus": [
+    26,
+    37
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "iOS only"
+    },
+    {
+     "line": 33,
+     "text": "tap getByTestId('cart-plus-1-small')"
+    }
+   ],
+   "audio": "26-03-code/audio/why_seq-62c61bbfc25e.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "s_fixtures",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    39,
+    56
+   ],
+   "marks": [
+    {
+     "line": 43,
+     "text": "{ order, cartScreen }"
+    },
+    {
+     "line": 54,
+     "text": "new OrderFlow(...)"
+    }
+   ],
+   "audio": "26-03-code/audio/s_fixtures-6a47cf968498.wav",
+   "duration": 18.762
+  },
+  {
+   "id": "s_link",
+   "kind": "explain",
+   "showLines": 79,
+   "focus": [
+    57,
+    79
+   ],
+   "marks": [
+    {
+     "line": 67,
+     "text": "links.cart([1, 201])"
+    },
+    {
+     "line": 76,
+     "text": "on iOS it looks for the"
+    }
+   ],
+   "audio": "26-03-code/audio/s_link-ef1fa6426a37.wav",
+   "duration": 15.929
+  },
+  {
+   "id": "s_app",
+   "kind": "explain",
+   "showLines": 99,
+   "focus": [
+    80,
+    99
+   ],
+   "marks": [
+    {
+     "line": 82,
+     "text": "demo-app/App.tsx:115"
+    },
+    {
+     "line": 97,
+     "text": "<Heading testID=\"cart-title\">"
+    }
+   ],
+   "audio": "26-03-code/audio/s_app-c3c5583b0882.wav",
+   "duration": 17.183
+  },
+  {
+   "id": "s_action",
+   "kind": "explain",
+   "showLines": 127,
+   "focus": [
+    109,
+    127
+   ],
+   "marks": [
+    {
+     "line": 121,
+     "text": "cart-${part}-${drink.id}-${size.toLowerCase()}"
+    },
+    {
+     "line": 122,
+     "text": "cart-plus-1-small"
+    }
+   ],
+   "audio": "26-03-code/audio/s_action-04c0d4eb564b.wav",
+   "duration": 17.554
+  },
+  {
+   "id": "why_id",
+   "kind": "explain",
+   "showLines": 139,
+   "focus": [
+    128,
+    139
+   ],
+   "marks": [
+    {
+     "line": 131,
+     "text": "${l.item.id}-${l.size.toLowerCase()}"
+    },
+    {
+     "line": 133,
+     "text": "testID={`cart-plus-${key}`}"
+    }
+   ],
+   "audio": "26-03-code/audio/why_id-cbc32d1d24ef.wav",
+   "duration": 16.672
+  },
+  {
+   "id": "s_after",
+   "kind": "explain",
+   "showLines": 158,
+   "focus": [
+    140,
+    158
+   ],
+   "marks": [
+    {
+     "line": 153,
+     "text": "money(3.0 * 2 + 2.0)"
+    },
+    {
+     "line": 158,
+     "text": "so the data layer matches the app"
+    }
+   ],
+   "audio": "26-03-code/audio/s_after-a8efdc507226.wav",
+   "duration": 14.536
+  },
+  {
+   "id": "s_notice",
+   "kind": "explain",
+   "showLines": 171,
+   "focus": [
+    160,
+    171
+   ],
+   "marks": [
+    {
+     "line": 162,
+     "text": "The spec never locates an element"
+    },
+    {
+     "line": 167,
+     "text": "Only two calls act on the phone"
+    }
+   ],
+   "audio": "26-03-code/audio/s_notice-279ba52eef67.wav",
+   "duration": 19.087
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "One test, end to end",
+   "points": [
+    "Follow one test from the spec line down to the app.",
+    "A test gets only the fixtures it names.",
+    "The test ID is built in the screen object and set in the app.",
+    "Most calls never touch the phone."
+   ],
+   "audio": "26-03-code/audio/remember-786872e830ad.wav",
+   "duration": 16.068
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.4  The dependency map",
+   "audio": "26-03-code/audio/outro-c1e0be878313.wav",
+   "duration": 11.935
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-03-one-test-end-to-end",
+  "      ▾ maps",
+  "          ONE-TEST.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

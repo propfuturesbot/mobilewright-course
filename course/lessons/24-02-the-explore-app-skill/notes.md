@@ -25,3 +25,14 @@
 - Rewrite `24-02b-code` from the real `report.md`: counts, bugs, missing test IDs, recommendations, and the
   focus line numbers. If the agent found no bug, drop step `bug`'s claim and say so plainly.
 - The turns / time / cost line in the agent's terminal comes from the real stream.
+
+## Recorded 2026-12-10
+
+- Clean session: record.py now adds `--setting-sources project --strict-mcp-config` (no personal MCP servers or
+  hooks; the user-level CLAUDE.md text is still read). The writer's placeholders (menu.md, report.md,
+  report.md.txt) and notes.md/opener.md were moved out of this folder during the session.
+- AGENT real: 60 turns, 388 s, $2.83. menu.md = 34 scenarios (498 lines); report.md: 3 probable bugs ("1 items"
+  for one result, confirmed in MenuScreen.tsx line 71; search/filter reset after a drink; favourites lost on
+  restart, favourites are App state), 4 missing test IDs, what to automate first. report.md.txt via softwrap.py;
+  24-02b re-authored as reveals. 24.3 and 24.5 are still written against the old placeholder catalog: they need
+  `menu.md.txt` regenerated from the real menu.md and their steps re-mapped (not done).

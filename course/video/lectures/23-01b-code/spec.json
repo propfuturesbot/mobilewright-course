@@ -30,7 +30,7 @@
    "kind": "run",
    "run": "with",
    "showLines": 0,
-   "say": "Same prompt, same model, same settings. The one difference: this folder has its handbook, and Claude Code loads CLAUDE dot M D into the session before it reads a single word of my prompt. So watch what it reads this time. The login screen object, the fixtures, the sign-in tests that already exist, and the test data. It's doing what the handbook says: read before you write."
+   "say": "Same prompt, same model, same settings. The one difference: this folder has its handbook, and Claude Code loads CLAUDE dot M D before it reads my prompt. Watch the first thing it does: it loads the write test skill, from the handbook's skills folder. Then it reads the auth tests, the screens, the test data and the scenarios, checks the app's error message, writes the file, and runs the checks. Fifteen turns, forty seconds."
   },
   {
    "id": "l1_type",
@@ -44,81 +44,77 @@
      "note": "the framework's one import"
     }
    ],
-   "say": "And here's the result. The very first line already tells the story. Test and expect come from our fixtures, and so does users, our test data."
+   "say": "And here's the result. The same first line: test, expect and users, from our fixtures."
   },
   {
    "id": "head_type",
    "kind": "type",
-   "showLines": 7,
+   "showLines": 11,
    "typeFrom": 1,
    "marks": [
     {
-     "line": 6,
+     "line": 10,
      "text": "'@regression'",
      "note": "a tag"
     }
    ],
-   "say": "The test's name reads like the scenario: an unknown email shows the same error as a wrong password. And it has a tag, at regression. It asks for the login screen object, not for the raw screen."
+   "say": "A comment with the scenario, and the same reason in slightly different words. The same name, the same tag. It asks for the login screen object, not the raw screen."
   },
   {
    "id": "body_type",
    "kind": "type",
-   "showLines": 16,
-   "typeFrom": 7,
-   "say": "Then the body. Sign in as users dot unknown, and check two things: the error says wrong email or password, and the Sign in button is still there, so we know we stayed on the form."
+   "showLines": 18,
+   "typeFrom": 11,
+   "say": "And the same body. Sign in as users dot unknown, and check the error and that the Sign in button is still there. Line for line, it's nearly the same test."
   },
   {
    "id": "signin",
-   "kind": "method",
-   "showLines": 16,
+   "kind": "explain",
+   "showLines": 18,
    "focus": [
-    8,
-    8
+    12,
+    12
    ],
    "marks": [
     {
-     "line": 8,
+     "line": 12,
      "text": "users.unknown",
      "note": "already in the test data"
     }
    ],
-   "method": {
-    "signature": "signIn(user: User): Promise<void>",
-    "text": "Fills the form and submits it. Does not wait for the result: the test decides what to expect."
-   },
    "say": "Sign in is a method on the login screen object. It fills the form, masks the password, and taps the button, and it never asserts anything. The test decides what correct means. And users dot unknown was already sitting in our test data, waiting for exactly this case. The agent found it instead of typing an email."
   },
   {
    "id": "run_lint",
    "kind": "run",
    "run": "lint-with",
-   "showLines": 16,
-   "say": "Same judge. npm run lint colon framework, in the copy with the handbook. Clean. Not one rule broken."
+   "showLines": 18,
+   "say": "Same judge. npm run lint colon framework, in the copy with the handbook. Clean."
   },
   {
    "id": "run_pass",
    "kind": "run",
    "run": "pass",
-   "showLines": 16,
+   "showLines": 18,
    "say": "And of course it has to work. npx mobilewright test, on both phones. The unknown email goes in, the error comes up, and we're still on the form. Two passed."
   },
   {
    "id": "score",
    "kind": "explain",
-   "showLines": 16,
-   "say": "So let's fill in that scoreboard. Same request, same agent. Without the handbook: four kinds of rule broken, and a reviewer has to send it back. With it: imports from the fixtures, no locators in the test, named test data, a tag, and green on both phones. The only thing we changed was a few files of plain English in the repo. [TODO(verify): one sentence with the real time and cost of both sessions, from their result lines.]"
+   "showLines": 18,
+   "say": "So let's fill in that scoreboard honestly. Same request, same agent. Without the handbook: fixtures, screen object, named test data, a tag, clean. With it: the same, and green on both phones. Thirty-seven cents each. The handbook barely changed the code here, and I'll take that lesson. In a repo where every test already looks the same, and a checker is one command away, an agent picks the conventions up from the code. Where the handbook earns its keep is everything the code can't show: which skill to use, run it three times, don't commit, ask before you clear app data. And in a messy repo, it's the only consistent voice."
   },
   {
    "id": "remember",
    "kind": "remember",
    "heading": "Why an agent ignores your conventions",
    "points": [
-    "An agent only knows what is written in the repo.",
-    "Same prompt, different repo, different code.",
+    "An agent learns your conventions from what the repo shows it.",
+    "Consistent code and a checker teach as much as a handbook.",
     "The rule checker shows the difference in seconds.",
-    "Write your rules down once, where the agent reads them."
+    "Write down what the code can't show: how you work."
    ],
-   "say": "So, four things to remember. An agent only knows what's written in the repo. The same prompt in a different repo gives you different code. The rule checker shows you the difference in seconds. And the fix isn't a longer prompt every time. It's writing your rules down once, where the agent reads them."
+   "say": "So, four things to remember. An agent learns your conventions from what the repo shows it. Consistent code and a rule checker teach as much as a handbook. The checker shows you the difference in seconds. And the handbook is for what the code can't show: how your team works."
   },
   {
    "id": "outro",
@@ -130,26 +126,32 @@
  "terminal": {
   "with": [
    {
-    "text": "● Read src/screens/login.screen.ts"
+    "text": "● Skill write-test Sign-in with an email that has no account shows the same erro"
    },
    {
-    "text": "● Read src/fixtures/index.ts"
+    "text": "● Bash Read auth tests, screens, data, scenarios"
    },
    {
-    "text": "● Read tests/auth/login.spec.ts"
+    "text": "● Bash Read login screen, scenario, fixtures"
    },
    {
-    "text": "● Read src/data/users.ts"
+    "text": "● Bash Check app source for sign-in error messages"
    },
    {
     "text": "● Write unknown-email.spec.ts",
     "tone": "ok"
    },
    {
-    "text": "● Bash npm run check"
+    "text": "● Bash Check line lengths and run framework checks"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "  … 6 more steps"
+   },
+   {
+    "text": "● Bash Re-run framework checks"
+   },
+   {
+    "text": "  15 turns · 40 s · $0.37",
     "tone": "ok"
    }
   ],
@@ -159,8 +161,13 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 30 files follow the framework rules",
-    "tone": "ok"
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
+   },
+   {
+    "text": "> node tools/check-framework.mjs"
+   },
+   {
+    "text": "✓ 30 files follow the framework rules"
    }
   ],
   "pass": [
@@ -172,19 +179,37 @@
     "text": ""
    },
    {
-    "text": "  ✓ [android] › auth/unknown-email.spec.ts › Sign in › an unknown email shows the same error as a wrong password",
+    "text": "  ✓ [android] › tests/auth/unknown-email.spec.ts:8:3 › Sign in › an unknown email shows the same error as a wrong password @regression (3.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › auth/unknown-email.spec.ts › Sign in › an unknown email shows the same error as a wrong password",
+    "text": "  ✓ [ios] › tests/auth/unknown-email.spec.ts:8:3 › Sign in › an unknown email shows the same error as a wrong password @regression (8.3s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  2 passed (14.1s)",
+    "tone": "ok"
+   }
+  ],
+  "with-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
    },
    {
-    "text": "  2 passed",
-    "tone": "ok"
+    "text": "> Add a test for this: when someone signs in with an email"
+   },
+   {
+    "text": "  that has no account, the app shows the same error as for"
+   },
+   {
+    "text": "  a wrong password. Put it in tests/auth/unknown-"
+   },
+   {
+    "text": "  email.spec.ts. Keep every line 68 characters or fewer."
+   },
+   {
+    "text": "  Don't run it on a phone."
    }
   ]
  },
@@ -192,11 +217,11 @@
   "pass": [
    {
     "label": "iPHONE",
-    "video": "23-01/pass-ios-t.mp4"
+    "video": "23-01b/pass-ios-t.mp4"
    },
    {
     "label": "ANDROID",
-    "video": "23-01/pass-android-t.mp4"
+    "video": "23-01b/pass-android-t.mp4"
    }
   ]
  },

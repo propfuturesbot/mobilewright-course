@@ -13,59 +13,122 @@
   },
   {
    "id": "t_summary",
-   "kind": "type",
-   "showLines": 1,
-   "typeFrom": 0,
-   "say": "First line: one failed, one distinct problem, most likely a test bug. That's the summary line the skill asked for."
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    1,
+    4
+   ],
+   "say": "First, the summary line the skill asked for. One test failed, one distinct problem: a test bug, a wrong test ID. And it already names the right one: item size small.",
+   "marks": [
+    {
+     "line": 3,
+     "text": "1 test failed, 1 distinct problem"
+    }
+   ]
   },
   {
    "id": "t_what",
-   "kind": "type",
-   "showLines": 8,
-   "typeFrom": 1,
-   "say": "Then the problem. The test, the phone, and what failed: the tap on item size short. And expected and actual, in the report's own words."
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    6,
+    14
+   ],
+   "say": "Then the problem. The test, the phone, and the exact line: line ten, the tap on item size short. And expected and actual, in the report's own words: no matching element found after five seconds.",
+   "marks": [
+    {
+     "line": 10,
+     "text": "item-size-short"
+    },
+    {
+     "line": 14,
+     "text": "no matching element found after 5000ms"
+    }
+   ]
   },
   {
    "id": "t_class",
-   "kind": "type",
-   "showLines": 13,
-   "typeFrom": 8,
-   "say": "Then the verdict. Test bug, high confidence. With the evidence: the view tree has small, medium and large, and no short. And the next step, for the test owner: use item size small."
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    16,
+    31
+   ],
+   "say": "Then the verdict. Test bug, high confidence. And the evidence. The steps before it passed. The screenshot shows the Espresso screen fully loaded, with small, medium and large. The app's own source builds the size IDs from those three names. And it rules out app bug, flaky and environment, each with a reason.",
+   "marks": [
+    {
+     "line": 16,
+     "text": "test bug, high"
+    },
+    {
+     "line": 25,
+     "text": "`item-size-short` is not one of them."
+    }
+   ]
   },
   {
    "id": "why_evidence",
    "kind": "explain",
-   "say": "This is what a useful diagnosis looks like. It doesn't just say test bug. It says why, and the why is something I can check in ten seconds: open the view tree and look. If that line said 'probably a timing issue', I'd know it was guessing.",
-   "showLines": 13,
+   "showLines": 31,
    "focus": [
-    9,
-    11
+    22,
+    27
    ],
+   "say": "This is what a useful diagnosis looks like. It doesn't just say test bug. It says why, and the why is something I can check in ten seconds: open the app's item screen, and look at how the ID is built. If that line said probably a timing issue, I'd know it was guessing.",
    "marks": [
     {
-     "line": 9,
-     "text": "test bug, high",
-     "note": "a verdict"
+     "line": 22,
+     "text": "item-size-${s.toLowerCase()}"
+    }
+   ]
+  },
+  {
+   "id": "s_fix",
+   "kind": "explain",
+   "showLines": 48,
+   "focus": [
+    33,
+    48
+   ],
+   "say": "Then the next step, for the test owner. The smallest fix: item size small on line ten. Then a better one: this test bypasses the framework, and that's how a wrong ID got in. Fixtures, a deep link, the item screen's choose method. And look at the last line: don't raise the timeout, because waiting longer can't find an element that doesn't exist. That's the skill's rule, in its own words.",
+   "marks": [
+    {
+     "line": 34,
+     "text": "`item-size-small`"
     },
     {
-     "line": 10,
-     "text": "the failure has",
-     "note": "and its evidence"
+     "line": 47,
+     "text": "Do not raise the 5000ms timeout"
     }
    ]
   },
   {
    "id": "t_unknown",
-   "kind": "type",
-   "showLines": 16,
-   "typeFrom": 13,
-   "say": "And the last part, the one I like most. What it couldn't determine: whether the ID was changed on purpose. With no pull request, there was no diff to compare."
+   "kind": "explain",
+   "showLines": 60,
+   "focus": [
+    50,
+    60
+   ],
+   "say": "And the last part, the one I like most. What it couldn't determine. Look at the first one: it couldn't find the view tree. It looked in the report's data folder, found the screenshot and the error context, and no JSON. So it said so, and used the app's source and the screenshot instead. That's exactly the honesty the skill asks for.",
+   "marks": [
+    {
+     "line": 52,
+     "text": "The view tree attachment was not on disk"
+    }
+   ]
   },
   {
    "id": "grade",
    "kind": "explain",
-   "say": "Is it right? Yes, and I know, because I broke it myself. Right class, right evidence, right fix, and honest about what it couldn't see. That's the easy case, though. A missing test ID is about as clear as failures get. In lecture 32.5, we'll make it harder.",
-   "showLines": 16
+   "showLines": 60,
+   "focus": [
+    52,
+    55
+   ],
+   "say": "Is it right? Yes, and I know, because I broke it myself. Right class, right evidence, right fix. And here's a twist. In the last lecture, the HTML report did show the view tree attachment. It's stored inside the report page itself, not as a file in its data folder, so an agent reading files can't find it. Now we know. Still, a missing test ID is about as clear as failures get. In lecture 32.5, we'll make it harder.",
+   "marks": []
   },
   {
    "id": "remember",

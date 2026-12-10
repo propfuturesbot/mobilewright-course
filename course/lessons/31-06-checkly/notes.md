@@ -16,3 +16,10 @@
   that run doesn't happen, change `honest` to say it hasn't been run, and drop the `checkly` step and recording.
 - What Checkly actually shows for a Playwright-reporter run (the `checkly` narration: "the test session, both phones,
   status and timings").
+
+## Recorded 2026-12-10
+
+- Real run in a scratch copy (deleted): @checkly/playwright-reporter 1.15.0 installs next to Mobilewright 1.0.1;
+  `['@checkly/playwright-reporter']` needs no options; keys CHECKLY_API_KEY / CHECKLY_ACCOUNT_ID from the environment.
+  2 passed; it prints a summary table and "Test Session: <link>". Still = session page, account header cropped.
+  `honest` and `checkly` narration rewritten to what happened.

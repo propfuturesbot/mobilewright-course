@@ -1,0 +1,265 @@
+{
+ "title": "33-03",
+ "file": "settings-save.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  links,\n  users,\n} from '../../../src/fixtures';\n\n// SET-003 in docs/scenarios/settings.md\ntest.describe('Settings', () => {\n  test(\n    'save name waits for a new name',\n    { tag: ['@regression'] },\n    async ({ navigator, settingsScreen }) => {\n      const current = users.standard.name;\n      await navigator.open(links.settings);\n      await settingsScreen.expectLoaded();\n      // toHaveValue, not toHaveText: iOS reports the label.\n      await expect(settingsScreen.displayName).toHaveValue(current);\n      await expect(settingsScreen.saveName).toBeDisabled();\n\n      await settingsScreen.displayName.clear();\n      await expect(settingsScreen.saveName).toBeDisabled();\n\n      await settingsScreen.displayName.fill('   ');\n      await expect(settingsScreen.saveName).toBeDisabled();\n\n      await settingsScreen.displayName.fill(`  ${current}  `);\n      await expect(settingsScreen.saveName).toBeDisabled();\n\n      await settingsScreen.displayName.fill('Asha');\n      await expect(settingsScreen.saveName).toBeEnabled();\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "33-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "33-03/android-login.png"
+    }
+   ],
+   "audio": "33-03-code/audio/prompt-0775cb8567e0.wav",
+   "duration": 14.303,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /write-test Automate SET-003 from settings.md."
+     },
+     {
+      "text": "  Write settings-save.spec.ts in this lesson folder,"
+     },
+     {
+      "text": "  importing from src/fixtures. Change nothing else."
+     },
+     {
+      "text": "  Prove it: npm run check, then Android, 3 runs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "33-03-code/audio/agent-1d670850c79c.wav",
+   "duration": 29.582,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Read scenario, example spec and layout"
+     },
+     {
+      "text": "● Bash Read screen, spec, fixtures, data, app logic"
+     },
+     {
+      "text": "● Bash Find save-button logic in app"
+     },
+     {
+      "text": "● Grep settings-save|trim\\(\\)|disabled="
+     },
+     {
+      "text": "● Grep standard|name"
+     },
+     {
+      "text": "● Bash Check locator clear API and devices"
+     },
+     {
+      "text": "  … 8 more steps"
+     },
+     {
+      "text": "  17 turns · 197 s · $0.62",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "33-03/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "t_import",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "33-03-code/audio/t_import-4d628713b150.wav",
+   "duration": 13.282
+  },
+  {
+   "id": "t_describe",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 6,
+   "audio": "33-03-code/audio/t_describe-7f271a70b965.wav",
+   "duration": 14.35
+  },
+  {
+   "id": "why_tag",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "'@regression'",
+     "note": "not smoke"
+    }
+   ],
+   "audio": "33-03-code/audio/why_tag-6a138533a238.wav",
+   "duration": 13.375
+  },
+  {
+   "id": "t_arrange",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 13,
+   "audio": "33-03-code/audio/t_arrange-30d128e7d1eb.wav",
+   "duration": 18.2
+  },
+  {
+   "id": "why_value",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "toHaveValue, not toHaveText",
+     "note": "the iOS fix"
+    }
+   ],
+   "audio": "33-03-code/audio/why_value-4400e7fc81c5.wav",
+   "duration": 20.898
+  },
+  {
+   "id": "t_act",
+   "kind": "type",
+   "showLines": 31,
+   "typeFrom": 19,
+   "audio": "33-03-code/audio/t_act-74d18ec10a07.wav",
+   "duration": 25.782
+  },
+  {
+   "id": "why_disabled",
+   "kind": "explain",
+   "showLines": 31,
+   "focus": [
+    24,
+    31
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "`  ${current}  `"
+    },
+    {
+     "line": 31,
+     "text": "toBeEnabled()"
+    }
+   ],
+   "audio": "33-03-code/audio/why_disabled-2b0d7d13a00b.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 34,
+   "focus": [
+    13,
+    33
+   ],
+   "audio": "33-03-code/audio/review-dc45f8c77144.wav",
+   "duration": 24.845
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 34,
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "33-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "33-03/pass-android-t.mp4"
+    }
+   ],
+   "audio": "33-03-code/audio/run_pass-a034527170d1.wav",
+   "duration": 12.214,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test --repeat-each=3",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (48.3s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Part 2: tests on both phones",
+   "points": [
+    "The agent drafts with /write-test. You review.",
+    "Trace every test back to its scenario ID.",
+    "Done means three green runs on both phones."
+   ],
+   "audio": "33-03-code/audio/remember-a732436a7fcc.wav",
+   "duration": 10.96
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "33.4  Walkthrough part 3: CI, cloud and reports",
+   "audio": "33-03-code/audio/outro-f833d95f50c3.wav",
+   "duration": 11.285
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

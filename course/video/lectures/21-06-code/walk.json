@@ -1,0 +1,182 @@
+{
+ "title": "21-06",
+ "file": "log-notes.md",
+ "code": "# \"Sign-in doesn't work\": what I found\n\nDevice: Android emulator Pixel_8_API_36 (Android 16).\n\n## Steps\n1. Brew Stop open on the sign-in screen.\n2. Typed demo@brewstop.app and the wrong password\n   wrong-password-123. Sign in became enabled.\n3. In one batch: tapped Sign in, then read the device\n   logs for process com.mwcourse.brewstop (limit 50).\n4. Read the screen, then listed the crash reports.\n\n## On the screen\n\"Wrong email or password\" (id login-error) under the form.\nStill on the sign-in screen; email kept, password masked.\n\n## Device logs (process com.mwcourse.brewstop)\nOnly two entries, both from the keyboard animation:\n- Error, FrameTracker: \"force finish cuj, time out:\n  IME_INSETS_SHOW_ANIMATION\"\n- Warning, FrameTracker: \"Missed SF frame: JANK_COMPOSER\"\n\nThese are frame-timing noise from the system, not app errors.\nNo exceptions, no stack traces, nothing about sign-in.\n\n## Crash reports\nNone. mobile_list_crashes returned an empty list.\n\n## Verdict\nWorking as designed: a wrong password shows a clear error\nand the app stays up. Not a bug. Ask the user which password\nthey typed; the demo account's password is coffee123.",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "21-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "21-06-code/audio/open-e253f571eac9.wav",
+   "duration": 15.047
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "21-06-code/audio/prompt-105a32cf3506.wav",
+   "duration": 20.016,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> A user says sign-in doesn't work. Reproduce it with"
+     },
+     {
+      "text": "  the demo email and a wrong password. Read Brew Stop's"
+     },
+     {
+      "text": "  device logs from the moment you tap Sign in, then"
+     },
+     {
+      "text": "  check crash reports. Write what you found and your"
+     },
+     {
+      "text": "  verdict to log-notes.md."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "21-06-code/audio/agent-858a544a4efd.wav",
+   "duration": 23.081,
+   "run": {
+    "terminal": [
+     {
+      "text": "● mobile_list_available_devices "
+     },
+     {
+      "text": "● mobile_list_elements_on_screen "
+     },
+     {
+      "text": "● tap · type demo@brewstop.app · tap · type"
+     },
+     {
+      "text": "● tap · get_device_logs"
+     },
+     {
+      "text": "● mobile_list_elements_on_screen "
+     },
+     {
+      "text": "● mobile_list_crashes "
+     },
+     {
+      "text": "  … 2 more steps"
+     },
+     {
+      "text": "● Bash Check for lines over 68 characters"
+     },
+     {
+      "text": "  11 turns · 68 s · $0.40",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "21-06/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "l7_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 0,
+   "audio": "21-06-code/audio/l7_type-e3cd9e624689.wav",
+   "duration": 22.618
+  },
+  {
+   "id": "l11_type",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 11,
+   "audio": "21-06-code/audio/l11_type-feaa2238ba88.wav",
+   "duration": 9.938
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 15,
+   "audio": "21-06-code/audio/l17_type-96ddfc4f6cf0.wav",
+   "duration": 23.927
+  },
+  {
+   "id": "l17_why",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    17,
+    24
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "process com.mwcourse.brewstop"
+    },
+    {
+     "line": 23,
+     "text": "frame-timing noise from the system"
+    }
+   ],
+   "audio": "21-06-code/audio/l17_why-eee462ec6725.wav",
+   "duration": 25.496
+  },
+  {
+   "id": "l21_type",
+   "kind": "type",
+   "showLines": 32,
+   "typeFrom": 27,
+   "audio": "21-06-code/audio/l21_type-0ea9f905b78d.wav",
+   "duration": 10.836
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    30,
+    32
+   ],
+   "audio": "21-06-code/audio/review-9a8d9731d404.wav",
+   "duration": 18.994
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Logs and crashes",
+   "points": [
+    "The device log only captures from the call on.",
+    "Start listening as you make it happen.",
+    "Filter to your app's process.",
+    "Check crash reports before you call it a bug."
+   ],
+   "audio": "21-06-code/audio/remember-c01c530f6751.wav",
+   "duration": 13.328
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.7  The official Mobilewright MCP package",
+   "audio": "21-06-code/audio/outro-f2f468d8949a.wav",
+   "duration": 15.79
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

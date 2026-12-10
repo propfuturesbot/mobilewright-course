@@ -1,0 +1,136 @@
+{
+ "title": "25-03",
+ "file": "cart.screen.ts",
+ "code": "export class CartScreen extends BaseScreen {\n  protected readonly loadedMarker = 'cart-title';\n\n  get emptyMessage() { return this.id('cart-empty'); }\n  get total() { return this.id('cart-total'); }\n  get placeOrder() { return this.id('cart-checkout'); }\n  get clear() { return this.id('cart-clear'); }\n  get orderTitle() { return this.id('order-title'); }\n  get orderNumber() { return this.id('order-number'); }\n  get orderDone() { return this.id('order-done'); }\n  // ... cart lines, increase, decrease, placeOrderAnd, clearAnd\n}",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "25-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-03-code/audio/prompt-77d39fd4763d.wav",
+   "duration": 14.164,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /write-test Automate ORD-014 from"
+     },
+     {
+      "text": "  docs/scenarios/ordering.md. Keep every line 68"
+     },
+     {
+      "text": "  characters or fewer. Stop after npm run check: don't run"
+     },
+     {
+      "text": "  it on the phones yet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-03-code/audio/agent-c12b41e0f033.wav",
+   "duration": 29.861,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Read scenario and list relevant files"
+     },
+     {
+      "text": "● Bash Show existing uncommitted changes and relevant code"
+     },
+     {
+      "text": "● Bash Find order confirmation UI and test IDs in app"
+     },
+     {
+      "text": "● Bash Check order number generation and regex assertion usage"
+     },
+     {
+      "text": "● Bash Check toHaveText signature and order number code"
+     },
+     {
+      "text": "● Grep toHaveText\\("
+     },
+     {
+      "text": "  … 7 more steps"
+     },
+     {
+      "text": "● Grep ^.{69,}$"
+     },
+     {
+      "text": "  15 turns · 35 s · $0.35",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "25-03/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "getter",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    8,
+    8
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "get orderTitle() { return this.id('order-title'); }",
+     "note": "the one new line"
+    }
+   ],
+   "audio": "25-03-code/audio/getter-0fb1c78e132e.wav",
+   "duration": 20.712
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    9,
+    10
+   ],
+   "audio": "25-03-code/audio/why-1847e49536a5.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "t2",
+   "kind": "explain",
+   "showLines": 12,
+   "audio": "25-03-code/audio/t2-7877a78d73e4.wav",
+   "duration": 19.923
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

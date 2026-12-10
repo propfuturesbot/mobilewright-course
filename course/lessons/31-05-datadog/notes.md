@@ -15,3 +15,8 @@
 - If no account is made, delete steps `dd_tests` and `dd_flaky` and the `datadog` recording, and say in `what_goes`
   that the upload has not been run from this repo.
 - Real `<testcase ...>` attributes in `junit` (name, classname, time).
+
+
+## Recorded 2026-12-10
+
+- Datadog: real uploads from this Mac (datadog-ci 5.30.0, service brew-stop-mobile-tests, tags platform:android|ios, 31 test runs). Stills: CI/CD Optimization Explorer and Flaky Management ('No active flaky tests'); narration says it's day one. junit terminal shows the real <testcase> line.

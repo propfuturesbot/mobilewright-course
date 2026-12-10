@@ -19,3 +19,8 @@
   also a right answer (the lecture's description allows it): rewrite `agent`, `getter`, `why`, and show the new
   screen file instead. If it put a locator in the test, `check` fails on T2: keep it and narrate it honestly, then
   record a follow-up prompt "Fix what npm run check reports." before 25.4.
+
+
+## Recorded 2026-12-10
+
+- AGENT 15 turns, 35 s: added `get orderTitle()` to CartScreen (exactly the predicted line) and the test, with `.toHaveText(/^Order #\d+ is being prepared$/)` instead of toContainText; it updated the summary row too. 25-03b re-timed (27 lines).

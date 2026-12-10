@@ -1,0 +1,207 @@
+{
+ "title": "25-05",
+ "file": "review.md",
+ "code": "# Review: ORD-007 and ORD-014\n\nReviewed: the working-tree changes to `tests/cart/order.spec.ts`,\n`src/screens/cart.screen.ts` and `docs/scenarios/ordering.md`\n(against `HEAD`), on 2026-12-10.\n\n## Machine checks\n\n`npm run check` passes: types compile, `✓ 29 files follow the\nframework rules`, lesson format clean. So imports, tags, test-ID\nlocators, no sleeps and no `expect` in screens are already covered.\nThe findings below are what the checker cannot see.\n\n## Must fix\n\n### 1. The \"passed 3 runs in a row\" claim is not backed by evidence\n\n`docs/scenarios/ordering.md`, ORD-007 and ORD-014 Status lines.\n\nBoth say \"Passed 3 runs in a row on the Android emulator and the\niPhone simulator (2026-12-10)\". The only report on disk\n(`test-results/junit.xml`, 14:40 UTC today) holds **one** run: the\ntwo new tests once on `android` and once on `ios`, all passing.\nEarlier runs may have happened and been overwritten, but nothing\nshows it, and the project rule is that a new test must pass 3 times\nin a row before it is reported done.\n\nWrong result: the catalog tells the next reader the tests are proven\nstable when only one run is on record. If one of them flakes on the\nsecond run, nobody will think to look at it.\n\nFix: run them three times on each phone and keep the result, for\nexample `npx mobilewright test tests/cart/order.spec.ts -g \"clearing\nthe cart|placing an order\" --repeat-each=3`, then either keep the\nwording or change it to what was actually run. Add the two tests to\nthe table in `docs/VERIFIED.md`, which the change does not touch.\n\n### 2. The scenario file is half staged\n\n`docs/scenarios/ordering.md` (git status `MM`).\n\nThe index holds a version where ORD-014 and ORD-015 are added as\n\"Not automated\". The working tree changes ORD-014 and ORD-007 to\n\"Automated\". A `git commit` without `git add` again would commit the\ntest without the matching catalog update, and the catalog would say\nORD-014 is not automated while `order.spec.ts` automates it.\n\nFix: stage the whole file (or unstage it) so index and working tree\nagree before anyone commits.\n\n## Consider\n\n### 3. ORD-015 cannot pass: the app hard-codes the order number\n  (probable app bug)\n\n`demo-app/src/screens/CartScreen.tsx:27` sets `setOrderNumber(1042)`\non every order.\n\nORD-015 (\"Each order gets its own number\", P2) is correctly left\n\"Not automated\", but whoever automates it will see it fail and may\nbe tempted to bend the assertion. Report it now as a probable bug:\n*place an order, tap Done, put a Latte in the cart, place an order;\nexpected a different order number; every order is #1042.* Note it in\nthe ORD-015 Status line.\n\nRelated: ORD-014's `/^Order #\\d+ is being prepared$/` passes with a\nconstant number, which is right for ORD-014's purpose. It is also\nthe reason ORD-014 alone tells you nothing about ORD-015.\n\n### 4. ORD-014 largely repeats ORD-001\n\n`tests/cart/order.spec.ts:91-105`.\n\nORD-001 (`@smoke`, line 19) already places an order and checks\n`orderNumber` contains \"Order #\". ORD-014 adds the title check and\nan exact sentence. That is a modest gain for a P3 test that costs\nanother app launch. It is reasonable to keep because it starts by\ndeep link and so fails for one reason only, but the alternative is\nto add the `orderTitle` assertion to ORD-001 and drop ORD-014.\nEither is fine; pick one deliberately.\n\n### 5. Exact copy in ORD-014 ties the test to wording\n\n`tests/cart/order.spec.ts:100-103`.\n\n`toHaveText('Order placed')` and the full-sentence regex fail if\nsomeone changes the copy to \"Order confirmed\" or \"is on its way\",\nwhile ordering still works. The test's name is about the\nconfirmation *screen* being shown. A test that would survive copy\nchanges: `await expect(cartScreen.orderTitle).toBeVisible()` plus\n`await expect(cartScreen.orderNumber).toHaveText(/#\\d+/)`. Keep the\nexact text only if the copy is part of what you want to protect (the\nscenario's Expected column does quote it, so this is a judgement\ncall).\n\n### 6. ORD-007 asserts the message instead of the title the scenario\n  promises\n\n`tests/cart/order.spec.ts:83-85`, scenario ORD-007 Expected.\n\nThe scenario expects the confirmation to be titled \"Clear cart?\".\nThe test asserts the message \"This removes every item.\" because\nAndroid reports the title as empty (Known issue 1 in\n`docs/VERIFIED.md`). The workaround is sound and the Status line\nexplains it, which is good. Consider also updating the Expected\ncolumn so the scenario and the test say the same thing, or asserting\nthe title on iOS only, so the \"Clear cart?\" title is still checked\nsomewhere.\n\nThe ORD-007 test itself is solid: the cart starts with two items, so\n\"Your cart is empty\" cannot be true before the action, and a broken\nClear button makes it fail.\n\n### 7. Order-confirmation locators live on `CartScreen`\n\n`src/screens/cart.screen.ts:12`.\n\n`orderTitle` follows the existing `orderNumber` and `orderDone`, so\nit is consistent. The app renders the confirmation as its own view\n(`testID=\"order-screen\"`), and `CartScreen.expectLoaded` waits for\n`cart-title`, which is gone on that view. If more confirmation tests\narrive (ORD-012, ORD-015), an `OrderPlacedScreen` with `loadedMarker\n= 'order-title'` would let tests wait for it the normal way. Not\nneeded for this change.\n\n### 8. Formatting differs from the rest of the file\n\n`tests/cart/order.spec.ts:71-105`.\n\nThe new tests are spread over many lines; the six existing tests are\none line per call. Prettier or a manual pass would keep the file\nuniform. Cosmetic.\n\n## What is right\n\n- Both tests start with `order.startWithCart(...)` by deep link, not\n  by tapping through the menu.\n- Both are `@regression`, which fits P2/P3 scenarios.\n- Data comes from `menu`; the only literals are on-screen copy.\n- The new getter uses `this.id('order-title')`, and that test ID\n  exists in the app.\n- The ORD-007 comment cites the known issue it works around.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-05-code/audio/prompt-534c45d52a29.wav",
+   "duration": 13.282,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /review-test Review the changes that git diff shows:"
+     },
+     {
+      "text": "  tests/cart/order.spec.ts, src/screens/cart.screen.ts and"
+     },
+     {
+      "text": "  docs/scenarios/ordering.md. Write your review to"
+     },
+     {
+      "text": "  course/lessons/25-05-reviewing-agent-written-"
+     },
+     {
+      "text": "  tests/review.md."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-05-code/audio/agent-b84233868b71.wav",
+   "duration": 17.508,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Show diff of the three files and lesson folder"
+     },
+     {
+      "text": "● Bash Run framework checks"
+     },
+     {
+      "text": "● Bash Read spec, screen, scenarios, app sources"
+     },
+     {
+      "text": "● Bash Check app sources, staged diff, verified doc, flows, dialogs"
+     },
+     {
+      "text": "● Bash Read known issues, app cart screen, deeplinks"
+     },
+     {
+      "text": "● Bash Check last run results for the new tests"
+     },
+     {
+      "text": "  … 2 more steps"
+     },
+     {
+      "text": "● Bash Re-run checks after adding the review file"
+     },
+     {
+      "text": "  10 turns · 58 s · $0.46",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    1,
+    12
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "`npm run check` passes"
+    }
+   ],
+   "audio": "25-05-code/audio/head-f4419020c29f.wav",
+   "duration": 9.149
+  },
+  {
+   "id": "must1",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    16,
+    36
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "is not backed by evidence"
+    },
+    {
+     "line": 22,
+     "text": "holds **one** run"
+    }
+   ],
+   "audio": "25-05-code/audio/must1-9731f317f1e0.wav",
+   "duration": 22.756
+  },
+  {
+   "id": "must2",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    38,
+    49
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "half staged"
+    }
+   ],
+   "audio": "25-05-code/audio/must2-7d2419101ddc.wav",
+   "duration": 18.53
+  },
+  {
+   "id": "c3",
+   "kind": "explain",
+   "showLines": 68,
+   "focus": [
+    53,
+    68
+   ],
+   "marks": [
+    {
+     "line": 56,
+     "text": "`setOrderNumber(1042)`"
+    }
+   ],
+   "audio": "25-05-code/audio/c3-00e76c4422d8.wav",
+   "duration": 18.855
+  },
+  {
+   "id": "c4",
+   "kind": "explain",
+   "showLines": 80,
+   "focus": [
+    70,
+    80
+   ],
+   "marks": [
+    {
+     "line": 70,
+     "text": "ORD-014 largely repeats ORD-001"
+    }
+   ],
+   "audio": "25-05-code/audio/c4-daf3d4697daa.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "c6",
+   "kind": "explain",
+   "showLines": 112,
+   "focus": [
+    96,
+    112
+   ],
+   "marks": [
+    {
+     "line": 96,
+     "text": "asserts the message instead of the title"
+    }
+   ],
+   "audio": "25-05-code/audio/c6-24dc46e9bcc6.wav",
+   "duration": 19.458
+  },
+  {
+   "id": "right",
+   "kind": "explain",
+   "showLines": 142,
+   "focus": [
+    134,
+    142
+   ],
+   "marks": [
+    {
+     "line": 134,
+     "text": "## What is right"
+    }
+   ],
+   "audio": "25-05-code/audio/right-775c7d0a39d3.wav",
+   "duration": 11.61
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ 25-05-reviewing-agent-written-tests",
+  "    review.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

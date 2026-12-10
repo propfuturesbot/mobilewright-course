@@ -1,0 +1,297 @@
+{
+ "title": "27-02",
+ "file": "REUSE.md",
+ "code": "# Reuse list for ORD-007\n\nScenario: clearing the cart empties it after confirmation.\n(docs/scenarios/ordering.md:103)\n\n## Fixtures\n\n- test, expect, menu: the one import line.\n  (src/fixtures/index.ts:46, :68, :72)\n- order fixture. (src/fixtures/index.ts:64)\n- cartScreen fixture. (src/fixtures/index.ts:55)\n\n## Arrange: signed in, two different items in the cart\n\n- order.startWithCart([menu.espresso, menu.butterCroissant])\n  Opens the cart through a deep link and waits for it.\n  (src/flows/order.flow.ts:35)\n- It builds the link with links.cart(ids).\n  (src/utils/deeplinks.ts:12)\n- The link signs the demo user in first, so no\n  auth.startSignedIn() is needed. (demo-app/App.tsx:36)\n- menu.espresso and menu.butterCroissant.\n  (src/data/menu.ts:6, :9)\n\n## Act: tap \"Clear cart\", then \"Clear\"\n\n- cartScreen.clearAnd('accept'): taps cart-clear, accepts\n  the dialog, returns what it said.\n  (src/screens/cart.screen.ts:33)\n- It uses answerDialog, which starts waiting before the\n  tap. (src/utils/dialogs.ts:11)\n- The returned DialogSeen has type, title, message and\n  buttons. (src/utils/dialogs.ts:5)\n\n## Assert\n\n- cartScreen.emptyMessage, test ID cart-empty, shows\n  \"Your cart is empty\". (src/screens/cart.screen.ts:8)\n- dialog.message is \"This removes every item.\"\n  (demo-app/src/screens/CartScreen.tsx:34)\n\n## Missing\n\n- No new getter, flow, util or data is needed.\n- One gap: the scenario expects the title \"Clear cart?\",\n  but Android reports an alert title as empty.\n  (docs/VERIFIED.md:79, known issue 1)\n  Assert dialog.message on both phones. Check the title\n  only if the scenario is changed to say iOS only.\n\n## Closest test to copy\n\n- \"cancelling the confirmation keeps the cart\"\n  (tests/cart/order.spec.ts:41): same startWithCart, then\n  a cartScreen ...And(answer) dialog helper.\n- Take the empty-cart assertion from line 38 and the\n  dialog.message assertion from lines 16-18.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "27-02-code/audio/prompt-dda805ab7141.wav",
+   "duration": 15.093,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> I need to automate ORD-007 from"
+     },
+     {
+      "text": "  docs/scenarios/ordering.md. Before writing anything,"
+     },
+     {
+      "text": "  list the fixtures, flows, screen methods, utils and"
+     },
+     {
+      "text": "  data I should reuse for its arrange, act and assert,"
+     },
+     {
+      "text": "  each with file and line. Then say what is missing, if"
+     },
+     {
+      "text": "  anything, and which existing test is the closest one"
+     },
+     {
+      "text": "  to copy. Write the list to course/lessons/27-02-reuse-"
+     },
+     {
+      "text": "  first/REUSE.md. Keep lines under 68 characters. Do not"
+     },
+     {
+      "text": "  write the test, and do not change any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "27-02-code/audio/agent-2acd032d9e2e.wav",
+   "duration": 17.554,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Grep ORD-007"
+     },
+     {
+      "text": "● Bash List framework source, tests and lesson folder"
+     },
+     {
+      "text": "● Grep ORD-007"
+     },
+     {
+      "text": "● Read course/lessons/27-02-reuse-first/REUSE.md"
+     },
+     {
+      "text": "● Read course/lessons/27-02-reuse-first/notes.md"
+     },
+     {
+      "text": "● Bash Print framework files with line numbers"
+     },
+     {
+      "text": "  … 12 more steps"
+     },
+     {
+      "text": "● Bash Run the project checker"
+     },
+     {
+      "text": "  20 turns · 43 s · $0.50",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_head",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    1,
+    4
+   ],
+   "marks": [],
+   "audio": "27-02-code/audio/s_head-fdafea8bfea0.wav",
+   "duration": 10.588
+  },
+  {
+   "id": "s_fixtures",
+   "kind": "explain",
+   "showLines": 11,
+   "focus": [
+    6,
+    11
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "order fixture."
+    },
+    {
+     "line": 11,
+     "text": "cartScreen fixture."
+    }
+   ],
+   "audio": "27-02-code/audio/s_fixtures-f3bbbe91fe99.wav",
+   "duration": 6.641
+  },
+  {
+   "id": "s_arrange",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    13,
+    23
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "order.startWithCart([menu.espresso, menu.butterCroissant])"
+    },
+    {
+     "line": 20,
+     "text": "The link signs the demo user in first"
+    }
+   ],
+   "audio": "27-02-code/audio/s_arrange-15c287b4ca03.wav",
+   "duration": 17.926
+  },
+  {
+   "id": "why_arrange",
+   "kind": "explain",
+   "showLines": 23,
+   "focus": [
+    15,
+    17
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "src/flows/order.flow.ts:35"
+    }
+   ],
+   "audio": "27-02-code/audio/why_arrange-26d5c993528d.wav",
+   "duration": 12.539
+  },
+  {
+   "id": "s_act",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    25,
+    33
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "cartScreen.clearAnd('accept')"
+    }
+   ],
+   "audio": "27-02-code/audio/s_act-8e8608775244.wav",
+   "duration": 12.771
+  },
+  {
+   "id": "why_clear",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    30,
+    31
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "answerDialog, which starts waiting before the"
+    }
+   ],
+   "audio": "27-02-code/audio/why_clear-dbf834e61857.wav",
+   "duration": 14.257
+  },
+  {
+   "id": "s_assert",
+   "kind": "explain",
+   "showLines": 40,
+   "focus": [
+    35,
+    40
+   ],
+   "marks": [
+    {
+     "line": 37,
+     "text": "cartScreen.emptyMessage"
+    },
+    {
+     "line": 39,
+     "text": "dialog.message is \"This removes every item.\""
+    }
+   ],
+   "audio": "27-02-code/audio/s_assert-95875ffb18d8.wav",
+   "duration": 10.31
+  },
+  {
+   "id": "s_missing",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    42,
+    49
+   ],
+   "marks": [
+    {
+     "line": 44,
+     "text": "No new getter, flow, util or data is needed."
+    },
+    {
+     "line": 46,
+     "text": "Android reports an alert title as empty"
+    }
+   ],
+   "audio": "27-02-code/audio/s_missing-736272a0289f.wav",
+   "duration": 16.858
+  },
+  {
+   "id": "s_copy",
+   "kind": "explain",
+   "showLines": 57,
+   "focus": [
+    51,
+    57
+   ],
+   "marks": [
+    {
+     "line": 53,
+     "text": "\"cancelling the confirmation keeps the cart\""
+    }
+   ],
+   "audio": "27-02-code/audio/s_copy-f7432214fe22.wav",
+   "duration": 11.053
+  },
+  {
+   "id": "why_nothing",
+   "kind": "explain",
+   "showLines": 57,
+   "focus": [
+    42,
+    47
+   ],
+   "marks": [],
+   "audio": "27-02-code/audio/why_nothing-d651591c23c1.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reuse first",
+   "points": [
+    "Split the scenario into arrange, act and assert.",
+    "For each part, find what already does it.",
+    "Ask for file and line, and no test yet.",
+    "\"Nothing missing\" is the best answer."
+   ],
+   "audio": "27-02-code/audio/remember-c73f321214d5.wav",
+   "duration": 14.443
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.3  Write the test in the house style",
+   "audio": "27-02-code/audio/outro-86ef64065c0b.wav",
+   "duration": 9.381
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 27-02-reuse-first",
+  "        REUSE.md",
+  "  ▸ docs/scenarios",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

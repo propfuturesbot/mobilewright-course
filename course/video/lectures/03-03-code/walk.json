@@ -1,0 +1,298 @@
+{
+ "title": "03-03",
+ "file": "setup.sh",
+ "code": "# Install Xcode from the App Store, open it once,\n# and accept the licence. Then, in a terminal:\n\n# 1. Use the full Xcode, not the small command line tools\nsudo xcode-select -s /Applications/Xcode.app\n\n# 2. Download an iOS simulator runtime\nxcodebuild -downloadPlatform iOS\n\n# 3. Check\nxcodebuild -version\nxcrun simctl list devices available | grep iPhone\n\n# 4. Boot one iPhone, and wait until it is ready\nxcrun simctl boot \"iPhone 18 Pro\"\nxcrun simctl bootstatus \"iPhone 18 Pro\"\nxcrun simctl list devices booted\n\n# 5. Once per simulator: no \"Save Password?\" sheets\nnpm run setup:ios-simulator",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "03-03/ios-home.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "03-03-code/audio/open-0c3da3ecba65.wav",
+   "duration": 17.601
+  },
+  {
+   "id": "select_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "03-03-code/audio/select_type-a1dea473526f.wav",
+   "duration": 11.709
+  },
+  {
+   "id": "select_why",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "xcode-select -s",
+     "note": "which Xcode to use"
+    }
+   ],
+   "audio": "03-03-code/audio/select_why-5e368ec5b74c.wav",
+   "duration": 19.319
+  },
+  {
+   "id": "runtime_type",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 5,
+   "audio": "03-03-code/audio/runtime_type-a8b22df1ad72.wav",
+   "duration": 12.121
+  },
+  {
+   "id": "check_type",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 8,
+   "audio": "03-03-code/audio/check_type-5efc2627285a.wav",
+   "duration": 9.056
+  },
+  {
+   "id": "run_version",
+   "kind": "run",
+   "showLines": 12,
+   "audio": "03-03-code/audio/run_version-bf9616f3f84d.wav",
+   "duration": 4.83,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ xcodebuild -version",
+      "tone": "plain"
+     },
+     {
+      "text": "Xcode 27.2",
+      "tone": "ok"
+     },
+     {
+      "text": "Build version 27B52"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_iphones",
+   "kind": "run",
+   "showLines": 12,
+   "audio": "03-03-code/audio/run_iphones-5c751af99567.wav",
+   "duration": 7.245,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ xcrun simctl list devices available | grep iPhone",
+      "tone": "plain"
+     },
+     {
+      "text": "    iPhone Duo (516F3EEF-F37A-498A-A26F-7D020821D1EF) (Shutdown)"
+     },
+     {
+      "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Shutdown)"
+     },
+     {
+      "text": "    iPhone 17e (7EB4DAAD-0E68-479A-ACA7-52D90B87697C) (Shutdown)"
+     },
+     {
+      "text": "    iPhone 17 (50441992-E9B7-427B-B797-E13FDC3AB2C4) (Shutdown)"
+     },
+     {
+      "text": "    iPhone 18 Pro Max (A51EC494-6316-44A7-A2F0-87AEB8377150) (Shutdown)"
+     },
+     {
+      "text": "    iPhone Air (366161D3-6332-4577-AD17-42D8A9D9A6EB) (Shutdown)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "boot_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 12,
+   "audio": "03-03-code/audio/boot_type-5e51c89ca826.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "boot_name",
+   "kind": "explain",
+   "showLines": 17,
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "\"iPhone 18 Pro\"",
+     "note": "a name from your list"
+    }
+   ],
+   "audio": "03-03-code/audio/boot_name-f27adc40c595.wav",
+   "duration": 9.567
+  },
+  {
+   "id": "run_boot",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "03-03-code/audio/run_boot-055992a52e9e.wav",
+   "duration": 23.452,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ xcrun simctl boot \"iPhone 18 Pro\"",
+      "tone": "plain"
+     },
+     {
+      "text": "$ xcrun simctl bootstatus \"iPhone 18 Pro\"",
+      "tone": "plain"
+     },
+     {
+      "text": "Monitoring boot status for iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842)."
+     },
+     {
+      "text": "[2026-12-10 12:37:20 +0000] Status=2, isTerminal=NO, Elapsed=00:00."
+     },
+     {
+      "text": "\tWaiting on Data Migration"
+     },
+     {
+      "text": "[2026-12-10 12:37:20 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01."
+     },
+     {
+      "text": "\tFinished",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "03-03/boot-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "run_booted",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "03-03-code/audio/run_booted-c767a7312f3b.wav",
+   "duration": 9.845,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ xcrun simctl list devices booted",
+      "tone": "plain"
+     },
+     {
+      "text": "== Devices =="
+     },
+     {
+      "text": "-- iOS 27.2 --"
+     },
+     {
+      "text": "-- iOS 27.2 --"
+     },
+     {
+      "text": "    iPhone 18 Pro (E3341496-F818-4B8F-AF0C-8EB88D462842) (Booted)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "autofill_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 17,
+   "audio": "03-03-code/audio/autofill_type-d53a49e7981f.wav",
+   "duration": 7.059
+  },
+  {
+   "id": "autofill_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "setup:ios-simulator",
+     "note": "turns AutoFill off"
+    }
+   ],
+   "audio": "03-03-code/audio/autofill_why-3cc1afda4bc1.wav",
+   "duration": 18.297
+  },
+  {
+   "id": "run_autofill",
+   "kind": "run",
+   "showLines": 20,
+   "audio": "03-03-code/audio/run_autofill-271c277056c4.wav",
+   "duration": 15.929,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run setup:ios-simulator",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 setup:ios-simulator"
+     },
+     {
+      "text": "> mobilewright test --config tools/simulator-setup/mobilewright.config.ts"
+     },
+     {
+      "text": "Running 1 test using 1 worker"
+     },
+     {
+      "text": "  ✓  1 tools/simulator-setup/autofill-off.setup.ts:12:1 › turn off AutoFill"
+     },
+     {
+      "text": "  Passwords on the iPhone simulator (3.2s)"
+     },
+     {
+      "text": "  1 passed (12.5s)"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "03-03/autofill-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Xcode and the iPhone simulator",
+   "points": [
+    "xcode-select -s points the terminal at the full Xcode.",
+    "Boot it yourself: simctl boot, then simctl bootstatus.",
+    "Run npm run setup:ios-simulator once per new simulator."
+   ],
+   "audio": "03-03-code/audio/remember-ca7be9f8954f.wav",
+   "duration": 16.533
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "3.4  Java, the Android SDK and your first emulator",
+   "audio": "03-03-code/audio/outro-701c0462f9f9.wav",
+   "duration": 9.659
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

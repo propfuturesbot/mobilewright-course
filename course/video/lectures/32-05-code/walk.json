@@ -1,0 +1,231 @@
+{
+ "title": "32-05",
+ "file": "make-failures.sh",
+ "code": "# Three broken copies of lesson tests that pass today.\n# Each one fails for a different reason.\nlessons=course/lessons\nhere=$lessons/32-05-reading-a-diagnosis\ncart=$lessons/01-02-an-ai-agent-writes-the-next-test/cart.spec.ts\nsignin=$lessons/01-01-one-test-two-phones/test.spec.ts\n\n# 1. Someone typed the wrong price\nsed \"s/'\\$3.00'/'\\$3.50'/\" \"$cart\" > \"$here/total.spec.ts\"\n\n# 2. Someone gave a test three seconds to run\nawk 'NR==3 { print; print \"  test.setTimeout(3_000);\"; next } 1' \\\n  \"$signin\" > \"$here/quick.spec.ts\"\n\n# 3. Someone pointed a test at an app that isn't installed\n{ head -n 2 \"$signin\"\n  echo \"test.use({ bundleId: 'com.mwcourse.brewstop.old' });\"\n  echo\n  tail -n +3 \"$signin\"; } > \"$here/old-app.spec.ts\"",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "32-05-code/audio/open-5126c011ed7a.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "t_paths",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 0,
+   "audio": "32-05-code/audio/t_paths-934362eabb77.wav",
+   "duration": 16.018
+  },
+  {
+   "id": "t_one",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "audio": "32-05-code/audio/t_one-e1c950368dd0.wav",
+   "duration": 5.927
+  },
+  {
+   "id": "why_one",
+   "kind": "explain",
+   "showLines": 9,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "total.spec.ts",
+     "note": "expects $3.50"
+    }
+   ],
+   "audio": "32-05-code/audio/why_one-07800f1c29f2.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "t_two",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 9,
+   "audio": "32-05-code/audio/t_two-71880d9ac72a.wav",
+   "duration": 8.927
+  },
+  {
+   "id": "why_two",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "test.setTimeout(3_000)",
+     "note": "far too short"
+    }
+   ],
+   "audio": "32-05-code/audio/why_two-f811b2bc212f.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "t_three",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 13,
+   "audio": "32-05-code/audio/t_three-1ba00877894a.wav",
+   "duration": 11.818
+  },
+  {
+   "id": "why_three",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    16,
+    19
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "com.mwcourse.brewstop.old",
+     "note": "not installed"
+    }
+   ],
+   "audio": "32-05-code/audio/why_three-16eacb1130a4.wav",
+   "duration": 13.328
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 19,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "32-05/android-login.png"
+    }
+   ],
+   "audio": "32-05-code/audio/bridge-c1b2849af66c.wav",
+   "duration": 5.666
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 19,
+   "audio": "32-05-code/audio/run_fail-c7a4173c089d.wav",
+   "duration": 11.656,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test course/lessons/32-05-reading-a-diagnosis --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › old-app.spec.ts:5:1 › signs in and sees the menu (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › quick.spec.ts:3:1 › signs in and sees the menu (3.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › total.spec.ts:3:1 › adds a small Espresso to the cart (12.7s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element to have text \"$3.50\", but got \"$3.00\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  3 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "32-05/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 19,
+   "audio": "32-05-code/audio/prompt-b4519300d32f.wav",
+   "duration": 14.443,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Follow the skill in .claude/skills/triage-failure/"
+     },
+     {
+      "text": "  SKILL.md. Three tests just failed on Android."
+     },
+     {
+      "text": "  Reports: test-results/ and mobilewright-report/."
+     },
+     {
+      "text": "  No pull request. The rest of the repo is readable."
+     },
+     {
+      "text": "  Write diagnosis.md here. Change nothing else."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 19,
+   "audio": "32-05-code/audio/agent-34daaede078f.wav",
+   "duration": 21.734,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read .claude/skills/triage-failure/SKILL.md"
+     },
+     {
+      "text": "● Bash List lesson, results and report folders"
+     },
+     {
+      "text": "● Bash Print specs, junit and error contexts"
+     },
+     {
+      "text": "● Bash Print specs, junit and error contexts"
+     },
+     {
+      "text": "● Grep (?i)espresso|small|sizeDelta|priceOf"
+     },
+     {
+      "text": "● Grep (?i)espresso|small|size.*(price|delta|extra)"
+     },
+     {
+      "text": "  … 10 more steps"
+     },
+     {
+      "text": "● Edit diagnosis.md",
+      "tone": "ok"
+     },
+     {
+      "text": "  18 turns · 69 s · $0.70",
+      "tone": "ok"
+     }
+    ]
+   }
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

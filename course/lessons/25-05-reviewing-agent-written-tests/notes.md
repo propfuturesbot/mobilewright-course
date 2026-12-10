@@ -19,3 +19,8 @@
   mouth). `25-05b-code` is my own reading and stays, but its `q1` / `q3` marks must match the real tests.
 - Step `outcome` says I change ORD-007's Expected myself. If the lane records the IDE only, that is narration; do
   not change the real `docs/scenarios/ordering.md` for it.
+
+
+## Recorded 2026-12-10
+
+- AGENT 10 turns, 58 s: two must-fix items, both real: (1) the 3-runs claim has no evidence on disk (my pass recording overwrote test-results), (2) the catalog is half staged (MM) - caused by the lane's own `git add`; narration owns both. review.md.txt via softwrap (code_from). 25-05b's order.spec.ts.txt rebuilt from the real tests; q2b now shows the regex also passes for a constant number.

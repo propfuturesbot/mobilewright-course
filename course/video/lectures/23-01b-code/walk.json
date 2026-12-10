@@ -1,0 +1,218 @@
+{
+ "title": "23-01b",
+ "file": "unknown-email.spec.ts",
+ "code": "import { test, expect, users } from '../../src/fixtures';\n\n// SIGN-006. The message must match the wrong-password one\n// (SIGN-002), so it does not reveal which emails have accounts.\nconst WRONG_DETAILS = 'Wrong email or password';\n\ntest.describe('Sign in', () => {\n  test(\n    'an unknown email shows the same error as a wrong password',\n    { tag: ['@regression'] },\n    async ({ loginScreen }) => {\n      await loginScreen.signIn(users.unknown);\n\n      await expect(loginScreen.error).toHaveText(WRONG_DETAILS);\n      await expect(loginScreen.submit).toBeVisible();\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "23-01/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "23-01/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "23-01b-code/audio/agent-73c862fecdf9.wav",
+   "duration": 23.87,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Skill write-test Sign-in with an email that has no account shows the same erro"
+     },
+     {
+      "text": "● Bash Read auth tests, screens, data, scenarios"
+     },
+     {
+      "text": "● Bash Read login screen, scenario, fixtures"
+     },
+     {
+      "text": "● Bash Check app source for sign-in error messages"
+     },
+     {
+      "text": "● Write unknown-email.spec.ts",
+      "tone": "ok"
+     },
+     {
+      "text": "● Bash Check line lengths and run framework checks"
+     },
+     {
+      "text": "  … 6 more steps"
+     },
+     {
+      "text": "● Bash Re-run framework checks"
+     },
+     {
+      "text": "  15 turns · 40 s · $0.37",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'../../src/fixtures'",
+     "note": "the framework's one import"
+    }
+   ],
+   "audio": "23-01b-code/audio/l1_type-4d949d950d6f.wav",
+   "duration": 5.062
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 1,
+   "marks": [
+    {
+     "line": 10,
+     "text": "'@regression'",
+     "note": "a tag"
+    }
+   ],
+   "audio": "23-01b-code/audio/head_type-d2b38463354f.wav",
+   "duration": 19.509
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 11,
+   "audio": "23-01b-code/audio/body_type-7b279a0a97e8.wav",
+   "duration": 10.727
+  },
+  {
+   "id": "signin",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    12,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "users.unknown",
+     "note": "already in the test data"
+    }
+   ],
+   "audio": "23-01b-code/audio/signin-ae03248febe5.wav",
+   "duration": 18.855
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "showLines": 18,
+   "audio": "23-01b-code/audio/run_lint-a0e8fdf302a3.wav",
+   "duration": 5.062,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:framework"
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 30 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 18,
+   "audio": "23-01b-code/audio/run_pass-0e9adf83405a.wav",
+   "duration": 9.752,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/auth/unknown-email.spec.ts",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/unknown-email.spec.ts:8:3 › Sign in › an unknown email shows the same error as a wrong password @regression (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/unknown-email.spec.ts:8:3 › Sign in › an unknown email shows the same error as a wrong password @regression (8.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (14.1s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "23-01b/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "23-01b/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "score",
+   "kind": "explain",
+   "showLines": 18,
+   "audio": "23-01b-code/audio/score-75fd9cb6f47a.wav",
+   "duration": 33.065
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Why an agent ignores your conventions",
+   "points": [
+    "An agent learns your conventions from what the repo shows it.",
+    "Consistent code and a checker teach as much as a handbook.",
+    "The rule checker shows the difference in seconds.",
+    "Write down what the code can't show: how you work."
+   ],
+   "audio": "23-01b-code/audio/remember-575139856782.wav",
+   "duration": 15.79
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "23.2  CLAUDE.md: the project's handbook",
+   "audio": "23-01b-code/audio/outro-46f2db1b3b3d.wav",
+   "duration": 9.102
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "        unknown-email.spec.ts",
+  "    ▸ cart",
+  "    ▸ menu",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

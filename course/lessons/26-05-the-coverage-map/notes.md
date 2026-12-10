@@ -20,3 +20,8 @@
 - Replace `terminal.agent` with the session's real tool calls (the lane does this from the stream).
 - TODO(verify): the `agent` terminal's "Total: 62 tests in 8 files" is a guess (31 x 2 projects). Use the real line.
 - The narration says ORD-007 becomes the first test in 27.3. Keep that even if the agent orders the gaps differently.
+
+
+## Recorded 2026-12-10
+
+- Prompt and allowed command now use `./tests --list` (issue 13). AGENT real (18 turns, 54 s): it also asked for the list as JSON to read tags. 62 tests / 31 per phone, 6 smoke; ORD-007 first P2 gap.

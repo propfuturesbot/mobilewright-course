@@ -1,0 +1,254 @@
+{
+ "title": "31-03",
+ "file": "cart.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\nimport * as allure from 'allure-js-commons';\n\ntest('adds a small Espresso to the cart', async ({ screen }) => {\n  await allure.feature('Ordering');\n  await allure.story('Add a drink to the cart');\n  await allure.severity(allure.Severity.CRITICAL);\n\n  await test.step('Sign in as the demo user', async () => {\n    await screen.getByTestId('login-email')\n      .fill('demo@brewstop.app');\n    await screen.getByTestId('login-password')\n      .fill('coffee123', { mask: true });\n    await screen.getByTestId('login-submit').tap();\n  });\n\n  await test.step('Add a small Espresso', async () => {\n    await screen.getByTestId('menu-item-1').tap();\n    await screen.getByTestId('item-size-small').tap();\n    await screen.getByTestId('item-add').tap();\n    await expect(screen.getByTestId('item-added')).toBeVisible();\n  });\n\n  await test.step('The cart shows the price', async () => {\n    await screen.getByTestId('tab-cart').tap();\n    await expect(screen.getByTestId('cart-total'))\n      .toHaveText('$3.00');\n  });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "31-03/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "31-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "31-03-code/audio/open-b8b8ffbff119.wav",
+   "duration": 12.864
+  },
+  {
+   "id": "t_imports",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "31-03-code/audio/t_imports-22db41694c17.wav",
+   "duration": 13.56
+  },
+  {
+   "id": "t_test",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 2,
+   "audio": "31-03-code/audio/t_test-f5b1a9b2d2b7.wav",
+   "duration": 4.4
+  },
+  {
+   "id": "t_labels",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 4,
+   "audio": "31-03-code/audio/t_labels-76fb323137d5.wav",
+   "duration": 8.164
+  },
+  {
+   "id": "why_labels",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    5,
+    7
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "feature('Ordering')",
+     "note": "the aisle"
+    },
+    {
+     "line": 7,
+     "text": "Severity.CRITICAL",
+     "note": "how bad if it fails"
+    }
+   ],
+   "method": {
+    "signature": "severity(name: string): PromiseLike<void>",
+    "text": "One of blocker, critical, normal, minor or trivial. Shown on the test, and used to sort and filter."
+   },
+   "audio": "31-03-code/audio/why_labels-2ab7d66058e5.wav",
+   "duration": 24.288
+  },
+  {
+   "id": "t_step1",
+   "kind": "type",
+   "showLines": 15,
+   "typeFrom": 7,
+   "audio": "31-03-code/audio/t_step1-31d18a25870e.wav",
+   "duration": 16.345
+  },
+  {
+   "id": "why_step",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    9,
+    15
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "test.step('Sign in as the demo user'",
+     "note": "one line in the report"
+    }
+   ],
+   "method": {
+    "signature": "test.step(title: string, body: () => Promise<T>): Promise<T>",
+    "text": "Groups the actions inside under one title, in the HTML report and in Allure."
+   },
+   "audio": "31-03-code/audio/why_step-b5d4c5585c84.wav",
+   "duration": 16.254
+  },
+  {
+   "id": "t_step2",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 15,
+   "audio": "31-03-code/audio/t_step2-716e39115d37.wav",
+   "duration": 16.182
+  },
+  {
+   "id": "why_added",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    21,
+    21
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'item-added'",
+     "note": "wait for the result"
+    }
+   ],
+   "audio": "31-03-code/audio/why_added-bb03fe137117.wav",
+   "duration": 13.468
+  },
+  {
+   "id": "t_step3",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 22,
+   "audio": "31-03-code/audio/t_step3-99f56ff1039f.wav",
+   "duration": 11.545
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 29,
+   "audio": "31-03-code/audio/bridge-2ece7cf286bc.wav",
+   "duration": 6.037
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 29,
+   "audio": "31-03-code/audio/run_pass-ae7dab7f32bc.wav",
+   "duration": 10.449,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ALLURE=1 npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › cart.spec.ts:4:1 › adds a small Espresso to the cart (8.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › cart.spec.ts:4:1 › adds a small Espresso to the cart (11.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  2 passed (15.8s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "31-03/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "31-03/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "report_behaviors",
+   "kind": "run",
+   "showLines": 29,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-03/allure-behaviors.png"
+    }
+   ],
+   "audio": "31-03-code/audio/report_behaviors-59e2c87a1e0f.wav",
+   "duration": 10.635,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ allure generate allure-results --clean -o allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": "Report successfully generated to allure-report",
+      "tone": "ok"
+     },
+     {
+      "text": "$ allure open allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": "Server started at <http://127.0.0.1:52134/>. Press <Ctrl+C> to exit",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "report_steps",
+   "kind": "explain",
+   "showLines": 29,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-03/allure-steps.png"
+    }
+   ],
+   "audio": "31-03-code/audio/report_steps-a50dcf0428cf.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Steps, features and severity",
+   "points": [
+    "feature and story group tests the way people look.",
+    "severity says how bad a failure would be.",
+    "test.step titles show in HTML and in Allure.",
+    "Labels change the report, not the test."
+   ],
+   "audio": "31-03-code/audio/remember-cca3cf76520c.wav",
+   "duration": 14.954
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.4  Allure history in CI",
+   "audio": "31-03-code/audio/outro-f078cd314d39.wav",
+   "duration": 9.752
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

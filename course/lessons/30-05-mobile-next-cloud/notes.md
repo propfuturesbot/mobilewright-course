@@ -15,3 +15,8 @@
 - What the uploaded run looks like on mobilenext.ai (narration says "there's our run, on their site"): adjust wording
   to what the page shows.
 - Pricing / trial availability for Mobile Next Cloud: not stated; confirm students can get an API key.
+
+
+## Recorded 2026-12-10
+
+- Recorded with Mobile Next (Hobby plan): 5 passed, 1 skipped (tokyo fixme on Android), 1.8 min, real Android. Still = uploaded run page, header (commit author) and sidebar cropped.

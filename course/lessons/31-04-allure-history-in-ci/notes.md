@@ -16,3 +16,8 @@
 - The workflow steps (`actions/cache/restore@v4` / `save@v4` with `restore-keys`, `npx --yes allure-commandline`)
   have never run in GitHub Actions from this repo. The narration only claims the design; if it is ever added to
   `cloud.yml`, run it twice and check the trend.
+
+## Recorded 2026-12-10
+
+- run1 + run2 on Android, history copied by hand: history-trend.json has 2 entries and the Overview Trend widget
+  shows a chart for 2 runs (an area, not bars; narration adjusted).

@@ -1,0 +1,297 @@
+{
+ "title": "30-02",
+ "file": "targets.ts",
+ "code": "// src/config/env.ts\nconst target = (process.env.MW_TARGET ?? 'local') as Target;\nif (!TARGETS.includes(target)) {\n  throw new Error(\n    `MW_TARGET=\"${target}\" is not valid. ` +\n      `Use one of: ${TARGETS.join(', ')}`,\n  );\n}\n\n// src/config/targets.ts\nexport function resolveTarget(): ResolvedTarget {\n  const cloud = {\n    actionTimeout: 30_000,\n    expectTimeout: 30_000,\n    workers: Number(process.env.MW_WORKERS ?? 2),\n  };\n\n  switch (env.target) {\n    case 'local':\n      return {\n        projects: [\n          { name: 'ios', use: { platform: 'ios', /* ... */ } },\n          { name: 'android', use: { platform: 'android' } },\n        ],\n        actionTimeout: 5_000,\n        expectTimeout: 5_000,\n        workers: Number(process.env.MW_WORKERS ?? 2),\n      };\n\n    case 'testingbot': {\n      need('TESTINGBOT_KEY');\n      need('TESTINGBOT_SECRET');\n      // ... one case per provider\n    }\n  }\n}\n\nfunction need(name: string): string {\n  const value = process.env[name];\n  if (!value) {\n    throw new Error(\n      `MW_TARGET=${env.target} needs the ${name} ` +\n        `environment variable. See .env.example.`,\n    );\n  }\n  return value;\n}\n\n// mobilewright.config.ts\nconst target = resolveTarget();\nexport default defineConfig({\n  ...(target.driver ? { driver: target.driver as never } : {}),\n  expect: { timeout: target.expectTimeout },\n  workers: target.workers,\n  use: { actionTimeout: target.actionTimeout },\n  projects: target.projects,\n});",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-02-code/audio/open-5490913c94d6.wav",
+   "duration": 19.18
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "audio": "30-02-code/audio/t_env-3d1375ab22c4.wav",
+   "duration": 13.236
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    2,
+    7
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "process.env.MW_TARGET ?? 'local'",
+     "note": "local unless you say"
+    },
+    {
+     "line": 6,
+     "text": "TARGETS.join(', ')",
+     "note": "the allowed names"
+    }
+   ],
+   "audio": "30-02-code/audio/why_env-9d944084b4ea.wav",
+   "duration": 11.238
+  },
+  {
+   "id": "t_cloud",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 8,
+   "audio": "30-02-code/audio/t_cloud-2e6fccfabefb.wav",
+   "duration": 15.0
+  },
+  {
+   "id": "t_local",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 16,
+   "audio": "30-02-code/audio/t_local-647738f6a3b7.wav",
+   "duration": 19.127
+  },
+  {
+   "id": "why_local",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    12,
+    28
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "actionTimeout: 30_000",
+     "note": "30 s on a cloud"
+    },
+    {
+     "line": 25,
+     "text": "actionTimeout: 5_000",
+     "note": "5 s on your desk"
+    }
+   ],
+   "audio": "30-02-code/audio/why_local-33c9d97e053f.wav",
+   "duration": 11.006
+  },
+  {
+   "id": "t_tb",
+   "kind": "type",
+   "showLines": 36,
+   "typeFrom": 28,
+   "audio": "30-02-code/audio/t_tb-140db79f35c8.wav",
+   "duration": 9.659
+  },
+  {
+   "id": "t_need",
+   "kind": "type",
+   "showLines": 47,
+   "typeFrom": 36,
+   "audio": "30-02-code/audio/t_need-16e0c897f95e.wav",
+   "duration": 14.055
+  },
+  {
+   "id": "m_need",
+   "kind": "method",
+   "showLines": 47,
+   "focus": [
+    38,
+    47
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "function need(name: string)"
+    }
+   ],
+   "method": {
+    "signature": "need(name: string): string",
+    "text": "Returns the environment variable, or stops the run with the name of the one that's missing."
+   },
+   "audio": "30-02-code/audio/m_need-82707d3caeca.wav",
+   "duration": 16.208
+  },
+  {
+   "id": "t_config",
+   "kind": "type",
+   "showLines": 57,
+   "typeFrom": 47,
+   "audio": "30-02-code/audio/t_config-8082791fcf22.wav",
+   "duration": 17.436
+  },
+  {
+   "id": "why_config",
+   "kind": "explain",
+   "showLines": 57,
+   "focus": [
+    50,
+    56
+   ],
+   "marks": [
+    {
+     "line": 52,
+     "text": "target.driver",
+     "note": "none means local"
+    },
+    {
+     "line": 56,
+     "text": "projects: target.projects",
+     "note": "which phones run"
+    }
+   ],
+   "audio": "30-02-code/audio/why_config-6a0057232689.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 57,
+   "audio": "30-02-code/audio/bridge-efeda6434990.wav",
+   "duration": 7.105
+  },
+  {
+   "id": "run_bad",
+   "kind": "run",
+   "showLines": 57,
+   "audio": "30-02-code/audio/run_bad-684aba7129f1.wav",
+   "duration": 15.232,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=nope npx mobilewright test ./tests --list",
+      "tone": "plain"
+     },
+     {
+      "text": "src/config/env.ts:21"
+     },
+     {
+      "text": "  throw new Error(`MW_TARGET=\"${target}\" is not valid. Use one of: ${TARGETS.join(',",
+      "tone": "bad"
+     },
+     {
+      "text": "  ')}`);",
+      "tone": "bad"
+     },
+     {
+      "text": "        ^"
+     },
+     {
+      "text": "Error: MW_TARGET=\"nope\" is not valid. Use one of: local, testingbot, saucelabs,",
+      "tone": "bad"
+     },
+     {
+      "text": "  mobilenext, browserstack, testmu",
+      "tone": "bad"
+     },
+     {
+      "text": "    at Object.<anonymous> (src/config/env.ts:17:9)"
+     },
+     {
+      "text": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+     },
+     {
+      "text": "    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_nokeys",
+   "kind": "run",
+   "showLines": 57,
+   "audio": "30-02-code/audio/run_nokeys-27dd70e32f98.wav",
+   "duration": 11.331,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=testingbot npx mobilewright test ./tests --list",
+      "tone": "plain"
+     },
+     {
+      "text": "src/config/targets.ts:31"
+     },
+     {
+      "text": "  if (!value) throw new Error(`MW_TARGET=${_env.env.target} needs the ${name}",
+      "tone": "bad"
+     },
+     {
+      "text": "  environment variable. See .env.example.`);",
+      "tone": "bad"
+     },
+     {
+      "text": "                    ^"
+     },
+     {
+      "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY environment variable. See",
+      "tone": "bad"
+     },
+     {
+      "text": "  .env.example.",
+      "tone": "bad"
+     },
+     {
+      "text": "    at need (src/config/targets.ts:50:21)"
+     },
+     {
+      "text": "    at resolveTarget (src/config/targets.ts:79:7)"
+     },
+     {
+      "text": "    at Object.<anonymous> (mobilewright.config.ts:9:16)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "keys",
+   "kind": "explain",
+   "showLines": 57,
+   "audio": "30-02-code/audio/keys-28cc0336f2f3.wav",
+   "duration": 26.146
+  },
+  {
+   "id": "ios_note",
+   "kind": "explain",
+   "showLines": 57,
+   "audio": "30-02-code/audio/ios_note-db732697cea1.wav",
+   "duration": 12.074
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "MW_TARGET: the only thing that changes",
+   "points": [
+    "MW_TARGET picks where the phones are. local is the default.",
+    "resolveTarget() returns the driver, projects, timeouts and workers.",
+    "Keys come from .env locally and from secrets in CI.",
+    "A wrong name or a missing key stops the run at once."
+   ],
+   "audio": "30-02-code/audio/remember-64fe9e9833cb.wav",
+   "duration": 21.641
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.3  Real iPhones need a signed app",
+   "audio": "30-02-code/audio/outro-478a86d47b05.wav",
+   "duration": 11.749
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

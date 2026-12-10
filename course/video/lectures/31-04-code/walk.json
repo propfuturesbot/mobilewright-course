@@ -1,0 +1,248 @@
+{
+ "title": "31-04",
+ "file": "allure-history.yml",
+ "code": "# Added after the test step of a job that runs with ALLURE: '1'.\n# Not in this repo's workflows yet: this is the addition.\n\n      # 1. Bring back the history the last run saved\n      - uses: actions/cache/restore@v4\n        if: ${{ !cancelled() }}\n        with:\n          path: allure-history\n          key: allure-history-${{ github.run_id }}\n          restore-keys: allure-history-\n\n      # 2. Put it where Allure looks, then build the report\n      - name: Build the Allure report, with history\n        if: ${{ !cancelled() }}\n        run: |\n          cp -r allure-history allure-results/history || true\n          npx --yes allure-commandline generate \\\n            allure-results --clean -o allure-report\n\n      # 3. Save this run's history for the next run\n      - name: Keep the new history\n        if: ${{ !cancelled() }}\n        run: |\n          rm -rf allure-history\n          cp -r allure-report/history allure-history\n      - uses: actions/cache/save@v4\n        if: ${{ !cancelled() }}\n        with:\n          path: allure-history\n          key: allure-history-${{ github.run_id }}\n\n      # 4. Publish: the report as a download for 30 days\n      - uses: actions/upload-artifact@v4\n        if: ${{ !cancelled() }}\n        with:\n          name: allure-report\n          path: allure-report/\n          retention-days: 30",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "31-04-code/audio/open-fce1198eb8f3.wav",
+   "duration": 14.536
+  },
+  {
+   "id": "t_head",
+   "kind": "type",
+   "showLines": 2,
+   "typeFrom": 0,
+   "audio": "31-04-code/audio/t_head-e7966bc745fd.wav",
+   "duration": 7.455
+  },
+  {
+   "id": "t_restore",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 2,
+   "audio": "31-04-code/audio/t_restore-930de460c2d5.wav",
+   "duration": 14.982
+  },
+  {
+   "id": "why_cache",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    5,
+    10
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "github.run_id",
+     "note": "never matches"
+    },
+    {
+     "line": 10,
+     "text": "restore-keys: allure-history-",
+     "note": "the newest match"
+    }
+   ],
+   "method": {
+    "signature": "actions/cache/restore@v4",
+    "text": "If no cache has exactly this key, restores the newest cache whose key starts with a restore key."
+   },
+   "audio": "31-04-code/audio/why_cache-b4fbe7445776.wav",
+   "duration": 17.276
+  },
+  {
+   "id": "t_build",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 10,
+   "audio": "31-04-code/audio/t_build-56ce022776d4.wav",
+   "duration": 18.418
+  },
+  {
+   "id": "why_build",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "allure-results/history",
+     "note": "where Allure looks"
+    },
+    {
+     "line": 16,
+     "text": "|| true",
+     "note": "first run: nothing yet"
+    }
+   ],
+   "audio": "31-04-code/audio/why_build-88a1d5ef30e6.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "t_save",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 18,
+   "audio": "31-04-code/audio/t_save-9075a6323843.wav",
+   "duration": 21.691
+  },
+  {
+   "id": "why_cancelled",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "!cancelled()",
+     "note": "even when tests failed"
+    }
+   ],
+   "audio": "31-04-code/audio/why_cancelled-9bbcc6c36e2d.wav",
+   "duration": 11.61
+  },
+  {
+   "id": "t_publish",
+   "kind": "type",
+   "showLines": 38,
+   "typeFrom": 30,
+   "audio": "31-04-code/audio/t_publish-18d2ce14c229.wav",
+   "duration": 13.564
+  },
+  {
+   "id": "why_artifact",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    33,
+    38
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "retention-days: 30",
+     "note": "a download, for a month"
+    }
+   ],
+   "audio": "31-04-code/audio/why_artifact-df7219ee8348.wav",
+   "duration": 14.443
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 38,
+   "audio": "31-04-code/audio/bridge-f3cb13a60267.wav",
+   "duration": 7.895
+  },
+  {
+   "id": "run_one",
+   "kind": "run",
+   "showLines": 38,
+   "audio": "31-04-code/audio/run_one-e7b19c480015.wav",
+   "duration": 11.053,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ALLURE=1 npx mobilewright test cart.spec.ts --project=android && allure generate allure-results --clean -o allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › cart.spec.ts:4:1 › adds a small Espresso to the cart (7.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (9.4s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_two",
+   "kind": "run",
+   "showLines": 38,
+   "audio": "31-04-code/audio/run_two-fa13eb1fd642.wav",
+   "duration": 9.474,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ALLURE=1 npx mobilewright test cart.spec.ts --project=android && cp -r allure-report/history allure-results/history && allure generate allure-results --clean -o allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › cart.spec.ts:4:1 › adds a small Espresso to the cart (7.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 passed (9.8s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "report_trend",
+   "kind": "run",
+   "showLines": 38,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-04/allure-trend.png"
+    }
+   ],
+   "audio": "31-04-code/audio/report_trend-2524974d4a74.wav",
+   "duration": 19.923,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ allure open allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": "Server started at <http://127.0.0.1:52134/>. Press <Ctrl+C> to exit",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Allure history in CI",
+   "points": [
+    "Allure's memory is the history folder.",
+    "Copy it into allure-results before generate.",
+    "Build the report even when tests failed.",
+    "Publish as an artifact first. Pages later."
+   ],
+   "audio": "31-04-code/audio/remember-5f26b8cafe33.wav",
+   "duration": 20.108
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.5  Datadog",
+   "audio": "31-04-code/audio/outro-5e89394f4add.wav",
+   "duration": 12.167
+  }
+ ],
+ "language": "yaml",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

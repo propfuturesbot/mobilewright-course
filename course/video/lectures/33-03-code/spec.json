@@ -26,35 +26,35 @@
    "id": "agent",
    "kind": "run",
    "run": "agent",
-   "say": "It reads the scenario first. Then CLAUDE dot M D, and the existing settings tests, to match their style. It finds the settings screen object, and sees save name is already there. It writes the test. Then N P M run check, and the test on Android, three times in a row. Watch the phone go round three times.",
+   "say": "It reads the scenario first, and 27.3's test as the house example. Then the settings screen object, the existing settings tests, the fixtures, and the app's own code for the save button. It writes the test, runs N P M run check, and the test on Android, three times: three passed. Then it notices the iPhone is online too, and tries it there. It fails. It reads the error, changes one assertion, and runs both phones again. Three and three. Seventeen turns, a bit over three minutes.",
    "showLines": 0
   },
   {
    "id": "t_import",
    "kind": "type",
-   "showLines": 5,
+   "showLines": 6,
    "typeFrom": 0,
-   "say": "Here's what it wrote. The import: test, expect and links, from the framework's fixtures, three folders up. In your fork this file goes in tests slash settings. Here it lives in the lesson folder, so the framework stays as you know it."
+   "say": "Here's what it wrote. The import: test, expect, links and users, from the framework's fixtures, three folders up. In your fork this file goes in tests slash settings. Here it lives in the lesson folder, so the framework stays as you know it."
   },
   {
    "id": "t_describe",
    "kind": "type",
-   "showLines": 12,
-   "typeFrom": 5,
-   "say": "A comment that names the scenario, so anyone can trace the test back to the catalog. A describe, Settings. The test's name, straight from the scenario. And a tag: regression."
+   "showLines": 13,
+   "typeFrom": 6,
+   "say": "A comment that names the scenario, so anyone can trace the test back to the catalog. A describe, Settings. The test's name, straight from the scenario. A tag: regression. And it asks for two fixtures: the navigator, and the settings screen."
   },
   {
    "id": "why_tag",
    "kind": "explain",
    "say": "Why regression and not smoke? Smoke is for things that make the app unusable when they break. A save button that lets you save spaces is a real bug, but nobody's locked out. So it runs nightly, not on every pull request.",
-   "showLines": 12,
+   "showLines": 13,
    "focus": [
-    11,
-    11
+    12,
+    12
    ],
    "marks": [
     {
-     "line": 11,
+     "line": 12,
      "text": "'@regression'",
      "note": "not smoke"
     }
@@ -63,51 +63,62 @@
   {
    "id": "t_arrange",
    "kind": "type",
-   "showLines": 15,
-   "typeFrom": 12,
-   "say": "Arrange: open Settings with the deep link, already signed in, and wait until it's loaded. Then the first check: save name is disabled, because nothing's changed yet."
+   "showLines": 19,
+   "typeFrom": 13,
+   "say": "Arrange: the current name comes from the data layer, the standard user. Open Settings with the deep link, already signed in, and wait until it's loaded. Then the first two checks: the field shows the current name, and save name is disabled, because nothing's changed yet."
+  },
+  {
+   "id": "why_value",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    18
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "toHaveValue, not toHaveText",
+     "note": "the iOS fix"
+    }
+   ],
+   "say": "And this comment is the scar from its iPhone run. It first checked the field with to have text, and on iOS that fails: a text field reports its label there, not what's typed in it. To have value reads the field's content on both phones. So the agent didn't just pass on the phone it was told to use. It found a platform difference, and wrote down why."
   },
   {
    "id": "t_act",
    "kind": "type",
-   "showLines": 24,
-   "typeFrom": 15,
-   "say": "Then the two moves. Type Asha: now it's a real new name, so save name switches on. Then replace it with three spaces, and save name is off again."
+   "showLines": 31,
+   "typeFrom": 19,
+   "say": "Then the moves, each followed by a check. Clear the field: disabled. Three spaces: disabled. The current name with spaces around it: still disabled, because the app trims it. And only then, a real new name, Asha: enabled."
   },
   {
    "id": "why_disabled",
-   "kind": "method",
+   "kind": "explain",
    "say": "And like every assertion on an element, to be disabled waits. The app needs a moment to react after each fill, and we don't guess how long. We used the same pair, to be disabled and to be enabled, for the sign-in button back in section 18.",
-   "showLines": 24,
+   "showLines": 31,
    "focus": [
-    15,
-    21
+    24,
+    31
    ],
    "marks": [
     {
-     "line": 18,
-     "text": "toBeEnabled()",
-     "note": "a real new name"
+     "line": 27,
+     "text": "`  ${current}  `"
     },
     {
-     "line": 21,
-     "text": "toBeDisabled()",
-     "note": "spaces only"
+     "line": 31,
+     "text": "toBeEnabled()"
     }
-   ],
-   "method": {
-    "signature": "toBeDisabled(options?: { timeout?: number })",
-    "text": "Keeps checking until the element is disabled, then reports what it saw if it never is."
-   }
+   ]
   },
   {
    "id": "review",
    "kind": "explain",
-   "say": "Now my review, with the rules in hand. It imports only from the fixtures. There's no get by test ID in the test: every element comes from the screen object. No sleeps. One behaviour, checked in three states. And a tag. The one thing I questioned: fill with spaces. Does fill replace the text, or add to it? It replaces it, so the field really holds three spaces. Approved.",
-   "showLines": 24,
+   "say": "Now my review, with the rules in hand. It imports only from the fixtures. There's no get by test ID in the test: every element comes from the screen object. No sleeps. One behaviour, checked in five states, exactly the scenario's steps, plus the happy ending. And a tag. The one thing I questioned: fill with spaces. Does fill replace the text, or add to it? It replaces it, and the run proves it. Approved.",
+   "showLines": 34,
    "focus": [
     13,
-    21
+    33
    ]
   },
   {
@@ -115,7 +126,7 @@
    "kind": "run",
    "run": "pass",
    "say": "And now the rule that doesn't bend: three times, on both phones. Repeat each, three. Settings opens, the name changes, the button lights up, and greys out again. Six passed: three on the iPhone, three on Android.",
-   "showLines": 24,
+   "showLines": 34,
    "phones": [
     {
      "label": "iPHONE",
@@ -166,34 +177,28 @@
   ],
   "agent": [
    {
-    "text": "● Read settings.md",
-    "tone": "ok"
+    "text": "● Bash Read scenario, example spec and layout"
    },
    {
-    "text": "● Read CLAUDE.md"
+    "text": "● Bash Read screen, spec, fixtures, data, app logic"
    },
    {
-    "text": "● Read tests/settings/settings.spec.ts"
+    "text": "● Bash Find save-button logic in app"
    },
    {
-    "text": "● Read src/screens/settings.screen.ts"
+    "text": "● Grep settings-save|trim\\(\\)|disabled="
    },
    {
-    "text": "● Write settings-save.spec.ts",
-    "tone": "ok"
+    "text": "● Grep standard|name"
    },
    {
-    "text": "● Bash npm run check"
+    "text": "● Bash Check locator clear API and devices"
    },
    {
-    "text": "● Bash npx mobilewright test ... --repeat-each=3"
+    "text": "  … 8 more steps"
    },
    {
-    "text": "  3 passed",
-    "tone": "ok"
-   },
-   {
-    "text": "  18 turns · 3 min · $0.70",
+    "text": "  17 turns · 197 s · $0.62",
     "tone": "ok"
    }
   ],
@@ -206,24 +211,31 @@
     "text": ""
    },
    {
-    "text": "Running 6 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.5s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › settings-save.spec.ts › Settings › save name stays off until the name changes",
+    "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.7s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
+    "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.5s)",
+    "tone": "ok"
    },
    {
-    "text": "  6 passed",
+    "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (12.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › settings-save.spec.ts:10:3 › Settings › save name waits for a new name @regression (4.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (48.3s)",
     "tone": "ok"
    }
   ]
@@ -262,5 +274,23 @@
    "expect": "pass",
    "show": "npx mobilewright test {spec} --repeat-each=3"
   }
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "33-03/agent-android-t.mp4"
+   }
+  ],
+  "pass": [
+   {
+    "label": "iPHONE",
+    "video": "33-03/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "33-03/pass-android-t.mp4"
+   }
+  ]
  }
 }

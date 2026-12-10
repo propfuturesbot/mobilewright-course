@@ -38,13 +38,11 @@
    "marks": [
     {
      "line": 53,
-     "text": "cartScreen.clearAnd('accept')",
-     "note": "the step"
+     "text": "cartScreen.clearAnd('accept')"
     },
     {
      "line": 58,
-     "text": "cartScreen.emptyMessage",
-     "note": "the end state"
+     "text": "cartScreen.emptyMessage"
     }
    ],
    "say": "Question one: does it test the scenario? Zero zero seven says: two items, clear, confirm, and the cart is empty. The test starts with two items, clears and accepts, and checks the empty message. Every step and the end state are there. Yes."
@@ -70,30 +68,27 @@
    "marks": [
     {
      "line": 37,
-     "text": "toContainText('Order #')",
-     "note": "true for any number"
+     "text": "toContainText('Order #')"
     },
     {
      "line": 75,
-     "text": "toContainText('Order #')",
-     "note": "here too"
+     "text": ".toHaveText(/^Order #\\d+ is being prepared$/)"
     }
    ],
-   "say": "Now look at the order number check, in the old test and in our new one. To contain text: Order hash. That passes for any order number at all. Even the same number for every order. Sound familiar? It's exactly the rule we found in the source in lecture twenty-four point seven. Neither test would ever catch it."
+   "say": "Now look at the order number check, in the old test and in our new one. To contain text: Order hash, in the old one. And in the new one, a pattern: Order hash, some digits, is being prepared. Both pass for any order number at all. Even the same number for every order. Sound familiar? It's exactly the rule we found in the source in lecture twenty-four point seven, and the agent's review said it too."
   },
   {
    "id": "q3",
    "kind": "explain",
    "showLines": 78,
    "focus": [
-    64,
+    63,
     77
    ],
    "marks": [
     {
-     "line": 73,
-     "text": "cartScreen.orderTitle",
-     "note": "the only new check"
+     "line": 72,
+     "text": "cartScreen.orderTitle"
     }
    ],
    "say": "Question three: is anything duplicated? Yes, and the agent was right. Both tests place an order. I'd still keep zero fourteen: it's cheap, it starts with a deep link, and if the heading breaks, a test with a clear name fails. But that's a decision, and it's mine. I'll write it in the pull request."
@@ -102,7 +97,7 @@
    "id": "outcome",
    "kind": "explain",
    "showLines": 78,
-   "say": "So here's the outcome of the review. Nothing must be fixed. I change O R D zero zero seven's expected result to the message, myself, because the catalog is what the team believes. A note about the duplicate goes in the pull request. And one new worry, the order number, which is the next lecture's job."
+   "say": "So here's the outcome of the review. The evidence point is fair: next time, the runs stay on disk. The staging mix-up was my setup, and I fix it by hand. I change O R D zero zero seven's expected result to the message, myself, because the catalog is what the team believes. A note about the duplicate goes in the pull request. And one worry stays with me: nothing checks that the order number is different each time."
   },
   {
    "id": "remember",

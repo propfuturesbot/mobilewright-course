@@ -166,7 +166,7 @@
      "src": "29-02/github-setup-steps.png"
     }
    ],
-   "say": "Here's what that looks like on GitHub, in the rules job of a pull request. The setup step opens up into its three parts: Node, Java, and npm C I. And on the second run, the npm cache is already there, so the install is quicker."
+   "say": "Here's what that looks like on GitHub, in the rules job of a pull request. The setup step opens up into its three parts. Node twenty-two, found in the runner's cache, and our npm cache restored, so the downloads are skipped. Java seventeen. And npm C I: a hundred and ten packages in two seconds, thanks to that cache. And one honest warning in yellow: GitHub now says setup Java version four is deprecated, and to move to version five. It still works today. When you see a warning like that, bump the version in this one file, and every job gets it."
   },
   {
    "id": "remember",
@@ -200,22 +200,30 @@
     "text": "Run actions/setup-node@v4"
    },
    {
-    "text": "  Found in cache @ /opt/hostedtoolcache/node/22.x"
+    "text": "  Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64"
    },
    {
-    "text": "  Cache restored from key: node-cache-Linux-x64-npm-…"
+    "text": "  node: v22.23.5  npm: 10.9.9"
+   },
+   {
+    "text": "  Cache restored successfully",
+    "tone": "ok"
    },
    {
     "text": "Run actions/setup-java@v4"
    },
    {
-    "text": "  Java 17 (temurin) was set up"
+    "text": "  Warning: setup-java v4 is deprecated … migrate to v5",
+    "tone": "warn"
+   },
+   {
+    "text": "  Setting Java 17.0.21+2 as the default"
    },
    {
     "text": "Run npm ci"
    },
    {
-    "text": "  added … packages in …s",
+    "text": "  added 110 packages, and audited 111 packages in 2s",
     "tone": "ok"
    }
   ]

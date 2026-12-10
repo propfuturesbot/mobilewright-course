@@ -40,7 +40,7 @@
      "note": "the line under test"
     }
    ],
-   "say": "Here's the part of the write test skill we're testing: step six, finish. I've folded steps one to five away. And especially this first line: update automated by in the scenario file. It reads fine, doesn't it? Let's find out."
+   "say": "Here's the part of the write test skill we're testing: step six, finish. I've folded steps one to five away. And especially this first line: update automated by in the scenario file. Our catalog keeps that fact in three places. This line names one. My prediction: the agent will update one, and the catalog will disagree with itself. Let's find out."
   },
   {
    "id": "prompt",
@@ -54,14 +54,14 @@
    "kind": "run",
    "run": "before",
    "showLines": 17,
-   "say": "This is a fresh copy of the repo, and the session is real. It reads the scenario, the login screen object and the sign-in tests, writes the test, runs npm run check, and then runs the test three times on each phone. You can see the Android runs right here. All green."
+   "say": "This is a fresh copy of the repo, and the session is real. It finds the scenario, reads the login screen object, the sign-in tests, the test data and the auth flow, writes the test, runs npm run check, and runs it three times on each phone. You can see the Android runs right here. All green. Sixteen turns, about a minute and a half."
   },
   {
    "id": "diff_before",
    "kind": "run",
    "run": "before-diff",
    "showLines": 17,
-   "say": "So the test passed. But the rule is: read what it did, not just whether it passed. So let's see what it changed in the catalog. git diff, on the sign-in scenarios. It filled in automated by, and it updated the status down in the scenario. But look at the table at the top of the file. S I G N zero zero nine still says: not automated. The catalog now disagrees with itself."
+   "say": "So the test passed. But the rule is: read what it did, not just whether it passed. git diff, on the sign-in scenarios. The row in the table at the top: automated. Automated by: the new test. Status: automated. All three. My prediction was wrong. The agent read the catalog, saw the table, and kept it consistent, even though the skill only named one place."
   },
   {
    "id": "gap",
@@ -78,7 +78,7 @@
      "note": "names one place"
     }
    ],
-   "say": "So whose fault is that? Not the agent's. It did exactly what the line says. Our catalog keeps that fact in three places: the row in the table at the top, the automated by field, and the status. The sentence names one of them. It was perfectly clear to me, because I wrote the catalog. It wasn't clear to someone who didn't."
+   "say": "So was the sentence fine all along? This time, yes. But look at why it worked: the agent inferred the other two places from the file. That's a model being clever, not the instruction being clear. A different model, or a longer session with less attention to spare, may not infer it. And one run is an anecdote, not a test."
   },
   {
    "id": "fix",
@@ -98,21 +98,21 @@
      "note": "say all of them"
     }
    ],
-   "say": "So we fix the sentence, not the agent. One line. Update the scenario file in three places: its row in the table at the top, automated by, and status. Specific, and nothing else in the skill changes."
+   "say": "So I still make the sentence say what I mean. One line. Update the scenario file in three places: its row in the table at the top, automated by, and status. It costs nothing, and nothing else in the skill changes. But I'm honest about it: this edit isn't fixing an observed failure. It's removing a guess."
   },
   {
    "id": "after",
    "kind": "run",
    "run": "after",
    "showLines": 18,
-   "say": "Now the second half of the experiment. Same task, same words, in a fresh copy of the repo that has the new line. Again it writes the test, checks it, and runs it three times on each phone."
+   "say": "Now the second half of the experiment. Same task, same words, in a fresh copy of the repo with the new line. Again it writes the test, checks it, and runs it three times on each phone. Sixteen turns, just under two minutes."
   },
   {
    "id": "diff_after",
    "kind": "run",
    "run": "after-diff",
    "showLines": 18,
-   "say": "And the catalog. The row in the table at the top, automated by, and status. All three say the same thing now. Same agent, same task. The only thing we changed was one sentence."
+   "say": "And the catalog. The row, automated by, and status: all three again. And one small extra: the status now says exactly what the test types, the email in capitals, not mixed case. That's a fair caveat a reviewer would want. So, same result both times. The experiment didn't show the drift I expected, and that's a real result too: you only find out by running it."
   },
   {
    "id": "pass",
@@ -128,10 +128,10 @@
    "points": [
     "You only know an instruction works when someone follows it.",
     "Read what the agent did, not only whether it passed.",
-    "Fix the sentence, not the agent: one line at a time.",
+    "Write what you mean: don't rely on the agent guessing.",
     "Same task before and after: that's the test."
    ],
-   "say": "So, four things to remember. You only know an instruction works when someone follows it. Read what the agent did, not only whether it passed. When it drifts, fix the sentence, not the agent, one line at a time. And run the same task before and after. That's your test."
+   "say": "So, four things to remember. You only know an instruction works when someone follows it. Read what the agent did, not only whether it passed. Write what you mean, instead of relying on the agent to guess. And run the same task before and after. That's your test, even when the answer surprises you."
   },
   {
    "id": "outro",
@@ -155,36 +155,31 @@
   ],
   "before": [
    {
-    "text": "● Skill write-test"
+    "text": "● Grep SIGN-009"
    },
    {
-    "text": "● Read docs/scenarios/sign-in.md"
-   },
-   {
-    "text": "● Read src/screens/login.screen.ts"
+    "text": "● Bash List tests, sources and connected phones"
    },
    {
     "text": "● Read tests/auth/login.spec.ts"
    },
    {
-    "text": "● Edit login.spec.ts",
-    "tone": "ok"
+    "text": "● Read src/screens/login.screen.ts"
    },
    {
-    "text": "● Bash npm run check"
+    "text": "● Read src/data/users.ts"
    },
    {
-    "text": "● Bash npx mobilewright test ... --repeat-each=3 --project=android"
+    "text": "● Read src/flows/auth.flow.ts"
    },
    {
-    "text": "● Bash npx mobilewright test ... --repeat-each=3 --project=ios"
+    "text": "  … 8 more steps"
    },
    {
-    "text": "● Edit sign-in.md",
-    "tone": "ok"
+    "text": "● Bash Re-run checks and show changed files"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "  16 turns · 95 s · $0.34",
     "tone": "ok"
    }
   ],
@@ -194,29 +189,77 @@
     "tone": "plain"
    },
    {
-    "text": "[TODO(verify)] replaced by the real diff"
+    "text": "@@ the table at the top @@"
+   },
+   {
+    "text": "-| SIGN-009 | The email is accepted in any letter case … | P3 |",
+    "tone": "bad"
+   },
+   {
+    "text": "   Not automated |",
+    "tone": "bad"
+   },
+   {
+    "text": "+| SIGN-009 | The email is accepted in any letter case … | P3 |",
+    "tone": "ok"
+   },
+   {
+    "text": "   Automated |",
+    "tone": "ok"
+   },
+   {
+    "text": "@@ ### SIGN-009 @@"
+   },
+   {
+    "text": "-| Automated by | — |",
+    "tone": "bad"
+   },
+   {
+    "text": "-| Status | Not automated |",
+    "tone": "bad"
+   },
+   {
+    "text": "+| Automated by | `tests/auth/login.spec.ts` ›",
+    "tone": "ok"
+   },
+   {
+    "text": "   the email is accepted in any case and with spaces around it |",
+    "tone": "ok"
+   },
+   {
+    "text": "+| Status | Automated |",
+    "tone": "ok"
    }
   ],
   "after": [
    {
-    "text": "● Skill write-test"
+    "text": "● Bash Read scenario file and list framework folders"
    },
    {
-    "text": "● Read docs/scenarios/sign-in.md"
+    "text": "● Bash Read existing specs, screens, flows, data, fixtures"
+   },
+   {
+    "text": "● Bash Check env, app email handling, and checker rules"
+   },
+   {
+    "text": "● Bash Check app email normalisation and check script"
    },
    {
     "text": "● Edit login.spec.ts",
     "tone": "ok"
    },
    {
-    "text": "● Bash npx mobilewright test ... --repeat-each=3"
-   },
-   {
-    "text": "● Edit sign-in.md",
+    "text": "● Edit login.spec.ts",
     "tone": "ok"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "  … 8 more steps"
+   },
+   {
+    "text": "● Bash Re-run project checks"
+   },
+   {
+    "text": "  16 turns · 111 s · $0.43",
     "tone": "ok"
    }
   ],
@@ -226,20 +269,83 @@
     "tone": "plain"
    },
    {
-    "text": "[TODO(verify)] replaced by the real diff"
+    "text": "@@ the table at the top @@"
+   },
+   {
+    "text": "-| SIGN-009 | The email is accepted in any letter case … | P3 |",
+    "tone": "bad"
+   },
+   {
+    "text": "   Not automated |",
+    "tone": "bad"
+   },
+   {
+    "text": "+| SIGN-009 | The email is accepted in any letter case … | P3 |",
+    "tone": "ok"
+   },
+   {
+    "text": "   Automated |",
+    "tone": "ok"
+   },
+   {
+    "text": "@@ ### SIGN-009 @@"
+   },
+   {
+    "text": "-| Automated by | — |",
+    "tone": "bad"
+   },
+   {
+    "text": "-| Status | Not automated |",
+    "tone": "bad"
+   },
+   {
+    "text": "+| Automated by | `tests/auth/login.spec.ts` ›",
+    "tone": "ok"
+   },
+   {
+    "text": "   the email ignores letter case and spaces around it |",
+    "tone": "ok"
+   },
+   {
+    "text": "+| Status | Automated. The test types the standard user's",
+    "tone": "ok"
+   },
+   {
+    "text": "   email in capitals (` DEMO@BREWSTOP.APP `), not mixed case. |",
+    "tone": "ok"
    }
   ],
   "pass": [
    {
-    "text": "$ npx mobilewright test tests/auth -g \"any letter case\"",
+    "text": "$ npx mobilewright test tests/auth -g \"letter case and spaces\"",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  2 passed",
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:24:3 › Sign in › the email ignores letter case and spaces around it @regression (4.8s)",
     "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:24:3 › Sign in › the email ignores letter case and spaces around it @regression (10.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  2 passed (14.6s)",
+    "tone": "ok"
+   }
+  ],
+  "after-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> /write-test Automate SIGN-009 from docs/scenarios/sign-"
+   },
+   {
+    "text": "  in.md. Keep every line 68 characters or fewer."
    }
   ]
  },
@@ -332,7 +438,7 @@
    "expect": "pass"
   },
   "pass": {
-   "cmd": "npx mobilewright test tests/auth -g \"any letter case\"",
+   "cmd": "npx mobilewright test tests/auth -g \"letter case and spaces\"",
    "cwd": "../mw-scratch/23-08-after",
    "platforms": [
     "ios",

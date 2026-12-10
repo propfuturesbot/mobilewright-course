@@ -2,7 +2,7 @@
  "lecture": "33-02",
  "file": "settings.md",
  "language": "markdown",
- "code_from": "course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.md",
+ "code_from": "course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.md.txt",
  "phones": [
   {
    "label": "ANDROID",
@@ -27,84 +27,126 @@
    "id": "agent",
    "kind": "run",
    "run": "agent",
-   "say": "Now watch the phone. It checks that a phone is connected. It reads the existing scenarios and the settings tests, so it knows what's already covered. Then it opens Settings and reads the element list. It tries the name field: a new name, an empty one, spaces only. It flips both switches. It opens the sign-out dialog and cancels it. And then it writes.",
+   "say": "Now watch the phone. It checks the phones, reads the scenario format and the settings tests, so it knows what's already covered. And, honest detail, it also read this lesson's notes and the earlier version of the catalog in git. Then it opens Settings and starts trying things: a new name, the same name, empty, spaces only, the same name with spaces around it. It flips both switches, goes to the menu and back. It opens help, rotates the phone, opens the sign-out dialog, presses Back, and cancels. Thirty-eight turns, almost four minutes, a dollar sixty-five. It's the most thorough session in the course.",
    "showLines": 0
   },
   {
    "id": "t_head",
-   "kind": "type",
-   "showLines": 3,
-   "typeFrom": 0,
-   "say": "And here's the catalog it wrote. A title, and the feature folder: tests slash settings."
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    1,
+    7
+   ],
+   "say": "And here's the catalog it wrote. It's long: sixteen scenarios, each in full, in a table format that's far too wide for this screen. So I've put a shortened copy on screen. Same IDs, same titles, same words, just narrower. The real file sits next to it. A title, the feature folder, and where and when it explored.",
+   "marks": [
+    {
+     "line": 3,
+     "text": "tests/settings/"
+    }
+   ]
   },
   {
    "id": "t_table",
-   "kind": "type",
-   "showLines": 14,
-   "typeFrom": 3,
-   "say": "Then the summary table. Eight scenarios, each with an ID, a title, a priority and a status."
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    9,
+    26
+   ],
+   "say": "Then the summary table. Sixteen scenarios, each with an ID, a title, a priority and a status. I asked for the switches, help and the version. It went further: rotation, Android Back, a very long name.",
+   "marks": [
+    {
+     "line": 13,
+     "text": "SET-003"
+    },
+    {
+     "line": 24,
+     "text": "SET-014"
+    }
+   ]
   },
   {
    "id": "review_table",
    "kind": "explain",
-   "say": "And my review starts right here. Five say automated, and I check each one against tests slash settings: who's signed in, the new name on the menu, the switches, signing out, and cancelling. All five are real tests. Three aren't automated: Save waiting for a new name, help and feedback, and the version line. Those are our gaps.",
-   "showLines": 14,
+   "showLines": 26,
    "focus": [
-    7,
-    14
+    11,
+    16
    ],
+   "say": "And my review starts right here. Five say automated, and I check each one against tests slash settings: who's signed in, the new name on the menu, the switches, signing out, and cancelling. All five are real tests. And SET-003, Save waits for a new name, is not automated. That's our gap.",
    "marks": [
     {
-     "line": 9,
-     "text": "Not automated",
-     "note": "gap"
+     "line": 11,
+     "text": "Auto"
     },
     {
      "line": 13,
-     "text": "Not automated",
-     "note": "gap"
-    },
-    {
-     "line": 14,
-     "text": "Not automated",
-     "note": "gap"
+     "text": "Not yet"
     }
    ]
   },
   {
    "id": "t_detail",
-   "kind": "type",
-   "showLines": 29,
-   "typeFrom": 14,
-   "say": "Then each scenario in full. Here's SET-003: the preconditions, the steps in the user's words, and what should happen."
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    30,
+    42
+   ],
+   "say": "Then each scenario in full. Here's SET-003: the preconditions, the steps in the user's words, and what should happen. Look at step four: the current name, with spaces around it. I didn't ask for that one.",
+   "marks": [
+    {
+     "line": 36,
+     "text": "4. Type the"
+    },
+    {
+     "line": 38,
+     "text": "stays disabled at every step"
+    }
+   ]
   },
   {
    "id": "why_003",
    "kind": "explain",
-   "say": "This is the one I'd automate first. It's a P2, it's an edge case, and it's the kind of rule people forget. Save name stays off until there's a real new name. Not the same name, not empty, not spaces. I checked the app's source too: the button is disabled when the trimmed name is empty, or unchanged.",
-   "showLines": 29,
+   "showLines": 42,
    "focus": [
-    24,
-    27
+    38,
+    40
    ],
+   "say": "This is the one I'd automate first, and its report agrees. It's a P2, it's an edge case, and it's the kind of rule people forget. Save name stays off until there's a real new name. Not the same name, not empty, not spaces. I checked the app's source too: the button is disabled when the trimmed name is empty, or unchanged.",
+   "marks": []
+  },
+  {
+   "id": "s_bugs",
+   "kind": "explain",
+   "showLines": 58,
+   "focus": [
+    44,
+    58
+   ],
+   "say": "And then the part nobody expected. SET-010 is blocked, by a probable app bug: turn the switches, go to the menu and come back, and both switches are back at their defaults. I checked the app's code: the switches are kept only inside the settings screen, so leaving it forgets them. A real bug, found by exploring. And SET-016 is a question for the product owner, not a test yet.",
    "marks": [
     {
-     "line": 26,
-     "text": "Replace it with spaces",
-     "note": "the edge case"
+     "line": 51,
+     "text": "Blocked (probable app bug"
     },
     {
-     "line": 27,
-     "text": "off, then on, then off again",
-     "note": "three states"
+     "line": 56,
+     "text": "to be decided by the product owner"
     }
    ]
   },
   {
    "id": "bridge",
    "kind": "explain",
-   "say": "So the catalog is written, and reviewed. Now the second half of part one: does the framework need anything new before we can automate SET-003?",
-   "showLines": 29
+   "showLines": 61,
+   "focus": [
+    60,
+    61
+   ],
+   "say": "So the catalog is written, and reviewed, and it's handed us a bug report as a bonus. Now the second half of part one: does the framework need anything new before we can automate SET-003?",
+   "marks": []
   }
  ],
  "terminal": {
@@ -131,8 +173,7 @@
   ],
   "agent": [
    {
-    "text": "● Bash npx mobilewright devices",
-    "tone": "ok"
+    "text": "● Bash List devices and read existing scenario files"
    },
    {
     "text": "● Read docs/scenarios/README.md"
@@ -141,23 +182,22 @@
     "text": "● Read tests/settings/settings.spec.ts"
    },
    {
-    "text": "● mobile_open_url brewstop://settings"
+    "text": "● Bash Read settings screen object, deep links, lesson notes, app sources"
    },
    {
-    "text": "● read elements"
+    "text": "● Bash Open the app signed in, then the settings deep link"
    },
    {
-    "text": "● tap settings-name · type Asha"
+    "text": "● Bash List adb devices"
    },
    {
-    "text": "  … 14 more steps"
+    "text": "  … 28 more steps"
    },
    {
-    "text": "● Write settings.md",
-    "tone": "ok"
+    "text": "● Bash Show check failures outside lesson 33-02"
    },
    {
-    "text": "  31 turns · 4 min · $1.10",
+    "text": "  38 turns · 226 s · $1.65",
     "tone": "ok"
    }
   ]
@@ -186,5 +226,13 @@
    "expect": "pass",
    "writes": "course/lessons/33-02-walkthrough-part-1-scenarios-and-framework-changes/settings.md"
   }
+ },
+ "videos": {
+  "agent": [
+   {
+    "label": "ANDROID",
+    "video": "33-02/agent-android-t.mp4"
+   }
+  ]
  }
 }

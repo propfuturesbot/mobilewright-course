@@ -29,89 +29,143 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "It reads the docs first, for the words that are written down. Then the rule checker, because that's where names like C3 come from. And then it reads the tests themselves, looking for patterns that repeat. Look at that last search: dialog dot, across every test. It's checking a hunch."
+   "say": "It reads the skill and the docs first, for the words that are written down. Then the rule checker, because that's where names like C3 come from. And then the code and the tests themselves, looking for patterns that repeat. At the end it runs the framework check. This one's a bigger job: twenty-three turns, a little over two minutes, and a dollar forty."
   },
   {
-   "id": "t_words",
-   "kind": "type",
-   "showLines": 28,
-   "typeFrom": 0,
-   "say": "The first half is the glossary. Twelve words, each in one sentence, each with a file. Screen object, loaded marker, flow, fixture, project, target, deep link, navigator, the two tags, shard, rule ID and framework allow."
+   "id": "s_head",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    1,
+    12
+   ],
+   "say": "And it wrote a lot. Over three hundred lines. That's fair: I asked for every term. So we won't read it all. Let's look at how it's built, and at the parts that matter. Each word is in bold, one or two lines on what it means, and the file where you'll meet it.",
+   "marks": [
+    {
+     "line": 10,
+     "text": "**Layer**"
+    },
+    {
+     "line": 12,
+     "text": "`docs/ARCHITECTURE.md`"
+    }
+   ]
   },
   {
    "id": "why_words",
    "kind": "explain",
-   "showLines": 28,
+   "showLines": 36,
    "focus": [
-    7,
-    26
+    31,
+    36
    ],
+   "say": "Remember that stand-up from the opener? The loaded marker never showed. Here it is: the test ID that's on screen exactly when the screen is ready, and expect loaded waits for it. In base screen.",
    "marks": [
     {
-     "line": 7,
-     "text": "Loaded marker",
-     "note": "\"it never showed\""
+     "line": 31,
+     "text": "**Loaded marker**"
     },
     {
-     "line": 25,
-     "text": "Rule id",
-     "note": "\"C3 failed again\""
+     "line": 34,
+     "text": "**`expectLoaded()`**"
     }
+   ]
+  },
+  {
+   "id": "why_c3",
+   "kind": "explain",
+   "showLines": 214,
+   "focus": [
+    195,
+    214
    ],
-   "say": "Remember that stand-up from the opener? The loaded marker never showed: that's the test ID a screen waits for, in base screen. And C3 failed: that's a rule ID from the checker. Two sentences, and the stand-up makes sense. That's the whole value of a glossary."
+   "say": "And C3 failed. Further down, the checker's rules, each with its ID. C3: open URL only in the navigator. Two entries, and the stand-up makes sense. That's the whole value of a glossary.",
+   "marks": [
+    {
+     "line": 198,
+     "text": "**Rule id**"
+    },
+    {
+     "line": 212,
+     "text": "`openUrl`"
+    }
+   ]
   },
   {
    "id": "t_unwritten",
-   "kind": "type",
-   "showLines": 42,
-   "typeFrom": 28,
-   "say": "Now the second half, the unwritten rules. These aren't copied from a doc. The agent found them by comparing files."
+   "kind": "explain",
+   "showLines": 256,
+   "focus": [
+    243,
+    256
+   ],
+   "say": "Now the second half, the unwritten rules. These aren't copied from a doc. The agent found them by comparing files. It even says so: inferred from patterns, each one with a file to check it against. Rule one: a screen action that opens a dialog is called something And, and returns what the dialog said. Place order and, clear and, sign out and.",
+   "marks": [
+    {
+     "line": 247,
+     "text": "An agent inferred these from patterns"
+    },
+    {
+     "line": 250,
+     "text": "`<verb>And(answer)`"
+    }
+   ]
   },
   {
    "id": "why_unwritten",
    "kind": "explain",
-   "showLines": 42,
+   "showLines": 263,
    "focus": [
-    30,
-    42
+    257,
+    263
    ],
+   "say": "And rule two is the one I'd never have known to ask about. Tests check a dialog's message, never its title, because Android reports the title as empty. Both specs that check a dialog carry the same comment. And it noticed that the best-practices doc still shows the title as the good example. You'd only learn this one when a reviewer told you.",
    "marks": [
     {
-     "line": 33,
-     "text": "<verb>And(answer)",
-     "note": "a naming custom"
+     "line": 257,
+     "text": "Assert a dialog's message, never its title"
     },
     {
-     "line": 36,
-     "text": "never dialog.title",
-     "note": "because of Android"
+     "line": 263,
+     "text": "says the opposite"
     }
-   ],
-   "say": "These are the ones I'd never have known to ask about. A screen action that opens a dialog is called something And, and returns what the dialog said: place order and, clear and, sign out and. And tests check the dialog's message, never its title, because Android reports the title as empty. Every single test does it, with the same comment. But no rules doc says it. You'd only learn it when a reviewer told you."
+   ]
   },
   {
    "id": "t_last",
-   "kind": "type",
-   "showLines": 44,
-   "typeFrom": 42,
-   "say": "And the last one: a workaround always gets a comment that names the platform and the reason."
+   "kind": "explain",
+   "showLines": 339,
+   "focus": [
+    323,
+    338
+   ],
+   "say": "Sixteen rules in all. The last one: a workaround always gets a comment that names the platform and the reason. And it ends with two places where the code doesn't match its own docs: a flow method with no test step, and a helper that's documented but never called.",
+   "marks": [
+    {
+     "line": 323,
+     "text": "A workaround comment names the platform"
+    },
+    {
+     "line": 337,
+     "text": "documented but no file calls it"
+    }
+   ]
   },
   {
    "id": "check_it",
    "kind": "explain",
-   "showLines": 44,
+   "showLines": 263,
    "focus": [
-    38,
-    38
+    257,
+    263
    ],
+   "say": "Now, a word of caution. The agent inferred these. It's pattern-matching, not quoting. So before you rely on one, open the file it names and see it for yourself. The dialog rule, for example: settings spec, line thirty-five. Assert the message, not the title. It's right there. Which brings us neatly to the next lecture.",
    "marks": [
     {
-     "line": 38,
-     "text": "settings.spec.ts:35",
-     "note": "open it and see"
+     "line": 262,
+     "text": "`tests/settings/settings.spec.ts:35`"
     }
-   ],
-   "say": "Now, a word of caution. The agent inferred these. It's pattern-matching, not quoting. So before you rely on one, open the file it names and see it for yourself. The dialog rule, for example: settings spec, line thirty-five. It's right there. Which brings us neatly to the next lecture."
+   ]
   },
   {
    "id": "remember",
@@ -170,30 +224,59 @@
   ],
   "agent": [
    {
-    "text": "● Read docs/ARCHITECTURE.md",
+    "text": "● Bash Read skill and list framework files"
+   },
+   {
+    "text": "● Bash Read existing glossary and lesson notes"
+   },
+   {
+    "text": "● Bash Read existing glossary and lesson notes"
+   },
+   {
+    "text": "● Read -glossary-and-the-unwritten-rules/maps/GLOSSARY.md"
+   },
+   {
+    "text": "● Read /26-06-a-glossary-and-the-unwritten-rules/notes.md"
+   },
+   {
+    "text": "● Read 26-06-a-glossary-and-the-unwritten-rules/opener.md"
+   },
+   {
+    "text": "  … 15 more steps"
+   },
+   {
+    "text": "● Bash Run the framework check"
+   },
+   {
+    "text": "  23 turns · 133 s · $1.41",
     "tone": "ok"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
    },
    {
-    "text": "● Read docs/BEST-PRACTICES.md"
+    "text": "> Follow map 5 in .claude/skills/map-framework/SKILL.md,"
    },
    {
-    "text": "● Read tools/check-framework.mjs"
+    "text": "  the glossary. Collect every term a newcomer will meet in"
    },
    {
-    "text": "● Glob tests/**/*.spec.ts  → 8 files"
+    "text": "  src/, tests/, tools/check-framework.mjs and docs/, each"
    },
    {
-    "text": "● Read tests/cart/order.spec.ts"
+    "text": "  in one sentence with the file where it shows up. Then"
    },
    {
-    "text": "● Read tests/settings/settings.spec.ts"
+    "text": "  add a section \"Unwritten rules\": conventions that the"
    },
    {
-    "text": "● Grep \"dialog\\.\" tests"
+    "text": "  tests and screen objects follow but that no rules doc"
    },
    {
-    "text": "● Write maps/GLOSSARY.md",
-    "tone": "ok"
+    "text": "  states, each with a file as evidence. Write it to"
    }
   ]
  },

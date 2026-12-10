@@ -35,3 +35,16 @@ course/video/lectures/[0-9][0-9]-[0-9][0-9]/
 course/production/audit-all.txt
 course/production/audit/
 course/production/upload-plan-*.json
+
+# Local tool state (may hold sign-ins) and caches
+.config/
+.npm/
+# Large or regenerable production media
+course/production/promo/*.mp4
+course/production/promo/build/
+course/production/promo/f/
+course/production/promo/g/
+course/production/promo/*.jpg
+course/production/landing/cover-raw.png
+course/production/student-pack/
+course/production/assessments/chunk*.js

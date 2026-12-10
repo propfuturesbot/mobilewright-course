@@ -1,0 +1,301 @@
+{
+ "title": "31-02",
+ "file": "allure.sh",
+ "code": "# Once: Java 17 or newer, and the Allure command line\n#   (or npx allure-commandline, the way cloud.yml does it)\njava -version\nallure --version\n\n# 1. Run with the Allure reporter switched on\nALLURE=1 npx mobilewright test ./tests/menu --project=android\n\n# 2. What it wrote: one result file per test, plus attachments\nls allure-results | head\n\n# 3. Build the report from those files, then open it\nnpm run allure",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "31-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "31-02-code/audio/open-b075c4075542.wav",
+   "duration": 12.446
+  },
+  {
+   "id": "t_once",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "31-02-code/audio/t_once-df325cf6bbcc.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "run_versions",
+   "kind": "run",
+   "showLines": 4,
+   "audio": "31-02-code/audio/run_versions-8f1a8ded2694.wav",
+   "duration": 10.17,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ java -version && allure --version",
+      "tone": "plain"
+     },
+     {
+      "text": "2.46.2"
+     },
+     {
+      "text": "openjdk version \"17.0.21.1\" 2026-11-17"
+     },
+     {
+      "text": "OpenJDK Runtime Environment Homebrew (build 17.0.21.1+0)"
+     },
+     {
+      "text": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 4,
+   "audio": "31-02-code/audio/t_run-79b63fa509b1.wav",
+   "duration": 7.477
+  },
+  {
+   "id": "why_run",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "ALLURE=1",
+     "note": "adds a reporter"
+    }
+   ],
+   "audio": "31-02-code/audio/why_run-4e6f7ef70eaa.wav",
+   "duration": 13.096
+  },
+  {
+   "id": "run_tests",
+   "kind": "run",
+   "showLines": 8,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "31-02/tests-android-t.mp4"
+    }
+   ],
+   "audio": "31-02-code/audio/run_tests-4777bff1fd32.wav",
+   "duration": 10.403,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ALLURE=1 npx mobilewright test ./tests/menu --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (2.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (2.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (15.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (34.2s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_ls",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "audio": "31-02-code/audio/t_ls-2b816ecddcbf.wav",
+   "duration": 5.6
+  },
+  {
+   "id": "run_results",
+   "kind": "run",
+   "showLines": 11,
+   "audio": "31-02-code/audio/run_results-6b0cce6f7e07.wav",
+   "duration": 18.297,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ls allure-results | head",
+      "tone": "plain"
+     },
+     {
+      "text": "08f05400-6e23-4c39-8316-b879dcba73d6-result.json"
+     },
+     {
+      "text": "3af9a869-c5b6-4ba9-a611-5f4240b8bdbe-result.json"
+     },
+     {
+      "text": "9d97f184-bb1e-4419-9e57-8af5630d5078-result.json"
+     },
+     {
+      "text": "ca2f3dc8-ebbe-424c-bdb0-aeb76d6aa260-result.json"
+     },
+     {
+      "text": "d9567bef-5bb3-471e-9f98-41202b9da210-result.json"
+     },
+     {
+      "text": "environment.properties"
+     },
+     {
+      "text": "f7abdc11-a93b-4634-8393-75f4dde57701-result.json"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_gen",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 11,
+   "audio": "31-02-code/audio/t_gen-db559ec407c5.wav",
+   "duration": 4.455
+  },
+  {
+   "id": "why_gen",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    13,
+    13
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "npm run allure",
+     "note": "generate, then open"
+    }
+   ],
+   "method": {
+    "signature": "\"allure\": \"allure generate allure-results --clean -o allure-report && allure open allure-report\"",
+    "text": "Builds the website in allure-report/ from allure-results/, then serves it in your browser until you press Ctrl+C."
+   },
+   "audio": "31-02-code/audio/why_gen-23d4c464e019.wav",
+   "duration": 17.415
+  },
+  {
+   "id": "run_generate",
+   "kind": "run",
+   "showLines": 13,
+   "audio": "31-02-code/audio/run_generate-523cac81e5a6.wav",
+   "duration": 6.502,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ allure generate allure-results --clean -o allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": "Report successfully generated to allure-report"
+     }
+    ]
+   }
+  },
+  {
+   "id": "report_overview",
+   "kind": "run",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-02/allure-overview.png"
+    }
+   ],
+   "audio": "31-02-code/audio/report_overview-9f2645c13340.wav",
+   "duration": 19.691,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ allure open allure-report",
+      "tone": "plain"
+     },
+     {
+      "text": "Starting web server..."
+     },
+     {
+      "text": "Server started at <http://127.0.0.1:52134/>. Press <Ctrl+C> to exit",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "report_suites",
+   "kind": "explain",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-02/allure-suites.png"
+    }
+   ],
+   "audio": "31-02-code/audio/report_suites-c1df283eeb31.wav",
+   "duration": 13.607
+  },
+  {
+   "id": "report_test",
+   "kind": "explain",
+   "showLines": 13,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "31-02/allure-test.png"
+    }
+   ],
+   "audio": "31-02-code/audio/report_test-64ecdc9c582f.wav",
+   "duration": 12.817
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Allure: setup",
+   "points": [
+    "ALLURE=1 adds Allure. The other reports still run.",
+    "allure-results is raw. allure generate builds the site.",
+    "npm run allure builds and opens it. It needs Java."
+   ],
+   "audio": "31-02-code/audio/remember-10757de858dc.wav",
+   "duration": 16.533
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "31.3  Allure: steps, features and severity",
+   "audio": "31-02-code/audio/outro-a760a7af15f7.wav",
+   "duration": 14.629
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

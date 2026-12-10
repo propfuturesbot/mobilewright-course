@@ -1,5 +1,9 @@
 import { test, expect, users } from '../../src/fixtures';
 
+// SIGN-006. The message must match the wrong-password one
+// (SIGN-002), so it does not reveal which emails have accounts.
+const WRONG_DETAILS = 'Wrong email or password';
+
 test.describe('Sign in', () => {
   test(
     'an unknown email shows the same error as a wrong password',
@@ -7,9 +11,7 @@ test.describe('Sign in', () => {
     async ({ loginScreen }) => {
       await loginScreen.signIn(users.unknown);
 
-      await expect(loginScreen.error).toHaveText(
-        'Wrong email or password',
-      );
+      await expect(loginScreen.error).toHaveText(WRONG_DETAILS);
       await expect(loginScreen.submit).toBeVisible();
     },
   );

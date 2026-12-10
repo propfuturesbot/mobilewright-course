@@ -19,3 +19,8 @@
   `marks[].text` must still be an exact substring of its line, and `focus` / `showLines` must still fit the file.
   If the agent's file differs, adjust the steps (or the narration) to what it wrote. Never promise output it did not give.
 - Replace `terminal.agent` with the session's real tool calls (the lane does this from the stream).
+
+
+## Recorded 2026-12-10
+
+- AGENT real (16 turns, 79 s). ONE-TEST.md is 171 lines (11 steps, into demo-app source); steps re-authored as section reveals.

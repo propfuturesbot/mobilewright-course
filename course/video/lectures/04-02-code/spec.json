@@ -80,14 +80,15 @@
      "src": "04-02/studio-sdk-manager.png"
     }
    ],
-   "say": "Now open Android Studio once, from the Start menu, and click through its setup wizard with the standard choices. That's what downloads the Android SDK. Then, on the welcome screen: More Actions, S-D-K Manager. Make sure the Android sixteen platform, API thirty-six, is ticked. And under S-D-K Tools: the build tools, platform-tools, and the Android Emulator."
+   "say": "Now open Android Studio once, from the Start menu. Choose don't send, if it asks about usage statistics, and click through its setup wizard with the standard choices. Accept the Android S-D-K license, and it downloads the S-D-K: the emulator, platform-tools, build tools, and the newest Android, which today is Android seventeen. But our course phone runs Android sixteen. So on the welcome screen: More Actions, S-D-K Manager, and tick Android sixteen, A-P-I thirty-six, like this. Then OK. Under S-D-K Tools you don't need to change anything: the emulator and platform-tools are already installed."
   },
   {
    "id": "check_type",
    "kind": "type",
    "showLines": 19,
    "typeFrom": 13,
-   "say": "Now the rule from the opener. Close this PowerShell window and open a new one, because only new windows see what the installers just changed. Then four checks: node, npm, java and git."
+   "say": "Now the rule from the opener. Close this PowerShell window and open a new one, because only new windows see what the installers just changed. Then four checks: node, npm, java and git.",
+   "phones": []
   },
   {
    "id": "run_checks",
@@ -223,7 +224,7 @@
    "cmd": "MANUAL",
    "platforms": [],
    "expect": "pass",
-   "what": "ON WINDOWS 11. Not a run step (still for step 'wizard'): open Android Studio, finish the setup wizard (Standard), then welcome screen > More Actions > SDK Manager. Capture 04-02/studio-sdk-manager.png showing SDK Platforms with Android 16 (API 36) ticked; also note whether the wizard already installed Build-Tools / Platform-Tools / Emulator (SDK Tools tab) and fix the narration if a box must be ticked by hand."
+   "what": "Recorded 2026-12-10 on a Windows Server 2025 desktop (EC2, loopback RDP session): wizard Standard installs Emulator 37.3.10, Build-Tools 36, Platform 37.0, Platform-Tools 37.0.3, Google Play x86_64 system image (API 37.0), Sources 37.0, and creates Medium_Phone_API_37.0. Still = SDK Platforms with Android 16.0 (36.0) ticked by hand."
   },
   "checks": {
    "cmd": "MANUAL",

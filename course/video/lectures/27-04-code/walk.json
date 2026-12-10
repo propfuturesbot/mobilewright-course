@@ -1,0 +1,282 @@
+{
+ "title": "27-04",
+ "file": "before-push.sh",
+ "code": "# 1. What the rules job runs: types, framework rules,\n#    lesson format. No phone needed.\nnpm run check --silent\n\n# 2. What the smoke jobs run, on both phones.\nnpm run test:smoke\n\n# 3. A second reader for my own change. In Claude Code:\n#    /review-test\n#    (on a branch it reads git diff main...HEAD)",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "27-04/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "27-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "27-04-code/audio/open-80c2fec6abe0.wav",
+   "duration": 10.542
+  },
+  {
+   "id": "t_check",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "27-04-code/audio/t_check-1e778aef330a.wav",
+   "duration": 10.82
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 3,
+   "audio": "27-04-code/audio/run_check-85ebd1638c0e.wav",
+   "duration": 15.372,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run check --silent",
+      "tone": "plain"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     },
+     {
+      "text": "✓ 254 lesson(s) follow the format"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_smoke",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "audio": "27-04-code/audio/t_smoke-141a82a626e8.wav",
+   "duration": 7.988
+  },
+  {
+   "id": "why_smoke",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "test:smoke",
+     "note": "runs @smoke only"
+    }
+   ],
+   "audio": "27-04-code/audio/why_smoke-b43e1fed3a92.wav",
+   "duration": 16.3
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 6,
+   "audio": "27-04-code/audio/run_smoke-4c1afda988b5.wav",
+   "duration": 16.579,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run test:smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (9.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (10.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (2.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (4.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya @smoke (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (663ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (763ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  1 skipped",
+      "tone": "ok"
+     },
+     {
+      "text": "  11 passed (1.0m)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "27-04/smoke-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "27-04/smoke-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "t_review",
+   "kind": "type",
+   "showLines": 10,
+   "typeFrom": 6,
+   "audio": "27-04-code/audio/t_review-ca670088e2be.wav",
+   "duration": 7.616
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "27-04-code/audio/prompt-ae5c6c1f9d0d.wav",
+   "duration": 10.542,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /review-test Follow .claude/skills/review-test/SKILL.md"
+     },
+     {
+      "text": "  and review course/lessons/27-03-write-the-test-in-the-"
+     },
+     {
+      "text": "  house-style/clear-cart.spec.ts, a new test for ORD-007"
+     },
+     {
+      "text": "  in docs/scenarios/ordering.md. In this course repo that"
+     },
+     {
+      "text": "  test is already on main, so there is no diff: review"
+     },
+     {
+      "text": "  that file instead. Write your findings to"
+     },
+     {
+      "text": "  course/lessons/27-04-run-what-ci-runs-before-you-"
+     },
+     {
+      "text": "  push/REVIEW.md. Do not change any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_review",
+   "kind": "run",
+   "showLines": 10,
+   "audio": "27-04-code/audio/run_review-208f176502a6.wav",
+   "duration": 22.57,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read .claude/skills/review-test/SKILL.md"
+     },
+     {
+      "text": "● Read ite-the-test-in-the-house-style/clear-cart.spec.ts"
+     },
+     {
+      "text": "● Bash List lesson folders and find the ORD-007 scenario"
+     },
+     {
+      "text": "● Bash Read cart screen, fixtures, flow and lesson notes"
+     },
+     {
+      "text": "● Bash Read cart screen object and app cart source"
+     },
+     {
+      "text": "● Bash Run the framework checks"
+     },
+     {
+      "text": "  … 9 more steps"
+     },
+     {
+      "text": "  18 turns · 107 s · $0.73",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "review_result",
+   "kind": "explain",
+   "showLines": 10,
+   "audio": "27-04-code/audio/review_result-7e76c2c8f5c5.wav",
+   "duration": 33.808
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Run what CI runs, before you push",
+   "points": [
+    "npm run check: what the rules job runs.",
+    "npm run test:smoke: what the smoke jobs run.",
+    "Your @regression test is not in the smoke run.",
+    "/review-test: a second reader for your own change."
+   ],
+   "audio": "27-04-code/audio/remember-2b2d380c4f2f.wav",
+   "duration": 15.511
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.5  A pull request reviewers approve",
+   "audio": "27-04-code/audio/outro-626df80e27f8.wav",
+   "duration": 12.632
+  }
+ ],
+ "language": "bash",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .github/workflows",
+  "  ▾ course/lessons",
+  "    ▾ 27-04-run-what-ci-runs-before-you-push",
+  "        before-push.sh",
+  "  ▸ src",
+  "  ▸ tests",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

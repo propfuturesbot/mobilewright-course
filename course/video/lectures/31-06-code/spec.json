@@ -79,19 +79,19 @@
    "kind": "type",
    "showLines": 17,
    "typeFrom": 14,
-   "say": "Part four. Run it with CHECKLY equals one. And Checkly's account details, its API key and its account ID, go in your dot env file locally, or in CI secrets. Never in the code."
+   "say": "Part four. Run it with CHECKLY equals one. And Checkly's account details, CHECKLY underscore API underscore key and CHECKLY underscore account underscore ID, go in your dot env file locally, or in CI secrets. Never in the code."
   },
   {
    "id": "honest",
    "kind": "explain",
-   "say": "Now, honestly, what's verified here, and what isn't. That Mobilewright can load a Playwright reporter: verified, Allure proves it. That Mobilewright's docs list Checkly as an integration: yes. That this reporter sends our mobile runs to Checkly: I ran it once, with a trial account, to show you the result. It isn't part of the repo, and I'd test it in your own setup before you depend on it.",
+   "say": "Now, honestly, what's verified here, and what isn't. That Mobilewright can load a Playwright reporter: verified, Allure proves it. That this reporter sends our mobile runs to Checkly: I ran it, in a scratch copy of the repo, with a trial account. It installed cleanly next to Mobilewright 1.0.1, and both phones' results went up. What isn't in the repo: any of these four parts. It's an add-on, and the course repo stays as it is.",
    "showLines": 17
   },
   {
    "id": "checkly",
    "kind": "run",
    "run": "checkly",
-   "say": "Here's that run in Checkly. The test session, with our tests from both phones, their status and their timings, next to whatever else the team already watches there.",
+   "say": "Here's that run. In the terminal, the reporter adds its own summary: one test per phone, both passed, and a link to the test session. And in Checkly, the session: two passed, android and iOS, each with its file and its duration, next to whatever else the team already watches there.",
    "showLines": 17,
    "phones": [
     {
@@ -122,22 +122,35 @@
  "terminal": {
   "checkly": [
    {
-    "text": "$ CHECKLY=1 npx mobilewright test",
+    "text": "$ CHECKLY=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --workers=2",
     "tone": "plain"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › test.spec.ts › signs in and sees the menu (4.9s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (4.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › test.spec.ts › signs in and sees the menu (7.2s)",
+    "text": "  ✓ [ios] › test.spec.ts:3:1 › signs in and sees the menu (7.7s)",
     "tone": "ok"
    },
    {
-    "text": "  2 passed (13.1s)",
+    "text": "  2 passed (14.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "│ Project  │ Total │ Pass │    Rate │"
+   },
+   {
+    "text": "│ android  │     1 │    1 │ 100.00% │"
+   },
+   {
+    "text": "│ ios      │     1 │    1 │ 100.00% │"
+   },
+   {
+    "text": "│ Checkly Reporter v1.15.0  •  Playwright v1.65.2 │"
+   },
+   {
+    "text": "│ Test Session: https://chkly.link/l/HsNtG │",
     "tone": "ok"
    }
   ]
@@ -145,8 +158,8 @@
  "recordings": {
   "checkly": {
    "cmd": "MANUAL",
-   "what": "BLOCKER: needs a Checkly account (trial is fine). In a scratch copy of the repo (never in this one): `npm i -D @checkly/playwright-reporter`, apply checkly.ts.txt parts 2 and 3, put the Checkly API key and account ID in .env under the names the reporter's docs give, then `CHECKLY=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --workers=2`. Capture 31-06/checkly-session.png (the test session in Checkly with both results). Terminal block: the run's output including any line the reporter prints (e.g. a session link). If it does not work with Mobilewright 1.0.1, tell the writer: the `honest` and `checkly` narration must change.",
-   "platforms": []
+   "platforms": [],
+   "what": "Done 2026-12-10 in a scratch copy (deleted afterwards; .env NOT copied, the Checkly keys were exported from the repo's .env into the shell): npm i -D @checkly/playwright-reporter (1.15.0, peer @playwright/test >=1.40), parts 2 and 3 applied, `CHECKLY=1 npx mobilewright test course/lessons/01-01-one-test-two-phones --workers=2`: 2 passed, the reporter printed a summary table and a Test Session link. Still = the session page (header with account email and user name cropped off). Env names CHECKLY_API_KEY / CHECKLY_ACCOUNT_ID (reporter README)."
   }
  }
 }

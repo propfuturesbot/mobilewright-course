@@ -14,3 +14,9 @@
 - `install` terminal is a placeholder written from npm's usual ERESOLVE format: replace with the real text.
 - On recording day, re-run the three npm view commands. If BrowserStack or TestMu now allow ^1.0.0, stop: per
   COURSE.md, 30.7 becomes a full walkthrough.
+
+## Recorded 2026-12-10
+
+- `npm view` re-run: @browserstack/mobilewright is now **0.2.0**, peers `>=0.0.60 <0.1.0` (still not 1.x);
+  testmuai and testingbot unchanged. `run_bs` narration says BrowserStack shipped a new version during writing.
+- `install`: real ERESOLVE text from a scratch copy (exit 1), against @browserstack/mobilewright@0.2.0.

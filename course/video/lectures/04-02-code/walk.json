@@ -149,14 +149,15 @@
      "src": "04-02/studio-sdk-manager.png"
     }
    ],
-   "audio": "04-02-code/audio/wizard-4226fd6301d5.wav",
-   "duration": 22.384
+   "audio": "04-02-code/audio/wizard-b287124afa14.wav",
+   "duration": 36.548
   },
   {
    "id": "check_type",
    "kind": "type",
    "showLines": 19,
    "typeFrom": 13,
+   "phones": [],
    "audio": "04-02-code/audio/check_type-bece1b7e97e5.wav",
    "duration": 10.913
   },

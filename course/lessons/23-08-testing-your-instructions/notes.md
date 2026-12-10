@@ -62,3 +62,12 @@ done
 - The SIGN-009 test needs the email in another letter case with spaces around it; CLAUDE.md says "No literals"
   for accounts. Read how the agent solved that (e.g. built from `users.standard.email`); worth one sentence if it
   is interesting.
+
+## Recorded 2026-12-10
+
+- The prediction did NOT hold: the `before` agent (16 turns, 95 s, $0.34) updated all three places (table row,
+  Automated by, Status) with the old one-place line. `after` (16 turns, 111 s, $0.43) did the same, plus a
+  Status caveat (capitals, not mixed case). Narration re-authored honestly: the edit removes a guess; it does not
+  fix an observed failure. Diff terminals hand-compacted from the real `git diff -U0` (long table rows elided).
+- `pass` grep fixed to "letter case and spaces" (the real name: "the email ignores letter case and spaces around
+  it"); 2 passed.

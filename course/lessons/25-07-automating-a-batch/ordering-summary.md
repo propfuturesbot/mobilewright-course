@@ -16,4 +16,4 @@
 | ORD-012 | "Done" after an order returns to an empty cart | P3 | Automated |
 | ORD-013 | Signing out empties the cart | P2 | Automated |
 | ORD-014 | Placing an order shows the confirmation screen | P3 | Automated |
-| ORD-015 | Each order gets its own number | P2 | Blocked: app bug, every order is #1042 |
+| ORD-015 | Each order gets its own number | P2 | Automated (fails: probable app bug) |

@@ -1,0 +1,3170 @@
+[
+  {
+    "section": 1,
+    "title": "Section 1 quiz: Welcome and the big picture",
+    "questions": [
+      {
+        "lecture": "1.1",
+        "question": "Your team ships one app on iPhone and Android. What is the main idea Mobilewright brings to testing it?",
+        "answers": [
+          "Keep two test suites, one per platform, and keep them in step every sprint",
+          "Record taps on one phone and replay the same screen positions on the other",
+          "Write one test file, and Mobilewright works out how to do each step on iOS and on Android",
+          "Write the test for Android, and Mobilewright turns it into a separate Swift test for iOS"
+        ],
+        "correct": 2,
+        "explanations": [
+          "That is the costly problem the lecture describes, not the fix.",
+          "Mobilewright does not replay screen positions. It works out each step for each platform.",
+          "Correct. Like a universal remote, one test goes to both phones and two results come back.",
+          "Nothing is converted into a second suite. The same file runs on both phones."
+        ],
+        "related_lecture_title": "One test, two phones"
+      },
+      {
+        "lecture": "1.2",
+        "question": "In the AI agent demo, Claude Code explores Brew Stop through Mobile MCP and writes a new test. What is your job at the end?",
+        "answers": [
+          "Review the test the agent wrote, because you are still the tester",
+          "Nothing. The agent's test is trusted and used as it is",
+          "Rewrite the test by hand, because the agent can only explore, not write",
+          "Type out the element list for the agent, because it cannot read the screen"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The agent writes, and you review.",
+          "The lecture stresses that you review the agent's work. It is not trusted blindly.",
+          "The agent does write a Mobilewright test from what it saw.",
+          "Mobile MCP gives the agent the element list. It reads the screen itself."
+        ],
+        "related_lecture_title": "An AI agent writes the next test"
+      },
+      {
+        "lecture": "1.3",
+        "question": "In stage three you build a test framework with seven layers, from config at the bottom to tests at the top. What are its guardrails for?",
+        "answers": [
+          "Making tests run faster in parallel",
+          "Choosing which phone each test runs on",
+          "Replacing code review on pull requests",
+          "Stopping anyone, human or AI, from breaking the framework's rules"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Running tests in parallel belongs to the test runner stage, not to the guardrails.",
+          "Which phones to use is a config job, not a guardrail job.",
+          "Guardrails do not replace review. You still review tests, including AI-written ones.",
+          "Correct. The guardrails keep both people and AI agents inside the framework's rules."
+        ],
+        "related_lecture_title": "What you will build"
+      },
+      {
+        "lecture": "1.4",
+        "question": "You take this course on Windows. How do you run the iPhone half of the tests?",
+        "answers": [
+          "Install an iPhone simulator for Windows from the course repo",
+          "On a cloud phone, using the same test files a Mac user runs",
+          "You can't. Windows students only do the Android half",
+          "Rewrite the iOS tests in a Windows-specific format"
+        ],
+        "correct": 1,
+        "explanations": [
+          "iPhone simulators only run on a Mac. That is Apple's rule, not Mobilewright's.",
+          "Correct. Section four shows the cloud path, and the tests themselves are identical.",
+          "Windows students do run the iPhone half, on a cloud phone.",
+          "The tests are identical on Mac and Windows. Nothing is rewritten."
+        ],
+        "related_lecture_title": "How to take this course"
+      },
+      {
+        "lecture": "1.5",
+        "question": "Your team needs the biggest ecosystem available today, with many languages and many answers online. Which tool does the comparison lecture call the safe bet?",
+        "answers": [
+          "Mobilewright, because it was designed with AI agents in mind",
+          "Maestro, because its YAML flows are quick to start",
+          "Appium, because of its huge, long-standing ecosystem",
+          "Detox, because it works closely with the app's internals"
+        ],
+        "correct": 2,
+        "explanations": [
+          "AI-first design is a strength, but Mobilewright is young, with a small community and fewer answers online.",
+          "Maestro is quick to start, but the lecture does not pick it for ecosystem size.",
+          "Correct. Appium has been the standard for years, and its ecosystem is its strength.",
+          "Detox is at its best for React Native apps and JavaScript teams, not for ecosystem size."
+        ],
+        "related_lecture_title": "Mobilewright, Appium, Maestro, Detox: an honest comparison"
+      }
+    ]
+  },
+  {
+    "section": 2,
+    "title": "Section 2 quiz: Mobile testing from zero",
+    "questions": [
+      {
+        "lecture": "2.2",
+        "question": "When does the lecture recommend a real device over a simulator or emulator?",
+        "answers": [
+          "For every daily run and in CI, because it is the most accurate",
+          "For things only hardware shows, like performance and the camera, and for a final check before a release",
+          "Never. Simulators and emulators cover everything a real phone can",
+          "Only for Android, because real iPhones are not supported"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Real devices cost money and are slower to manage. Simulators and emulators are the everyday and CI choice.",
+          "Correct. Use real hardware for what only real hardware can show you.",
+          "Some bugs only ever show up on a real device.",
+          "Real iPhones work too. They need a small helper app installed, signed with your developer profile."
+        ],
+        "related_lecture_title": "Emulator, simulator, real device"
+      },
+      {
+        "lecture": "2.3",
+        "question": "Later in the course, the same tests run on phones in a cloud provider's data centre. Why doesn't the test file need to change?",
+        "answers": [
+          "Because the test code is uploaded and runs on the cloud phone itself",
+          "Because cloud phones use the same screen coordinates as local ones",
+          "Because the runner converts each test into a cloud format first",
+          "Because only the driver knows how to reach the phone, so the config just points at a different one"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Your test code never goes to the phone. It stays on your machine.",
+          "Tests find elements through the element list, not through fixed coordinates.",
+          "There is no conversion step. Only the part that reaches the phone is swapped.",
+          "Correct. The chain is test, runner, driver, device, and the driver is the part you swap."
+        ],
+        "related_lecture_title": "How a test talks to a phone"
+      },
+      {
+        "lecture": "2.4",
+        "question": "A designer moves the Sign in button lower and makes it green. Why does a test that finds it by its ID still pass?",
+        "answers": [
+          "Because the accessibility tree describes what an element is, not where it is drawn",
+          "Because Mobilewright matches the button by its colour in a screenshot",
+          "Because the test remembers the button's old position and adjusts it",
+          "Because IDs are only read on iOS, where the layout did not change"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Each element has a role, a label and often an ID, whatever its position.",
+          "Locators read the tree, not pixels or colours.",
+          "Tapping a remembered position is exactly what made the old test tap empty space.",
+          "IDs work on both phones: the accessibility identifier on iOS and the resource ID on Android."
+        ],
+        "related_lecture_title": "The accessibility tree"
+      },
+      {
+        "lecture": "2.5",
+        "question": "Your new team's app is built with Flutter, and they only give you the release build. What should you do?",
+        "answers": [
+          "Nothing. Flutter release builds have full support",
+          "Tap by screen coordinates instead of using locators",
+          "Ask for a debug build for testing, because Mobilewright needs one for full Flutter support",
+          "Use WebView locators, because Flutter screens are web pages"
+        ],
+        "correct": 2,
+        "explanations": [
+          "The documented note says Flutter needs a debug build for full support.",
+          "Coordinates are fragile. The fix the lecture gives is to ask for a debug build.",
+          "Correct. The lecture calls this a conversation worth having on day one.",
+          "Flutter paints its own screen. It is not a web page inside the app."
+        ],
+        "related_lecture_title": "Native, React Native, Flutter, WebView: what Mobilewright supports"
+      },
+      {
+        "lecture": "2.6",
+        "question": "While building the course, pressing Back right after tapping Add to cart sometimes lost the tap. What was the right fix?",
+        "answers": [
+          "Add a two-second sleep after the tap",
+          "Re-run the test until it passes",
+          "Restart the app before pressing Back",
+          "Wait for the 'Added' message before pressing Back"
+        ],
+        "correct": 3,
+        "explanations": [
+          "A sleep is slow when the app is fast, and still too short when it is slow.",
+          "Re-running hides the flakiness and teaches the team to ignore red.",
+          "A restart would throw away the step you are testing. The problem was timing.",
+          "Correct. The fix is never a sleep. It is waiting for the right thing."
+        ],
+        "related_lecture_title": "What makes a mobile test flaky"
+      }
+    ]
+  },
+  {
+    "section": 3,
+    "title": "Section 3 quiz: Setup on Mac",
+    "questions": [
+      {
+        "lecture": "3.1",
+        "question": "You run your first test, but no simulator or emulator is open yet. What should you know?",
+        "answers": [
+          "Mobilewright boots the right phone for you automatically",
+          "Mobilewright runs the test on a built-in virtual phone instead",
+          "Mobilewright picks a cloud phone when no local phone is running",
+          "Mobilewright does not start phones. It connects to phones that are already running, so boot them first"
+        ],
+        "correct": 3,
+        "explanations": [
+          "This surprises almost everyone: Mobilewright does not start a simulator or emulator for you.",
+          "There is no built-in phone. Mobilewright connects to phones you have started.",
+          "Cloud phones are a setting you choose. Nothing in this lecture switches to them for you.",
+          "Correct. Boot each phone yourself, and leave it running while you work."
+        ],
+        "related_lecture_title": "What we are installing and why"
+      },
+      {
+        "lecture": "3.2",
+        "question": "A teammate gets red and you get green on the same tests. It turns out you have different Mobilewright versions. What setup prevents this?",
+        "answers": [
+          "Install Mobilewright globally on every machine",
+          "Run npm ci from the lock file, then start commands with npx so the project's own copy runs",
+          "Install the newest Mobilewright before every run",
+          "Agree on the Node version and let npm pick Mobilewright's version"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Mobilewright lives inside the project at an exact version, not across the whole computer.",
+          "Correct. The lock file names exact versions, and npx runs the copy inside the project.",
+          "Upgrading on your own still lets machines drift apart.",
+          "The lock file pins Mobilewright and everything it needs, not just Node."
+        ],
+        "related_lecture_title": "Node and the course repo"
+      },
+      {
+        "lecture": "3.4",
+        "question": "You installed the Android SDK, but typing adb in a terminal says 'command not found'. What is the most likely cause?",
+        "answers": [
+          "The SDK's platform-tools folder is not on PATH",
+          "Java 17 is not installed",
+          "The emulator has not been booted yet",
+          "adb only works inside Android Studio"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The tool is on disk, but the terminal doesn't know where. PATH is the map it reads.",
+          "Java runs the SDK tools, but the terminal not finding adb is a PATH problem.",
+          "Booting the emulator does not tell the terminal where adb lives.",
+          "adb is a command-line tool. Once its folder is on PATH, it works in every new terminal."
+        ],
+        "related_lecture_title": "Java, the Android SDK and your first emulator"
+      },
+      {
+        "lecture": "3.5",
+        "question": "It's six in the evening, a test won't start, and the error is vague. What should you do first?",
+        "answers": [
+          "Reinstall Xcode and the Android SDK",
+          "Search forums for the error message",
+          "Run npx mobilewright doctor and fix any line with a red cross",
+          "Delete the project and clone it again"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Reinstalling is a guess. The doctor tells you which part needs attention.",
+          "Every guess is another search. The doctor checks everything at once.",
+          "Correct. Like a car's warning lights, it points at the exact part to fix.",
+          "That is a big step taken blind. The doctor shows what is actually wrong."
+        ],
+        "related_lecture_title": "`doctor` and `devices`"
+      },
+      {
+        "lecture": "3.6",
+        "question": "How can Mobilewright make sure every run tests the right build of Brew Stop, not yesterday's?",
+        "answers": [
+          "It downloads the latest version from the App Store",
+          "The installApps setting in the config installs the build you point it at before the tests run",
+          "It rebuilds Brew Stop from source before each test",
+          "It asks you to confirm the app version before each test"
+        ],
+        "correct": 1,
+        "explanations": [
+          "The builds come from the project's apps folder, not from a store.",
+          "Correct. Like a hotel room made up before each guest, every run starts with the right version.",
+          "You never build Brew Stop yourself. The built apps are already in the apps folder.",
+          "There is no prompt. One config setting says which file goes to which phone."
+        ],
+        "related_lecture_title": "Install Brew Stop on both phones"
+      }
+    ]
+  },
+  {
+    "section": 4,
+    "title": "Section 4 quiz: Windows and the cloud iPhone",
+    "questions": [
+      {
+        "lecture": "4.1",
+        "question": "On Windows you see 'Unsupported platform: win32-x64'. What does it mean, and what is the fix?",
+        "answers": [
+          "An old Mobilewright is running, often a global one. Run npm ci in the project and start commands with npx",
+          "Windows can't run Mobilewright at all, so switch to a Mac",
+          "The emulator needs hardware acceleration, so turn it on",
+          "The cloud iPhone is not set up, so set MW_TARGET"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use the project's own copy of Mobilewright.",
+          "Mobilewright runs on Windows. Android runs locally and iOS runs in the cloud.",
+          "Acceleration affects how fast the emulator runs, not this error.",
+          "MW_TARGET chooses where the phones are. It doesn't cause this error."
+        ],
+        "related_lecture_title": "What works on Windows and what does not"
+      },
+      {
+        "lecture": "4.3",
+        "question": "You saved ANDROID_HOME and the PATH entries for your user, but your open PowerShell window still says adb is not recognised. Why?",
+        "answers": [
+          "You need to set the variables again with export",
+          "You need to reinstall Android Studio",
+          "A PowerShell window reads these values once, when it opens, so close it and open a new one",
+          "PATH can only point to folders inside C:\\Windows"
+        ],
+        "correct": 2,
+        "explanations": [
+          "export is the Mac command. The real issue is the window that was already open.",
+          "The SDK is installed. The window just hasn't seen the new values.",
+          "Correct. Windows that were already open never see the change.",
+          "PATH can list any folder. That is why we add platform-tools and emulator to it."
+        ],
+        "related_lecture_title": "Environment variables and PATH"
+      },
+      {
+        "lecture": "4.5",
+        "question": "On Windows, the doctor shows no iOS section at all. What does that mean?",
+        "answers": [
+          "Mobilewright is broken and should be reinstalled",
+          "You must install Xcode for Windows",
+          "Your PATH is missing an iOS entry",
+          "Nothing is wrong. There is no Xcode on Windows, so this is expected"
+        ],
+        "correct": 3,
+        "explanations": [
+          "The missing section is expected, not a sign of a broken install.",
+          "Xcode only runs on macOS.",
+          "There are no local iOS tools to add on Windows. iOS runs on a cloud device.",
+          "Correct. On Windows the Android checks are the ones that matter."
+        ],
+        "related_lecture_title": "First Android test on Windows"
+      },
+      {
+        "lecture": "4.6",
+        "question": "You're on Windows and want to run the iOS smoke tests on TestingBot. What changes?",
+        "answers": [
+          "You rewrite the tests with cloud-specific locators",
+          "One setting: MW_TARGET in the .env file goes from local to testingbot, and the tests stay the same",
+          "You install an iPhone simulator with winget",
+          "You copy the tests into the provider's web editor"
+        ],
+        "correct": 1,
+        "explanations": [
+          "The test file doesn't change at all.",
+          "Correct. The project reads MW_TARGET to decide where the phones are.",
+          "No Windows tool can run an iPhone simulator locally.",
+          "Your tests still run from your machine with the same npx command."
+        ],
+        "related_lecture_title": "Your iOS path: a cloud iPhone"
+      },
+      {
+        "lecture": "4.7",
+        "question": "You want a setting like MW_TARGET to work the same way on Mac and Windows, without remembering shell differences. What does the lecture recommend?",
+        "answers": [
+          "Put it in a .env file in the project folder",
+          "Put it in front of the command, like MW_TARGET=testingbot npm test, in PowerShell too",
+          "Use export in PowerShell",
+          "Retype it in every new terminal window"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The project reads .env the same way on Mac, Windows and Linux.",
+          "PowerShell has no such shortcut. You set the variable, then a semicolon, then the command.",
+          "export is the Mac form. PowerShell uses $env: instead.",
+          "That works, but it is exactly the shell juggling a .env file avoids."
+        ],
+        "related_lecture_title": "PowerShell and Mac commands side by side"
+      }
+    ]
+  },
+  {
+    "section": 5,
+    "title": "Section 5 quiz: Just enough TypeScript",
+    "questions": [
+      {
+        "lecture": "5.2",
+        "question": "In values.ts, price starts at 4 and later becomes 5 when the customer picks Large. Which keyword should declare price, and why?",
+        "answers": [
+          "const, because prices are numbers",
+          "let, because the value is changed later",
+          "const, because TypeScript updates constants anyway",
+          "Either one, because they behave the same"
+        ],
+        "correct": 1,
+        "explanations": [
+          "const is for values that never change. Changing one fails with 'Assignment to constant variable'.",
+          "Correct. let is the jar with a chalk label that you can empty and refill.",
+          "Changing a const fails when the code runs.",
+          "They differ: a const can't be given a new value."
+        ],
+        "related_lecture_title": "Values, variables and strings"
+      },
+      {
+        "lecture": "5.4",
+        "question": "Every test starts like this. What do the curly braces around screen do?\n\ntest('signs in and sees the menu', async ({ screen }) => {",
+        "answers": [
+          "They create a new, empty screen object",
+          "They mark screen as optional",
+          "They turn screen into a string",
+          "They pull the one value called screen out of the object the runner passes in"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Nothing is created. screen is taken from an object that already exists.",
+          "The braces don't make anything optional. They pick out a named value.",
+          "Nothing is converted to text.",
+          "Correct. This is destructuring: from that object, I only want screen."
+        ],
+        "related_lecture_title": "Objects and arrays"
+      },
+      {
+        "lecture": "5.5",
+        "question": "In async.ts, someone removes await from the three tap calls inside signIn. What happens when it runs?",
+        "answers": [
+          "Nothing changes. The taps still finish one after another before the next line",
+          "The file refuses to run",
+          "'now check the menu' prints before the three 'tapped' lines",
+          "Only the first tap runs"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Without await, the code doesn't wait for each tap to finish.",
+          "It runs. It just runs in the wrong order.",
+          "Correct. In a real test, the check could run before the tap has even happened.",
+          "All three taps run. They just finish after the code has moved on."
+        ],
+        "related_lecture_title": "`async` and `await`"
+      },
+      {
+        "lecture": "5.6",
+        "question": "menu.ts declares recipe without export. order.ts adds recipe to its import from './menu'. What does the TypeScript check say?",
+        "answers": [
+          "An error: recipe is declared in menu.ts but not exported",
+          "Nothing, because every value in a file is shared",
+          "Nothing, because TypeScript copies recipe into order.ts",
+          "Nothing, as long as both files are in the same folder"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Anything you don't export stays private to its file.",
+          "Only exported things are on the shared shelf.",
+          "Import borrows exported things. Nothing is copied.",
+          "The files are in the same folder already. The problem is the missing export."
+        ],
+        "related_lecture_title": "Imports, exports and files"
+      },
+      {
+        "lecture": "5.7",
+        "question": "With this type, a test calls priceOf(latte, 'Huge'). Where is the mistake caught first?\n\ntype Size = 'Small' | 'Medium' | 'Large';",
+        "answers": [
+          "On the phone, minutes into the test run",
+          "Nowhere, because 'Huge' is just another string",
+          "In the editor or type check, before anything runs, because 'Huge' is not an allowed Size",
+          "When the app is installed on the phone"
+        ],
+        "correct": 2,
+        "explanations": [
+          "That slow way of finding a typo is exactly what types save you from.",
+          "Size allows only three strings, so 'Huge' does not fit.",
+          "Correct. Every red squiggle is a bug found before you ran anything.",
+          "Installing the app has nothing to do with type checks."
+        ],
+        "related_lecture_title": "Types: the editor catching your mistakes"
+      }
+    ]
+  },
+  {
+    "section": 6,
+    "title": "Section 6 quiz: Your first test",
+    "questions": [
+      {
+        "lecture": "6.2",
+        "question": "In your first test, why is there no 'wait one second' before tapping the Sign in button?",
+        "answers": [
+          "Because Brew Stop's Sign in button is always switched on",
+          "Because the runner slows every step down by default",
+          "Because tap waits until the button is on screen, switched on and not moving",
+          "Because TypeScript doesn't allow waits in tests"
+        ],
+        "correct": 2,
+        "explanations": [
+          "The button is switched off until both fields have text.",
+          "There is no built-in slowdown. tap waits only as long as it needs to.",
+          "Correct. A fixed wait would be slower on a fast phone and still break on a slow one.",
+          "You could write a wait. It is just the wrong tool here."
+        ],
+        "related_lecture_title": "Your first test"
+      },
+      {
+        "lecture": "6.3",
+        "question": "Test A turns on 'Remember me' and signs in. Test B runs next and expects an empty sign-in form. What should you know?",
+        "answers": [
+          "Test B starts on the menu, because the app carries on from test A",
+          "The app is launched again before test B, but a restart is not a wipe, so the saved setting is still there",
+          "The runner wipes all app data between tests",
+          "Test B can't start until the app is reinstalled"
+        ],
+        "correct": 1,
+        "explanations": [
+          "The runner stops and relaunches the app before every test.",
+          "Correct. Clearing saved data is a separate step, covered later in the course.",
+          "A restart is not a wipe. Saved data survives it.",
+          "Nothing is reinstalled between tests. The app is just relaunched."
+        ],
+        "related_lecture_title": "The three fixtures: `screen`, `device`, `app`"
+      },
+      {
+        "lecture": "6.4",
+        "question": "You want a command in your notes that always runs the wrong-password test, even after lines are added above it. Which is the better choice?",
+        "answers": [
+          "Run it by name with -g \"wrong password\"",
+          "Run it by file name, a colon and its line number",
+          "Add --list to the command",
+          "Add --project=android to the command"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Names don't move. Since -g searches every file, keep names specific or add a path.",
+          "Line numbers move when you add lines above the test. Use them only for quick checks.",
+          "--list only shows what would run. It doesn't touch a phone.",
+          "--project picks the phone, not the test."
+        ],
+        "related_lecture_title": "Running tests"
+      },
+      {
+        "lecture": "6.5",
+        "question": "A failure says the expected text was wanted, 'but no matching element was found'. What does that tell you?",
+        "answers": [
+          "The element is there, but its text is wrong",
+          "The app crashed",
+          "The phone lost its connection",
+          "The test couldn't find the element at all, for example a typo in the test ID, the wrong screen, or it never appeared"
+        ],
+        "correct": 3,
+        "explanations": [
+          "That is the 'but got' message, which shows the text it received.",
+          "It might be, but the message only says the element wasn't found. The screenshot will show you.",
+          "The message is about finding the element, not about the connection.",
+          "Correct. This message sends you to look at the screen, which is the next clue."
+        ],
+        "related_lecture_title": "Reading a failure"
+      },
+      {
+        "lecture": "6.7",
+        "question": "In a describe group, test.beforeEach fills in the email. Why does it run before every test instead of once for the group?",
+        "answers": [
+          "Because a describe block can't hold shared steps",
+          "Because each test starts with a freshly launched app, so the email must be filled again",
+          "Because beforeEach counts as a test of its own",
+          "Because the email field gets a new test ID for each test"
+        ],
+        "correct": 1,
+        "explanations": [
+          "beforeEach is exactly how a group shares a step.",
+          "Correct. If it ran only once, the second test would start on an empty form.",
+          "beforeEach is not a test. Each test still makes its own check.",
+          "The test ID stays the same. The app is relaunched."
+        ],
+        "related_lecture_title": "Grouping tests with `describe`"
+      }
+    ]
+  },
+  {
+    "section": 7,
+    "title": "Section 7 quiz: Locators",
+    "questions": [
+      {
+        "lecture": "7.1",
+        "question": "What happens on the phone when this line runs?\n\nconst signIn = screen.getByTestId('login-submit')",
+        "answers": [
+          "Nothing. It only describes how to find the element. The search happens when you tap, fill or expect",
+          "Mobilewright finds the button and saves it, so later taps reuse that element",
+          "It waits until the button is switched on",
+          "It taps the button"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. A locator is an address, not the house itself.",
+          "Nothing is saved. Each use looks it up fresh, which is why a locator never goes stale.",
+          "Waiting happens when you act on the locator, not when you write it.",
+          "Writing a locator doesn't touch the phone."
+        ],
+        "related_lecture_title": "What a locator is"
+      },
+      {
+        "lecture": "7.3",
+        "question": "Your test needs the 'Remember me' switch on, but you don't know how it starts. What should you call on the switch?",
+        "answers": [
+          "tap(), because it flips the switch",
+          "tap() twice, to be safe",
+          "fill('on')",
+          "check(), because it only taps when the switch is off"
+        ],
+        "correct": 3,
+        "explanations": [
+          "A tap flips it. If it was already on, a tap turns it off.",
+          "Two taps leave the switch where it started.",
+          "fill types text into a field. It is not for switches.",
+          "Correct. check means 'make sure it is on', so the test doesn't depend on the starting state."
+        ],
+        "related_lecture_title": "`getByRole` with a name"
+      },
+      {
+        "lecture": "7.5",
+        "question": "On the Brew Stop menu, getByText('Espresso') finds the row on Android but nothing on the iPhone. Why?",
+        "answers": [
+          "The iPhone hasn't finished loading the menu",
+          "On the iPhone the row is one button labelled 'Espresso, $3.00' and the words inside are hidden, so nothing is exactly 'Espresso'",
+          "getByText only works on Android",
+          "The row has a different test ID on the iPhone"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Locators wait for the screen. Loading is not the cause.",
+          "Correct. The iPhone has no separate text, and it treats the whole row as one element.",
+          "On the iPhone, getByText matches the label, so it still works for standalone words like titles.",
+          "Test IDs are the same on both phones. The difference is how text is reported."
+        ],
+        "related_lecture_title": "What each locator reads on iOS and Android"
+      },
+      {
+        "lecture": "7.6",
+        "question": "On the menu, rows.nth(1).tap() opens Americano today. Why is that risky in a test meant to open Americano?",
+        "answers": [
+          "nth counts from one, so it really picks Espresso",
+          "nth only works on Android",
+          "It picks by position, so if a drink is added at the top, it opens the wrong row",
+          "It breaks as soon as the menu reloads"
+        ],
+        "correct": 2,
+        "explanations": [
+          "nth counts from zero: 0 is Espresso and 1 is Americano.",
+          "nth works the same on both phones.",
+          "Correct. Pick by content with filter, or by test ID, unless position is what you are testing.",
+          "The locator reads the screen fresh every time, so a reload is fine."
+        ],
+        "related_lecture_title": "Narrowing down: `filter`, `first`, `nth`, chaining"
+      },
+      {
+        "lecture": "7.8",
+        "question": "An element has no test ID, no label, and its words appear five times on the screen. What does the course recommend?",
+        "answers": [
+          "Tap it at a fixed point on the screen",
+          "Use getByType, because it reads the native type",
+          "Use nth(7) and move on",
+          "Ask the developers for a test ID. Until then, narrow it with a chain or filter and leave a comment naming the ticket"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Coordinates break on every new screen size.",
+          "getByType reads the raw native type name, which differs on iPhone and Android.",
+          "A position like nth(7) is fragile and fails for no clear reason.",
+          "Correct. A test ID costs a developer minutes and saves your team hours."
+        ],
+        "related_lecture_title": "The locator priority, and when an element has no good locator"
+      }
+    ]
+  },
+  {
+    "section": 8,
+    "title": "Section 8 quiz: Actions and gestures",
+    "questions": [
+      {
+        "lecture": "8.1",
+        "question": "A long press that adds a favourite works on the iPhone, but on Android it opens the drink instead. What is the fix?",
+        "answers": [
+          "Replace longPress with doubleTap.",
+          "Give longPress a duration, such as one second.",
+          "Add a sleep before the longPress.",
+          "Tap the row twice, quickly."
+        ],
+        "correct": 1,
+        "explanations": [
+          "A double tap is a different gesture. The app still needs a long hold.",
+          "Correct. The app only counts a press as long after half a second, and the default hold on Android is shorter. One second is safely past that line.",
+          "Waiting before the press does not make the press itself any longer.",
+          "Two quick taps are still taps. The app never sees a long press."
+        ],
+        "related_lecture_title": "`tap`, `doubleTap`, `longPress`"
+      },
+      {
+        "lecture": "8.3",
+        "question": "You want the Marketing emails switch to end up on. Why use check() rather than tap()?",
+        "answers": [
+          "check() is faster because it skips waiting for the switch.",
+          "tap() cannot reach switches on an iPhone.",
+          "check() puts the switch back the way it was after the test.",
+          "check() looks first, taps only if the switch is off, then makes sure it turned on."
+        ],
+        "correct": 3,
+        "explanations": [
+          "check() waits for the switch to be ready, just like tap().",
+          "tap() works on switches. The problem is that a tap flips, whatever the starting state.",
+          "check() does not undo anything. Clean-up is your job.",
+          "Correct. A tap flips the switch. check() means 'make sure it is on', so a changed default cannot break the test."
+        ],
+        "related_lecture_title": "Switches: `check`, `uncheck`, `setChecked`"
+      },
+      {
+        "lecture": "8.4",
+        "question": "A test taps Scone, the last item on a 40-item menu, and fails with 'no matching element found'. Why?",
+        "answers": [
+          "The list is lazy, so the Scone row does not exist until you scroll near it.",
+          "The tap timeout is too short and should be raised.",
+          "Scone is covered by another element.",
+          "Scrolling is not possible in Mobilewright."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The app only builds rows near the screen. Waiting does not scroll, so use scrollIntoViewIfNeeded.",
+          "Waiting longer does not help. The row is never built while the list stays still.",
+          "The row is not hidden. It is not there at all yet.",
+          "scrollIntoViewIfNeeded swipes until the element is on screen."
+        ],
+        "related_lecture_title": "Scrolling to an element"
+      },
+      {
+        "lecture": "8.6",
+        "question": "After typing in the search box, a tap on the Settings tab does nothing on Android, yet the report says the tap happened. What is the best fix?",
+        "answers": [
+          "Tap the Settings tab twice.",
+          "Tap the tab by screen coordinates instead.",
+          "Hide the keyboard and wait until it is gone, then tap the tab.",
+          "Run this test on the iPhone only."
+        ],
+        "correct": 2,
+        "explanations": [
+          "The second tap can land on the keyboard too.",
+          "Coordinates still land on the keyboard, and they do not wait.",
+          "Correct. The keyboard covered the tab bar, so the tap hit a key. Call screen.keyboard.hide(), then poll keyboard.isVisible() until it is false.",
+          "That hides the bug instead of fixing it."
+        ],
+        "related_lecture_title": "The keyboard"
+      },
+      {
+        "lecture": "8.8",
+        "question": "You only want to check that the menu count says '40 items'. Which approach is right?",
+        "answers": [
+          "Read it with getText and compare the string with toBe.",
+          "Use expect on the locator with toHaveText('40 items').",
+          "Read it with getValue and compare the string.",
+          "Read it with count() and compare the number."
+        ],
+        "correct": 1,
+        "explanations": [
+          "getText reads once. It may catch 'Loading menu' and fail on fast phones.",
+          "Correct. The assertion keeps looking until the text is right. Read a value only when you need to keep it for later.",
+          "getValue is for text fields. It still reads only once.",
+          "count() tells you how many elements match, not what the line says."
+        ],
+        "related_lecture_title": "Reading values: `getText`, `getValue`, `count`"
+      }
+    ]
+  },
+  {
+    "section": 9,
+    "title": "Section 9 quiz: Assertions and auto-waiting",
+    "questions": [
+      {
+        "lecture": "9.1",
+        "question": "A nightly sign-in test stayed green for three weeks while nobody could sign in. What went wrong?",
+        "answers": [
+          "The test timeout was too short.",
+          "It should have used soft assertions.",
+          "It never checked what happened after the tap. Its steps only proved the taps landed.",
+          "Retries hid the failure."
+        ],
+        "correct": 2,
+        "explanations": [
+          "A short timeout would make a test fail, not pass.",
+          "Soft assertions still need an assertion to exist.",
+          "Correct. A step passing proves the button was there. Only an assertion proves the app did the right thing.",
+          "Nothing failed, so there was nothing to retry."
+        ],
+        "related_lecture_title": "What an assertion is"
+      },
+      {
+        "lecture": "9.5",
+        "question": "A test checks that an error is hidden, but the test ID has a typo, so nothing matches. What happens?",
+        "answers": [
+          "toBeHidden passes, because it also passes when no element matches.",
+          "toBeHidden fails with 'no matching element was found'.",
+          "toBeHidden waits five seconds and then fails.",
+          "Mobilewright warns about the typo and skips the line."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. That is why you pair a 'nothing is there' check with a 'something is there' check, and prove the locator can find something.",
+          "Other assertions fail like this. toBeHidden and not.toBeVisible are the two that do not.",
+          "A missing element counts as hidden, so it passes right away.",
+          "There is no typo check. The line passes quietly."
+        ],
+        "related_lecture_title": "`not`, and the two assertions that pass when nothing is there"
+      },
+      {
+        "lecture": "9.7",
+        "question": "A test taps Sign in, reads the count line with getText, then runs expect(count).toBe('40 items'). It fails sometimes. Why?",
+        "answers": [
+          "toBe should be toEqual.",
+          "It needs toBeCloseTo, because the value is a number.",
+          "await is missing in front of expect.",
+          "The read happened once, too early, and a plain value assertion never waits."
+        ],
+        "correct": 3,
+        "explanations": [
+          "toEqual is for lists and objects. It would not wait either.",
+          "toBeCloseTo is for arithmetic on money, not text.",
+          "Plain value assertions have no await. Adding one would not make it retry.",
+          "Correct. It read 'Loading menu'. Wait with a screen assertion first, then read."
+        ],
+        "related_lecture_title": "Plain value assertions do not wait"
+      },
+      {
+        "lecture": "9.8",
+        "question": "Why do you give expect.poll a function, not a value you already read?",
+        "answers": [
+          "Functions run faster than values.",
+          "A function can be asked again, so each try gets a fresh answer.",
+          "expect.poll only accepts numbers from functions.",
+          "A value would need toEqual instead of toBe."
+        ],
+        "correct": 1,
+        "explanations": [
+          "Speed is not the reason.",
+          "Correct. A value is a photo taken once. The function is the question, so it can be asked until the answer is right.",
+          "The function can return anything, even an object with two numbers.",
+          "The matcher does not matter. A stored value never changes."
+        ],
+        "related_lecture_title": "`expect.poll` for anything else"
+      },
+      {
+        "lecture": "9.9",
+        "question": "A test opens Settings and checks four independent settings with expect.soft. Which check should stay a normal, hard assertion?",
+        "answers": [
+          "The email line check.",
+          "The Marketing emails switch check.",
+          "The check that the Settings title is showing.",
+          "None. Make every check soft, since the test still fails at the end."
+        ],
+        "correct": 2,
+        "explanations": [
+          "This check is independent, so it is a good soft check.",
+          "This check is independent too, so soft is fine.",
+          "Correct. Every later check depends on being on the right screen. If it fails, stop at once.",
+          "If you are on the wrong screen, you get a pile of failures that all hide the real problem."
+        ],
+        "related_lecture_title": "Soft assertions"
+      }
+    ]
+  },
+  {
+    "section": 10,
+    "title": "Section 10 quiz: Codegen and screenshots",
+    "questions": [
+      {
+        "lecture": "10.1",
+        "question": "You record a latte order with Codegen and copy the test. What must you still add yourself?",
+        "answers": [
+          "The checks of what you expected to see.",
+          "Locators for each element you clicked.",
+          "The tap lines for each click.",
+          "The import line and the test skeleton."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Codegen writes what you did, not what you expected or why.",
+          "Codegen picks the best locator it can find, test IDs first.",
+          "Every click becomes one line of code.",
+          "Codegen writes the skeleton for you."
+        ],
+        "related_lecture_title": "Recording a test with Codegen"
+      },
+      {
+        "lecture": "10.2",
+        "question": "You record on the iPhone, and Codegen writes a tap on the 'Open' button after Open URL. The test passes on the iPhone. What happens on Android?",
+        "answers": [
+          "It passes, because Codegen tests work on both phones.",
+          "It fails, because Android cannot open deep links.",
+          "It fails, because Codegen tests only run on the phone they were recorded on.",
+          "It fails at the Open line, because Android never shows that prompt."
+        ],
+        "correct": 3,
+        "explanations": [
+          "Codegen writes down whatever the recording phone did, even if the other phone never does it.",
+          "Android opens the link fine. It just does not ask first.",
+          "The test runs on Android. It fails on one specific line.",
+          "Correct. The test waits for a button that never appears. You record on one phone, so check every line for the other."
+        ],
+        "related_lecture_title": "Adding assertions and device actions in Codegen"
+      },
+      {
+        "lecture": "10.3",
+        "question": "The recording contains `screen.tap(62, 21)` from a click where no element was found. What should you do with it?",
+        "answers": [
+          "Keep it. The simulator has the same screen size every time.",
+          "Replace it with a locator, or delete it if it does not belong in the test.",
+          "Add a sleep before it so the screen is ready.",
+          "Add .nth(0) to it."
+        ],
+        "correct": 1,
+        "explanations": [
+          "Other phones have other sizes, so that spot can be a different button, or nothing.",
+          "Correct. Ask of every line: does it say what the user does, would it work on the other phone, and does it belong here?",
+          "A sleep does not fix a tap at a guessed position.",
+          ".nth picks a locator match by position. It does not apply to coordinates."
+        ],
+        "related_lecture_title": "Cleaning up recorded code"
+      },
+      {
+        "lecture": "10.4",
+        "question": "With the default screenshot setting, what happens when a test fails?",
+        "answers": [
+          "Nothing, unless you call screen.screenshot() yourself.",
+          "A screenshot is taken after every step.",
+          "Mobilewright takes a picture of the phone and attaches it to the report by itself.",
+          "Only the failing element is cropped and saved."
+        ],
+        "correct": 2,
+        "explanations": [
+          "You do not need to ask. The failure picture is automatic.",
+          "That is not the default. It would fill the report.",
+          "Correct. The default is 'only-on-failure', so you get the failure picture for free.",
+          "Cropping one element is what locator.screenshot() does when you ask for it."
+        ],
+        "related_lecture_title": "Screenshots"
+      },
+      {
+        "lecture": "10.5",
+        "question": "You add animations: 'off' to switch off sliding screens. Which statement is true?",
+        "answers": [
+          "Put it in test.use inside one test file.",
+          "Put it in the config's use. The phone keeps the setting after the run.",
+          "Put it in the config. The phone turns animations back on when the run ends.",
+          "Call it as a step at the start of each test."
+        ],
+        "correct": 1,
+        "explanations": [
+          "animations is read only from the config, not from test.use.",
+          "Correct. It is a one-line change in the config. The setting is not restored, so set it to 'on' and run once to put it back.",
+          "Mobilewright does not restore the setting when it disconnects.",
+          "It is a config setting, not an action in the test."
+        ],
+        "related_lecture_title": "Turning animations off"
+      }
+    ]
+  },
+  {
+    "section": 11,
+    "title": "Section 11 quiz: Configuration and projects",
+    "questions": [
+      {
+        "lecture": "11.2",
+        "question": "Why should the shared config describe the phone with filters, not name it with deviceId?",
+        "answers": [
+          "deviceId makes runs slower.",
+          "A deviceId names one exact phone that only exists on your machine.",
+          "deviceId only works on Android.",
+          "deviceId is ignored inside the config."
+        ],
+        "correct": 1,
+        "explanations": [
+          "Speed is not the problem.",
+          "Correct. Describe the phone (type, name pattern, OS version) so it works on every teammate's machine. Keep deviceId local.",
+          "It is not limited to Android.",
+          "It does work. It is just too specific for a shared file."
+        ],
+        "related_lecture_title": "Choosing a device"
+      },
+      {
+        "lecture": "11.3",
+        "question": "Which app file should installApps point to for an iPhone simulator?",
+        "answers": [
+          "The Android .apk file.",
+          "A signed .ipa file.",
+          "The plain .app folder.",
+          "The app, zipped up (BrewStop-sim.zip)."
+        ],
+        "correct": 3,
+        "explanations": [
+          "An .apk is for Android.",
+          "A signed .ipa is for a real iPhone.",
+          "The plain .app fails the file check, before any phone is used.",
+          "Correct. An iPhone simulator takes the app as a zip."
+        ],
+        "related_lecture_title": "Installing the app: `installApps`"
+      },
+      {
+        "lecture": "11.5",
+        "question": "You put test.use({ screenshot: 'on' }) inside a describe block. What happens?",
+        "answers": [
+          "You get an error when the file loads. screenshot cannot be set inside a describe.",
+          "It applies only to the tests in that describe, because the closest setting wins.",
+          "It turns screenshots on for the whole suite.",
+          "It is ignored without any message."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. A few settings only exist at the config or file level. Set screenshot at the top of the file instead.",
+          "'Closest wins' is true for settings a describe can change, but screenshot is not one of them.",
+          "test.use never changes the whole suite.",
+          "It is not silent. The run fails before any phone moves."
+        ],
+        "related_lecture_title": "Overriding settings with `test.use`"
+      },
+      {
+        "lecture": "11.6",
+        "question": "The iPhone asks 'Open in Brew Stop?' after a link, and Android does not. Where should that difference live?",
+        "answers": [
+          "In an if statement inside each test that opens a link.",
+          "In separate iOS and Android copies of each test file.",
+          "In one helper, like openLink, that knows the iPhone asks.",
+          "In the config, as a setting for each project."
+        ],
+        "correct": 2,
+        "explanations": [
+          "Ifs scattered through tests become hard to read and to change.",
+          "Two copies drift apart over time.",
+          "Correct. The tests stay the same on both phones, and the rule changes in one place.",
+          "The config cannot tap a system prompt for you."
+        ],
+        "related_lecture_title": "When a test must differ by platform"
+      },
+      {
+        "lecture": "11.7",
+        "question": "One config has ios and android projects. The iPhone test passes, then Android waits 15 minutes and fails with 'device allocation timed out'. What fixes it?",
+        "answers": [
+          "Raise allocationTimeout.",
+          "Add a retry.",
+          "Start a second mobilewright test process for Android.",
+          "Set workers: 2."
+        ],
+        "correct": 3,
+        "explanations": [
+          "Waiting longer does not help. No worker is free to use the Android phone.",
+          "A retry waits for the same missing worker.",
+          "The course warns against two test runs at the same time.",
+          "Correct. The default is one worker, and each worker drives one phone. Two phones need two workers."
+        ],
+        "related_lecture_title": "Both phones at the same time"
+      }
+    ]
+  },
+  {
+    "section": 12,
+    "title": "Section 12 quiz: Hooks, timeouts, retries and switches",
+    "questions": [
+      {
+        "lecture": "12.1",
+        "question": "Why put clean-up, like switching Remember me off, in afterEach instead of at the bottom of the test?",
+        "answers": [
+          "afterEach runs even when the test fails. Code at the bottom is skipped after a failed assertion.",
+          "afterEach runs faster than code inside the test.",
+          "Code at the bottom of a test never runs on an iPhone.",
+          "There is no real difference. It is just style."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Clean-up in afterEach always runs, so the next test starts clean.",
+          "Speed is not the reason.",
+          "There is no such platform rule.",
+          "A failure above the clean-up skips it, which leaks state into the next test."
+        ],
+        "related_lecture_title": "`beforeEach` and `afterEach`"
+      },
+      {
+        "lecture": "12.2",
+        "question": "How often does beforeAll run?",
+        "answers": [
+          "Before every test.",
+          "Exactly once per run, whatever the number of workers.",
+          "Once per worker, around all the tests that worker runs.",
+          "Only when a test fails."
+        ],
+        "correct": 2,
+        "explanations": [
+          "That is beforeEach.",
+          "This is the common mistake. Each worker runs its own beforeAll.",
+          "Correct. Use it only for setup that does not touch the app and is the same for every test.",
+          "Hooks do not depend on failures."
+        ],
+        "related_lecture_title": "`beforeAll`, `afterAll` and why to use them rarely"
+      },
+      {
+        "lecture": "12.4",
+        "question": "Tests fail with 'launchApp: timed out waiting ... to be in foreground' because an iPhone 'Open in Brew Stop?' prompt was left on screen. What is the fix?",
+        "answers": [
+          "Raise the app launch timeout.",
+          "Make sure the test taps Open.",
+          "Raise the test timeout.",
+          "Raise the expect timeout."
+        ],
+        "correct": 1,
+        "explanations": [
+          "The app was never coming to the front, so more time changes nothing.",
+          "Correct. Fix what the wait was waiting for. Raise a timeout only when something is really slow.",
+          "The launch happens before the test clock starts, so the test timeout is not involved.",
+          "No assertion is waiting here."
+        ],
+        "related_lecture_title": "The five timeouts"
+      },
+      {
+        "lecture": "12.5",
+        "question": "With one retry, a test fails, then passes on the retry. What does the report say, and what should you do?",
+        "answers": [
+          "Passed. Nothing to do.",
+          "Failed. The retry is ignored.",
+          "Skipped, because it was run twice.",
+          "Flaky. Treat it as a warning and find out why."
+        ],
+        "correct": 3,
+        "explanations": [
+          "Passed means it worked on the first try.",
+          "Failed means it failed every try.",
+          "Retries do not skip tests.",
+          "Correct. Flaky is not a success. There is a real problem in the test or the app."
+        ],
+        "related_lecture_title": "Retries and what \"flaky\" means in the report"
+      },
+      {
+        "lecture": "12.8",
+        "question": "A developer commits a test with .only, and CI shows '1 passed' while the other tests never ran. What would have stopped this?",
+        "answers": [
+          "Marking the other tests with fixme.",
+          "Running with --grep-invert.",
+          "forbidOnly switched on in CI.",
+          "Adding test.skip with a reason."
+        ],
+        "correct": 2,
+        "explanations": [
+          "fixme is for known broken tests. It does not catch a stray .only.",
+          "grep picks tests by tag. It does not check for .only.",
+          "Correct. CI then fails the run with a clear line naming the test that has .only.",
+          "skip turns a test off. It does not block a commit with .only."
+        ],
+        "related_lecture_title": "`skip`, `only`, `fixme` and `forbidOnly`"
+      }
+    ]
+  },
+  {
+    "section": 13,
+    "title": "Section 13 quiz: Deep links, dialogs, location and app data",
+    "questions": [
+      {
+        "lecture": "13.1",
+        "question": "Why open the cart with a deep link in a cart test, instead of walking there through sign-in and the menu?",
+        "answers": [
+          "Deep links stop the iPhone from asking 'Open in Brew Stop?'.",
+          "A broken sign-in form then fails only the sign-in tests, not every test that walked through it.",
+          "Android can only reach the cart through a deep link.",
+          "Deep links also check that the cart total is right."
+        ],
+        "correct": 1,
+        "explanations": [
+          "It is the other way round. A deep link is what makes the iPhone ask.",
+          "Correct. You skip the steps you are not testing, so the report points at the real bug.",
+          "Android can reach the cart by tapping too.",
+          "A link only gets you there. You still write the assertions."
+        ],
+        "related_lecture_title": "Deep links: jump straight to a screen"
+      },
+      {
+        "lecture": "13.3",
+        "question": "In the order test, why is waitForEvent called before the tap that opens the dialog?\n  const asked = screen.waitForEvent('dialog');\n  await screen.getByTestId('cart-checkout').tap();",
+        "answers": [
+          "If you start waiting after the tap, the dialog can appear before you are listening, and be missed.",
+          "waitForEvent presses accept by itself, so it must come first.",
+          "waitForEvent must always be the first line of any test.",
+          "The tap fails if no one is waiting for a dialog."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Start waiting first, then tap, then read the dialog and answer it.",
+          "It only hands you the dialog. You choose accept, dismiss or tap.",
+          "It only needs to come before the action that opens the dialog.",
+          "The tap does not depend on it. The risk is missing the dialog."
+        ],
+        "related_lecture_title": "Dialogs: confirm, cancel and read"
+      },
+      {
+        "lecture": "13.4",
+        "question": "You call setGeolocation with Tokyo, but the app still asks for location permission. Why?",
+        "answers": [
+          "setGeolocation failed, so the app does not know where it is.",
+          "The location must be set before the app is installed.",
+          "Fake locations only work on Android.",
+          "setGeolocation moves the phone but does not grant permission. Answer the prompt with a dialog handler."
+        ],
+        "correct": 3,
+        "explanations": [
+          "Setting the location and granting permission are separate things.",
+          "The verified run sets the location after launch, and it works.",
+          "In this course it worked on the iPhone simulator, not the Android emulator.",
+          "Correct. Mixing these two up is the classic mistake. Answer the prompt with screen.on('dialog')."
+        ],
+        "related_lecture_title": "Geolocation: test \"near me\" without leaving your desk"
+      },
+      {
+        "lecture": "13.5",
+        "question": "A first-launch test calls app.clearData(). What should it do on a real iPhone?",
+        "answers": [
+          "Run as normal, since clearData works everywhere.",
+          "Uninstall and reinstall the app instead.",
+          "Skip itself, with a reason, because clearData throws on a real iPhone.",
+          "Mark itself fixme, because it is a known bug."
+        ],
+        "correct": 2,
+        "explanations": [
+          "clearData works on Android and iPhone simulators, but throws on a real iPhone.",
+          "The lesson does not do this. It skips on real iPhones.",
+          "Correct. Apple does not allow it, so the test skips with a reason instead of failing.",
+          "fixme is for tests known to be broken. Here the platform simply cannot do it, so skip fits."
+        ],
+        "related_lecture_title": "App data and first-launch screens"
+      },
+      {
+        "lecture": "13.8",
+        "question": "A dialog test checks the alert's title. It passes on the iPhone and fails on Android. What is the best fix?",
+        "answers": [
+          "Check the dialog's message instead, because Android reports the title as empty.",
+          "Skip the test on Android.",
+          "Check the button text 'CANCEL' instead.",
+          "Raise the expect timeout."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Assert on what both phones agree on, like the message.",
+          "The feature works on Android. Skip is for things a platform cannot do.",
+          "Android writes buttons in capitals and the iPhone does not. Use accept() and dismiss().",
+          "The title is empty, not slow. Waiting longer does not change it."
+        ],
+        "related_lecture_title": "Platform differences, in one table"
+      }
+    ]
+  },
+  {
+    "section": 14,
+    "title": "Section 14 quiz: Testing WebViews",
+    "questions": [
+      {
+        "lecture": "14.1",
+        "question": "Your test calls screen.getByTestId('fb-name') to find the name field on Brew Stop's Help page. It fails with no matching element, even though the field is on screen. Why?",
+        "answers": [
+          "The test ID is spelled differently in the app's native code.",
+          "The field is in the web page's HTML, and the native tree mostly sees the whole page as one WebView box.",
+          "Native locators need a longer timeout to find elements inside a WebView.",
+          "The app must be an App Store build before WebView content shows up."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. The ID is fine. The problem is which tree the locator reads.",
+          "Correct. Native locators read the accessibility tree. The page's elements live in a different tree, the HTML.",
+          "No. Waiting longer won't help. The native tree never lists the field.",
+          "No. The docs say the opposite: you need a debuggable or development build, not an App Store one."
+        ],
+        "related_lecture_title": "What a WebView is, and why native locators are not enough"
+      },
+      {
+        "lecture": "14.4",
+        "question": "A web page in your app only reacts to real touches. Which method should your test use to press its button?",
+        "answers": [
+          "tap(), because it touches the screen at the element's centre through the device.",
+          "click(), because it fires the page's own click event.",
+          "fill(), because it sets the value without using the keyboard.",
+          "click() with a longer timeout, so the page has time to react."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. tap() scrolls the element into view and touches the glass, so the page gets real touch events.",
+          "No. click() is synthetic. A page that only listens for real touches may ignore it.",
+          "No. fill() sets an input's value. It doesn't press buttons.",
+          "No. Time isn't the issue. click() never makes a real touch, however long you wait."
+        ],
+        "related_lecture_title": "`click` or `tap`, `fill` or `pressSequentially`"
+      },
+      {
+        "lecture": "14.5",
+        "question": "Your feedback test fills the form, taps Send and checks that the page shows its thank-you line. Why does the lecture also check a native line outside the WebView?",
+        "answers": [
+          "Web assertions don't retry, so a native check is needed to wait properly.",
+          "The thank-you line is drawn natively, so the web check can't see it.",
+          "It makes the test faster, because native checks run first.",
+          "The page can say thanks even when the message never reached the app."
+        ],
+        "correct": 3,
+        "explanations": [
+          "No. Web assertions retry until they match or time out, like native ones.",
+          "No. The thank-you line is inside the web page and is checked with a web assertion.",
+          "No. Speed is not the reason. The second check covers a different part of the journey.",
+          "Correct. Receipt one is inside the page. Receipt two proves the app actually got the feedback."
+        ],
+        "related_lecture_title": "From web back to native"
+      },
+      {
+        "lecture": "14.6",
+        "question": "You share one sendFeedback(page) function between a Playwright browser test and a Mobilewright phone test. Why does the shared body use click() and fill(), not tap()?",
+        "answers": [
+          "tap() is slower, and the browser test should finish in two seconds.",
+          "click() is the only method Mobilewright supports inside a WebView.",
+          "tap() needs touch support in the browser and a device in the WebView, but click() and fill() work in both.",
+          "fill() and click() are the only methods that type real keys on the phone."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. Speed is not the reason. tap() would simply not work in both places.",
+          "No. Mobilewright also supports tap() and pressSequentially() in a WebView.",
+          "Correct. Playwright's browser tap() needs hasTouch, and Mobilewright's WebView tap() needs a device behind it.",
+          "No. fill() sets the value in the page with no keyboard. pressSequentially() is the one that types on the device."
+        ],
+        "related_lecture_title": "One spec for the web browser and the phone"
+      },
+      {
+        "lecture": "14.7",
+        "question": "A WebView test hangs on the Android emulator because of a problem outside your control. What does the lecture recommend?",
+        "answers": [
+          "Delete the test until the upstream bug is fixed.",
+          "Mark it test.fixme for that platform, write down why, and link the issue.",
+          "Let it fail every night so people keep noticing it.",
+          "Add retries so it passes sometimes."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. Deleting it loses the test and hides the problem.",
+          "Correct. The Brew Stop Help tests stay fixme on Android, with the reason next to them.",
+          "No. A test that fails every night teaches people to ignore red.",
+          "No. Retries hide the problem. They don't fix it."
+        ],
+        "related_lecture_title": "What WebViews cannot do"
+      }
+    ]
+  },
+  {
+    "section": 15,
+    "title": "Section 15 quiz: Debugging and flaky tests",
+    "questions": [
+      {
+        "lecture": "15.1",
+        "question": "The iPhone sign-in test failed sometimes because iOS's Save Password sheet covered the menu. Why would a sleep or a longer timeout not have fixed it?",
+        "answers": [
+          "Sleeps are not allowed in Mobilewright at all.",
+          "The timeout was already at its maximum value.",
+          "The problem was never time: while the sheet was up, the app's elements were not in the view tree.",
+          "The sheet only appears on Android, so iPhone timeouts don't matter."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. That's not the reason given. The point is that waiting doesn't remove the sheet.",
+          "No. The lecture never says that. More time simply wouldn't change what was on screen.",
+          "Correct. The sheet stayed until someone answered it, so waiting longer changed nothing.",
+          "No. The sheet is drawn by iOS on the iPhone."
+        ],
+        "related_lecture_title": "A method for debugging"
+      },
+      {
+        "lecture": "15.2",
+        "question": "The failure screenshot clearly shows the menu title, but the error says no matching element was found. What should you look at next?",
+        "answers": [
+          "The view tree saved on failure, to see the test ID and text each element really had.",
+          "A longer expect timeout, then run it again.",
+          "The screenshot again, zoomed in on the title.",
+          "The debug logs for the test fixtures only."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The screenshot is the photo. The view tree is the guest list, showing what each element was really called.",
+          "No. The element was on screen. Waiting longer won't make a wrong locator match.",
+          "No. The screenshot can't show test IDs. It only shows what the screen looks like.",
+          "No. Logs help when there is no failing step to look at. Here the tree answers the question directly."
+        ],
+        "related_lecture_title": "The view tree on failure"
+      },
+      {
+        "lecture": "15.4",
+        "question": "Of the five most common errors, which two happen before a single line of your test runs?",
+        "answers": [
+          "No matching element and not enabled.",
+          "Timed out and no matching element.",
+          "Not enabled and wrong bundle ID.",
+          "No device and wrong bundle ID."
+        ],
+        "correct": 3,
+        "explanations": [
+          "No. Both of these happen inside your test, at a step.",
+          "No. Both happen inside the test.",
+          "No. Not enabled happens inside the test. Only the bundle ID error is about setup.",
+          "Correct. Both are about the setup: the phone isn't there, or the app isn't there."
+        ],
+        "related_lecture_title": "The five most common errors"
+      },
+      {
+        "lecture": "15.5",
+        "question": "You run one test 20 times on each phone with retries off. Android passes 20 of 20. The iPhone passes some runs and fails others. What does this tell you?",
+        "answers": [
+          "The test is broken on both phones.",
+          "The test is flaky on the iPhone, and you have caught it before CI.",
+          "The test is fine, because Android passed every time.",
+          "You should raise retries to 3 so CI stays green."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. Android passed every run, and the iPhone passed some. A broken test fails every time.",
+          "Correct. A mix of passes and fails is the sign of a flaky test.",
+          "No. One phone passing says nothing about the other.",
+          "No. Retries hide flakiness. A test that passes on retry should be fixed, not retried."
+        ],
+        "related_lecture_title": "Finding flaky tests"
+      },
+      {
+        "lecture": "15.6",
+        "question": "On Android, pressing Back right after Add to cart lost one add in two. What was the fix at the cause?",
+        "answers": [
+          "Add a short sleep before pressing Back.",
+          "Run the test with more retries in CI.",
+          "Wait for the app's own Added message before leaving the screen.",
+          "Raise the action timeout for the Back button."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. A sleep is a bucket under the leak, not a fix.",
+          "No. Retries catch the drip but leave the pipe leaking.",
+          "Correct. The step ran before the app was ready. Waiting for the app's own signal fixes that.",
+          "No. Back was found and pressed fine. It was pressed too early."
+        ],
+        "related_lecture_title": "Fixing flakiness at the cause"
+      }
+    ]
+  },
+  {
+    "section": 16,
+    "title": "Section 16 quiz: Test architectures",
+    "questions": [
+      {
+        "lecture": "16.1",
+        "question": "A developer renames one test ID, and the next morning nearly every test that signs in is red. What is structure meant to give you in this case?",
+        "answers": [
+          "Fewer tests, so fewer files to fix.",
+          "Longer timeouts, so the tests survive app changes.",
+          "Tests that never fail when the app changes.",
+          "One change in the app means one change in the tests."
+        ],
+        "correct": 3,
+        "explanations": [
+          "No. Structure isn't about writing fewer tests.",
+          "No. Timeouts have nothing to do with a renamed test ID.",
+          "No. Tests should still fail when the app really breaks.",
+          "Correct. With structure, the ID lives in one place, so the rename is one edit, not thirty."
+        ],
+        "related_lecture_title": "Why structure matters: the 300-test problem"
+      },
+      {
+        "lecture": "16.4",
+        "question": "Why must a flow never assert the thing a test is about?",
+        "answers": [
+          "Because it becomes a hidden test that nobody can see in the report.",
+          "Because assertions inside flows don't wait or retry.",
+          "Because flows run before the app has started.",
+          "Because TypeScript won't compile expect inside a flow."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. A flow gets the app into a state. Checks belong in the test, where the report shows them.",
+          "No. Assertions retry wherever they are. The problem is where the check lives.",
+          "No. Flows drive the running app, like tests do.",
+          "No. It compiles fine. It's a design rule, checked by the framework checker."
+        ],
+        "related_lecture_title": "Architecture 3: flows on top of screens"
+      },
+      {
+        "lecture": "16.5",
+        "question": "When is a Screenplay architecture worth its extra cost?",
+        "answers": [
+          "When one team has a few hundred tests with one user each.",
+          "When you want new joiners productive on day one.",
+          "When thousands of tests are shared by several teams, and tests need more than one actor.",
+          "When you want the shortest possible test files."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. That's most teams, including this course's. Screenplay costs more than it saves there.",
+          "No. Screenplay takes new joiners days to learn.",
+          "Correct. That's the problem Screenplay was built for.",
+          "No. The Screenplay version was the longest of the five: 101 lines."
+        ],
+        "related_lecture_title": "Architecture 4: Screenplay"
+      },
+      {
+        "lecture": "16.7",
+        "question": "The fixtures version of the test is 15 lines and the flat script is 28. Why is that comparison misleading on its own?",
+        "answers": [
+          "The flat script has more comments.",
+          "The fixtures version is short because its screens and flows already live in src and are shared by every test.",
+          "The fixtures version skips the sign-in step.",
+          "Line counts include the test data, which only the flat script has."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. Comments are not the point.",
+          "Correct. Count what's shared, not just the lines in one test.",
+          "No. All five versions run the same steps: sign in, add a large latte, check the cart.",
+          "No. The point is shared code in src, not where data is counted."
+        ],
+        "related_lecture_title": "Side by side: the same test five ways"
+      },
+      {
+        "lecture": "16.8",
+        "question": "The framework's layers import only from layers below them. Which import follows that rule?",
+        "answers": [
+          "A screen object imports a flow.",
+          "A file in src imports a helper from a test file.",
+          "A screen object imports from src/fixtures.",
+          "A flow imports a screen object."
+        ],
+        "correct": 3,
+        "explanations": [
+          "No. Screens sit below flows, so a screen must never reach up into a flow.",
+          "No. Nothing in src ever imports from a test.",
+          "No. Fixtures sit above screens, so this points upwards.",
+          "Correct. Flows sit on top of screens and use them."
+        ],
+        "related_lecture_title": "What we pick and why"
+      }
+    ]
+  },
+  {
+    "section": 17,
+    "title": "Section 17 quiz: Building the framework",
+    "questions": [
+      {
+        "lecture": "17.2",
+        "question": "Why does the framework let only src/config/env.ts read environment variables?",
+        "answers": [
+          "Because tests run faster when they don't read process.env.",
+          "So every setting is read in one place and handed out as one typed object, and a typo can't quietly become undefined in one file.",
+          "Because environment variables are not available inside test files.",
+          "So the values can be committed to git safely."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. Speed isn't the reason.",
+          "Correct. One control panel, rule C1. Tests read env, never the raw environment.",
+          "No. They are available. The rule is there to stop scattered, inconsistent reads.",
+          "No. Real values stay in a git-ignored .env file or in CI secrets."
+        ],
+        "related_lecture_title": "Layer 1: `src/config/env.ts`"
+      },
+      {
+        "lecture": "17.4",
+        "question": "Why must every deep link be opened with navigator.open, never with openUrl directly?",
+        "answers": [
+          "Because navigator answers the iPhone's 'Open in Brew Stop?' prompt. Without that, later tests can fail almost instantly.",
+          "Because openUrl only works on Android.",
+          "Because navigator.open is faster on both phones.",
+          "Because openUrl doesn't accept brewstop:// links."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. When nobody tapped Open, the app stayed in the background and every later test failed. Rule C3 keeps everyone on the safe path.",
+          "No. The problem was the iPhone prompt, not missing Android support.",
+          "No. The reason is the prompt, not speed.",
+          "No. navigator.open uses openUrl itself. It adds the prompt handling."
+        ],
+        "related_lecture_title": "Layer 2: `src/utils`"
+      },
+      {
+        "lecture": "17.7",
+        "question": "A test needs an element that the screen object doesn't have a getter for yet. What should you do?",
+        "answers": [
+          "Call screen.getByTestId in the test just this once.",
+          "Find the element by its visible text inside the test.",
+          "Tap the element by its screen coordinates.",
+          "Add one getter to the screen object, and use it from the test."
+        ],
+        "correct": 3,
+        "explanations": [
+          "No. Rule T2 forbids locating elements in tests.",
+          "No. Tests don't locate elements. Finding by text is also banned in screen objects (S2).",
+          "No. Coordinates break easily and are banned by rule T4.",
+          "Correct. That's how a screen object grows: one getter at a time."
+        ],
+        "related_lecture_title": "Layer 4: writing a screen object"
+      },
+      {
+        "lecture": "17.9",
+        "question": "A test is about the cart, but it needs a signed-in user. How should it start?",
+        "answers": [
+          "Sign in through the form, exactly like a customer.",
+          "Sign in through the form, and check the welcome message in the flow.",
+          "Use auth.startSignedIn(), a deep link that skips the form.",
+          "Reuse the signed-in state left over from the previous test."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. The form is for tests about signing in. Otherwise a broken form turns every test red.",
+          "No. Flows never assert. That would hide a test inside the flow.",
+          "Correct. It's faster, and if the form breaks, only the sign-in tests fail.",
+          "No. Every test must pass on its own, in any order."
+        ],
+        "related_lecture_title": "Layer 5: flows"
+      },
+      {
+        "lecture": "17.12",
+        "question": "Before the next step, you need the next screen to be ready. Where does that wait belong?",
+        "answers": [
+          "A two-second sleep in the test.",
+          "expectLoaded(), inside a flow or a screen action.",
+          "An expect on the screen's title, inside the flow.",
+          "A longer actionTimeout in the config."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. There are no sleeps in this framework (rule T3).",
+          "Correct. It's readiness, not the thing being checked, so it lives with the screen or flow.",
+          "No. Flows don't assert (rule F1). Only expectLoaded in BaseScreen may.",
+          "No. Waiting longer is not the same as waiting for the screen to say it is ready."
+        ],
+        "related_lecture_title": "What goes where: the decision table"
+      }
+    ]
+  },
+  {
+    "section": 18,
+    "title": "Section 18 quiz: Automating the Brew Stop suite",
+    "questions": [
+      {
+        "lecture": "18.1",
+        "question": "The sign-in spinner is on screen for under a second. What does the scenario catalog decide about testing it?",
+        "answers": [
+          "Make it a @smoke test, because sign-in is critical.",
+          "Test it with a longer timeout so it's always caught.",
+          "Mark it won't automate, with a reason: a test would be flaky and prove very little.",
+          "Leave it out of the catalog completely."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. Sign-in is critical, but this tiny detail isn't what makes the app unusable.",
+          "No. A longer timeout doesn't help you catch something that is gone in under a second.",
+          "Correct. Won't automate, with the reason written down, is a perfectly good answer.",
+          "No. It stays in the catalog, marked won't automate, so the decision is visible."
+        ],
+        "related_lecture_title": "Planning the suite: what to automate first"
+      },
+      {
+        "lecture": "18.4",
+        "question": "Why do the ordering tests use priceOf(menu.latte, 'Large') instead of typing '$5.00'?",
+        "answers": [
+          "If the latte price changes, you edit one line in the data and every test is right again.",
+          "Typed prices fail on Android because of currency formatting.",
+          "priceOf reads the price from the app's screen at run time.",
+          "The framework checker rejects any dollar sign in a test."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The data is the shopping list with the prices already written down.",
+          "No. Nothing in the lesson says typed prices fail on Android.",
+          "No. It works the price out from the data, so the test knows the answer before the app shows it.",
+          "No. There's no checker rule for prices. It's a review rule."
+        ],
+        "related_lecture_title": "Ordering tests"
+      },
+      {
+        "lecture": "18.5",
+        "question": "The store finder test sets the phone's location to Tokyo, then waits forever on the iPhone. What did it forget?",
+        "answers": [
+          "To restart the app after setting the location.",
+          "To tag the test @smoke.",
+          "To run the test in a loop over the places list.",
+          "To answer the system prompt asking whether Brew Stop may use the location."
+        ],
+        "correct": 3,
+        "explanations": [
+          "No. A restart isn't the missing step. The app is waiting on a prompt.",
+          "No. Tags don't change how a test runs.",
+          "No. The loop just makes one test per city. It doesn't answer anything.",
+          "Correct. Moving the phone doesn't grant permission. The test must answer the prompt."
+        ],
+        "related_lecture_title": "Store finder tests"
+      },
+      {
+        "lecture": "18.6",
+        "question": "A test changes the display name and sees 'Name saved' on the settings screen. What else should it check?",
+        "answers": [
+          "Nothing. 'Name saved' proves the change worked.",
+          "That the menu's greeting now shows the new name.",
+          "That the settings screen still has its title.",
+          "That the sign-in form shows the new name."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. The settings screen can look perfect while the change never reaches anywhere else.",
+          "Correct. Flip the switch, then walk to the other room and check the bulb.",
+          "No. That doesn't prove the name was saved anywhere.",
+          "No. The name shows in the menu greeting, not on the sign-in form."
+        ],
+        "related_lecture_title": "Settings and help tests"
+      },
+      {
+        "lecture": "18.8",
+        "question": "On release day the whole suite is green except one red test. Someone says 'just run it again'. What does the lecture suggest instead?",
+        "answers": [
+          "Re-run the whole suite until it goes green.",
+          "Mark the test fixme so the release can go out.",
+          "Read the whole error, look at the screenshot and view tree, and run that one test alone five times with retries off.",
+          "Raise the CI retry count for that test."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. That's how a real bug ships.",
+          "No. fixme is for known breakage outside your control, with a reason, not for an unexplained failure.",
+          "Correct. Then decide: the app, the test, or the machine? Then fix the cause.",
+          "No. Retries hide the problem instead of finding it."
+        ],
+        "related_lecture_title": "Running the suite on both phones and reading the report"
+      }
+    ]
+  },
+  {
+    "section": 19,
+    "title": "Section 19 quiz: Guardrails",
+    "questions": [
+      {
+        "lecture": "19.1",
+        "question": "Which of these rules can only a person judge, not a script?",
+        "answers": [
+          "Every test has a tag.",
+          "The test checks what its name says.",
+          "There are no sleeps.",
+          "Tests import only from src/fixtures."
+        ],
+        "correct": 1,
+        "explanations": [
+          "No. A script checks this every time (rule T8).",
+          "Correct. That's about meaning. A script checks form, a reviewer checks meaning.",
+          "No. A script checks this (rule T3).",
+          "No. A script checks this (rule T1)."
+        ],
+        "related_lecture_title": "Rules that are not checked are not rules"
+      },
+      {
+        "lecture": "19.2",
+        "question": "Someone renames signIn to submitForm in the login screen and forgets the three places that call it. What's the fastest way to find out?",
+        "answers": [
+          "Push it and let CI run the suite on both phones.",
+          "Run the framework rule checker.",
+          "Run the sign-in tests on the iPhone simulator.",
+          "Run npm run typecheck, which lists every broken call in about a second, with no phones."
+        ],
+        "correct": 3,
+        "explanations": [
+          "No. That works, but takes about twelve minutes and two phones, and gives vague errors.",
+          "No. The rule checker checks house rules, not whether calls match methods.",
+          "No. That's slower and may only catch some of the calls.",
+          "Correct. TypeScript checks the blueprint before any bricks are laid."
+        ],
+        "related_lecture_title": "Typecheck as the first guardrail"
+      },
+      {
+        "lecture": "19.3",
+        "question": "A test contains a two-second setTimeout sleep. It compiles fine. Which guardrail catches it?",
+        "answers": [
+          "The framework rule checker, under rule T3.",
+          "The typecheck, because sleeps are invalid TypeScript.",
+          "Nothing. Only a reviewer can spot sleeps.",
+          "The test runner, which refuses to run sleeps."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. npm run lint:framework flags fixed waits, with an id and a message.",
+          "No. A sleep is valid TypeScript. That's why the rule checker exists.",
+          "No. This is a rule a script checks, so people can focus on meaning.",
+          "No. The runner would run it. The rule checker is what stops it."
+        ],
+        "related_lecture_title": "The framework rule checker"
+      },
+      {
+        "lecture": "19.5",
+        "question": "A test must tap 'Not Now' on the iOS Save Password sheet. iOS draws that button, so it can never have a test ID. How should you handle the broken T2 rule?",
+        "answers": [
+          "Turn off T2 in the checker for everyone.",
+          "Ask the developers to add a test ID to the button.",
+          "Add '// framework-allow T2:' with a reason, on that one line only.",
+          "Tap the button by its screen coordinates instead."
+        ],
+        "correct": 2,
+        "explanations": [
+          "No. That's the quiet way: the check vanishes for everybody, and nobody knows why.",
+          "No. Brew Stop doesn't own that button. iOS draws it.",
+          "Correct. One check, one line, with a reason a reviewer can read.",
+          "No. That breaks a different rule (T4) and is fragile."
+        ],
+        "related_lecture_title": "A reviewed exception"
+      },
+      {
+        "lecture": "19.6",
+        "question": "A test waits for the menu, then checks straight away that the Save Password sheet is hidden. Typecheck and rule checks both pass. What's the problem?",
+        "answers": [
+          "It could pass even when the feature is broken, if the sheet slides up a moment later.",
+          "It has no tag, so the rule checker should have failed it.",
+          "toBeHidden() doesn't wait, so it always fails.",
+          "It imports from the wrong place."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Only a reviewer asks: could it pass when the feature is broken?",
+          "No. The test is tagged. The scripts are happy with its form.",
+          "No. The danger is the opposite: it passes too easily.",
+          "No. The rule checker would catch a bad import. The problem is meaning, not form."
+        ],
+        "related_lecture_title": "The review checklist and the `/review-test` skill"
+      }
+    ]
+  },
+  {
+    "section": 20,
+    "title": "Section 20 quiz: AI agent basics",
+    "questions": [
+      {
+        "lecture": "20.1",
+        "question": "An agent asks to list the elements on the phone screen. Which part actually runs that tool?",
+        "answers": [
+          "The language model runs the tool code itself",
+          "The program around the model, here Claude Code",
+          "The MCP server runs it whenever it decides to",
+          "The phone runs it and reports straight to you"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. The model only decides on a step and writes a request. It does not run anything.",
+          "Right. Claude Code runs the tool, takes the result and hands it back to the model.",
+          "Wrong. The server offers tools, but the client calls them when the model asks.",
+          "Wrong. The result goes back to the model through Claude Code, not to you."
+        ],
+        "related_lecture_title": "A chatbot answers. An agent acts."
+      },
+      {
+        "lecture": "20.2",
+        "question": "What does the model actually see about a tool such as mobile_list_elements_on_screen?",
+        "answers": [
+          "The tool's source code, so it can check how it works",
+          "A screenshot of what the tool does on the phone",
+          "Nothing until a person explains the tool in the prompt",
+          "Its name, a short description and its inputs"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. The model never sees the code behind a tool.",
+          "Wrong. A tool is described in text, not shown as a picture.",
+          "Wrong. Tools describe themselves, so you don't write instructions for each one.",
+          "Right. A tool is a name, a description and an input schema, and that is all the model sees."
+        ],
+        "related_lecture_title": "Tools and MCP"
+      },
+      {
+        "lecture": "20.4",
+        "question": "A long agent session costs more on each step as it goes on. Why?",
+        "answers": [
+          "Every turn re-reads the whole context, which keeps growing",
+          "The model writes longer answers as it gets tired",
+          "Each tool call is billed at a higher rate than the last",
+          "Prompt caching switches off after a few turns"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Every result stays on the desk and is read again on every later turn.",
+          "Wrong. In the 1.2 session the model wrote very little. Reading was most of the cost.",
+          "Wrong. The rate doesn't rise. The amount of text read on each turn does.",
+          "Wrong. Caching makes re-reading cheaper, but it still adds up turn after turn."
+        ],
+        "related_lecture_title": "Tokens, cost and context"
+      },
+      {
+        "lecture": "20.5",
+        "question": "The Latte should cost $4.00, but the app shows $4.50. What should a well-instructed agent do?",
+        "answers": [
+          "Change the assertion to $4.50 so the test passes",
+          "Delete the test because it no longer matches the app",
+          "Report a probable bug with the step, the expected and the actual result",
+          "Add a retry so the price has time to update"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. That gives you a green test that now protects the bug.",
+          "Wrong. Deleting the test hides the problem instead of reporting it.",
+          "Right. If the app is wrong, the agent reports it and never bends the assertion.",
+          "Wrong. The price is wrong, not slow. A retry doesn't fix a wrong value."
+        ],
+        "related_lecture_title": "Where agents help in testing, and where they do not"
+      },
+      {
+        "lecture": "20.6",
+        "question": "A test types the password with mask: true. What can still show the password?",
+        "answers": [
+          "The step titles in the HTML report",
+          "Nothing: mask hides it everywhere",
+          "The test's name in the terminal output",
+          "A screenshot taken when the test fails"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. Hiding the text in step titles is exactly what mask does.",
+          "Wrong. The lecture names one honest limit to mask.",
+          "Wrong. The test name doesn't contain the password.",
+          "Right. A screenshot on failure still shows whatever the field shows."
+        ],
+        "related_lecture_title": "Safety rules for agents on devices"
+      }
+    ]
+  },
+  {
+    "section": 21,
+    "title": "Section 21 quiz: Mobile MCP",
+    "questions": [
+      {
+        "lecture": "21.2",
+        "question": "One teammate uses Claude Code, one uses Codex and one uses Cursor. What changes between their Mobile MCP setups?",
+        "answers": [
+          "Each client needs its own phone tools server",
+          "Each client needs its own set of test instructions",
+          "Only where the config is written; the start command is the same",
+          "Nothing at all: one file in the repo works for every client"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. Mobile MCP is a standard MCP server, so all three use the same one.",
+          "Wrong. The server doesn't know or care which agent is on the other end.",
+          "Right. Claude Code reads .mcp.json, Codex its own config and Cursor its own folder, but the command is the same.",
+          "Wrong. Each client looks for its config in a different place."
+        ],
+        "related_lecture_title": "The same server in Codex and Cursor"
+      },
+      {
+        "lecture": "21.3",
+        "question": "The agent listed the elements, tapped a button, and a new screen opened. It now wants to tap something using a ref from the first list. What should it do?",
+        "answers": [
+          "List the elements again and use a ref from the new list",
+          "Reuse the old ref, since refs last for the whole session",
+          "Take a screenshot and tap at the button's position",
+          "Write the old ref into the test so it can be reused"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Refs stay valid only until the screen changes. After you navigate, you list again.",
+          "Wrong. Refs expire when the screen changes, so an old one might tap something else.",
+          "Wrong. A screenshot has no test IDs, and the element list should come first.",
+          "Wrong. Refs never leave the session. The test ID goes into the test."
+        ],
+        "related_lecture_title": "The tools, by group"
+      },
+      {
+        "lecture": "21.6",
+        "question": "To check a sign-in problem, the prompt asks the agent to tap Sign in and start reading the device logs in one batch. Why?",
+        "answers": [
+          "The log tool only works inside a batch command",
+          "Reading logs separately would clear the app's data",
+          "Batching makes the agent skip the crash reports",
+          "The log tool only captures what is written after you call it"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. The log tool works on its own; the timing is the issue.",
+          "Wrong. Reading logs doesn't touch the app's data.",
+          "Wrong. The agent still checks the crash reports after the logs.",
+          "Right. It can't look back in time, so it must start listening as the problem happens."
+        ],
+        "related_lecture_title": "Logs and crashes"
+      },
+      {
+        "lecture": "21.7",
+        "question": "Mobilewright's README shows @mobilewright/mcp, while the course used @mobilenext/mobile-mcp. How are they related?",
+        "answers": [
+          "They are rival servers with different phone tools",
+          "The Mobilewright package wraps Mobile MCP",
+          "You need both installed for the phone tools to work",
+          "@mobilenext/mobile-mcp is the older, retired version"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. The package's own description says it wraps Mobile MCP.",
+          "Right. Like a shop's own brand, the same product is inside with a different label.",
+          "Wrong. One server is enough; the official one is built on Mobile MCP.",
+          "Wrong. Nothing in the package says Mobile MCP is retired. It is a dependency of the official one."
+        ],
+        "related_lecture_title": "The official Mobilewright MCP package"
+      },
+      {
+        "lecture": "21.8",
+        "question": "The agent reports: \"I signed in.\" What habit does the lecture recommend?",
+        "answers": [
+          "Accept it, since agents don't report steps they skipped",
+          "Ask it to repeat the claim in more detail",
+          "Ask it to show evidence, such as the menu title from the element list",
+          "Re-run the whole session to see if it says the same thing"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. Agents can fail and still sound confident.",
+          "Wrong. More detail is still a claim, not evidence.",
+          "Right. Never accept 'it says'; ask for 'it showed'.",
+          "Wrong. A second confident claim proves no more than the first one."
+        ],
+        "related_lecture_title": "Limits and honest failures"
+      }
+    ]
+  },
+  {
+    "section": 22,
+    "title": "Section 22 quiz: The Agent CLI and write-tests",
+    "questions": [
+      {
+        "lecture": "22.2",
+        "question": "With the Agent CLI you ran fill e9, fill e10 and tap e13, and the menu screen opened. What comes next before you tap anything on the menu?",
+        "answers": [
+          "Tap e13 again, since refs stay the same for the app",
+          "Use the test ID login-submit as the ref",
+          "Restart the CLI so the refs reset to e1",
+          "Take a new snapshot to get the new refs"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. The old refs belonged to the sign-in screen and are gone now.",
+          "Wrong. CLI commands act on refs from a snapshot, not on test IDs.",
+          "Wrong. Nothing needs restarting. A new snapshot gives new refs.",
+          "Right. New screen means new snapshot: snapshot, act, snapshot again."
+        ],
+        "related_lecture_title": "`snapshot`, then act by reference"
+      },
+      {
+        "lecture": "22.3",
+        "question": "The CLI printed the password line exactly as typed. What did the lecture add when it turned that line into a test?",
+        "answers": [
+          "A short sleep after the fill",
+          "{ mask: true } on the password fill",
+          "The ref e10 instead of the test ID",
+          "A screen position for the password field"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. Sleeps are never added to tests.",
+          "Right. The printed line had no mask, so the reviewer adds it.",
+          "Wrong. Refs last only for one screen; the printed test ID is what lasts.",
+          "Wrong. Positions break on other phones; the test ID is used instead."
+        ],
+        "related_lecture_title": "The CLI prints the test code"
+      },
+      {
+        "lecture": "22.4",
+        "question": "How does mobilewright-cli expect visible --text give its answer to an agent or a script?",
+        "answers": [
+          "Through its exit code: zero means found, anything else means not",
+          "By saving a screenshot of the screen",
+          "By printing a full snapshot of every element",
+          "By opening the HTML report"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Every agent, script and CI system understands an exit code.",
+          "Wrong. The check is a yes or no answer, not a picture.",
+          "Wrong. The point is one short answer instead of reading a whole snapshot.",
+          "Wrong. The CLI check doesn't produce a test report."
+        ],
+        "related_lecture_title": "Assertions from the command line"
+      },
+      {
+        "lecture": "22.5",
+        "question": "A user reports that the app sometimes crashes. Which tool fits the investigation best, and why?",
+        "answers": [
+          "The Agent CLI, because it prints test code for each action",
+          "The Agent CLI, because its expect commands use exit codes",
+          "Mobile MCP, because it can read device logs and crash reports",
+          "Either one, because they have exactly the same tools"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. Printing test code helps routine test writing, not diagnosing a crash.",
+          "Wrong. Exit codes answer quick checks; they don't read crash reports.",
+          "Right. Mobile MCP has the wider toolbox, including logs and crash reports.",
+          "Wrong. Logs, crashes and recording are only in Mobile MCP."
+        ],
+        "related_lecture_title": "CLI or MCP: which and when"
+      },
+      {
+        "lecture": "22.8",
+        "question": "A first-launch test needs a freshly installed app. What does the write-tests skill tell the agent to do?",
+        "answers": [
+          "Clear the app's data with clearData() before the test",
+          "Ask the user to delete and reinstall the app, and wait",
+          "Uninstall and reinstall the app with a shell command",
+          "Skip the test and mark it as passed"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. The skill forbids clearing app data, and it doesn't even work on a real iPhone.",
+          "Right. A person stays in charge of anything that wipes data.",
+          "Wrong. The skill forbids uninstalling or reinstalling the app.",
+          "Wrong. Marking an unrun test as passed is never acceptable."
+        ],
+        "related_lecture_title": "What the skill refuses to do"
+      }
+    ]
+  },
+  {
+    "section": 23,
+    "title": "Section 23 quiz: Teaching Claude Code your framework",
+    "questions": [
+      {
+        "lecture": "23.2",
+        "question": "Why should CLAUDE.md stay short?",
+        "answers": [
+          "Claude Code refuses to load files over a set length",
+          "It's only read once, when the repo is first cloned",
+          "It's loaded into every session, so each line costs every time and long files get skimmed",
+          "Skills can't be used if CLAUDE.md is long"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. The lecture gives no such limit. The reasons are cost and attention.",
+          "Wrong. Claude Code loads it at the start of every session.",
+          "Right. It stays in context the whole session, and a short file gets followed.",
+          "Wrong. Skills are separate files and don't depend on the handbook's length."
+        ],
+        "related_lecture_title": "`CLAUDE.md`: the project's handbook"
+      },
+      {
+        "lecture": "23.3",
+        "question": "A colleague uses Codex, which reads AGENTS.md. What should AGENTS.md contain?",
+        "answers": [
+          "A short signpost that says CLAUDE.md applies and to read it first",
+          "A full copy of CLAUDE.md, kept in the same folder",
+          "A shorter set of rules made just for Codex",
+          "Nothing: Codex finds CLAUDE.md by itself"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. One source of truth; the signpost points to the handbook.",
+          "Wrong. Copies drift, and soon nobody knows which one is right.",
+          "Wrong. Two different rule sets is the same drift problem.",
+          "Wrong. Codex and others look for AGENTS.md, not CLAUDE.md."
+        ],
+        "related_lecture_title": "`AGENTS.md`: the same handbook for other agents"
+      },
+      {
+        "lecture": "23.4",
+        "question": "You wrote a skill, but the agent never picks it. What is the most likely cause?",
+        "answers": [
+          "The steps are written in plain Markdown",
+          "The skill folder has only one file in it",
+          "CLAUDE.md doesn't repeat the skill's steps",
+          "Its description is vague and doesn't say when to use it"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. Plain Markdown is exactly what a skill is.",
+          "Wrong. A skill is a folder with one SKILL.md file.",
+          "Wrong. The steps belong in the skill, not in the handbook.",
+          "Right. At session start only the name and description are read, so the description decides."
+        ],
+        "related_lecture_title": "Skills: repeatable procedures"
+      },
+      {
+        "lecture": "23.6",
+        "question": "Following the write-test skill, a new test needs an element that no screen object has yet. Where does it go?",
+        "answers": [
+          "A screen.getByTestId call inside the test",
+          "A getter in that screen's object in src/screens",
+          "The element's visible text, used as a locator",
+          "A new skill for that one element"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. Tests never locate elements; the checker forbids it.",
+          "Right. The skill says to add the missing piece in the lowest layer: a getter in the screen object.",
+          "Wrong. The skill says not to use text, coordinates or refs.",
+          "Wrong. A single element is a getter, not a new procedure."
+        ],
+        "related_lecture_title": "Reading a skill: `write-test`"
+      },
+      {
+        "lecture": "23.8",
+        "question": "How does the lecture test a skill's instructions?",
+        "answers": [
+          "Ask the agent if the instructions are clear",
+          "Run the task once and accept a pass as proof",
+          "Give a real task, read all it did, fix the sentence that allowed drift, run it again",
+          "Rewrite the whole skill whenever a test fails"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. You only know an instruction works when someone follows it.",
+          "Wrong. A passing run doesn't prove the wording is right.",
+          "Right. Like a test kitchen: fix the recipe line, then run the same task again.",
+          "Wrong. You change one line, the one that let the drift happen."
+        ],
+        "related_lecture_title": "Testing your instructions"
+      }
+    ]
+  },
+  {
+    "section": 24,
+    "title": "Section 24 quiz: Discovering scenarios",
+    "questions": [
+      {
+        "lecture": "24.1",
+        "question": "A spinner shows for under a second while signing in. What does the catalog do with that scenario?",
+        "answers": [
+          "Automate it with a short sleep so the test can catch it",
+          "Mark it Won't automate, with the reason written down",
+          "Delete it, because untested scenarios clutter the catalog",
+          "Mark it P1 so someone automates it first"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. A test for it would be flaky and prove little, and sleeps are forbidden.",
+          "Right. Deciding not to automate, and writing down why, is a decision too.",
+          "Wrong. The catalog lists everything worth knowing, automated or not.",
+          "Wrong. P1 means the app is unusable without it, which isn't true of a spinner."
+        ],
+        "related_lecture_title": "Scenarios before scripts"
+      },
+      {
+        "lecture": "24.2",
+        "question": "What does the explore-app skill produce?",
+        "answers": [
+          "A test file for every scenario it finds",
+          "A screenshot of every screen it visits",
+          "A pull request with new test IDs in the app",
+          "A scenario file and a report, with no test code"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. The skill says not to write test code. That comes later with /write-test.",
+          "Wrong. It reads screens as text and screenshots only when the layout matters.",
+          "Wrong. It reports missing test IDs; it doesn't change the app.",
+          "Right. A person reads the scenarios before anything is automated."
+        ],
+        "related_lecture_title": "The `explore-app` skill"
+      },
+      {
+        "lecture": "24.4",
+        "question": "In the scenario catalog, a scenario's priority is P1. What does that become in the test?",
+        "answers": [
+          "The @smoke tag",
+          "The test's name",
+          "The @regression tag",
+          "The test's file name"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. P1 means the app is unusable without it, so it becomes @smoke.",
+          "Wrong. The title becomes the test's name, not the priority.",
+          "Wrong. @regression is for P2.",
+          "Wrong. The feature, not the priority, decides the folder."
+        ],
+        "related_lecture_title": "The scenario catalog"
+      },
+      {
+        "lecture": "24.5",
+        "question": "The agent's menu catalog looks neat and confident. Why still check it line by line?",
+        "answers": [
+          "Agents always invent most of their scenarios",
+          "The format is usually wrong and needs fixing by hand",
+          "An agent can miss or invent things in the same confident tone",
+          "Checking is only needed when the agent used screenshots"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. The lecture found no invention in the scenarios it checked. The risk is that you can't tell.",
+          "Wrong. The format was fine. The question is whether each claim is true.",
+          "Right. Nothing on the page tells you which lines are wrong, so you check against the phone and the test list.",
+          "Wrong. The risk is there however the agent looked at the screen."
+        ],
+        "related_lecture_title": "Reviewing the agent's scenarios"
+      },
+      {
+        "lecture": "24.7",
+        "question": "Why have the agent read the app's source code, not only walk the screens?",
+        "answers": [
+          "Some rules can't be found by tapping, like every order getting the same number",
+          "Reading source is cheaper, so walking the screens can stop",
+          "The source code replaces the need for a scenario catalog",
+          "Source code shows test IDs that the element list hides"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. The plans show where to look, such as setOrderNumber(1042) for every order.",
+          "Wrong. Reading the plans doesn't replace walking the rooms.",
+          "Wrong. The agent compares the code with the catalog and adds what's missing.",
+          "Wrong. The element list already shows test IDs. The point is hidden rules."
+        ],
+        "related_lecture_title": "Reading the app's source for scenarios"
+      }
+    ]
+  },
+  {
+    "section": 25,
+    "title": "Section 25 quiz: From scenario to test",
+    "questions": [
+      {
+        "lecture": "25.3",
+        "question": "A test needs the \"Order placed\" heading, but CartScreen has no getter for it. What is the right fix?",
+        "answers": [
+          "Call screen.getByTestId('order-title') inside the test",
+          "Find the heading by its text inside the test",
+          "Add an orderTitle getter to the cart screen object",
+          "Skip that check until the app team adds a getter"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. That's the duct tape: rule T2 says tests don't locate elements.",
+          "Wrong. Text locators and locators in tests both break the rules.",
+          "Right. The right part in the right place works for every later test too.",
+          "Wrong. Getters live in the framework, not in the app, and adding one is the job."
+        ],
+        "related_lecture_title": "When the framework is missing a piece"
+      },
+      {
+        "lecture": "25.4",
+        "question": "A new test fails once on one phone during its three runs. What should the agent do?",
+        "answers": [
+          "Find the cause, fix it, and start the three runs again",
+          "Add a short sleep before the failing step",
+          "Raise the timeout and count the next pass",
+          "Report the test as done, since most runs passed"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. The bar is three green runs in a row on each phone.",
+          "Wrong. A sleep hides the red without saying why it was red.",
+          "Wrong. A longer timeout also hides the cause.",
+          "Wrong. One failure means the three runs start over."
+        ],
+        "related_lecture_title": "Three green runs on both phones"
+      },
+      {
+        "lecture": "25.5",
+        "question": "Both new tests passed every run. Why review them anyway?",
+        "answers": [
+          "Reviews are only needed to check the tags",
+          "The checker may have skipped the files",
+          "Green runs prove the scenario is fully covered",
+          "Passing doesn't prove the test checks the right thing"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. The checker already covers tags. Review covers meaning.",
+          "Wrong. npm run check passed and covered imports, tags and locators.",
+          "Wrong. A test can pass every time and still check the wrong thing.",
+          "Right. For example, ORD-014's regex passes even if every order has the same number."
+        ],
+        "related_lecture_title": "Reviewing agent-written tests"
+      },
+      {
+        "lecture": "25.6",
+        "question": "The ORD-015 test fails because every order is #1042. The test itself is correct. What is the right outcome?",
+        "answers": [
+          "Change the assertion to expect #1042 so it goes green",
+          "Keep the assertion and report a probable app bug",
+          "Mark the test as skipped and move on",
+          "Delete the scenario, since the app doesn't support it"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. That's pulling the smoke alarm's battery out.",
+          "Right. Report the step, the expected and the actual result. The test stays red.",
+          "Wrong. Skipping hides the failure instead of reporting it.",
+          "Wrong. The scenario describes what should happen; the app is what's wrong."
+        ],
+        "related_lecture_title": "When the test fails because the app is wrong"
+      },
+      {
+        "lecture": "25.7",
+        "question": "You have five small, similar scenarios. What is a good shape for automating them in one session?",
+        "answers": [
+          "Write all five tests first, then run them together once",
+          "Ask to automate everything in one short prompt",
+          "One at a time: write, run three times per phone, update the catalog, then the next",
+          "Write five tests and let CI do the three runs"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. That's five half-baked loaves and a guess about which is which.",
+          "Wrong. A careless 'everything' prompt is how catalogs end up wrong.",
+          "Right. Like a baker: one loaf at a time, labelled as it comes out, then a summary.",
+          "Wrong. The three green runs on each phone happen before the work is reported done."
+        ],
+        "related_lecture_title": "Automating a batch"
+      }
+    ]
+  },
+  {
+    "section": 26,
+    "title": "Section 26 quiz: Mapping an unfamiliar framework",
+    "questions": [
+      {
+        "lecture": "26.1",
+        "question": "Why ask Claude Code for maps of a new framework, not a summary?",
+        "answers": [
+          "A map shows what connects to what, and each line points to a file",
+          "A summary costs more tokens than a map",
+          "Maps don't need to be checked by a person",
+          "Summaries can't be saved in the repo"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. A summary is what somebody thought; a line without a file is a guess.",
+          "Wrong. The lecture's reason is what a map shows, not its cost.",
+          "Wrong. You still have to check the maps; agents make confident mistakes.",
+          "Wrong. Any text can be saved. The point is what it shows."
+        ],
+        "related_lecture_title": "Your first week: what you need to know"
+      },
+      {
+        "lecture": "26.2",
+        "question": "While drawing the layer map, why does the agent check every import line instead of trusting ARCHITECTURE.md?",
+        "answers": [
+          "The skill can't read Markdown files",
+          "Import lines are shorter to read than docs",
+          "Docs can be wrong, and import lines show what the code really does",
+          "ARCHITECTURE.md is only for human readers"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. It reads the docs first, then checks the code.",
+          "Wrong. The reason is accuracy, not length.",
+          "Right. When an import points up, that's where trouble starts, whatever the doc says.",
+          "Wrong. Agents read the docs too; they just aren't the final word."
+        ],
+        "related_lecture_title": "The layer map"
+      },
+      {
+        "lecture": "26.5",
+        "question": "For the coverage map, how should the agent count the tests?",
+        "answers": [
+          "Read each spec file and count the test calls",
+          "Ask the runner with npx mobilewright test --list",
+          "Run the whole suite on both phones and count the passes",
+          "Count the scenarios in the catalog"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. The rule is: don't count by reading files.",
+          "Right. --list lists every test without running one.",
+          "Wrong. Running everything is slow and isn't needed to count.",
+          "Wrong. Scenarios and tests differ; the gaps are exactly where they don't match."
+        ],
+        "related_lecture_title": "The coverage map"
+      },
+      {
+        "lecture": "26.7",
+        "question": "A doc says env.ts is the only file that reads process.env. How did the lecture check that claim?",
+        "answers": [
+          "It asked the agent to confirm the sentence",
+          "It read the coverage map again",
+          "It trusted it, because the doc is in the repo",
+          "It ran one grep for process.env across src and tests"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. Asking the agent again is still 'it says', not proof.",
+          "Wrong. The claim is about the code, so you check the code.",
+          "Wrong. The doc turned out to be out of date.",
+          "Right. The grep found two files, env.ts and targets.ts, so the sentence was too strict."
+        ],
+        "related_lecture_title": "Checking the maps"
+      },
+      {
+        "lecture": "26.8",
+        "question": "A pull request adds a new feature folder to the framework. What should happen to the maps?",
+        "answers": [
+          "Nothing until the next new joiner arrives",
+          "Delete them, since they are now out of date",
+          "Update the map in that same pull request, or rerun the skill",
+          "Move them to your own laptop to edit later"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. Waiting is how maps go stale.",
+          "Wrong. A one-line update is far cheaper than starting again.",
+          "Right. A PR that changes the framework's shape updates the map too.",
+          "Wrong. Maps belong in docs/maps, where the next person finds them."
+        ],
+        "related_lecture_title": "Keeping the maps in the repo"
+      }
+    ]
+  },
+  {
+    "section": 27,
+    "title": "Section 27 quiz: your first test in someone else's framework",
+    "questions": [
+      {
+        "lecture": "27.2",
+        "question": "Your scenario needs two items in the cart, a tap on Clear cart, and an empty-cart check. What should you do before writing any code?",
+        "answers": [
+          "Write a small CartHelper so the new test does not depend on other people's code",
+          "Ask an agent to write the whole test, then review it",
+          "For each part (arrange, act, assert), find what in the framework already does it",
+          "Sign in through the form and add the items by tapping, so nothing is hidden"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. A new helper that already exists under another name is the classic 'we already have this' review comment.",
+          "Wrong. The lecture tells the agent not to write the test; it asks only for a reuse list with file and line.",
+          "Right. Reuse first: split the scenario into arrange, act and assert, and look for what already exists for each.",
+          "Wrong. The house style starts tests with a deep link, never the sign-in form."
+        ],
+        "related_lecture_title": "Reuse first"
+      },
+      {
+        "lecture": "27.3",
+        "question": "The ORD-007 test checks the dialog's message, not its title 'Clear cart?'. Why?",
+        "answers": [
+          "Android reports a React Native alert's title as empty, so a title check fails there",
+          "The message appears faster than the title, so the test is quicker",
+          "iOS does not show alert titles at all",
+          "The house style forbids checking titles in any test"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. On Android the title comes back as an empty string, so the message is the check that works on both phones.",
+          "Wrong. Speed has nothing to do with it; the title simply can't be read on Android.",
+          "Wrong. It's the other way round: the iPhone reads the title fine, Android doesn't.",
+          "Wrong. There's no blanket rule. It's a platform quirk, noted with a comment in the test."
+        ],
+        "related_lecture_title": "Write the test in the house style"
+      },
+      {
+        "lecture": "27.4",
+        "question": "Your test passes on both phones. Why run npm run check before the smoke tests, before you push?",
+        "answers": [
+          "It replaces the smoke tests, so you can skip them",
+          "It uploads your branch to CI early",
+          "It runs your new test three times to prove it isn't flaky",
+          "It is what CI's rules job runs: types and rules in seconds, with no phone"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. The smoke tests still run next, because every pull request runs them on both phones.",
+          "Wrong. It runs locally and pushes nothing.",
+          "Wrong. It checks types, framework rules and lesson format. It doesn't run tests on a phone.",
+          "Right. Run what CI runs, in CI's order. The cheap check first catches mistakes in seconds."
+        ],
+        "related_lecture_title": "Run what CI runs, before you push"
+      },
+      {
+        "lecture": "27.5",
+        "question": "You fill in the pull request for your first test. Which part do people most often skip?",
+        "answers": [
+          "The list of changed files",
+          "What you're not sure about, for the reviewer to answer",
+          "The name of the scenario",
+          "Which phones you ran it on"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. GitHub shows the changed files anyway, and a summary of them is part of the recipe.",
+          "Right. The lecture calls it the one people skip, like asking whether ORD-007's wording should change.",
+          "Wrong. Naming the scenario is part of the recipe, and the template leads you to it.",
+          "Wrong. The evidence (what ran, where, how often) is part of the recipe and the checklist."
+        ],
+        "related_lecture_title": "A pull request reviewers approve"
+      },
+      {
+        "lecture": "27.6",
+        "question": "While writing your first test, you find a doc sentence that doesn't match the code. What should you do?",
+        "answers": [
+          "Fix the doc in the same pull request, since you're already there",
+          "Ignore it. New joiners shouldn't change docs",
+          "Ask the team, then propose the fix in its own small pull request with the evidence",
+          "Rename the related method too, so the doc and code match your way"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. Mixing a fix into a test pull request makes it hard to review and hard to find what broke.",
+          "Wrong. A doc that doesn't match the code is 'probably wrong' and worth fixing, just not inside your test PR.",
+          "Right. Ask first, then propose it separately with the grep, file and line. One purpose per pull request.",
+          "Wrong. That's tidying in someone else's kitchen. Never refactor inside a test pull request."
+        ],
+        "related_lecture_title": "When you think the framework is wrong"
+      }
+    ]
+  },
+  {
+    "section": 28,
+    "title": "Section 28 quiz: CI guardrails for humans and agents",
+    "questions": [
+      {
+        "lecture": "28.1",
+        "question": "Of the five things CI should refuse, which one does this repo's pull request workflow NOT check yet?",
+        "answers": [
+          "Type errors",
+          "Flaky new tests",
+          "A stray test.only",
+          "Failing smoke tests on either phone"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. The rules job runs the type check.",
+          "Right. Nothing runs a new test several times. For now a person promises three green runs in the template.",
+          "Wrong. It's covered by a rule in the checker and by the forbidOnly setting.",
+          "Wrong. One smoke job per phone covers this."
+        ],
+        "related_lecture_title": "What CI should refuse"
+      },
+      {
+        "lecture": "28.3",
+        "question": "A test.only is written with test and .only( on separate lines. The rule checker passes it. What stops it in CI?",
+        "answers": [
+          "One retry in CI",
+          "The tag rule T8",
+          "Branch protection",
+          "The forbidOnly setting, which is on when CI is set"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. A retry only separates flaky from broken. It doesn't care about test.only.",
+          "Wrong. The test still has a tag, so T8 is happy.",
+          "Wrong. Branch protection only requires checks to pass; something has to fail first.",
+          "Right. The runner refuses to run with test.only when forbidOnly is on, before any phone is used."
+        ],
+        "related_lecture_title": "The smoke jobs as a gate"
+      },
+      {
+        "lecture": "28.4",
+        "question": "Why does the course keep the branch protection settings written down in a checklist in the repo?",
+        "answers": [
+          "They live in GitHub's settings, so an admin can change them with no pull request or review",
+          "GitHub reads the checklist file and applies it",
+          "The rules job fails if the checklist is missing",
+          "Checks only run when the checklist is in the repo"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Settings aren't files, so changes are never reviewed. The checklist lets anyone compare.",
+          "Wrong. There's no file for it; branch protection is set by hand in GitHub's settings.",
+          "Wrong. The rules job runs npm run check; it doesn't look for this checklist.",
+          "Wrong. The workflow runs regardless. The checklist is only for people to compare against."
+        ],
+        "related_lecture_title": "Required checks and branch protection"
+      },
+      {
+        "lecture": "28.5",
+        "question": "An agent's pull request changes tools/check-framework.mjs and .github/workflows/pr.yml, and now everything is green. What should happen?",
+        "answers": [
+          "Merge it. The checks passed",
+          "Re-run the checks to be sure, then merge",
+          "Treat it as a red flag: a person who owns those files reviews it",
+          "Let the agent approve it, since it wrote the change"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. An agent must never make its own pull request green by changing the guardrails.",
+          "Wrong. The checks were changed, so passing them again proves nothing.",
+          "Right. Changes to tools, workflows or CLAUDE.md are reviewed by their owners.",
+          "Wrong. Every agent-written pull request needs approval from a person who read it."
+        ],
+        "related_lecture_title": "Rules for agent-written pull requests"
+      },
+      {
+        "lecture": "28.6",
+        "question": "The rules job is red, and you're sure the rule itself is too weak or wrong. What's the right move?",
+        "answers": [
+          "Add || true after npm run check",
+          "Fix the rule in its own pull request, with an example, proof and updated docs",
+          "Ask an admin to merge it anyway",
+          "Comment out the rule for this one pull request"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. On a gate, || true quietly switches the gate off.",
+          "Right. Change the guardrail in the open, reviewed by whoever owns the framework.",
+          "Wrong. That changes the guardrail in secret. Nobody reviews it or knows why.",
+          "Wrong. Same problem: a hidden workaround that nobody reviews."
+        ],
+        "related_lecture_title": "When a guardrail is wrong"
+      }
+    ]
+  },
+  {
+    "section": 29,
+    "title": "Section 29 quiz: CI/CD with GitHub Actions",
+    "questions": [
+      {
+        "lecture": "29.1",
+        "question": "Why not run the whole suite, on both phones, on every pull request?",
+        "answers": [
+          "Someone is waiting; long checks make people stop waiting, and Mac minutes are costly",
+          "GitHub Actions can't run regression tests on pull requests",
+          "Regression tests only work at night",
+          "Running everything would hide flaky tests"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Smoke tests answer 'is it broken for everyone?' fast. The full suite runs at night.",
+          "Wrong. It could run them. The choice is about time and money.",
+          "Wrong. They work at any time. Night is just when nobody is waiting.",
+          "Wrong. Flakiness isn't the reason. Waiting time and cost are."
+        ],
+        "related_lecture_title": "What to run, and when"
+      },
+      {
+        "lecture": "29.3",
+        "question": "At a company, a build job makes the app for every pull request. What has to change in the tests?",
+        "answers": [
+          "Each test downloads the app itself",
+          "The tests need a new fixture for the built app",
+          "Nothing. Only the app path changes, for example through ANDROID_APP",
+          "The tests must be moved into the build job"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. The test jobs download the file once. Tests never deal with where the app comes from.",
+          "Wrong. No new fixture. The framework only asks for a path to the app.",
+          "Right. The config reads the path from an environment variable, with apps/ as the default.",
+          "Wrong. The build job runs first, once, and hands the file to every test job."
+        ],
+        "related_lecture_title": "Where the app comes from"
+      },
+      {
+        "lecture": "29.6",
+        "question": "A smoke job fails in CI and you want the HTML report with the screenshot. Why must the job upload it as an artifact?",
+        "answers": [
+          "Artifacts make the report smaller",
+          "The HTML report only works inside GitHub",
+          "Uploading it re-runs the failed test",
+          "GitHub deletes the machine when the job ends, and the report with it"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. Size isn't the point. The point is keeping the report at all.",
+          "Wrong. You download it and open it locally with npx mobilewright show-report.",
+          "Wrong. Uploading saves files. It doesn't run anything.",
+          "Right. The artifact is the black box: saved before the machine is thrown away."
+        ],
+        "related_lecture_title": "Reports as artifacts"
+      },
+      {
+        "lecture": "29.9",
+        "question": "Your tests run on cloud phones instead of phones on the CI machine. How do you speed up the suite?",
+        "answers": [
+          "Add more shards, each with its own emulator",
+          "Raise the number of workers, so one machine drives several cloud phones",
+          "Add more retries",
+          "Lower the timeouts"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. Sharding is for when the phones live on the CI machines.",
+          "Right. With cloud phones, one machine can drive many phones at once via more workers.",
+          "Wrong. Retries make a run longer, not shorter.",
+          "Wrong. Shorter timeouts don't run tests in parallel; on a cloud they cause false failures."
+        ],
+        "related_lecture_title": "Sharding"
+      },
+      {
+        "lecture": "29.11",
+        "question": "A stranger opens a pull request from a fork. What happens in this repo's pull request workflow?",
+        "answers": [
+          "Every job fails because secrets are missing",
+          "GitHub asks the stranger to add their own secrets",
+          "Rules and smoke jobs run normally; jobs that need a secret skip their steps",
+          "The secrets are passed in, but hidden in the logs"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. The jobs on a pull request are built to need no secrets.",
+          "Wrong. Forks simply get no secrets. Nobody is asked to add any.",
+          "Right. Fork PRs get no secrets. Datadog skips without its key; the cloud workflow doesn't run on PRs.",
+          "Wrong. Fork PRs get no secrets at all. That's the rule that stops a planted line from stealing them."
+        ],
+        "related_lecture_title": "Secrets, forks and cost"
+      }
+    ]
+  },
+  {
+    "section": 30,
+    "title": "Section 30 quiz: cloud providers",
+    "questions": [
+      {
+        "lecture": "30.2",
+        "question": "Your team adds a cloud provider. Where should the provider-specific settings live?",
+        "answers": [
+          "In each test, behind an if (cloud) check",
+          "In the config: MW_TARGET picks a target and resolveTarget returns its settings",
+          "In a separate copy of the test folder for each provider",
+          "In the screen objects, next to the locators"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. That's how teams end up not knowing which tests run where.",
+          "Right. Driver, projects, timeouts and workers come from one place. The tests don't change.",
+          "Wrong. The tests stay the same everywhere. Only the target changes.",
+          "Wrong. Screens hold locators. Nothing else in the framework knows the provider."
+        ],
+        "related_lecture_title": "`MW_TARGET`: the only thing that changes"
+      },
+      {
+        "lecture": "30.3",
+        "question": "You run on a real-device cloud and IOS_IPA is not set. What happens to the iPhone tests?",
+        "answers": [
+          "Only the Android project runs. That's on purpose: a real iPhone needs a signed app",
+          "They run on the simulator build in apps/",
+          "The run fails with a signing error",
+          "The course's own signed app is used"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Without a signed .ipa, targets.ts builds only the Android project on real-device clouds.",
+          "Wrong. Real iPhones won't install a simulator build. Only TestingBot's simulators can use it.",
+          "Wrong. The config leaves iOS out quietly, by design, rather than failing.",
+          "Wrong. The course can't ship a signed app; signing belongs to a person or company."
+        ],
+        "related_lecture_title": "Real iPhones need a signed app"
+      },
+      {
+        "lecture": "30.8",
+        "question": "The cloud workflow has a job for every provider, but you only have a TestingBot key. What happens?",
+        "answers": [
+          "The workflow fails until all three secrets are set",
+          "You must delete the other providers' jobs from the file",
+          "All three jobs use the TestingBot key",
+          "TestingBot runs; the other jobs see no secret, skip and stay green"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. A missing secret means that job skips, not fails.",
+          "Wrong. You can keep the file even if you only use one provider.",
+          "Wrong. Each job checks its own provider's secret.",
+          "Right. Like a fuse box: a switch only turns on if that provider's secret is set."
+        ],
+        "related_lecture_title": "The cloud workflow"
+      },
+      {
+        "lecture": "30.9",
+        "question": "A suite that's green on your laptop times out on a cloud phone. What does this repo do about it?",
+        "answers": [
+          "Adds sleeps to the slow tests",
+          "Adds an if (cloud) wait in the tests that failed",
+          "Uses longer action and expect timeouts for every cloud target, in the config",
+          "Turns off auto-waiting on cloud targets"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. Sleeps are a guess about timing and are banned by the framework rules.",
+          "Wrong. Provider details never go into tests.",
+          "Right. Each command crosses the internet, so cloud targets wait longer. None of it is in the tests.",
+          "Wrong. Auto-waiting is what makes slower answers work. Only the time limit changes."
+        ],
+        "related_lecture_title": "Timeouts, parallel runs and test data on cloud"
+      },
+      {
+        "lecture": "30.11",
+        "question": "You're choosing a provider. What should you check before you plan around one?",
+        "answers": [
+          "Its driver's peer dependency supports your Mobilewright version",
+          "That it has the most phone models",
+          "That it's the cheapest on its price page",
+          "That its name appears in MW_TARGET's list"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. A provider is only useful if its driver installs with your version. npm view shows it.",
+          "Wrong. Check the devices your customers use, not the biggest list.",
+          "Wrong. Prices change; compare price per parallel phone and real usage, after the driver check.",
+          "Wrong. BrowserStack and TestMu are in the list, yet their drivers can't be installed today."
+        ],
+        "related_lecture_title": "Choosing a provider"
+      }
+    ]
+  },
+  {
+    "section": 31,
+    "title": "Section 31 quiz: reporting and observability",
+    "questions": [
+      {
+        "lecture": "31.1",
+        "question": "Which built-in report should a CI dashboard or Datadog read?",
+        "answers": [
+          "The list reporter's terminal output",
+          "The HTML report",
+          "The JUnit XML file",
+          "The blob report"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. List is for watching a run in the terminal.",
+          "Wrong. HTML is for a person digging into one failed test.",
+          "Right. JUnit XML is the file machines read, and Datadog reads it.",
+          "Wrong. Blob is only for sharded CI jobs, so the shards can be merged later."
+        ],
+        "related_lecture_title": "The built-in reporters"
+      },
+      {
+        "lecture": "31.3",
+        "question": "Why add feature, story and severity labels to a test for Allure?",
+        "answers": [
+          "They make the test run faster on the phone",
+          "They tell people how to react to a failure and group results by feature",
+          "They replace the @smoke and @regression tags",
+          "They let Allure retry failed tests"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. They don't change what the test does on the phone.",
+          "Right. A critical failure in Ordering gets fixed today; a trivial one waits.",
+          "Wrong. Tags choose what runs. Allure labels only change how the report reads.",
+          "Wrong. Labels only affect the report."
+        ],
+        "related_lecture_title": "Allure: steps, features and severity"
+      },
+      {
+        "lecture": "31.4",
+        "question": "Each CI run's Allure report knows only about its own run. How do you get a trend chart?",
+        "answers": [
+          "Put the previous report's history folder back into the results before generating",
+          "Turn on retries, so each test runs twice",
+          "Merge the reports with merge-reports",
+          "Keep the CI machine between runs"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Carry history from one run to the next and the trend grows by one bar each run.",
+          "Wrong. Retries don't give Allure any memory of past runs.",
+          "Wrong. merge-reports joins shards of one run, not runs over time.",
+          "Wrong. Every job starts on a fresh machine; that's the problem being solved."
+        ],
+        "related_lecture_title": "Allure history in CI"
+      },
+      {
+        "lecture": "31.5",
+        "question": "A test failed and Datadog shows it. Where do you look for its screenshot and element tree?",
+        "answers": [
+          "In Datadog's test view",
+          "In the JUnit XML file",
+          "In the Datadog upload job's log",
+          "In the HTML report"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. Datadog stores results and timings, not screenshots or element trees.",
+          "Wrong. JUnit XML holds results, not images or the view tree.",
+          "Wrong. The upload job only sends the JUnit file.",
+          "Right. Screenshots and element trees stay in the HTML report."
+        ],
+        "related_lecture_title": "Datadog"
+      },
+      {
+        "lecture": "31.7",
+        "question": "Which number should you watch most closely to know if people will keep trusting the suite?",
+        "answers": [
+          "The number of tests",
+          "The flaky rate",
+          "The pass rate on its own",
+          "Code coverage of the app"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. More tests isn't more safety; it can mislead.",
+          "Right. Random red builds teach people to click re-run, even on a real bug.",
+          "Wrong. Pass rate is easy to fool, for example by marking hard tests as fixme.",
+          "Wrong. The lecture lists it among numbers that mislead."
+        ],
+        "related_lecture_title": "What to measure"
+      }
+    ]
+  },
+  {
+    "section": 32,
+    "title": "Section 32 quiz: AI failure triage in CI",
+    "questions": [
+      {
+        "lecture": "32.1",
+        "question": "What is the triage agent in this course allowed to do when a run fails?",
+        "answers": [
+          "Fix the failing test and push the change",
+          "Re-run the tests until they go green",
+          "Merge the pull request if the failure looks flaky",
+          "Read the evidence and post one comment with a diagnosis"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. It never changes a line of code.",
+          "Wrong. Re-running until green hides problems. Triage doesn't do it.",
+          "Wrong. It certainly doesn't merge. A person decides.",
+          "Right. It reads, sorts each failure, explains with evidence, and comments."
+        ],
+        "related_lecture_title": "What triage is, and what it is not"
+      },
+      {
+        "lecture": "32.3",
+        "question": "Why is triage written as a skill with fixed steps, instead of just asking an agent what went wrong?",
+        "answers": [
+          "Without a checklist, the agent may give a different answer each time, with no evidence",
+          "Agents can't read test reports without a skill",
+          "A skill makes the agent run faster",
+          "Skills only work in CI, not locally"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Same questions, same order, so two sessions reach the same answer and show evidence.",
+          "Wrong. Agents can read reports; the skill makes the method repeatable.",
+          "Wrong. Speed isn't the point. Consistency is.",
+          "Wrong. It's a file in the repo, so it works both on your laptop and in CI."
+        ],
+        "related_lecture_title": "The `triage-failure` skill"
+      },
+      {
+        "lecture": "32.4",
+        "question": "Why is AI triage a separate workflow that starts only when the pull request workflow fails?",
+        "answers": [
+          "Claude Code can't run inside a normal job",
+          "A separate workflow gets more permissions",
+          "A green run costs nothing, tests never wait for it, and it's easy to switch off",
+          "GitHub only allows one job per workflow"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. It could. Keeping it apart is a design choice.",
+          "Wrong. It gets its own, smaller set of permissions: read code, write to pull requests.",
+          "Right. Like a smoke detector: quiet until there's a failure, and you can delete one file to remove it.",
+          "Wrong. Workflows can have many jobs, like the pull request workflow."
+        ],
+        "related_lecture_title": "Running Claude Code in GitHub Actions"
+      },
+      {
+        "lecture": "32.5",
+        "question": "A test fails with 'app not installed' because it sets a bundle ID no build uses. How should the diagnosis class it?",
+        "answers": [
+          "Environment, because the app couldn't launch",
+          "Test bug, because the wrong ID is in the test",
+          "Flaky, because the device may be slow",
+          "App bug, because the app didn't start"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. It looks like environment, but other tests ran fine on the same emulator.",
+          "Right. The ID appears nowhere else in the repo. Reading the evidence beats the first impression.",
+          "Wrong. It fails every time for the same reason. Nothing random about it.",
+          "Wrong. The app is fine; the test points at an app that doesn't exist."
+        ],
+        "related_lecture_title": "Reading a diagnosis"
+      },
+      {
+        "lecture": "32.6",
+        "question": "Why can the triage agent only read and comment, and never edit or push?",
+        "answers": [
+          "Editing tools cost more tokens",
+          "Claude Code has no edit tools in CI",
+          "Comments are easier to undo than commits",
+          "What it reads comes from the pull request, which anyone might write to trick it"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. The limit is about safety, not token cost.",
+          "Wrong. The tools are chosen by the allowed-tools line on purpose.",
+          "Wrong. Undo isn't the reason. Untrusted input is.",
+          "Right. A planted sentence can't do much harm to an agent that can only comment."
+        ],
+        "related_lecture_title": "Cost, limits and safety"
+      }
+    ]
+  },
+  {
+    "section": 33,
+    "title": "Section 33 quiz: capstone, interviews and what's next",
+    "questions": [
+      {
+        "lecture": "33.1",
+        "question": "The product owner asks QA to 'cover Settings properly'. Why write the scenario catalog before any test?",
+        "answers": [
+          "The rules job fails without a scenario file",
+          "It shows what nobody has checked, so you choose the gaps on purpose",
+          "Agents can only write tests from a catalog",
+          "Existing tests already cover everything, so only a catalog is missing"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. The checker doesn't need a scenario file. The reason is planning.",
+          "Right. Tests show what someone chose to check; the catalog shows the gaps.",
+          "Wrong. The catalog is for people to see coverage, not an agent requirement.",
+          "Wrong. Several Settings scenarios had no test; the catalog revealed them."
+        ],
+        "related_lecture_title": "The brief"
+      },
+      {
+        "lecture": "33.3",
+        "question": "The agent's SET-003 test passes three times on Android. Is it done?",
+        "answers": [
+          "Yes. Three green runs prove it",
+          "Yes, once the rules job passes",
+          "No. It also needs a cloud run first",
+          "No. Done means three green runs in a row on both phones, after your review"
+        ],
+        "correct": 3,
+        "explanations": [
+          "Wrong. One platform isn't enough. The test must also pass on the iPhone.",
+          "Wrong. The rules job checks form, not whether it passes on both phones.",
+          "Wrong. Cloud runs come in part three; they aren't the bar for 'done' here.",
+          "Right. Passing once, or on one phone, isn't done."
+        ],
+        "related_lecture_title": "Walkthrough part 2: tests on both phones"
+      },
+      {
+        "lecture": "33.5",
+        "question": "Which CV line about the course project is best?",
+        "answers": [
+          "A demo-app suite, iOS and Android from one set of tests, rules in CI, drafted by an agent and reviewed by me",
+          "Built a mobile test framework with AI",
+          "Built a mobile test framework from scratch, by myself",
+          "Expert in every mobile cloud provider"
+        ],
+        "correct": 0,
+        "explanations": [
+          "Right. Specific, truthful about the agent, and every part can be explained line by line.",
+          "Wrong. Too vague. It invites 'what did you actually do?'.",
+          "Wrong. Hiding the course and the agent backfires when the interviewer finds out.",
+          "Wrong. You'd be asked to defend it, and the course ran only some providers."
+        ],
+        "related_lecture_title": "Putting it on your CV and GitHub"
+      },
+      {
+        "lecture": "33.6",
+        "question": "An interviewer asks why you don't just add a sleep. What's the strongest answer?",
+        "answers": [
+          "Sleeps are banned by the framework, so I can't",
+          "Sleeps are fine if they're long enough",
+          "A sleep is a guess: too long wastes time, too short is flaky. Wait for the condition you need",
+          "A retry is better than a sleep"
+        ],
+        "correct": 2,
+        "explanations": [
+          "Wrong. True, but it gives the rule without the reason, which is what they want to hear.",
+          "Wrong. A long sleep still slows every run, and may be too short on a slow CI machine.",
+          "Right. Waiting for a screen, message or enabled button takes exactly as long as needed.",
+          "Wrong. A retry hides timing problems. It doesn't fix them."
+        ],
+        "related_lecture_title": "Interview questions: fundamentals"
+      },
+      {
+        "lecture": "33.8",
+        "question": "Your manager asks if Mobilewright can intercept network calls. It's listed as planned on the roadmap. What do you say?",
+        "answers": [
+          "Yes, it will soon, so we can plan around it",
+          "It's planned, not shipped. Today we use a deep link or a test server",
+          "No, and it never will be",
+          "Yes, since Playwright can do it on the web"
+        ],
+        "correct": 1,
+        "explanations": [
+          "Wrong. A roadmap item is a promise, not a feature. Don't design around it.",
+          "Right. Give the honest answer and today's workaround. Only the changelog says it shipped.",
+          "Wrong. It's on the roadmap; you just can't rely on it yet.",
+          "Wrong. Playwright on the web isn't Mobilewright on mobile. On mobile, it's a plan today."
+        ],
+        "related_lecture_title": "What is on Mobilewright's roadmap"
+      }
+    ]
+  }
+]

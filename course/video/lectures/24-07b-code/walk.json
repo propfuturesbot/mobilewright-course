@@ -1,0 +1,191 @@
+{
+ "title": "24-07b",
+ "file": "ordering-from-source.md",
+ "code": "# Ordering: rules found in the source\n\nRead: `demo-app/App.tsx`, `demo-app/src/screens/CartScreen.tsx`\n(prices from `demo-app/src/data.ts`). Compared with\n`docs/scenarios/ordering.md` (ORD-001 to ORD-013). Only rules that a\ncustomer cannot see on screen, and that have no scenario yet, are\nlisted. The \"Expected\" field is what the customer should see. Where\nthe code does something else, the Source line says so and the Status\nsays \"Looks like a bug\". Nothing here has been run on a phone yet.\n\nPrices used below: Espresso (id 1) $3.00, Latte (id 5) $4.00, Butter\nCroissant (id 201) $2.00. Medium adds $0.50 and Large adds $1.00.\n\n| ID | Title | Priority | Status |\n| --- | --- | --- | --- |\n| ORD-014 | Each order gets its own number | P2\n  | Not automated. Looks like a bug. |\n| ORD-015\n  | Emptying a cart after an order does not show \"Order placed\"\n    again | P2 | Not automated. Looks like a bug. |\n| ORD-016\n  | The order number stays available after leaving the cart tab\n  | P3 | Not automated. Product question. |\n| ORD-017 | A cart link adds every drink as Small | P2\n  | Not automated |\n| ORD-018 | A cart link adds to the items already in the cart | P2\n  | Not automated |\n| ORD-019 | A cart link that names a drink twice adds two | P3\n  | Not automated |\n| ORD-020 | A cart link ignores items that are not on the menu | P3\n  | Not automated |\n| ORD-021\n  | A cart link signs in the demo user when nobody is signed in\n  | P3 | Not automated. Risk if it ships. |\n| ORD-022 | Signing out through the login link empties the cart\n  | P2 | Not automated. Looks like a bug. |\n| ORD-023 | The cart is empty after the app restarts | P3\n  | Not automated. Product question. |\n| ORD-024 | The cart tab counts cups, not lines | P3\n  | Not automated |\n| ORD-025 | The size charge is added to every cup | P2\n  | Not automated |\n| ORD-026 | Quantity has no upper limit | P3\n  | Not automated. Product question. |\n| ORD-027 | Cart lines stay in the order they were added | P3\n  | Not automated |\n\n---\n\n### ORD-014 Each order gets its own number\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in. One Espresso in the cart. |\n| Steps\n  | 1. Tap \"Place order\" and confirm. 2. Note the order number. 3.\n    Tap \"Done\". 4. Put a Latte in the cart. 5. Tap \"Place order\" and\n    confirm. |\n| Expected | The second order's number is different from the first.\n| Source\n  | `CartScreen.tsx:27`: `setOrderNumber(1042)`. Every order is\n    \"Order #1042\". |\n| Automated by | — |\n| Status | Not automated. Looks like a bug. |\n\n### ORD-015 Emptying a cart after an order does not show \"Order\n  placed\" again\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Edge |\n| Preconditions\n  | Signed in. An order has just been placed; \"Order placed\" is on\n    screen. |\n| Steps\n  | 1. Open `brewstop://cart?add=1`. 2. Tap − on the Espresso line\n    (or tap \"Clear cart\" and confirm). |\n| Expected\n  | \"Your cart is empty\" is shown. No order number is shown. |\n| Source\n  | `CartScreen.tsx:17,39`: the order number is only reset by\n    \"Done\". The order screen shows whenever an order number is set\n    and the cart is empty. The link in step 1 keeps the cart screen\n    open (`App.tsx:89-95`), so the old number survives. Emptying the\n    cart then shows \"Order placed / Order #1042 is being prepared\"\n    for an order that was never placed. |\n| Automated by | — |\n| Status | Not automated. Looks like a bug. |\n\n### ORD-016 The order number stays available after leaving the cart\n  tab\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions\n  | Signed in. An order has just been placed; \"Order placed\" is on\n    screen. |\n| Steps | 1. Tap the Menu tab. 2. Tap the Cart tab. |\n| Expected\n  | To be decided. The code shows \"Your cart is empty\"; the order\n    number is gone and cannot be found again. |\n| Source\n  | `CartScreen.tsx:17`: the order number lives only inside the cart\n    screen. Switching tabs removes the screen (`App.tsx:175`), so\n    the number is lost. No order is stored anywhere. |\n| Automated by | — |\n| Status\n  | Not automated. Product question: should a customer be able to\n    see their order number again? |\n\n### ORD-017 A cart link adds every drink as Small\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, cart empty. |\n| Steps | 1. Open `brewstop://cart?add=5`. |\n| Expected | One line, \"Small Latte\", at $4.00. |\n| Source\n  | `App.tsx:93`: `addToCart(item, 'Small')`. A link cannot choose a\n    size. |\n| Automated by | — |\n| Status | Not automated |\n\n### ORD-018 A cart link adds to the items already in the cart\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in. One Large Latte in the cart. |\n| Steps | 1. Open `brewstop://cart?add=1`. |\n| Expected\n  | Two lines: \"Large Latte\" at $5.00 and \"Small Espresso\" at $3.00.\n    The total is $8.00. |\n| Source\n  | `App.tsx:90-94`: the link calls `addToCart` for each item; it\n    never empties the cart first. |\n| Automated by | — |\n| Status\n  | Not automated. Note for test authors: `order.startWithCart()`\n    does not give an empty cart if the app still holds items from\n    earlier. |\n\n### ORD-019 A cart link that names a drink twice adds two\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, cart empty. |\n| Steps | 1. Open `brewstop://cart?add=1,1`. |\n| Expected | One \"Small Espresso\" line with quantity 2, at $6.00. |\n| Source\n  | `App.tsx:61-66,91-94`: each id is added in turn, and the same\n    item and size raises the quantity instead of adding a line. |\n| Automated by | — |\n| Status | Not automated |\n\n### ORD-020 A cart link ignores items that are not on the menu\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Negative |\n| Preconditions | Signed in, cart empty. |\n| Steps | 1. Open `brewstop://cart?add=1,999,abc`. |\n| Expected\n  | The cart opens with one \"Small Espresso\" line at $3.00. No error\n    is shown. |\n| Source\n  | `App.tsx:90-93`: ids that are not numbers (or are 0) are dropped\n    by `.filter(Boolean)`; ids not in `MENU` are skipped. The\n    customer is never told an item was left out. |\n| Automated by | — |\n| Status | Not automated |\n\n### ORD-021 A cart link signs in the demo user when nobody is signed\n  in\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed out, on the sign-in screen. |\n| Steps | 1. Open `brewstop://cart?add=1`. 2. Open Settings. |\n| Expected\n  | The cart opens with a Small Espresso. Settings shows\n    demo@brewstop.app. |\n| Source\n  | `App.tsx:83`: `setUser((u) => u ?? demo)`. Any link except\n    `login` signs the demo user in, with no password. |\n| Automated by | — |\n| Status\n  | Not automated. A deliberate test hook; it would be a security\n    hole in a store build. Check that release builds turn it off. |\n\n### ORD-022 Signing out through the login link empties the cart\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Edge |\n| Preconditions | Signed in. One Espresso in the cart. |\n| Steps\n  | 1. Open `brewstop://login`. 2. Sign in as the demo user with the\n    form. 3. Open the cart. |\n| Expected\n  | \"Your cart is empty\" is shown, as after signing out from\n    Settings (ORD-013). |\n| Source\n  | `App.tsx:78-81`: the login link sets the user to nobody but does\n    not empty the cart, favourites or remembered user. Signing out\n    from Settings does all three (`App.tsx:135-143`). In the code,\n    the Espresso is still in the cart and the tab reads \"Cart (1)\".\n    `brewstop://login?as=demo` (used by `auth.startSignedIn()`)\n    keeps the cart too. |\n| Automated by | — |\n| Status | Not automated. Looks like a bug. |\n\n### ORD-023 The cart is empty after the app restarts\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions\n  | Signed in with \"Remember me\" on. One Espresso in the cart. |\n| Steps\n  | 1. Close the app completely. 2. Open it again. 3. Open the cart.\n  |\n| Expected\n  | To be decided. The code shows the customer still signed in, with\n    \"Your cart is empty\" and a \"Cart\" tab with no count. |\n| Source\n  | `App.tsx:58`: the cart is kept only in memory. The remembered\n    user is saved to storage (`App.tsx:109-111,159`); the cart is\n    not. |\n| Automated by | — |\n| Status\n  | Not automated. Product question: should a remembered customer\n    get their cart back? |\n\n### ORD-024 The cart tab counts cups, not lines\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed in. One Espresso in the cart. |\n| Steps | 1. Tap + on the Espresso line twice. |\n| Expected | The cart tab reads \"Cart (3)\". |\n| Source\n  | `App.tsx:203`: the count adds up quantities. ORD-005 uses two\n    different items, so it cannot tell the two rules apart. |\n| Automated by | — |\n| Status | Not automated |\n\n### ORD-025 The size charge is added to every cup\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in. One Large Latte in the cart. |\n| Steps | 1. Tap + on the Large Latte line. |\n| Expected\n  | Quantity shows 2. The line shows $10.00 (not $9.00). The total\n    shows $10.00. |\n| Source\n  | `CartScreen.tsx:14`: `(price + SIZE_EXTRA[size]) * quantity`.\n    Existing quantity scenarios use Small only, where the extra is\n    $0. |\n| Automated by | — |\n| Status | Not automated |\n\n### ORD-026 Quantity has no upper limit\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in. One Espresso in the cart. |\n| Steps | 1. Tap + on the Espresso line 99 times. |\n| Expected\n  | To be decided. The code shows quantity 100, a line of $300.00\n    and \"Cart (100)\"; the + button never turns off. |\n| Source\n  | `App.tsx:180-183`: + adds 1 with no maximum. Only the lower end\n    is handled (a line at 0 is removed). |\n| Automated by | — |\n| Status\n  | Not automated. Product question: should there be a maximum per\n    line or per order? |\n\n### ORD-027 Cart lines stay in the order they were added\n\n| Field | Value |\n| --- | --- |\n| Feature | Ordering |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed in, cart empty. |\n| Steps\n  | 1. Open `brewstop://cart?add=1,201`. 2. Tap + on the Espresso\n    line. |\n| Expected\n  | Espresso is still the first line and Butter Croissant the\n    second. |\n| Source\n  | `App.tsx:64-65,182`: new lines go at the end; changing a\n    quantity updates the line where it is. |\n| Automated by | — |\n| Status | Not automated |\n\n---\n\n## Probable bugs\n\n| Scenario | Step | Expected | What the code does |\n| --- | --- | --- | --- |\n| ORD-014 | Place a second order | A new order number\n  | Every order is #1042 (`CartScreen.tsx:27`) |\n| ORD-015\n  | Empty a cart that a link filled while \"Order placed\" was showing\n  | \"Your cart is empty\"\n  | \"Order placed / Order #1042\" for an order that was never placed\n    (`CartScreen.tsx:39`) |\n| ORD-022 | Sign out with `brewstop://login`, sign in again\n  | Empty cart, as with Settings › Sign out\n  | The old cart is still there (`App.tsx:78-81`) |\n\nAlso worth raising: ORD-021 (any link signs in without a password)\nmust not reach a store build.\n\n## Rules checked and already covered\n\n- The same drink in two sizes makes two lines; the same size raises\n  the quantity (`App.tsx:63`): ORD-009, ORD-010.\n- A line at quantity 0 is removed (`App.tsx:182`): ORD-003.\n- \"Place order\" empties the cart; \"Done\" clears the order number:\n  ORD-001, ORD-012.\n- Signing out from Settings empties the cart (`App.tsx:138`):\n  ORD-013.\n- No order button on an empty cart (`CartScreen.tsx:54`): ORD-011.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "head",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    1,
+    12
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "Nothing here has been run on a phone yet"
+    }
+   ],
+   "audio": "24-07b-code/audio/head-1f48411257fe.wav",
+   "duration": 15.604
+  },
+  {
+   "id": "table",
+   "kind": "explain",
+   "showLines": 46,
+   "focus": [
+    14,
+    46
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "Looks like a bug"
+    },
+    {
+     "line": 34,
+     "text": "Risk if it ships"
+    }
+   ],
+   "audio": "24-07b-code/audio/table-557c86ed1cd0.wav",
+   "duration": 13.096
+  },
+  {
+   "id": "o14",
+   "kind": "explain",
+   "showLines": 67,
+   "focus": [
+    50,
+    67
+   ],
+   "marks": [
+    {
+     "line": 64,
+     "text": "setOrderNumber(1042)"
+    },
+    {
+     "line": 67,
+     "text": "Looks like a bug"
+    }
+   ],
+   "audio": "24-07b-code/audio/o14-3e3b8a1a8799.wav",
+   "duration": 23.591
+  },
+  {
+   "id": "o15",
+   "kind": "explain",
+   "showLines": 93,
+   "focus": [
+    69,
+    93
+   ],
+   "marks": [
+    {
+     "line": 86,
+     "text": "the order number is only reset by"
+    },
+    {
+     "line": 90,
+     "text": "cart then shows \"Order placed / Order #1042"
+    }
+   ],
+   "audio": "24-07b-code/audio/o15-59080341fcf2.wav",
+   "duration": 17.415
+  },
+  {
+   "id": "links",
+   "kind": "explain",
+   "showLines": 133,
+   "focus": [
+    119,
+    133
+   ],
+   "marks": [
+    {
+     "line": 130,
+     "text": "`addToCart(item, 'Small')`"
+    }
+   ],
+   "audio": "24-07b-code/audio/links-82ff34f21d55.wav",
+   "duration": 16.022
+  },
+  {
+   "id": "risk",
+   "kind": "explain",
+   "showLines": 210,
+   "focus": [
+    191,
+    210
+   ],
+   "marks": [
+    {
+     "line": 205,
+     "text": "`setUser((u) => u ?? demo)`"
+    },
+    {
+     "line": 209,
+     "text": "it would be a security"
+    }
+   ],
+   "audio": "24-07b-code/audio/risk-1503a3194c17.wav",
+   "duration": 12.399
+  },
+  {
+   "id": "bugs",
+   "kind": "explain",
+   "showLines": 353,
+   "focus": [
+    337,
+    353
+   ],
+   "marks": [
+    {
+     "line": 341,
+     "text": "ORD-014"
+    },
+    {
+     "line": 352,
+     "text": "Also worth raising"
+    }
+   ],
+   "audio": "24-07b-code/audio/bugs-fad5637cfddf.wav",
+   "duration": 7.988
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 364,
+   "focus": [
+    355,
+    364
+   ],
+   "marks": [
+    {
+     "line": 357,
+     "text": "The same drink in two sizes makes two lines"
+    }
+   ],
+   "audio": "24-07b-code/audio/review-ce21c1003f08.wav",
+   "duration": 33.019
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading the source for scenarios",
+   "points": [
+    "Source code shows rules the screen never does.",
+    "Compare with the catalog: write only what's missing.",
+    "A flag is a question for a person, not a verdict.",
+    "Every finding points at a line you can check."
+   ],
+   "audio": "24-07b-code/audio/remember-5253a66fa4a0.wav",
+   "duration": 14.582
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.1  The loop: scenario, draft, run, review",
+   "audio": "24-07b-code/audio/outro-5d4d6c8352a1.wav",
+   "duration": 12.585
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ 24-07-reading-the-apps-source-for-scenarios",
+  "    ordering-from-source.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

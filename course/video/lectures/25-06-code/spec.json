@@ -38,59 +38,58 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "The real session, sped up. It reads the scenario and the cart screen, writes the test, and runs it on Android. Watch the phone: the first order, Done, a latte, a second order. Red. It checks its own test, runs it again, and on the iPhone. Red every time. And then it does the interesting thing: it opens the cart screen's source, to find out why. [TODO(verify): rewrite from the real session.]"
+   "say": "The real session, sped up. It reads the scenario, the cart screen, the order flow, and the app's own code for the order number. It looks for how our tests read text, writes the test, and runs it, three times on Android and three on the iPhone. Red, every time. And it doesn't touch the assertion. It writes up what it found instead. Twenty-one turns, under three minutes."
   },
   {
    "id": "head_type",
    "kind": "type",
-   "showLines": 16,
+   "showLines": 17,
    "typeFrom": 11,
-   "say": "Here's the test it wrote. The scenario id, the scenario's title as the name, and at regression, because it's a P2."
+   "say": "Here's the test it wrote. The scenario id, the scenario's title as the name, and at regression, because it's a P2. And one line I like: the pattern for a placed order, kept in one place, because it checks it twice."
   },
   {
    "id": "first_type",
    "kind": "type",
-   "showLines": 21,
-   "typeFrom": 16,
-   "say": "First order: an espresso in the cart with a deep link, place the order, and accept. Then it waits until the order number is visible, reads it, and keeps it. Then it taps Done."
+   "showLines": 22,
+   "typeFrom": 17,
+   "say": "First order: an espresso in the cart with a deep link, place the order, and accept. Then it waits until the order number matches the pattern, reads it, and keeps it. Then it calls done, a new method it added to the cart screen: tap Done, and wait for the cart to load."
   },
   {
    "id": "gettext",
-   "kind": "method",
-   "showLines": 21,
+   "kind": "explain",
+   "showLines": 22,
    "focus": [
-    19,
-    20
+    20,
+    22
    ],
    "marks": [
     {
-     "line": 19,
-     "text": "toBeVisible()",
-     "note": "wait first"
+     "line": 20,
+     "text": "toHaveText(placed)"
     },
     {
-     "line": 20,
+     "line": 21,
      "text": ".getText()"
+    },
+    {
+     "line": 22,
+     "text": "cartScreen.done()"
     }
    ],
-   "method": {
-    "signature": "getText(): Promise<string>",
-    "text": "Reads the element's text once and returns it. Unlike expect, it does not keep checking."
-   },
    "say": "And look at the order of those two lines, because it's exactly right. Get text reads the text once, right now. It doesn't wait. So first, an assertion that waits until the order number is on screen. Then read it. Remember plain values don't wait, from section nine? This is that lesson, applied."
   },
   {
    "id": "second_type",
    "kind": "type",
-   "showLines": 29,
-   "typeFrom": 21,
-   "say": "Then the second order: a latte, place it, accept. And the check: the second order number must not have the same text as the first."
+   "showLines": 31,
+   "typeFrom": 22,
+   "say": "Then the second order: a latte, place it, accept. And the checks: the number looks like a placed order, and it must not have the same text as the first."
   },
   {
    "id": "run_fail",
    "kind": "run",
    "run": "fail",
-   "showLines": 29,
+   "showLines": 31,
    "say": "Here's the run, on both phones. Two orders on each. And it's red on both. Expected: not, Order one zero four two is being prepared. Received: Order one zero four two is being prepared. The same number, twice. The test is doing its job."
   },
   {
@@ -101,12 +100,12 @@
     "      await expect(cartScreen.orderNumber)\n        .toContainText('Order #');"
    ],
    "focus": [
-    26,
-    27
+    28,
+    29
    ],
    "marks": [
     {
-     "line": 27,
+     "line": 29,
      "text": "toContainText('Order #')",
      "note": "pulling the battery"
     }
@@ -116,10 +115,10 @@
   {
    "id": "why",
    "kind": "explain",
-   "showLines": 30,
+   "showLines": 32,
    "focus": [
-    26,
-    27
+    28,
+    29
    ],
    "say": "That's pulling the battery out of the smoke alarm. Our handbook says it in plain words: if a test fails because the app is wrong, do not bend the assertion. And the write test skill says it again: report the bug."
   },
@@ -131,8 +130,8 @@
     "      await expect(cartScreen.orderNumber).not.toHaveText(first);"
    ],
    "focus": [
-    26,
-    26
+    28,
+    28
    ],
    "say": "So we put it back. The red test stays red, because it's telling the truth."
   }
@@ -161,37 +160,32 @@
   ],
   "agent": [
    {
-    "text": "● Skill write-test"
+    "text": "● Bash Show working tree changes and the ORD-015 scenario"
    },
    {
-    "text": "● Read docs/scenarios/ordering.md"
+    "text": "● Bash Read spec, cart screen, order flow, and app order-number source"
    },
    {
-    "text": "● Edit order.spec.ts",
+    "text": "● Bash Read app cart screen, order logic, and list devices"
+   },
+   {
+    "text": "● Bash Find how text is read and whether tests tap locators directly"
+   },
+   {
+    "text": "● Grep textContent|innerText|getText\\(|\\.tap\\(\\)"
+   },
+   {
+    "text": "● Grep textContent|getText\\(|innerText"
+   },
+   {
+    "text": "  … 13 more steps"
+   },
+   {
+    "text": "● Edit report.md",
     "tone": "ok"
    },
    {
-    "text": "● Bash npm run check"
-   },
-   {
-    "text": "● Bash npx mobilewright test ... -g \"its own number\" --repeat-each=3 --project=android"
-   },
-   {
-    "text": "● Bash npx mobilewright test ... -g \"its own number\" --repeat-each=3 --project=ios"
-   },
-   {
-    "text": "● Read demo-app/src/screens/CartScreen.tsx"
-   },
-   {
-    "text": "● Edit ordering.md",
-    "tone": "ok"
-   },
-   {
-    "text": "● Write report.md",
-    "tone": "ok"
-   },
-   {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "  21 turns · 168 s · $0.56",
     "tone": "ok"
    }
   ],
@@ -204,23 +198,20 @@
     "text": ""
    },
    {
-    "text": "  ✘ [android] › cart/order.spec.ts › Ordering › each order gets its own number",
+    "text": "  ✘ [android] › tests/cart/order.spec.ts:108:3 › Ordering › each order gets its own number @regression (11.0s)",
     "tone": "bad"
    },
    {
-    "text": "  ✘ [ios] › cart/order.spec.ts › Ordering › each order gets its own number",
+    "text": "  ✘ [ios] › tests/cart/order.spec.ts:108:3 › Ordering › each order gets its own number @regression (15.6s)",
     "tone": "bad"
    },
    {
-    "text": "    Expected: not \"Order #1042 is being prepared\"",
+    "text": "  Expected element NOT to have text \"Order #1042 is being prepared\", but got \"Order #1042 is being prepared\"",
     "tone": "bad"
    },
    {
-    "text": "    Received: \"Order #1042 is being prepared\"",
-    "tone": "ok"
-   },
-   {
-    "text": ""
+    "text": "  Expected element NOT to have text \"Order #1042 is being prepared\", but got \"Order #1042 is being prepared\"",
+    "tone": "bad"
    },
    {
     "text": "  2 failed",

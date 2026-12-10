@@ -1,0 +1,205 @@
+{
+ "title": "32-05b",
+ "file": "diagnosis.md",
+ "code": "# Diagnosis: 32-05 lesson specs on Android\n\n3 failed, 3 distinct problems, all three test bugs: a wrong price,\na 3-second test budget, and a bundle ID that no build uses.\n\nRun: project android, Pixel_8_API_36 emulator, Android 16,\nmobilecli driver, no retries. No pull request and no diff.\n\n## Problem 1: the test expects the wrong Espresso price\n\n**What failed:** total.spec.ts › \"adds a small Espresso to the\ncart\", android, line 14, the last step:\n`expect(screen.getByTestId('cart-total')).toHaveText('$3.50')`.\n\n**Expected and actual:** the report says\n`Expected element to have text \"$3.50\", but got \"$3.00\"`.\n\n**Class and confidence:** test bug, high.\n\n- Every earlier step passed. The failure screenshot shows \"Your\n  cart\" with one line, \"Small Espresso $3.00\", quantity 1, and\n  \"Total $3.00\". No spinner, no dialog.\n- $3.00 is the right price everywhere it is written down: the\n  app (`demo-app/src/data.ts:44`, coffee base price 3.0, and\n  `SIZE_EXTRA.Small = 0` at line 62), the framework's data\n  (`src/data/menu.ts:6` and `:14`), and the scenario catalog\n  (`docs/scenarios/ordering.md:5`, \"Espresso $3.00\").\n- The line price and the total agree, so the cart sums\n  correctly. $3.50 is the Medium price, not the Small one.\n\n**Next step:** test owner. Smallest fix: expect `'$3.00'`.\nBetter: take it from the data, `priceOf(menu.espresso, 'Small')`,\nso a price change is made in one place, not in literals.\n\n## Problem 2: a 3-second budget for a test that needs more\n\n**What failed:** quick.spec.ts › \"signs in and sees the menu\",\nandroid, while waiting for `menu-title` after `login-submit`.\n\n**Expected and actual:** no assertion failed. The report says\n`Test timeout of 3000ms exceeded.` (test time 3.206s).\n\n**Class and confidence:** test bug, high.\n\n- Line 4 sets `test.setTimeout(3_000)`. The suite allows 60s\n  (`mobilewright.config.ts`, `timeout: 60_000`). The 3 seconds\n  must cover app launch, two fills, the tap and the menu.\n- The failure screenshot shows the sign-in form filled in (email\n  and masked password) and the sign-in spinner. The app was\n  working, not stuck: it waits 900ms on purpose before signing\n  in (`demo-app/src/screens/LoginScreen.tsx:30`).\n- The same steps in old-app.spec.ts have no such limit; the\n  sign-in form itself is not the problem.\n\nThe spinner looks like a flaky sign, but the cause is the\nbudget the test gave itself, so it will fail on most runs.\n\n**Next step:** test owner. Remove line 4. This is the one case\nwhere the fix is a longer time limit, and only because the test\ncut the suite's own limit; do not add a retry.\n\n## Problem 3: the test points at an app that is not installed\n\n**What failed:** old-app.spec.ts › \"signs in and sees the menu\",\nandroid, before the first step (test time 0.001s).\n\n**Expected and actual:** the report says\n`RpcError: failed to terminate app on device Pixel_8_API_36:`\n`com.mwcourse.brewstop.old not installed`.\n\n**Class and confidence:** test bug, high. It looks like an\nenvironment problem (the app could not launch), but:\n\n- Line 3 sets `test.use({ bundleId: 'com.mwcourse.brewstop.old' })`.\n  That ID appears nowhere else in the repository. The suite's\n  app is `com.mwcourse.brewstop` (`src/config/env.ts:28`).\n- The other two tests ran on the same emulator with the normal\n  ID, so the device and driver were fine.\n\n**Next step:** test owner. Remove line 3. If the team really\nwants to test an older build, it needs its own ID set through\n`APP_BUNDLE_ID` in `src/config`, and that build installed first.\n\n## For all three tests\n\nThey bypass the framework, which is how these mistakes got in:\nthey import from `@mobilewright/test` instead of `src/fixtures`,\ncall `screen.getByTestId` instead of screen objects, sign in\nthrough the form instead of `auth.startSignedIn()`, type the\naccount and price as literals instead of `users.<role>` and\n`priceOf`, and have no `@smoke` or `@regression` tag.\n`npm run check` would not catch this, because the checker skips\n`course/lessons`.\n\n## What I could not determine\n\n- The view tree was not on disk. The report's data folder has\n  only two screenshots and two error-context.md files; old-app\n  has neither. The findings rest on the error text,\n  screenshots and source.\n- Which line quick.spec.ts was on when time ran out. Its\n  error-context.md has no source or step; the screenshot puts it\n  after `login-submit`, waiting for the menu.\n- Whether the device has a `com.mwcourse.brewstop.old` package.\n  I ran no commands; the error says it does not.\n- iOS: this run was Android only. All three causes are in the\n  test code, so expect the same failures on the iPhone.\n- History: no diff and no retries, so I cannot rule out a\n  planned price change, though nothing in the repo suggests one.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "32-05b-code/audio/open-3a76f0827532.wav",
+   "duration": 4.69
+  },
+  {
+   "id": "t_summary",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    1,
+    7
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "all three test bugs"
+    }
+   ],
+   "audio": "32-05b-code/audio/t_summary-53fb2e8b2466.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "t_total",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    9,
+    33
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "test bug, high"
+    },
+    {
+     "line": 27,
+     "text": "`docs/scenarios/ordering.md:5`"
+    },
+    {
+     "line": 29,
+     "text": "$3.50 is the Medium price"
+    }
+   ],
+   "audio": "32-05b-code/audio/t_total-a44d5a8c2a26.wav",
+   "duration": 18.065
+  },
+  {
+   "id": "grade_total",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    23,
+    29
+   ],
+   "marks": [],
+   "audio": "32-05b-code/audio/grade_total-910122578f9f.wav",
+   "duration": 12.167
+  },
+  {
+   "id": "t_quick",
+   "kind": "explain",
+   "showLines": 60,
+   "focus": [
+    35,
+    60
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "`test.setTimeout(3_000)`"
+    },
+    {
+     "line": 50,
+     "text": "it waits 900ms on purpose"
+    }
+   ],
+   "audio": "32-05b-code/audio/t_quick-4c678829fc2a.wav",
+   "duration": 15.232
+  },
+  {
+   "id": "grade_quick",
+   "kind": "explain",
+   "showLines": 60,
+   "focus": [
+    55,
+    60
+   ],
+   "marks": [
+    {
+     "line": 58,
+     "text": "Remove line 4"
+    },
+    {
+     "line": 60,
+     "text": "do not add a retry"
+    }
+   ],
+   "audio": "32-05b-code/audio/grade_quick-c0d83c75b454.wav",
+   "duration": 18.344
+  },
+  {
+   "id": "t_old",
+   "kind": "explain",
+   "showLines": 82,
+   "focus": [
+    62,
+    82
+   ],
+   "marks": [
+    {
+     "line": 69,
+     "text": "com.mwcourse.brewstop.old not installed"
+    }
+   ],
+   "audio": "32-05b-code/audio/t_old-43061ec39953.wav",
+   "duration": 14.257
+  },
+  {
+   "id": "grade_old",
+   "kind": "explain",
+   "showLines": 82,
+   "focus": [
+    71,
+    78
+   ],
+   "marks": [
+    {
+     "line": 71,
+     "text": "It looks like an"
+    },
+    {
+     "line": 74,
+     "text": "test.use({ bundleId"
+    }
+   ],
+   "audio": "32-05b-code/audio/grade_old-f5352f15a002.wav",
+   "duration": 18.669
+  },
+  {
+   "id": "t_end",
+   "kind": "explain",
+   "showLines": 109,
+   "focus": [
+    84,
+    109
+   ],
+   "marks": [
+    {
+     "line": 92,
+     "text": "`npm run check` would not catch this"
+    },
+    {
+     "line": 97,
+     "text": "The view tree was not on disk"
+    }
+   ],
+   "audio": "32-05b-code/audio/t_end-1b6491f1d868.wav",
+   "duration": 17.276
+  },
+  {
+   "id": "lesson",
+   "kind": "explain",
+   "showLines": 109,
+   "focus": [
+    95,
+    109
+   ],
+   "marks": [],
+   "audio": "32-05b-code/audio/lesson-5c2fe612a43b.wav",
+   "duration": 26.331
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Reading a diagnosis",
+   "points": [
+    "Grade each verdict against the evidence it quotes.",
+    "Read the evidence, not only the class label.",
+    "A timeout or a failed launch can be a test bug.",
+    "Keep the answers out of what the agent can read."
+   ],
+   "audio": "32-05b-code/audio/remember-47b2c7bdc3a7.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "32.6  Cost, limits and safety",
+   "audio": "32-05b-code/audio/outro-5d633ba3d954.wav",
+   "duration": 9.799
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

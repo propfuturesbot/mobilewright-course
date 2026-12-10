@@ -98,21 +98,33 @@
      "src": "04-04/device-manager.png"
     }
    ],
-   "say": "On Android Studio's welcome screen: More Actions, Virtual Device Manager, then Create Device. Pick Pixel eight, then the API thirty-six system image, and finish. Then press the play button to start it, and leave it running."
+   "say": "On Android Studio's welcome screen: More Actions, Virtual Device Manager. You'll see one phone already there, Medium Phone A-P-I thirty-seven: the setup wizard made it for you. We want our own. Plus, to create a device. Pick Pixel eight, then set A-P-I to thirty-six, Baklava, Android sixteen, and choose the Google Play image with the star. It asks to download it, about two gigabytes: yes. Then finish, and there's our Pixel eight. Press the play button to start it, and leave it running."
   },
   {
    "id": "run_start",
    "kind": "run",
    "showLines": 16,
    "run": "start",
-   "say": "And here it boots. With acceleration on, it reaches the home screen in a reasonable time, not ten minutes."
+   "say": "And here it boots. With acceleration on, it reaches the home screen in a reasonable time, not ten minutes.",
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "04-04/android-home.png"
+    }
+   ]
   },
   {
    "id": "run_devices",
    "kind": "run",
    "showLines": 16,
    "run": "devices",
-   "say": "A-D-B devices lists one emulator, with the state device. That means it's ready for tests."
+   "say": "A-D-B devices lists one emulator, with the state device. That means it's ready for tests.",
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "04-04/android-home.png"
+    }
+   ]
   },
   {
    "id": "remember",

@@ -119,7 +119,7 @@
    "id": "dd_tests",
    "kind": "run",
    "run": "datadog",
-   "say": "And this is where it ends up, in Datadog's test views, in an account I set up for this course. Here's the service, brew stop mobile tests, with every test that's been uploaded, and the platform tag we sent with it.",
+   "say": "And this is where it ends up. I uploaded a few local runs from my Mac, Android and iPhone, with the same command the job uses. In Datadog, under CI/CD Optimization, the explorer: the service, brew stop mobile tests, and every test run, with its suite, its name and its duration. And the durations already tell a story: scrolling to the last menu item takes nearly fifteen seconds, more than three times the next one.",
    "showLines": 27,
    "phones": [
     {
@@ -131,7 +131,7 @@
   {
    "id": "dd_flaky",
    "kind": "explain",
-   "say": "And this is the reason to bother. The tests that flip between pass and fail on the same code, and the slowest ones, over weeks, not over one run. That's the question your manager asked at the start of this lecture, answered on one page.",
+   "say": "And this is the reason to bother: flaky management. Tests that flip between pass and fail on the same code. Mine says no active flaky tests, and that's honest: it's day one, and every run passed. This page only earns its keep after weeks of uploads. Then it answers the question your manager asked at the start of this lecture, on one page.",
    "showLines": 27,
    "phones": [
     {
@@ -162,34 +162,44 @@
  "terminal": {
   "junit": [
    {
-    "text": "$ npx mobilewright test ... --project=android && grep -o '<testcase[^>]*>' test-results/junit.xml",
+    "text": "$ npx mobilewright test course/lessons/01-01-one-test-two-phones --project=android && grep -o '<testcase[^>]*>' test-results/junit.xml",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "  ✓ [android] › test.spec.ts › signs in and sees the menu (4.8s)",
+    "text": "  ✓ [android] › test.spec.ts:3:1 › signs in and sees the menu (3.7s)",
     "tone": "ok"
    },
    {
-    "text": "  1 passed (6.0s)",
+    "text": "  1 passed (5.6s)",
     "tone": "ok"
    },
    {
-    "text": "<testcase name=\"signs in and sees the menu\" classname=\"test.spec.ts\" time=\"4.8\">"
+    "text": "<testcase name=\"signs in and sees the menu\" classname=\"course/lessons/01-01-one-test-two-phones/test.spec.ts\" time=\"3.742\">"
    }
   ],
   "datadog": [
    {
-    "text": "$ npx @datadog/datadog-ci junit upload --service brew-stop-mobile-tests ...",
+    "text": "$ npx @datadog/datadog-ci junit upload --service brew-stop-mobile-tests --tags platform:android test-results/junit.xml",
     "tone": "plain"
+   },
+   {
+    "text": "Will upload jUnit XML file test-results/junit.xml"
+   },
+   {
+    "text": "service: brew-stop-mobile-tests"
    },
    {
     "text": "Uploading jUnit XML test report file in test-results/junit.xml"
    },
    {
-    "text": "✅ Uploaded 1 file",
+    "text": "✅ Uploaded 1 files in 0.199 seconds.",
+    "tone": "ok"
+   },
+   {
+    "text": "✅ Synced git metadata in 0.502 seconds.",
     "tone": "ok"
    }
   ]
@@ -203,8 +213,9 @@
   },
   "datadog": {
    "cmd": "MANUAL",
-   "what": "BLOCKER: needs a Datadog account and the repo on GitHub with the DD_API_KEY secret (or a local upload with DD_API_KEY set: `npx --yes @datadog/datadog-ci junit upload --service brew-stop-mobile-tests --tags platform:android test-results/junit.xml`). After at least a few uploads, capture in Datadog Test Optimization: 31-05/datadog-tests.png (the test list for service brew-stop-mobile-tests, the platform facet visible) and 31-05/datadog-flaky.png (the flaky-tests view or the slowest-tests view for that service). Terminal block: the datadog-ci upload output.",
-   "platforms": []
+   "platforms": [],
+   "what": "Done 2026-12-10 from this Mac with DD_API_KEY/DD_SITE from .env (datadog-ci 5.30.0): five uploads (01-01 on Android, then tests/menu + tests/auth/login on each phone twice, tagged platform:android|ios). Stills from the user's Datadog trial: CI/CD Optimization > Explorer filtered on @test.service:brew-stop-mobile-tests (31 test runs, all passed) and Flaky Management > Overview ('No active flaky tests'). Account bar cropped off.",
+   "expect": "pass"
   }
  }
 }

@@ -1,0 +1,257 @@
+{
+ "title": "26-02",
+ "file": "LAYERS.md",
+ "code": "# Layer map\n\nBuilt from CLAUDE.md, docs/ARCHITECTURE.md and every import\nline in src/ and tests/. An arrow means \"imports from\".\nEvery arrow below is an import that exists today.\n\n```mermaid\nflowchart TD\n  T[tests] --> FX[6 fixtures]\n  FX --> FL[5 flows]\n  FX --> S[4 screens]\n  FX --> D[3 data]\n  FX --> U[2 utils]\n  FL --> S\n  FL --> D\n  FL --> U\n  S --> D\n  S --> U\n  D --> C[1 config]\n  CFG[mobilewright.config.ts] --> C\n```\n\nThe rule: import only downwards. (CLAUDE.md, \"The layers\")\nNothing in src/ imports from tests/. (docs/ARCHITECTURE.md)\n\n## The layers, bottom up\n\n| # | Folder | Holds | Example | Rule |\n|---|---|---|---|---|\n| 1 | src/config | env, phones | env.ts | only it reads env |\n| 2 | src/utils | links, dialogs | deeplinks.ts | no app screens |\n| 3 | src/data | users, menu | users.ts | no logic |\n| 4 | src/screens | locators | base.screen.ts | no asserts |\n| 5 | src/flows | cross-screen | order.flow.ts | no asserts |\n| 6 | src/fixtures | the `test` | index.ts | no test logic |\n| 7 | tests/ | behaviour | cart/order.spec.ts | fixtures only |\n\nRules: CLAUDE.md, \"The layers\" table and \"Rules\".\n\n1. Config reads process.env; nothing else does.\n   (src/config/env.ts:15, src/config/targets.ts:49)\n2. Utils hold deep links, dialogs, navigator and platform.\n   They import only @mobilewright/core and each other.\n   (src/utils/navigator.ts:2-3, src/utils/dialogs.ts:2)\n3. Data imports only config: users.ts takes env.\n   (src/data/users.ts:2; menu.ts and places.ts import nothing)\n4. Screens import BaseScreen, data types and utils.\n   (src/screens/cart.screen.ts:1-3, base.screen.ts:11-13)\n5. Flows import data, screens and utils.\n   (src/flows/auth.flow.ts:9-14, order.flow.ts:1-8)\n6. Fixtures import data, flows, screens and utils, and\n   re-export what tests need. (src/fixtures/index.ts:9-27,\n   src/fixtures/index.ts:68-73)\n7. All 8 spec files import only '../../src/fixtures'.\n   (line 1 of each file in tests/)\n\n## Reality check\n\nWrong-way imports: none found.\n\n- No file in src/ imports from tests/. (grep of src/)\n- No screen imports a flow or fixture. (src/screens/*.ts)\n- No util imports data, screens, flows or fixtures.\n  (src/utils/*.ts)\n- Data imports only config. (src/data/users.ts:2)\n\nThings to know, not violations:\n\n- Flows import test from @mobilewright/test, for\n  test.step. (src/flows/auth.flow.ts:9, order.flow.ts:1)\n- BaseScreen imports expect, for expectLoaded().\n  (src/screens/base.screen.ts:11)\n- favoriteRow finds by label, not test ID. A comment says\n  why, but there is no \"framework-allow\" marker.\n  (src/screens/menu.screen.ts:16-20)\n- Two iOS system buttons are found by role: \"Not Now\"\n  (src/screens/login.screen.ts:36) and \"Open\"\n  (src/utils/navigator.ts:23).\n- The docs disagree with the code in two places:\n  - The Utils table lists three files; navigator.ts is\n    missing. (docs/ARCHITECTURE.md, \"Layer 2: Utils\")\n  - The diagram has no fixtures -> utils arrow, but\n    index.ts imports deeplinks, dialogs, navigator and\n    platform. (docs/ARCHITECTURE.md, \"The six layers\";\n    src/fixtures/index.ts:24-27)",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-02-code/audio/prompt-fbf0a739d400.wav",
+   "duration": 22.43,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Follow .claude/skills/map-framework/SKILL.md, but"
+     },
+     {
+      "text": "  build only map 1, the layer map. Write it to"
+     },
+     {
+      "text": "  course/lessons/26-02-the-layer-map/maps/LAYERS.md"
+     },
+     {
+      "text": "  instead of docs/maps. Read CLAUDE.md,"
+     },
+     {
+      "text": "  docs/ARCHITECTURE.md and every import line in src/ and"
+     },
+     {
+      "text": "  tests/. Name a file for every claim, and list any"
+     },
+     {
+      "text": "  import that goes the wrong way. Keep every line under"
+     },
+     {
+      "text": "  68 characters. Do not change any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-02-code/audio/agent-04d4549ee97b.wav",
+   "duration": 19.598,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read .claude/skills/map-framework/SKILL.md"
+     },
+     {
+      "text": "● Read docs/ARCHITECTURE.md"
+     },
+     {
+      "text": "● Bash List lesson folder and all import lines"
+     },
+     {
+      "text": "● Bash Show existing map, notes, files and imports"
+     },
+     {
+      "text": "● Bash Check fixture exports, locators, env reads"
+     },
+     {
+      "text": "● Bash Inspect non-test-ID locators"
+     },
+     {
+      "text": "  … 3 more steps"
+     },
+     {
+      "text": "● Bash Show changed files"
+     },
+     {
+      "text": "  11 turns · 42 s · $0.51",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_head",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    1,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "an import that exists today",
+     "note": "checked, not copied"
+    }
+   ],
+   "audio": "26-02-code/audio/s_head-d53dd824e570.wav",
+   "duration": 11.656
+  },
+  {
+   "id": "s_mermaid",
+   "kind": "explain",
+   "showLines": 21,
+   "focus": [
+    7,
+    21
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "T[tests] --> FX[6 fixtures]"
+    },
+    {
+     "line": 19,
+     "text": "D --> C[1 config]"
+    }
+   ],
+   "audio": "26-02-code/audio/s_mermaid-010fd45fcb12.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "why_mermaid",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    9,
+    24
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "import only downwards"
+    }
+   ],
+   "audio": "26-02-code/audio/why_mermaid-55ef58b689aa.wav",
+   "duration": 19.04
+  },
+  {
+   "id": "s_layers",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    26,
+    38
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "only it reads env"
+    },
+    {
+     "line": 36,
+     "text": "fixtures only"
+    }
+   ],
+   "audio": "26-02-code/audio/s_layers-23a72754d64a.wav",
+   "duration": 16.533
+  },
+  {
+   "id": "s_rules",
+   "kind": "explain",
+   "showLines": 55,
+   "focus": [
+    40,
+    55
+   ],
+   "marks": [
+    {
+     "line": 41,
+     "text": "src/config/env.ts:15"
+    },
+    {
+     "line": 54,
+     "text": "import only '../../src/fixtures'"
+    }
+   ],
+   "audio": "26-02-code/audio/s_rules-f6f4307bfc2b.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "s_reality",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    57,
+    66
+   ],
+   "marks": [
+    {
+     "line": 59,
+     "text": "none found"
+    }
+   ],
+   "audio": "26-02-code/audio/s_reality-695a37b9dffb.wav",
+   "duration": 11.099
+  },
+  {
+   "id": "why_reality",
+   "kind": "explain",
+   "showLines": 85,
+   "focus": [
+    67,
+    85
+   ],
+   "marks": [
+    {
+     "line": 80,
+     "text": "navigator.ts is"
+    },
+    {
+     "line": 82,
+     "text": "no fixtures -> utils arrow"
+    }
+   ],
+   "audio": "26-02-code/audio/why_reality-34516383dc64.wav",
+   "duration": 29.629
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The layer map",
+   "points": [
+    "A layer map shows the folders and who may import whom.",
+    "Docs say what should be true. Import lines say what is.",
+    "Every claim names a file you can open.",
+    "Read the reality check first."
+   ],
+   "audio": "26-02-code/audio/remember-b918a475e510.wav",
+   "duration": 15.975
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.3  One test, end to end",
+   "audio": "26-02-code/audio/outro-68cbba57f501.wav",
+   "duration": 10.124
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-02-the-layer-map",
+  "      ▾ maps",
+  "          LAYERS.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

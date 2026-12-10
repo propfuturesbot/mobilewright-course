@@ -18,3 +18,9 @@
   boundaries). If the agent misses the ORD-009 contradiction or the stale lines, say so: "it found X; it missed Y,
   which I'll show you" is a fine, honest lecture.
 - Section 24.4's ordering excerpt and this lecture must agree if the owner fixes the catalog before recording.
+
+## Recorded 2026-12-10
+
+- Clean session (placeholders and notes/opener moved out during the run). AGENT 19 turns, 74 s: same five gaps as
+  the grep, the ORD-009 contradiction, four stale Status lines, two tests that check less than their scenario, and
+  "docs/VERIFIED.md disagrees with itself" on ORD-009 iOS. gaps.md.txt via softwrap.py; steps re-authored as reveals.

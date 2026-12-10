@@ -24,3 +24,8 @@
 - If the agent waited for the number differently (or not at all), rewrite `first_type` / `gettext`. If it read the
   text without waiting and the test is flaky, say so.
 - Replace the predicted failure text with the real one (`terminal.fail`).
+
+
+## Recorded 2026-12-10
+
+- AGENT 21 turns, 168 s, $0.56: test fails 3/3 per phone ('Expected element NOT to have text "Order #1042 is being prepared"'), assertion NOT bent, report written, new `CartScreen.done()` (tap Done + expectLoaded). Catalog Status: 'Automated (fails: probable app bug)', not Blocked; remember point changed accordingly. order.spec.ts.txt replaced; bend/unbend edits re-pointed (lines 28-29).

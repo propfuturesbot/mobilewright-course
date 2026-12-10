@@ -17,7 +17,7 @@
    "id": "open",
    "kind": "explain",
    "showLines": 0,
-   "say": "Same file again, targets dot T S, the Sauce Labs case. If you don't have an Enterprise plan, just watch this one. If your company does, everything here works with the driver that's already in this repo."
+   "say": "Same file again, targets dot T S, the Sauce Labs case. If you don't have an Enterprise plan, just watch this one. If your company does, everything here is ready for the driver that's already in this repo."
   },
   {
    "id": "t_env",
@@ -90,26 +90,21 @@
    "id": "bridge",
    "kind": "explain",
    "showLines": 28,
-   "say": "Here's what a run looks like, from a team that has the plan."
+   "say": "So, does it really need Enterprise? I've got an ordinary Sauce Labs account, with a username and an access key. Let's find out."
   },
   {
    "id": "run_smoke",
    "kind": "run",
    "run": "smoke",
    "showLines": 28,
-   "say": "M W underscore target equals sauce labs, npm run test colon smoke. The Android smoke tests run on a real Pixel in Sauce's data centre, and the result comes back to this terminal."
+   "say": "M W underscore target equals sauce labs, npm run test colon smoke. And every test fails, in about a millisecond. Read the error: four oh three, access A P I not available for your plan. The real device access A P I is for enterprise plans only. So that's settled, and now you've seen it for yourself. The driver is fine. The plan is the gate."
   },
   {
    "id": "results",
    "kind": "explain",
    "showLines": 28,
-   "phones": [
-    {
-     "label": "SAUCE LABS",
-     "src": "30-06/sauce-results.png"
-    }
-   ],
-   "say": "And on Sauce's test results page, every test is its own entry, with the video, screenshots and device logs. Each test in our H T M L report links straight to its Sauce job, too. One tip from their docs: set M W underscore workers to the number of devices your account can use at once."
+   "say": "If your company does have the plan, here's what Sauce's own driver docs promise. Every test becomes its own job on Sauce's results page, with the video, screenshots and device logs, and each test in our H T M L report links straight to its Sauce job. And one tip from those docs: set M W underscore workers to the number of devices your account can use at once.",
+   "phones": []
   },
   {
    "id": "remember",
@@ -121,7 +116,7 @@
     "Real Pixels on Android 13+, no foldables.",
     "iPhones need IOS_IPA, like every real-device cloud."
    ],
-   "say": "So, Sauce Labs. The driver installs cleanly with Mobilewright 1.0.1. You need an Enterprise plan for this, so for most students it's watch only. It runs real Pixels on Android 13 and later, and no foldables. And iPhones need a signed app, like every real-device cloud."
+   "say": "So, Sauce Labs. The driver installs cleanly with Mobilewright 1.0.1. Without an Enterprise plan, Sauce refuses the session with a four oh three, so for most students it's watch only. It runs real Pixels on Android 13 and later, and no foldables. And iPhones need a signed app, like every real-device cloud."
   },
   {
    "id": "outro",
@@ -140,30 +135,34 @@
     "text": ""
    },
    {
-    "text": "> mobilewright test tests --grep @smoke"
-   },
-   {
-    "text": ""
+    "text": "> mobilewright test ./tests --grep @smoke"
    },
    {
     "text": "Running 6 tests using 2 workers"
    },
    {
-    "text": ""
+    "text": "  ✘ [android] › auth/login.spec.ts › a customer signs in and sees the menu (1ms)",
+    "tone": "bad"
    },
    {
-    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
-    "tone": "ok"
+    "text": "  ✘ [android] › menu/menu.spec.ts › shows the whole menu (1ms)",
+    "tone": "bad"
    },
    {
-    "text": "  …"
+    "text": "  …",
+    "tone": "plain"
    },
    {
-    "text": ""
+    "text": "    Error: HTTP 503: POST /sessions failed: 403 Access API Not Available",
+    "tone": "bad"
    },
    {
-    "text": "  6 passed (2.8m)",
-    "tone": "ok"
+    "text": "    For Your Plan: The RDC Access API is available to enterprise plans only.",
+    "tone": "bad"
+   },
+   {
+    "text": "  6 failed",
+    "tone": "bad"
    }
   ]
  },
@@ -171,8 +170,8 @@
   "smoke": {
    "cmd": "MANUAL",
    "platforms": [],
-   "expect": "pass",
-   "what": "ONLY if someone with a Sauce Labs Enterprise account records it. .env: MW_TARGET=saucelabs, SAUCE_USERNAME, SAUCE_ACCESS_KEY (no IOS_IPA). Run `MW_TARGET=saucelabs npm run test:smoke`; capture the terminal for terminal.smoke (replace the placeholder). Screenshot Sauce Labs Test Results for the build -> public/30-06/sauce-results.png (blur account details). If no account is available, keep the placeholder terminal and use a generic still, and say so in notes.md."
+   "expect": "fail",
+   "what": "Recorded 2026-12-10 with a non-Enterprise Sauce Labs account (SAUCE_USERNAME / SAUCE_ACCESS_KEY / SAUCE_REGION from .env): every test fails in ~1 ms with 403 'Access API Not Available For Your Plan: The RDC Access API is available to enterprise plans only.' No results page exists, so the `results` step has no still."
   }
  }
 }

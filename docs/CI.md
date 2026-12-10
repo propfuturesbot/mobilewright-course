@@ -64,13 +64,27 @@ it and run `npx mobilewright show-report <folder>`.
 
 ## Running in Docker
 
-Mobilewright publishes `ghcr.io/mobile-next/mobilewright`. It is useful for cloud runs
-on any CI system, because the container needs no Android SDK. It cannot run an iPhone
-simulator (the container is Linux).
+Mobilewright's Dockerfile builds a Linux image with the `mobilewright` CLI. It is useful for
+cloud runs on any CI system, because the container needs no Android SDK. It cannot run an
+iPhone simulator (the container is Linux).
+
+`ghcr.io/mobile-next/mobilewright` is not publicly pullable yet ("unauthorized", 2026-12-10),
+so build the image from mobile-next's Dockerfile, in a clone of their repository:
+
+```bash
+docker build --build-arg MOBILEWRIGHT_VERSION=1.0.1 -t mobilewright:1.0.1 .
+```
+
+Then, from this repository's root:
 
 ```bash
 docker run --rm -v "$(pwd):/home/mwuser" -e MW_TARGET=testingbot \
-  -e TESTINGBOT_KEY -e TESTINGBOT_SECRET ghcr.io/mobile-next/mobilewright test tests --grep @smoke
+  -e TESTINGBOT_KEY -e TESTINGBOT_SECRET --entrypoint npx mobilewright:1.0.1 \
+  mobilewright test ./tests --project=android --grep @smoke
 ```
 
-Not yet run from this repository.
+`--entrypoint npx` matters: the image's own `mobilewright` plus this repo's `node_modules`
+gives two copies of Playwright Test, and every spec fails with "Playwright Test did not
+expect test.describe() to be called here". Run from this repository on 2026-12-10 (Apple
+silicon, node_modules installed on macOS, TestingBot Android): it ran normally, with the
+same results as without Docker (see docs/VERIFIED.md, 24 and 41).

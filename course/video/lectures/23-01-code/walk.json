@@ -1,0 +1,166 @@
+{
+ "title": "23-01",
+ "file": "unknown-email.spec.ts",
+ "code": "import { test, expect, users } from '../../src/fixtures';\n\n// SIGN-006. The error must not reveal whether the email has an\n// account, so it is the same text a wrong password gets (SIGN-002).\nconst WRONG_DETAILS = 'Wrong email or password';\n\ntest.describe('Sign in', () => {\n  test(\n    'an unknown email shows the same error as a wrong password',\n    { tag: ['@regression'] },\n    async ({ loginScreen }) => {\n      await loginScreen.signIn(users.unknown);\n\n      await expect(loginScreen.error).toHaveText(WRONG_DETAILS);\n      await expect(loginScreen.submit).toBeVisible();\n    },\n  );\n});",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "23-01-code/audio/prompt-c8ea4256fc34.wav",
+   "duration": 27.725,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Add a test for this: when someone signs in with an email"
+     },
+     {
+      "text": "  that has no account, the app shows the same error as for"
+     },
+     {
+      "text": "  a wrong password. Put it in tests/auth/unknown-"
+     },
+     {
+      "text": "  email.spec.ts. Keep every line 68 characters or fewer."
+     },
+     {
+      "text": "  Don't run it on a phone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "23-01-code/audio/agent-71a8a8c70b02.wav",
+   "duration": 30.465,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash List project files"
+     },
+     {
+      "text": "● Glob **/*"
+     },
+     {
+      "text": "● Read tests/auth/login.spec.ts"
+     },
+     {
+      "text": "● Read src/screens/login.screen.ts"
+     },
+     {
+      "text": "● Read src/data/users.ts"
+     },
+     {
+      "text": "● Read docs/scenarios/sign-in.md"
+     },
+     {
+      "text": "  … 11 more steps"
+     },
+     {
+      "text": "● Bash Run typecheck and framework lint rules"
+     },
+     {
+      "text": "  19 turns · 32 s · $0.37",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l1_type",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'../../src/fixtures'",
+     "note": "our fixtures"
+    }
+   ],
+   "audio": "23-01-code/audio/l1_type-ebaa7de9bd31.wav",
+   "duration": 13.978
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 18,
+   "typeFrom": 1,
+   "audio": "23-01-code/audio/body_type-83e75fd51913.wav",
+   "duration": 29.982
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 18,
+   "focus": [
+    8,
+    17
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "'@regression'"
+    },
+    {
+     "line": 12,
+     "text": "loginScreen.signIn(users.unknown)"
+    }
+   ],
+   "audio": "23-01-code/audio/review-3f9a6dee6950.wav",
+   "duration": 14.35
+  },
+  {
+   "id": "run_lint",
+   "kind": "run",
+   "showLines": 17,
+   "audio": "23-01-code/audio/run_lint-30d5febb435f.wav",
+   "duration": 10.217,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run lint:framework",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:framework"
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 30 files follow the framework rules"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 17,
+   "audio": "23-01-code/audio/bridge-0f9c8d692710.wav",
+   "duration": 16.208
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ src",
+  "  ▾ tests",
+  "    ▾ auth",
+  "        first-launch.spec.ts",
+  "        login.spec.ts",
+  "        unknown-email.spec.ts",
+  "    ▸ cart",
+  "    ▸ menu",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -1,0 +1,104 @@
+{
+ "script_id": "51b85a2d-6d65-4ebf-96e7-76ad756b4efb",
+ "lesson_id": "84ca0916-9183-494d-b36c-b6a95df28937",
+ "title": "Course promo: Mobilewright iOS and Android Test Automation with AI",
+ "sections": [
+  {
+   "id": "mixed-1",
+   "title": "Two Phones One Test",
+   "scenes": [
+    {
+     "id": "mixed-scene-1-sub-1",
+     "title": "Two Phones One Test",
+     "component": "DrawnImage",
+     "narration": "One test. Two phones. An iPhone and an Android, side by side, running the exact same TypeScript test. That's where this course starts, in the first ten minutes. If you've tried mobile testing before, you know the pain. Flaky taps. Locators that break every release. A framework only one person understands. And now AI agents writing tests that nobody reviews.",
+     "sentences": [
+      {
+       "index": 0,
+       "narration": "One test."
+      },
+      {
+       "index": 1,
+       "narration": "Two phones."
+      },
+      {
+       "index": 2,
+       "narration": "An iPhone and an Android, side by side, running the exact same TypeScript test."
+      },
+      {
+       "index": 3,
+       "narration": "That's where this course starts, in the first ten minutes."
+      },
+      {
+       "index": 4,
+       "narration": "If you've tried mobile testing before, you know the pain."
+      },
+      {
+       "index": 5,
+       "narration": "Flaky taps."
+      },
+      {
+       "index": 6,
+       "narration": "Locators that break every release."
+      },
+      {
+       "index": 7,
+       "narration": "A framework only one person understands."
+      },
+      {
+       "index": 8,
+       "narration": "And now AI agents writing tests that nobody reviews."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-2",
+   "title": "Building Mobilewright Layer by Layer",
+   "scenes": [
+    {
+     "id": "mixed-scene-2-sub-1",
+     "title": "Building Mobilewright Layer by Layer",
+     "component": "BlueprintPolishScene",
+     "narration": "In this course we fix that with Mobilewright, a Playwright-style framework for real iOS and Android apps. If you know Playwright on the web, you'll feel at home on day one. If you don't, we start from zero. You'll build a real framework, layer by layer, around a coffee-ordering app called Brew Stop. Locators that last, fixtures, deep links, WebViews, and debugging flaky tests at the cause.",
+     "sentences": [
+      {
+       "index": 0,
+       "narration": "In this course we fix that with Mobilewright, a Playwright-style framework for real iOS and Android apps."
+      },
+      {
+       "index": 1,
+       "narration": "If you know Playwright on the web, you'll feel at home on day one."
+      },
+      {
+       "index": 2,
+       "narration": "If you don't, we start from zero."
+      },
+      {
+       "index": 3,
+       "narration": "You'll build a real framework, layer by layer, around a coffee-ordering app called Brew Stop."
+      },
+      {
+       "index": 4,
+       "narration": "Locators that last, fixtures, deep links, WebViews, and debugging flaky tests at the cause."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-3",
+   "title": "Agentic AI and Production Delivery",
+   "scenes": [
+    {
+     "id": "mixed-scene-3-sub-1",
+     "title": "Agentic AI and Production Delivery",
+     "component": "RemotionCodeScene",
+     "narration": "Then we bring in AI the right way. An agent drives the phone through Mobile MCP. Claude Code learns your framework, discovers scenarios, writes tests in your house style, and triages failures in CI, with guardrails that keep humans in charge. And we ship it. GitHub Actions on real emulators and simulators, cloud device farms, and reports in Allure and Datadog. Thirty-three sections, every demo recorded on real devices. By the end, you'll have a framework you can show in an interview, and the skills to automate any mobile app. Enroll now, and let's run your first test on two phones."
+    }
+   ]
+  }
+ ],
+ "storyboard_url": "https://www.coursesmith.ai/courses/a848a6c0-b5a4-440e-804a-bc7be7ca9b2f/topics/c57e9915-1684-438d-8a90-ea123b6d4a12/subtopics/84ca0916-9183-494d-b36c-b6a95df28937/script?view=storyboard"
+}

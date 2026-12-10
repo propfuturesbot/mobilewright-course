@@ -19,3 +19,8 @@
   and whether it is wrapped, is unknown).
 - Confirm `--list` does not try to allocate a device before the config error (it should not: the error is thrown while
   loading the config).
+
+
+## Recorded 2026-12-10
+
+- Recorded: `nokeys` uses `TESTINGBOT_KEY= TESTINGBOT_SECRET=` (empty values) because .env now holds real keys and loadEnvFile only fills unset variables; shown without them. Both runs show the real Node error with source line.

@@ -13,3 +13,9 @@ File: `setup.sh` (bash), from docs/SETUP-MAC.md steps 3-5 and 7. The PATH line o
 - `emulator -avd` first output lines (terminal.start is a placeholder).
 - On this Mac the doctor reports SDK platforms "API 37 (latest)" and build tools 37.0.0 installed besides the
   documented android-36 packages; the narration only mentions 36, which is what the AVD uses.
+
+## Recorded 2026-12-10
+
+- `start`: windowed cold boot recorded with `adb emu screenrecord` (in-guest screenrecord fails before /sdcard
+  is ready); 34 s Google logo -> home. terminal.start = the emulator's first real INFO lines. Emulator restarted
+  headless afterwards (`-no-window -no-audio -no-boot-anim -no-snapshot-load -gpu swiftshader_indirect`).

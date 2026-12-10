@@ -1,0 +1,259 @@
+{
+ "title": "32-02",
+ "file": "evidence.sh",
+ "code": "# A run just failed. This is what it left behind.\n\n# 1. Which tests failed, on which phone, with what error\ncat test-results/junit.xml\n\n# 2. Per failed test: the error, and the test's own source\nls test-results\ncat test-results/*-android/error-context.md\n\n# 3. The screenshot and the view tree: attachments in the report\nnpx mobilewright show-report\n\n# 4. In CI only: what the pull request changed\ngh pr diff 42",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "32-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "32-02-code/audio/open-76f0759e575e.wav",
+   "duration": 16.811
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "32-02-code/audio/run_fail-920342f14ef5.wav",
+   "duration": 10.217,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test cart.spec.ts --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › cart.spec.ts:3:1 › adds a small Espresso to the cart (11.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    LocatorError: Locator: no matching element found after 5000ms",
+      "tone": "bad"
+     },
+     {
+      "text": "    > 10 |   await screen.getByTestId('item-size-short').tap();",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "32-02/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "t_junit",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "32-02-code/audio/t_junit-9a5dd2a39626.wav",
+   "duration": 8.109
+  },
+  {
+   "id": "run_junit",
+   "kind": "run",
+   "showLines": 4,
+   "audio": "32-02-code/audio/run_junit-0323ebed58ad.wav",
+   "duration": 24.799,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ cat test-results/junit.xml",
+      "tone": "plain"
+     },
+     {
+      "text": "<testsuites id=\"\" name=\"\" tests=\"1\" failures=\"0\" skipped=\"0\" errors=\"1\" ...>"
+     },
+     {
+      "text": "<testcase name=\"adds a small Espresso to the cart\" classname=\"cart.spec.ts\" time=\"11.404\">"
+     },
+     {
+      "text": "<property name=\"device.platform\" value=\"android\">"
+     },
+     {
+      "text": "<property name=\"device.id\" value=\"Pixel_8_API_36\">"
+     },
+     {
+      "text": "[[ATTACHMENT|course-lessons-32-02-the-e-14cc1--small-Espresso-to-the-cart-android/error-context.md]]"
+     },
+     {
+      "text": "<error message=\"Locator: no matching element found after 5000ms\" type=\"LocatorError\">",
+      "tone": "bad"
+     },
+     {
+      "text": "  > 10 |   await screen.getByTestId('item-size-short').tap();",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_context",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 4,
+   "audio": "32-02-code/audio/t_context-9ee981a82160.wav",
+   "duration": 9.567
+  },
+  {
+   "id": "run_context",
+   "kind": "run",
+   "showLines": 8,
+   "audio": "32-02-code/audio/run_context-4011db50ad7f.wav",
+   "duration": 19.551,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ls test-results && cat test-results/*-android/error-context.md",
+      "tone": "plain"
+     },
+     {
+      "text": "course-lessons-32-02-the-e-14cc1--small-Espresso-to-the-cart-android"
+     },
+     {
+      "text": "junit.xml"
+     },
+     {
+      "text": "# Test info"
+     },
+     {
+      "text": "- Name: cart.spec.ts >> adds a small Espresso to the cart"
+     },
+     {
+      "text": "# Error details"
+     },
+     {
+      "text": "LocatorError: Locator: no matching element found after 5000ms",
+      "tone": "bad"
+     },
+     {
+      "text": "# Test source"
+     },
+     {
+      "text": "> 10 |   await screen.getByTestId('item-size-short').tap();",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_report",
+   "kind": "type",
+   "showLines": 11,
+   "typeFrom": 8,
+   "audio": "32-02-code/audio/t_report-f4e26a75e6c1.wav",
+   "duration": 7.848
+  },
+  {
+   "id": "why_viewtree",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    10,
+    11
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "show-report",
+     "note": "attachments live here"
+    }
+   ],
+   "method": {
+    "signature": "viewTree: 'on-failure' | 'off'",
+    "text": "On failure, attaches the screen's element tree as JSON next to the screenshot. This repo turns it on in mobilewright.config.ts."
+   },
+   "audio": "32-02-code/audio/why_viewtree-042b91faee7d.wav",
+   "duration": 20.805
+  },
+  {
+   "id": "report",
+   "kind": "run",
+   "showLines": 11,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "32-02/report-attachments.png"
+    }
+   ],
+   "audio": "32-02-code/audio/report-de3eabf38e3a.wav",
+   "duration": 14.861,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright show-report",
+      "tone": "plain"
+     },
+     {
+      "text": "  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit.",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_diff",
+   "kind": "type",
+   "showLines": 14,
+   "typeFrom": 11,
+   "audio": "32-02-code/audio/t_diff-d26ab817919e.wav",
+   "duration": 7.477
+  },
+  {
+   "id": "why_diff",
+   "kind": "explain",
+   "showLines": 14,
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "gh pr diff",
+     "note": "what changed"
+    }
+   ],
+   "audio": "32-02-code/audio/why_diff-889a3688e5f1.wav",
+   "duration": 19.598
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The evidence an agent needs",
+   "points": [
+    "junit.xml: what failed, where, with what error.",
+    "error-context.md: the error and the test's source.",
+    "Screenshot and view tree: what was really on screen.",
+    "In CI, the diff: what the pull request changed."
+   ],
+   "audio": "32-02-code/audio/remember-974803511620.wav",
+   "duration": 15.79
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "32.3  The triage-failure skill",
+   "audio": "32-02-code/audio/outro-14f0dd128abb.wav",
+   "duration": 8.87
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

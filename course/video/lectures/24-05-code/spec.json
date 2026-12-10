@@ -22,48 +22,55 @@
   {
    "id": "open",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
     1,
-    28
+    32
    ],
-   "say": "Here's the agent's menu catalog again, and today we're the reviewer. On the right, both phones, signed in and on the menu. Everything in this file sounds sure of itself. So let's check it."
+   "say": "Here's the agent's menu catalog again, and today we're the reviewer. On the right, both phones, signed in and on the menu: forty items. Everything in this file sounds sure of itself. Thirty-four scenarios, and not one of them says maybe. So let's check it.",
+   "marks": []
   },
   {
    "id": "check1",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    30,
-    41
+    82,
+    95
    ],
+   "say": "First check, and the cheapest one. Seven scenarios claim they're automated. Does each automated by point at a test that really exists, with that exact name?",
    "marks": [
     {
-     "line": 40,
-     "text": "`tests/menu/menu.spec.ts` › shows the whole menu",
-     "note": "does it exist?"
+     "line": 94,
+     "text": "`tests/menu/menu.spec.ts` › shows the whole menu"
     }
-   ],
-   "say": "First check, and the cheapest one. Six scenarios claim they're automated. Does each automated by point at a test that really exists, with that exact name?"
+   ]
   },
   {
    "id": "run_list",
    "kind": "run",
    "run": "list",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    30,
-    41
+    82,
+    95
    ],
-   "say": "npx mobilewright test, tests slash menu, dash dash list. It doesn't touch a phone. It only lists the tests. Six tests, each on two projects, and every name matches the catalog exactly. Six claims, six confirmed."
+   "say": "npx mobilewright test, dot slash tests slash menu, dash dash list. It doesn't touch a phone. It only lists the tests. Six menu tests, each on two projects, and every name matches the catalog exactly. The seventh claim points at the ordering tests, and that one's real too. Seven claims, seven confirmed."
   },
   {
    "id": "check2",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    142,
-    153
+    347,
+    360
+   ],
+   "say": "Second check: does the app really do what the expected result says? I start with the scenarios that have exact numbers. Latte, plus the Tea filter: two items. And there it is, on both phones: two items, Matcha Latte and Turmeric Latte. Confirmed.",
+   "marks": [
+    {
+     "line": 357,
+     "text": "\"2 items\": Matcha Latte and Turmeric Latte"
+    }
    ],
    "phones": [
     {
@@ -74,23 +81,22 @@
      "label": "ANDROID",
      "src": "24-05/android-tea-latte.png"
     }
-   ],
-   "marks": [
-    {
-     "line": 151,
-     "text": "\"2 items\" is shown: Matcha Latte and Turmeric Latte.",
-     "note": "check it on the phone"
-    }
-   ],
-   "say": "Second check: does the app really do what the expected result says? I start with the scenarios that have exact numbers. Latte, plus the Tea filter: two items. And there it is, on both phones: two items, Matcha Latte and Turmeric Latte. Confirmed."
+   ]
   },
   {
    "id": "check2b",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    116,
-    127
+    217,
+    228
+   ],
+   "say": "And the capitals. LATTE, in capitals: six items, the same as in lower case. Confirmed too. It takes ten seconds a scenario, and it's the only way to know.",
+   "marks": [
+    {
+     "line": 225,
+     "text": "\"LATTE\""
+    }
    ],
    "phones": [
     {
@@ -101,37 +107,55 @@
      "label": "ANDROID",
      "src": "24-05/android-caps.png"
     }
-   ],
-   "say": "And the capitals. LATTE, in capitals: six items, the same as in lower case. Confirmed too. It takes ten seconds a scenario, and it's the only way to know."
+   ]
   },
   {
    "id": "invented",
    "kind": "explain",
-   "showLines": 195,
-   "say": "Third: anything the app doesn't actually do. This is where agents invent. Say it had written 'favourites move to the top of the list'. It sounds likely. Lots of apps do it. Brew Stop doesn't. If you can't make a scenario happen on the phone, it doesn't go in the catalog. [TODO(verify): name a real invention from the agent's file, or say plainly that we found none.]"
+   "showLines": 631,
+   "focus": [
+    15,
+    32
+   ],
+   "say": "Third: anything the app doesn't actually do. This is where agents invent. Say it had written, favourites move to the top of the list. It sounds likely. Lots of apps do it. Brew Stop doesn't. I checked a handful of these against the phone and the app's source, and this time I didn't find an invention. But you only know that because you looked. If you can't make a scenario happen on the phone, it doesn't go in the catalog.",
+   "marks": [],
+   "phones": [
+    {
+     "label": "iPHONE",
+     "src": "24-05/ios-menu.png"
+    },
+    {
+     "label": "ANDROID",
+     "src": "24-05/android-menu.png"
+    }
+   ]
   },
   {
    "id": "choice",
    "kind": "explain",
-   "showLines": 195,
+   "showLines": 631,
    "focus": [
-    168,
-    181
+    476,
+    495
    ],
+   "say": "Then there's twenty-six, where the agent described the app correctly, but nobody knows if the app is right. Back from a drink, and the search is gone. That's not for the tester or the agent to decide. It goes to the product owner. And the agent already did the right thing: the status says blocked, waiting for a product decision.",
    "marks": [
     {
-     "line": 178,
-     "text": "The search box is empty",
-     "note": "bug, or a choice?"
+     "line": 493,
+     "text": "Blocked: product decision. Today the menu"
     }
-   ],
-   "say": "Then there's MENU eleven, where the agent described the app correctly, but nobody knows if the app is right. Back from a drink, and the search is gone. That's not for the tester or the agent to decide. It goes to the product owner. And until they answer, the scenario stays, with a status that says why: blocked, waiting for a product decision."
+   ]
   },
   {
    "id": "missing",
    "kind": "explain",
-   "showLines": 195,
-   "say": "And last, what's missing. The agent walked the menu, but it never signed out. So it can't know what happens to your favourites when you sign out and back in. I can tell you, because I've read the app's code: they're cleared. Whether that's right is another question for the product owner. But notice that no amount of tapping around the menu would have found it."
+   "showLines": 631,
+   "focus": [
+    591,
+    611
+   ],
+   "say": "And last, what's missing. The agent tried closing the app with a favourite marked, and found the star is gone. But it never signed out and back in. I can tell you what happens then, because I've read the app's code: signing out clears the favourites. Whether that's right is another question for the product owner. And notice that no amount of tapping around the menu would have found it.",
+   "marks": []
   },
   {
    "id": "remember",
@@ -155,23 +179,38 @@
  "terminal": {
   "list": [
    {
-    "text": "$ npx mobilewright test tests/menu --list",
+    "text": "$ npx mobilewright test ./tests/menu --list",
     "tone": "plain"
    },
    {
     "text": "Listing tests:"
    },
    {
-    "text": "  [android] › menu/menu.spec.ts › Menu › shows the whole menu"
+    "text": "  [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu"
    },
    {
-    "text": "  [android] › menu/menu.spec.ts › Menu › search narrows the list"
+    "text": "  [ios] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list"
    },
    {
-    "text": "  ..."
+    "text": "  [ios] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so"
    },
    {
-    "text": "  [ios] › menu/menu.spec.ts › Menu › a long press marks a favourite"
+    "text": "  [ios] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that"
+   },
+   {
+    "text": "  category"
+   },
+   {
+    "text": "  [ios] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by"
+   },
+   {
+    "text": "  scrolling"
+   },
+   {
+    "text": "  [ios] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite"
+   },
+   {
+    "text": "  … the same six for [android]"
    },
    {
     "text": "Total: 12 tests in 1 file",
@@ -181,13 +220,13 @@
  },
  "recordings": {
   "list": {
-   "cmd": "npx mobilewright test tests/menu --list",
+   "cmd": "npx mobilewright test ./tests/menu --list",
    "platforms": [],
    "expect": "pass"
   },
   "stills": {
    "cmd": "MANUAL",
-   "what": "Stills on both phones, signed in (brewstop://menu): 24-05/<ios|android>-menu.png = the menu after loading; 24-05/<ios|android>-tea-latte.png = 'latte' typed in the search and the Tea filter tapped (2 items); 24-05/<ios|android>-caps.png = 'LATTE' typed, All selected (6 items)."
+   "what": "Stills on both phones, signed in (brewstop://menu): 24-05/<ios|android>-menu.png = the menu after loading; 24-05/<ios|android>-tea-latte.png = 'latte' typed in the search and the Tea filter tapped (2 items); 24-05/<ios|android>-caps.png = 'LATTE' typed, All selected (6 items). DONE 2026-12-10 with a temporary spec (auth.startSignedIn, navigator.open(links.menu), searchFor/showOnly, screen.screenshot) run on both phones and deleted: 40 items; latte + Tea = 2 items (Matcha Latte, Turmeric Latte); LATTE = 6 items."
   }
  }
 }

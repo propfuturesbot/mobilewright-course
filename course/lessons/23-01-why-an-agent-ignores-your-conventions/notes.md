@@ -57,3 +57,14 @@ rm -rf "$REPO/../mw-scratch/23-01-without/CLAUDE.md" "$REPO/../mw-scratch/23-01-
 - The `score` step has a bracketed placeholder for the real time and cost of both sessions (from each
   stream's `result` line: `duration_ms`, `total_cost_usd`). Never estimate.
 - File count in the lint output (30 = 29 + the new test) and the violation lines come from the real run.
+
+## Recorded 2026-12-10
+
+- Copies set up as above (course/ excluded except course/tools; .env not copied). Clean sessions.
+- The prediction did NOT hold: the `without` agent (19 turns, 32 s, $0.37) read the existing tests, screens, data,
+  fixtures and CONTRIBUTING.md, imported from the fixtures, used `loginScreen.signIn(users.unknown)`, tagged it,
+  and ran `npm run check`. `lint-without` passed (30 files). The `with` agent (15 turns, 40 s, $0.37) loaded the
+  write-test skill first and wrote a near-identical test; lint clean; pass on both phones (2 passed).
+- Both specs re-authored honestly: the code and the checker taught the conventions; the handbook's value is what
+  code can't show (process). Remember points changed. The CourseSmith opener's scene 1 still pictures the
+  rule-breaking PR as a typical first week (not changed); its scenes 3-4 only set up the experiment.

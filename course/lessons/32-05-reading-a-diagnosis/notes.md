@@ -23,3 +23,8 @@ diagnosis, remember, outro). Android only.
 - The error text for a bundle ID that isn't installed (`device.launchApp`), and whether it fails fast or waits.
 - 01-01 and 01-02 lesson files must still contain line 3 `test(... => {` and `'$3.00'` (01-02 may be replaced by the
   agent's real file; check the script's outputs before recording).
+
+
+## Recorded 2026-12-10
+
+- First take read notes.md and make-failures.sh (the answers); now hidden during the agent run (see 32-03). Clean take: all three test bugs, high, including the bundle-ID trap. 32-05b re-authored: 3/3 right, lesson = read the evidence, keep answers out of the agent's reach. One 79-char line in diagnosis.md re-wrapped (path on its own line).

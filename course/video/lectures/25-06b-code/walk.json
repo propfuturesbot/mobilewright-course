@@ -1,0 +1,127 @@
+{
+ "title": "25-06b",
+ "file": "report.md",
+ "code": "# ORD-015: each order gets its own number\n\n## Result\n\nThe test is written and fails on both phones. The test is\nright; the app is wrong. This is a probable app bug, so the\nassertion was not changed.\n\n| Phone | Runs | Result |\n| --- | --- | --- |\n| Android emulator (Pixel 8 API 36) | 3 | 3 failed |\n| iPhone simulator (iPhone 18 Pro) | 3 | 3 failed |\n\nEvery run failed at the same step, the last assertion. All\nsteps before it worked: both orders were placed and both\nconfirmation screens appeared.\n\n## Probable bug\n\n- **Step:** place an order (Espresso), tap \"Done\", put a\n  Latte in the cart, place a second order.\n- **Expected:** the second order's number differs from the\n  first.\n- **Actual:** both confirmations read\n  \"Order #1042 is being prepared\".\n- **Cause, from the app source:**\n  `demo-app/src/screens/CartScreen.tsx` calls\n  `setOrderNumber(1042)` on every order, so every order gets\n  number 1042.\n- **Priority:** P2 (from the scenario catalog).\n\nTest output, the same on both phones:\n\n```text\nExpectError: Expected element NOT to have text\n\"Order #1042 is being prepared\", but got\n\"Order #1042 is being prepared\"\n```\n\n## Files changed\n\n- `tests/cart/order.spec.ts`: new test\n  \"each order gets its own number\" (`@regression`, ORD-015).\n- `src/screens/cart.screen.ts`: new `done()` method. It taps\n  \"Done\" on the confirmation and waits for the cart.\n- `docs/scenarios/ordering.md`: ORD-015 marked automated,\n  with the failure and the probable bug in its status.\n\n## How the test works\n\n1. Starts with an Espresso in the cart, by deep link.\n2. Places the order and reads the order number text.\n3. Taps \"Done\", then starts with a Latte, by deep link.\n4. Places the second order.\n5. Checks the text matches \"Order #<digits> is being\n   prepared\" and is not the first order's text.\n\n## Checks\n\n- `npm run check`: types pass; framework rules pass\n  (29 files). The lesson check reports problems that are\n  not from this test: `25-05-reviewing-agent-written-tests`\n  has no `script.md`, and this lesson folder, which holds\n  only this report, has none either.\n- Every line I added to code and to this report is 68\n  characters or fewer. The two ORD-015 rows I changed in\n  `docs/scenarios/ordering.md` are longer: a Markdown table\n  row cannot wrap, and every row in that file is already\n  longer than 68. Lines that were already in the spec and\n  screen file before this change are not shortened.\n\n## Not done\n\n- No commit. Changes are in the working tree.\n- The app was not fixed. When it is, run the test again:\n  `npx mobilewright test tests/cart/order.spec.ts`\n  `-g \"own number\" --repeat-each=3`",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-06/ios-end.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-06/android-end.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "rep_type",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    1,
+    16
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "The test is"
+    },
+    {
+     "line": 7,
+     "text": "assertion was not changed."
+    }
+   ],
+   "audio": "25-06b-code/audio/rep_type-37f28a30145d.wav",
+   "duration": 12.957
+  },
+  {
+   "id": "evidence",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    18,
+    38
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "`setOrderNumber(1042)`"
+    },
+    {
+     "line": 35,
+     "text": "NOT to have text"
+    }
+   ],
+   "audio": "25-06b-code/audio/evidence-3f958926001f.wav",
+   "duration": 18.947
+  },
+  {
+   "id": "changed",
+   "kind": "explain",
+   "showLines": 56,
+   "focus": [
+    40,
+    56
+   ],
+   "marks": [
+    {
+     "line": 44,
+     "text": "new `done()` method"
+    }
+   ],
+   "audio": "25-06b-code/audio/changed-2b3e9835897b.wav",
+   "duration": 16.951
+  },
+  {
+   "id": "status",
+   "kind": "explain",
+   "showLines": 77,
+   "focus": [
+    58,
+    77
+   ],
+   "marks": [
+    {
+     "line": 75,
+     "text": "The app was not fixed"
+    }
+   ],
+   "audio": "25-06b-code/audio/status-384ae606016d.wav",
+   "duration": 20.526
+  },
+  {
+   "id": "person",
+   "kind": "explain",
+   "showLines": 77,
+   "audio": "25-06b-code/audio/person-2fe41f81235d.wav",
+   "duration": 16.486
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "When the app is wrong",
+   "points": [
+    "A failing test is an alarm: find the cause.",
+    "Never bend an assertion to match a bug.",
+    "Report it: step, expected, actual, evidence.",
+    "Say in the catalog that it fails, and why."
+   ],
+   "audio": "25-06b-code/audio/remember-4ad7a5bb5a36.wav",
+   "duration": 14.536
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.7  Automating a batch",
+   "audio": "25-06b-code/audio/outro-c803e076182e.wav",
+   "duration": 9.938
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ 25-06-when-the-test-fails-because-the-app-is-wrong",
+  "    report.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

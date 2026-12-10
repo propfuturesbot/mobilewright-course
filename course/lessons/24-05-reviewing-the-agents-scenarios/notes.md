@@ -18,3 +18,11 @@
   invented nothing this time (and keep the hypothetical, clearly as a hypothetical).
 - If the real catalog does include favourites after sign-out, change step `missing` to another thing the agent
   could not have reached by walking the menu.
+
+## Recorded 2026-12-10
+
+- Re-mapped onto the real catalog (24.3's menu.md.txt): check1 = 7 "Automated by" claims (6 menu tests + MENU-002 in
+  the order spec), list = `./tests/menu --list` (12 tests), check2 = MENU-018, check2b = MENU-009, choice = MENU-026,
+  missing = favourites cleared on sign-out (App.tsx signOut; the catalog only covers restart, MENU-033).
+  `invented`: no invention found in the scenarios I checked; the narration says so and keeps the hypothetical.
+- Stills taken with a temporary spec on both phones (deleted afterwards).

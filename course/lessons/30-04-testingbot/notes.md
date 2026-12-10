@@ -22,3 +22,8 @@
   `LoginScreen.dismissSavePasswordIfShown` should handle it (docs/VERIFIED.md). Confirm the iOS smoke tests pass.
 - TestingBot trial terms (minutes, parallel sessions): not stated in narration; confirm a trial can run 2 sessions.
 - The HTML report "TestingBot" annotation link (README): confirm it appears in our report.
+
+
+## Recorded 2026-12-10
+
+- Recorded on a TestingBot FREE plan (2 parallel sessions, ~29 min left after this): mixed run with 2 workers never got an iPhone (stopped after 20 min); 3 workers -> driver warns plan allows 2. So the lecture runs one project at a time: iOS 5/6 (tokyo setGeolocation not implemented), Android 1/6 (driver 0.8.0 openUrl bug: 'URI and package arguments are required'). Stills: dashboard of build brew-stop-ios (header with avatar cropped), report annotations with the TestingBot link. New step run_android; caution rewritten from the real experience.

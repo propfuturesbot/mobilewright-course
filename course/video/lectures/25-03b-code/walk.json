@@ -1,0 +1,136 @@
+{
+ "title": "25-03b",
+ "file": "order.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  menu,\n  money,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  // ... the existing tests, and ORD-007 from lecture 25.2 ...\n\n  // ORD-014\n  test(\n    'placing an order shows the confirmation screen',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      await order.startWithCart([menu.espresso]);\n\n      await cartScreen.placeOrderAnd('accept');\n\n      await expect(cartScreen.orderTitle)\n        .toHaveText('Order placed');\n      await expect(cartScreen.orderNumber)\n        .toHaveText(/^Order #\\d+ is being prepared$/);\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "25-03/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "test_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 11,
+   "marks": [
+    {
+     "line": 12,
+     "text": "// ORD-014",
+     "note": "the scenario"
+    },
+    {
+     "line": 15,
+     "text": "'@regression'",
+     "note": "P3 means regression"
+    }
+   ],
+   "audio": "25-03b-code/audio/test_type-6fc220e905ff.wav",
+   "duration": 8.6
+  },
+  {
+   "id": "body_type",
+   "kind": "type",
+   "showLines": 27,
+   "typeFrom": 16,
+   "audio": "25-03b-code/audio/body_type-1981b0897307.wav",
+   "duration": 22.57
+  },
+  {
+   "id": "uses",
+   "kind": "explain",
+   "showLines": 27,
+   "focus": [
+    21,
+    22
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "cartScreen.orderTitle",
+     "note": "the new getter, used"
+    }
+   ],
+   "audio": "25-03b-code/audio/uses-bfc1d04fa4c1.wav",
+   "duration": 9.985
+  },
+  {
+   "id": "run_check",
+   "kind": "run",
+   "showLines": 27,
+   "audio": "25-03b-code/audio/run_check-ebb208782255.wav",
+   "duration": 11.146,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm run check",
+      "tone": "plain"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 check"
+     },
+     {
+      "text": "> npm run typecheck && npm run lint:framework && npm run lint:lessons"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 typecheck"
+     },
+     {
+      "text": "> tsc --noEmit -p ."
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:framework"
+     },
+     {
+      "text": "> node tools/check-framework.mjs"
+     },
+     {
+      "text": "✓ 29 files follow the framework rules"
+     },
+     {
+      "text": "> mobilewright-framework@1.0.0 lint:lessons"
+     },
+     {
+      "text": "> node course/tools/check-lessons.mjs"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "When the framework is missing a piece",
+   "points": [
+    "A missing element becomes a getter in its screen object.",
+    "Never a locator in the test: that's rule T2.",
+    "A whole missing screen is a job for /add-screen.",
+    "Fix it once, low down, for every test after this one."
+   ],
+   "audio": "25-03b-code/audio/remember-21cd2cbba7e6.wav",
+   "duration": 15.557
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "25.4  Three green runs on both phones",
+   "audio": "25-03b-code/audio/outro-2baabb31076a.wav",
+   "duration": 11.285
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

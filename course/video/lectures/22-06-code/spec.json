@@ -4,7 +4,10 @@
  "language": "markdown",
  "code_from": "course/lessons/22-06-the-write-tests-skill/skill-map.md",
  "phones": [
-  {"label": "ANDROID", "src": "22-06/android-login.png"}
+  {
+   "label": "ANDROID",
+   "src": "22-06/android-login.png"
+  }
  ],
  "steps": [
   {
@@ -38,9 +41,16 @@
    "id": "l16_why",
    "kind": "explain",
    "showLines": 16,
-   "focus": [13, 15],
+   "focus": [
+    13,
+    15
+   ],
    "marks": [
-    {"line": 15, "text": "Adapt to the existing suite", "note": "match, don't restructure"}
+    {
+     "line": 15,
+     "text": "Adapt to the existing suite",
+     "note": "match, don't restructure"
+    }
    ],
    "say": "Step four is the one I like most. It says: read the config and two or three existing tests, and match what they do. And never restructure, rename or clean up the tests that are already there. That's the difference between a helpful new colleague and one who rewrites your project on their first day."
   },
@@ -55,10 +65,21 @@
    "id": "l22_why",
    "kind": "explain",
    "showLines": 22,
-   "focus": [17, 19],
+   "focus": [
+    17,
+    19
+   ],
    "marks": [
-    {"line": 18, "text": "process.env, mask: true", "note": "no secrets in code"},
-    {"line": 19, "text": "three runs in a row", "note": "or it isn't done"}
+    {
+     "line": 18,
+     "text": "process.env, mask: true",
+     "note": "no secrets in code"
+    },
+    {
+     "line": 19,
+     "text": "three runs in a row",
+     "note": "or it isn't done"
+    }
    ],
    "say": "If you remember only two of these, make it seven and eight. Secrets never go into the code. And a test isn't done because it passed once. It's done when it has passed three times in a row. Those two rules alone get rid of most of the problems in agent-written tests."
   },
@@ -74,7 +95,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 22,
-   "say": "And now watch the steps go by. It reads the skill. It looks for a Mobilewright config, finds ours, and reads a couple of existing tests, so it's in step four, not step three. Then step five: it explores the sign-in on the phone, reading the element list on each screen. It writes the test. And step eight: it runs it, once, twice, three times. Each run, you'll see the phone sign in again by itself."
+   "say": "And now watch the steps go by. It reads the skill. It looks at this lesson folder, the config and the other lesson files, so it's in step four, adapt, not step three. And one honest detail: this course's git history has an earlier version of this exact file, and it looked at it. A real project might have that too. Then step five: it explores on the emulator. It restarts the app, signs in with the demo account from the screen, and reads the greeting. Then it writes the test, checks its line lengths, and runs it three times on Android. Three passes. Then N P M run check. Sixteen turns, seventy-four seconds."
   },
   {
    "id": "bridge",
@@ -85,27 +106,60 @@
  ],
  "terminal": {
   "agent-prompt": [
-   {"text": "$ claude", "tone": "plain"},
-   {"text": "> Read node_modules/mobilewright/skills/"},
-   {"text": "  mobilewright-write-tests/SKILL.md and follow it."},
-   {"text": "  Flow: sign in to Brew Stop, check the menu greeting."},
-   {"text": "  Account in BREWSTOP_EMAIL / BREWSTOP_PASSWORD."},
-   {"text": "  One test, greeting.spec.ts. Verify on Android."}
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Read node_modules/mobilewright/skills/"
+   },
+   {
+    "text": "  mobilewright-write-tests/SKILL.md and follow it."
+   },
+   {
+    "text": "  Flow: sign in to Brew Stop, check the menu greeting."
+   },
+   {
+    "text": "  Account in BREWSTOP_EMAIL / BREWSTOP_PASSWORD."
+   },
+   {
+    "text": "  One test, greeting.spec.ts. Verify on Android."
+   }
   ],
   "agent": [
-   {"text": "● Read SKILL.md", "tone": "ok"},
-   {"text": "● Glob mobilewright.config.*  → mobilewright.config.ts"},
-   {"text": "● Read tests/auth/login.spec.ts"},
-   {"text": "● mobile_list_elements_on_screen"},
-   {"text": "● tap login-email · type · tap login-password · type · tap"},
-   {"text": "● Write greeting.spec.ts", "tone": "ok"},
-   {"text": "● Bash npx mobilewright test greeting.spec.ts --project=android"},
-   {"text": "  1 passed · 1 passed · 1 passed", "tone": "ok"}
+   {
+    "text": "● Read ilewright/skills/mobilewright-write-tests/SKILL.md"
+   },
+   {
+    "text": "● Bash Inspect lesson folder and previous spec"
+   },
+   {
+    "text": "● Bash Read lesson notes and config"
+   },
+   {
+    "text": "● mobile_list_available_devices "
+   },
+   {
+    "text": "● terminate_app · launch app"
+   },
+   {
+    "text": "  … 7 more steps"
+   },
+   {
+    "text": "● Bash Run type, framework-rule and lesson-format checks"
+   },
+   {
+    "text": "  16 turns · 74 s · $0.62",
+    "tone": "ok"
+   }
   ]
  },
  "videos": {
   "agent": [
-   {"label": "ANDROID", "video": "22-06/agent-android-t.mp4"}
+   {
+    "label": "ANDROID",
+    "video": "22-06/agent-android-t.mp4"
+   }
   ]
  },
  "recordings": {
@@ -116,7 +170,9 @@
   "agent": {
    "cmd": "AGENT",
    "prompt": "Read node_modules/mobilewright/skills/mobilewright-write-tests/SKILL.md and follow it. The flow: on the Android emulator, sign in to Brew Stop (com.mwcourse.brewstop) and check that the menu shows the greeting for the demo user. While exploring with Mobile MCP, use the demo account shown on the sign-in screen. In the test, read the account from the environment variables BREWSTOP_EMAIL and BREWSTOP_PASSWORD, which are already set; never print their values. Write exactly one test to course/lessons/22-06-the-write-tests-skill/greeting.spec.ts, importing from @mobilewright/test like the other files in course/lessons, every line 68 characters or fewer. Verify it with npx mobilewright test course/lessons/22-06-the-write-tests-skill/greeting.spec.ts --project=android, three runs in a row. Skip the CI section: this lesson is about the local test only. Do not change src/, tests/, the config or CI files, and do not commit.",
-   "platforms": ["android"],
+   "platforms": [
+    "android"
+   ],
    "allowedTools": [
     "mcp__mobile-mcp__*",
     "Read",

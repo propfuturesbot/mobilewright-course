@@ -1,0 +1,254 @@
+{
+ "title": "27-01",
+ "file": "CONVENTIONS.md",
+ "code": "# House style, from three tests\n\nRead: tests/cart/order.spec.ts, tests/settings/settings.spec.ts\nand tests/menu/menu.spec.ts.\n\n1. Imports. One line, from '../../src/fixtures' only: test,\n   expect, and just the data the file uses (menu, users,\n   links, priceOf...). (order.spec.ts:1, settings.spec.ts:1)\n2. Describe blocks. One test.describe per file, named after\n   the feature in a word: 'Ordering', 'Settings', 'Menu'.\n   (order.spec.ts:3, settings.spec.ts:3, menu.spec.ts:3)\n3. Test names. Plain lower-case sentences about what the app\n   does, no \"should\" and no \"test\":\n   'taking the last one out removes the line'.\n   (order.spec.ts:33, menu.spec.ts:22)\n4. Tags. Every test passes { tag: [...] } as its second\n   argument: '@smoke' or '@regression'. Each file has exactly\n   one @smoke test, and it comes first.\n   (order.spec.ts:4, settings.spec.ts:9, menu.spec.ts:8)\n5. How a test starts. With a deep link, never the sign-in\n   form: auth.startSignedIn(), order.startWithCart([...]), or\n   navigator.open(links.settings) + expectLoaded(). When every\n   test starts the same way, it goes in test.beforeEach.\n   (order.spec.ts:23, settings.spec.ts:4-7, menu.spec.ts:4-6)\n6. Layout. Arrange, act, assert, with a blank line between\n   each part. Fixtures are destructured in the signature and\n   named after the screen or flow: cartScreen, order, tabs.\n   (order.spec.ts:33-38, menu.spec.ts:28-32)\n7. Test data. Items, users and prices by name: menu.espresso,\n   users.standard.email, priceOf(), money(). Only words shown\n   on screen are literals: 'Your cart is empty'.\n   (order.spec.ts:24, settings.spec.ts:10, order.spec.ts:38)\n8. Dialogs. A screen method answers it, placeOrderAnd /\n   signOutAnd('accept' | 'dismiss'), and returns the dialog.\n   Check dialog.message, not the title, with a comment saying\n   why. (order.spec.ts:16-18, settings.spec.ts:33-36)\n9. What none of them ever does: call getBy..., build a screen\n   with new, sleep or waitForTimeout, type a password or an\n   email, use the sign-in form, call app.clearData(), or use\n   if / for. The screen does the finding, the assertion does\n   the waiting. (e.g. order.spec.ts:26-28,\n   settings.spec.ts:37 waits via expectLoaded)",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "27-01-code/audio/prompt-fa597e1c3dfe.wav",
+   "duration": 14.536,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Read three existing tests: tests/cart/order.spec.ts,"
+     },
+     {
+      "text": "  tests/settings/settings.spec.ts and"
+     },
+     {
+      "text": "  tests/menu/menu.spec.ts. Summarise the house style"
+     },
+     {
+      "text": "  they share as a numbered list: imports, describe"
+     },
+     {
+      "text": "  blocks, test names, tags, how a test starts, layout,"
+     },
+     {
+      "text": "  test data, dialogs, and what none of them ever does."
+     },
+     {
+      "text": "  Give a file and line for each item. Write it to"
+     },
+     {
+      "text": "  course/lessons/27-01-read-three-tests-before-writing-"
+     },
+     {
+      "text": "  one/CONVENTIONS.md. Keep lines under 68 characters. Do"
+     },
+     {
+      "text": "  not write a test, and do not change any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "27-01-code/audio/agent-71bff864fdf9.wav",
+   "duration": 19.876,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Show the three test files and lesson folder"
+     },
+     {
+      "text": "● Bash Inspect existing CONVENTIONS.md and its history"
+     },
+     {
+      "text": "● Bash Check the three tests for forbidden patterns"
+     },
+     {
+      "text": "● Write CONVENTIONS.md",
+      "tone": "ok"
+     },
+     {
+      "text": "● Bash Check line lengths and changed files"
+     },
+     {
+      "text": "● Grep ^.{68,}$"
+     },
+     {
+      "text": "● Bash Run project checks and show changed files"
+     },
+     {
+      "text": "  8 turns · 35 s · $0.39",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_head",
+   "kind": "explain",
+   "showLines": 4,
+   "focus": [
+    1,
+    4
+   ],
+   "marks": [],
+   "audio": "27-01-code/audio/s_head-873144543f27.wav",
+   "duration": 5.712
+  },
+  {
+   "id": "s_1_4",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    6,
+    19
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "from '../../src/fixtures' only"
+    },
+    {
+     "line": 18,
+     "text": "one @smoke test, and it comes first"
+    }
+   ],
+   "audio": "27-01-code/audio/s_1_4-e7e6f37d31dc.wav",
+   "duration": 18.065
+  },
+  {
+   "id": "why_names",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    12,
+    15
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "'taking the last one out removes the line'"
+    }
+   ],
+   "audio": "27-01-code/audio/why_names-415d3c0ee191.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "s_5_7",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    20,
+    32
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "With a deep link, never the sign-in"
+    },
+    {
+     "line": 25,
+     "text": "Arrange, act, assert"
+    }
+   ],
+   "audio": "27-01-code/audio/s_5_7-d48dfbb0aae7.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "why_deeplink",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    20,
+    24
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "order.startWithCart([...])"
+    },
+    {
+     "line": 23,
+     "text": "test.beforeEach"
+    }
+   ],
+   "audio": "27-01-code/audio/why_deeplink-fa82168537a9.wav",
+   "duration": 16.765
+  },
+  {
+   "id": "s_8_9",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    33,
+    42
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "Check dialog.message, not the title"
+    },
+    {
+     "line": 40,
+     "text": "The screen does the finding"
+    }
+   ],
+   "audio": "27-01-code/audio/s_8_9-476a9b849c65.wav",
+   "duration": 16.625
+  },
+  {
+   "id": "check_one",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    25,
+    28
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": "order.spec.ts:33-38"
+    }
+   ],
+   "audio": "27-01-code/audio/check_one-869fa162f858.wav",
+   "duration": 16.254
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Read three tests before writing one",
+   "points": [
+    "Read three nearby tests before you write one.",
+    "The neighbours show the real house style.",
+    "Ask the agent for a list with file and line.",
+    "Check one claim yourself."
+   ],
+   "audio": "27-01-code/audio/remember-32be197c95b8.wav",
+   "duration": 14.35
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "27.2  Reuse first",
+   "audio": "27-01-code/audio/outro-ff3da83b5955.wav",
+   "duration": 12.539
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ course/lessons",
+  "    ▾ 27-01-read-three-tests-before-writing-one",
+  "        CONVENTIONS.md",
+  "  ▾ tests",
+  "    ▸ cart",
+  "    ▸ menu",
+  "    ▸ settings",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

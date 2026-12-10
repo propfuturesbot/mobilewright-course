@@ -22,3 +22,11 @@
   doesn't ("The CLI printed exactly what I typed"); change it if it does.
 - The refs `e7`, `e8`, `e9` in the `act` command: same placeholders as 22.2. Use the real ones.
 - Terminal blocks are placeholders; the lane replaces them.
+
+## Recorded 2026-12-10
+
+- CLI run as `npx --yes @mobilewright/cli@1.0.1` (shown as `mobilewright-cli`); device id `Pixel_8_API_36`.
+- Real refs on the sign-in screen with the welcome banner up: Email e9, Password e10, Sign in e13 (spec and narration
+  changed from e7/e8/e9). The opener film still shows "fill e7 / tap e9" in its diagram (CourseSmith, not changed).
+- Each action prints "### Ran Mobilewright code" and the exact line; the draft lines were right, and the password
+  line has no `mask` (the l8_review narration stands). Both phones passed.

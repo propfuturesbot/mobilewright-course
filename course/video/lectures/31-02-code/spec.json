@@ -78,7 +78,7 @@
    "id": "run_results",
    "kind": "run",
    "run": "results",
-   "say": "A folder full of files with long random names. Each one that ends in result dot json is one test: its steps, its status, its timings. The others are attachments. This is raw material. Nobody's meant to read these files directly.",
+   "say": "A folder of files with long random names. Each one that ends in result dot json is one test: its steps, its status, its timings. Six tests, six files. And one more, environment dot properties: the facts from our config. This is raw material. Nobody's meant to read these files directly.",
    "showLines": 11
   },
   {
@@ -120,7 +120,7 @@
    "id": "report_overview",
    "kind": "run",
    "run": "report",
-   "say": "And this is Allure. The overview first: the menu tests, all passed, as a big green ring. And the environment box shows the two facts from our config: the target, local, and the build name.",
+   "say": "And this is Allure. The overview first: six test cases, all passed, as a big green ring. Suites shows one entry, android, because Allure groups by project first. And the environment box shows the two facts from our config: the target, local, and the build name, local. The trend box is empty for now. One run has no history. We'll fix that in two lectures.",
    "showLines": 13,
    "phones": [
     {
@@ -132,7 +132,7 @@
   {
    "id": "report_suites",
    "kind": "explain",
-   "say": "Suites lists the tests by file, much like the HTML report does. Menu dot spec, and every test inside it, with how long each one took.",
+   "say": "Suites lists the tests by project, then by file, then by describe block. Android, menu dot spec, Menu, and every test inside it, with how long each one took. Look at the scrolling test: fifteen seconds, five times longer than the rest.",
    "showLines": 13,
    "phones": [
     {
@@ -144,7 +144,7 @@
   {
    "id": "report_test",
    "kind": "explain",
-   "say": "And here's one test, opened. Its steps, like start signed in with a deep link, which comes from our flows, and how long each step took. When a test fails, its screenshot is attached right here as well.",
+   "say": "And here's one test, opened: search narrows the list. Its tag, regression, its severity, and its steps. The hooks that set it up fold away into one line, then the fill with latte, and each check, with how long it took.",
    "showLines": 13,
    "phones": [
     {
@@ -178,40 +178,52 @@
     "tone": "plain"
    },
    {
-    "text": "openjdk version \"17.0.13\" 2024-10-15"
+    "text": "2.46.2"
    },
    {
-    "text": "2.32.0",
-    "tone": "ok"
+    "text": "openjdk version \"17.0.21.1\" 2026-11-17"
+   },
+   {
+    "text": "OpenJDK Runtime Environment Homebrew (build 17.0.21.1+0)"
+   },
+   {
+    "text": "OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)"
    }
   ],
   "tests": [
    {
-    "text": "$ ALLURE=1 npx mobilewright test tests/menu --project=android",
+    "text": "$ ALLURE=1 npx mobilewright test ./tests/menu --project=android",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "Running 6 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › menu.spec.ts › shows the whole menu",
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › menu.spec.ts › search narrows the list",
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:13:3 › Menu › search narrows the list @regression (2.9s)",
     "tone": "ok"
    },
    {
-    "text": "  ..."
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:22:3 › Menu › a search with no match says so @regression (2.6s)",
+    "tone": "ok"
    },
    {
-    "text": "  6 passed",
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:28:3 › Menu › a category filter shows only that category @regression (2.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:35:3 › Menu › the last item can be reached by scrolling @regression (15.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:42:3 › Menu › a long press marks a favourite @regression (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (34.2s)",
     "tone": "ok"
    }
   ],
@@ -221,16 +233,25 @@
     "tone": "plain"
    },
    {
-    "text": "0b6f...-attachment.json"
+    "text": "08f05400-6e23-4c39-8316-b879dcba73d6-result.json"
    },
    {
-    "text": "1c2d...-result.json"
+    "text": "3af9a869-c5b6-4ba9-a611-5f4240b8bdbe-result.json"
    },
    {
-    "text": "3e4f...-result.json"
+    "text": "9d97f184-bb1e-4419-9e57-8af5630d5078-result.json"
    },
    {
-    "text": "..."
+    "text": "ca2f3dc8-ebbe-424c-bdb0-aeb76d6aa260-result.json"
+   },
+   {
+    "text": "d9567bef-5bb3-471e-9f98-41202b9da210-result.json"
+   },
+   {
+    "text": "environment.properties"
+   },
+   {
+    "text": "f7abdc11-a93b-4634-8393-75f4dde57701-result.json"
    }
   ],
   "generate": [
@@ -239,8 +260,7 @@
     "tone": "plain"
    },
    {
-    "text": "Report successfully generated to allure-report",
-    "tone": "ok"
+    "text": "Report successfully generated to allure-report"
    }
   ],
   "report": [
@@ -264,12 +284,12 @@
    "expect": "pass"
   },
   "tests": {
-   "cmd": "rm -rf allure-results && ALLURE=1 npx mobilewright test tests/menu --project=android",
+   "cmd": "rm -rf allure-results && ALLURE=1 npx mobilewright test ./tests/menu --project=android",
    "platforms": [
     "android"
    ],
    "expect": "pass",
-   "show": "ALLURE=1 npx mobilewright test tests/menu --project=android"
+   "show": "ALLURE=1 npx mobilewright test ./tests/menu --project=android"
   },
   "results": {
    "cmd": "ls allure-results | head",
@@ -286,5 +306,13 @@
    "what": "Right after `generate`, run `allure open allure-report` and capture the browser: 31-02/allure-overview.png (Overview: the green ring for the menu tests, and the Environment widget with target and build), 31-02/allure-suites.png (Suites tab, tests/menu/menu.spec.ts expanded with durations), 31-02/allure-test.png (one test opened, e.g. 'search narrows the list', showing its steps including 'Start signed in (deep link)'). Terminal block: the `allure open` output lines. Stop the server with Ctrl+C.",
    "platforms": []
   }
+ },
+ "videos": {
+  "tests": [
+   {
+    "label": "ANDROID",
+    "video": "31-02/tests-android-t.mp4"
+   }
+  ]
  }
 }

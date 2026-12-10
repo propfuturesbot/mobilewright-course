@@ -19,7 +19,7 @@
    "id": "open",
    "kind": "explain",
    "showLines": 0,
-   "say": "Back in pr dot Y M L, and this time the whole Android smoke job, with nothing left out except the upload at the end, which gets its own lecture. I've wrapped two long lines so they fit on screen, and they mean exactly the same thing to GitHub and to the shell."
+   "say": "Back in pr dot Y M L, and this time the whole Android smoke job, with nothing left out except the upload at the end, which gets its own lecture. I've wrapped one long line so it fits on screen, and it means exactly the same thing to the shell."
   },
   {
    "id": "t_head",
@@ -108,54 +108,54 @@
   {
    "id": "t_script",
    "kind": "type",
-   "showLines": 28,
+   "showLines": 29,
    "typeFrom": 24,
-   "say": "And finally, the script: the command to run once the emulator is up."
+   "say": "And finally, the script: the commands to run once the emulator is up. Two of them, with a comment that explains the first."
   },
   {
    "id": "why_script",
    "kind": "method",
-   "showLines": 28,
+   "showLines": 29,
    "focus": [
     25,
-    27
+    29
    ],
    "marks": [
     {
-     "line": 25,
-     "text": "script: >-",
-     "note": "folded into one line"
+     "line": 28,
+     "text": "npm run setup:android-emulator",
+     "note": "prepare the phone"
     },
     {
-     "line": 26,
-     "text": "--project=android",
+     "line": 29,
+     "text": "npm run test:android -- --grep @smoke",
      "note": "this machine's only phone"
     }
    ],
    "method": {
-    "signature": "script (android-emulator-runner input)",
-    "text": "Shell commands run after the emulator has booted. The emulator is shut down when they finish."
+    "signature": "npm run setup:android-emulator",
+    "text": "adb shell settings put global hide_error_dialogs 1, then adb shell pm disable-user the Pixel launcher (com.google.android.apps.nexuslauncher)."
    },
-   "say": "Same command as our test colon smoke script, but with dash dash project android. And that matters. This machine only has an Android phone. Without the project flag, the iOS tests would ask for an iPhone that can never exist on Linux, and they'd fail, or worse, sit waiting for one. One phone per job, one project per job. And the greater-than dash just folds my two lines back into one command."
+   "say": "The first line, npm run setup colon Android emulator, is a script in our package dot JSON with two A D B commands. One tells Android to hide error dialogs. On a slow CI emulator, Android sometimes pops up a box saying an app isn't responding, and that box sits on top of our app and breaks the test. The other switches off the Pixel launcher, the home screen app. As the comment says, the launcher can freeze on CI and cover the app, and our tests never need it, because they open the app directly. I learned both of those from red runs, not from the docs. Then the tests: test colon Android, which already says dash dash project android, plus grep at smoke. This machine only has an Android phone, so we only ask for the Android project."
   },
   {
    "id": "why_order",
    "kind": "explain",
-   "showLines": 28,
-   "say": "So the whole job, top to bottom: wait for rules, get a fresh Linux machine, check out, set up Node and Java, allow K V M, start an Android fifteen Pixel, run the smoke tests, shut the phone down. And then, upload the report, which we'll do next lecture."
+   "showLines": 29,
+   "say": "So the whole job, top to bottom: wait for rules, get a fresh Linux machine, check out, set up Node and Java, allow K V M, start an Android fifteen Pixel, hide error dialogs and switch off the launcher, run the smoke tests, shut the phone down. And then, upload the report, which we'll do next lecture."
   },
   {
    "id": "gh_android",
    "kind": "run",
    "run": "gh_android",
-   "showLines": 28,
+   "showLines": 29,
    "phones": [
     {
      "label": "GITHUB",
      "src": "29-04/github-android-smoke.png"
     }
    ],
-   "say": "And here it is on GitHub. Open the Android smoke job and expand the emulator step. First the emulator boots, which takes a minute or two. Then the same output you see on your laptop: the smoke tests, one by one, and the summary at the end."
+   "say": "And here it is on GitHub, a real run from a pull request. Open the Android smoke job and expand the emulator step. First the emulator boots, which takes a minute or two. Then the same output you see on your laptop. Five passed, and one skipped: the Tokyo store test, which we marked fix me on Android, because setting a location doesn't reach the app on the emulator. A known issue, written down, not hidden. You'll also see a couple of red ERROR lines about a color buffer. That's the emulator's software graphics talking, not our tests. Every test around them passed. Learn to tell the emulator's noise from a real failure."
   },
   {
    "id": "remember",
@@ -179,7 +179,7 @@
  "terminal": {
   "gh_android": [
    {
-    "text": "$ npx mobilewright test ./tests --project=android --grep @smoke",
+    "text": "$ npm run test:android -- --grep @smoke",
     "tone": "plain"
    },
    {
@@ -192,11 +192,28 @@
     "text": ""
    },
    {
-    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "text": "  ✓ [android] › cart/order.spec.ts › a customer orders a drink … (12.1s)",
     "tone": "ok"
    },
    {
-    "text": "  …"
+    "text": "ERROR | Failed to find ColorBuffer: 179",
+    "tone": "warn"
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in … (6.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › menu/menu.spec.ts › shows the whole menu (3.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › navigation/deep-links.spec.ts › a link fills … (1.3s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › settings/settings.spec.ts › shows who is signed in (1.2s)",
+    "tone": "ok"
    },
    {
     "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo …"
@@ -208,7 +225,7 @@
     "text": "  1 skipped"
    },
    {
-    "text": "  5 passed",
+    "text": "  5 passed (46.9s)",
     "tone": "ok"
    }
   ]

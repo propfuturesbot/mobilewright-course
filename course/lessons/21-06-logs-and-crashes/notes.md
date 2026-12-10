@@ -25,3 +25,8 @@
 - `terminal["agent-prompt"]` in the spec is a shortened paraphrase of the prompt. `record.py` only writes that key
   when it is missing (`setdefault`), so delete it before recording to show the real prompt (first 7 wrapped lines),
   or keep the paraphrase if it still matches what the narration reads out.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (11 turns, 68 s): batched tap + get_device_logs; logs had 2 FrameTracker lines (keyboard animation), no crashes; verdict working as designed.

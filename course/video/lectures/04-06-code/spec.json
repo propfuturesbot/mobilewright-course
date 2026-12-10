@@ -82,13 +82,13 @@
    "kind": "run",
    "showLines": 7,
    "run": "cloud",
-   "say": "Now the run: dash dash project equals iOS, and the smoke tests. The command runs on your machine, but the phone is in the cloud. It's slower, because every tap crosses the internet, and the project gives cloud phones longer timeouts for exactly that reason. And there's Brew Stop, signing in, on an iPhone you don't own."
+   "say": "Now the run: dash dash project equals iOS, and the smoke tests. I'm recording this one on my Mac, but the command is exactly the same in PowerShell. It runs on your machine, but the phone is in the cloud. It's slower, because every tap crosses the internet, and the project gives cloud phones longer timeouts for exactly that reason. And there's Brew Stop, signing in, on an iPhone you don't own. Five passed. And one failed, which is worth a look."
   },
   {
    "id": "why_smoke",
    "kind": "explain",
    "showLines": 7,
-   "say": "One detail. I ran the framework's smoke tests, not the lesson file from lecture one point one. Remember the Save Password sheet from lecture three point three? On a cloud iPhone we can't switch AutoFill off, so the framework's sign-in step taps Not Now for us."
+   "say": "The failure is the Tokyo store test. It sets the phone's location, and TestingBot's driver says that method is not implemented on its iPhone simulators. So that's a limit of this cloud, not a bug in our app. Every cloud has a few of these, and you find them by running your suite there once. And notice which test I didn't run: the lesson file from lecture one point one. Remember the Save Password sheet from lecture three point three? On a cloud iPhone we can't switch AutoFill off, so the framework's sign-in step taps Not Now for us."
   },
   {
    "id": "ps_alt",
@@ -118,11 +118,47 @@
  "terminal": {
   "cloud": [
    {
-    "text": "PS> npx mobilewright test --project=ios --grep \"@smoke\"",
+    "text": "$ npx mobilewright test ./tests --project=ios --grep \"@smoke\"",
     "tone": "plain"
    },
    {
-    "text": "TODO(verify: record with a TestingBot account; on Windows if possible)"
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the menu (12.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › menu/menu.spec.ts › shows the whole menu (3.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › cart/order.spec.ts › a customer orders a drink from the menu (13.7s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › navigation/deep-links.spec.ts › a link fills the cart (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › settings/settings.spec.ts › shows who is signed in (3.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › stores/nearest-store.spec.ts › a customer in tokyo is sent to … (34.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    WebDriverError: unknown method: Method is not implemented",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  5 passed (1.6m)",
+    "tone": "ok"
    }
   ]
  },
@@ -140,8 +176,8 @@
    "platforms": [
     "ios"
    ],
-   "expect": "pass",
-   "what": "Needs a TestingBot account (none yet). Put MW_TARGET=testingbot, TESTINGBOT_KEY and TESTINGBOT_SECRET in the repo-root .env (never on screen, never committed), then `npx mobilewright test --project=ios --grep \"@smoke\"`, preferably on the Windows 11 machine. Record the cloud iPhone (TestingBot session video or live view) for the sign-in part; capture 04-06/ios-cloud-login.png (cloud iPhone on Brew Stop sign-in). Capture the real terminal (8 lines max). Then set MW_TARGET back to local. If the run does not pass, stop and tell the writer: the narration promises a pass."
+   "expect": "fail",
+   "what": "Recorded 2026-12-10 from macOS (same command as PowerShell): MW_TARGET=testingbot, keys from .env. 5 passed, 1 failed (tokyo geolocation: the TestingBot driver's setGeolocation is 'not implemented' on its iOS simulator). Video = TestingBot's own session video (REST API /v1/tests/<id>), the worker that ran sign-in, menu and cart."
   }
  }
 }

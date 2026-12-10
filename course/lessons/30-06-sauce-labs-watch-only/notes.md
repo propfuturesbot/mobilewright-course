@@ -14,3 +14,8 @@
   before recording; if a free/trial account works, this lecture stops being watch-only (change title and narration).
 - No Sauce account exists: placeholder terminal and still. If nobody can record it, replace `run_smoke` + `results`
   with a single explain step and a generic still.
+
+
+## Recorded 2026-12-10
+
+- Recorded with a non-Enterprise Sauce account: every test fails with 403 'RDC Access API is available to enterprise plans only'. run_smoke narrates the real error; `results` has no still (phones []), it describes what Sauce's driver docs promise.

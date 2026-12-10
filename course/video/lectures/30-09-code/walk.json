@@ -1,0 +1,233 @@
+{
+ "title": "30-09",
+ "file": "targets.ts",
+ "code": "// src/config/targets.ts: every cloud case starts from this\nconst cloud = {\n  actionTimeout: 30_000,\n  expectTimeout: 30_000,\n  workers: Number(process.env.MW_WORKERS ?? 2),\n};\n// ...while 'local' keeps actionTimeout and expectTimeout\n// at 5_000.\n\n// mobilewright.config.ts\nexport default defineConfig({\n  timeout: 60_000,\n  expect: { timeout: target.expectTimeout },\n  retries: env.ci ? 1 : 0,\n  workers: target.workers,\n  fullyParallel: target.workers > 1,\n  use: {\n    actionTimeout: target.actionTimeout,\n  },\n});\n\n// src/config/env.ts: test accounts come from the environment\nusers: {\n  standard: {\n    email: process.env.TEST_USER_EMAIL ?? 'demo@brewstop.app',\n    password: process.env.TEST_USER_PASSWORD ?? 'coffee123',\n    name: 'Demo',\n  },\n},",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-09-code/audio/open-3b38666e8959.wav",
+   "duration": 12.121
+  },
+  {
+   "id": "t_cloud",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "audio": "30-09-code/audio/t_cloud-9c6a3d6a4cae.wav",
+   "duration": 14.273
+  },
+  {
+   "id": "why_timeouts",
+   "kind": "explain",
+   "showLines": 8,
+   "focus": [
+    2,
+    8
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "actionTimeout: 30_000",
+     "note": "each tap may wait 30 s"
+    },
+    {
+     "line": 4,
+     "text": "expectTimeout: 30_000",
+     "note": "each check too"
+    }
+   ],
+   "audio": "30-09-code/audio/why_timeouts-dd14e95a87ae.wav",
+   "duration": 17.043
+  },
+  {
+   "id": "not_in_tests",
+   "kind": "explain",
+   "showLines": 8,
+   "audio": "30-09-code/audio/not_in_tests-bdae63699b3d.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "t_config",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 8,
+   "audio": "30-09-code/audio/t_config-fd4e5676c387.wav",
+   "duration": 15.527
+  },
+  {
+   "id": "why_workers",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    12,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "workers: target.workers",
+     "note": "MW_WORKERS, default 2"
+    },
+    {
+     "line": 16,
+     "text": "fullyParallel: target.workers > 1",
+     "note": "spread over phones"
+    }
+   ],
+   "audio": "30-09-code/audio/why_workers-6874a384c05f.wav",
+   "duration": 15.093
+  },
+  {
+   "id": "plan_limit",
+   "kind": "explain",
+   "showLines": 20,
+   "audio": "30-09-code/audio/plan_limit-1ec1156b0e42.wav",
+   "duration": 16.579
+  },
+  {
+   "id": "both_platforms",
+   "kind": "explain",
+   "showLines": 20,
+   "audio": "30-09-code/audio/both_platforms-d93e3c1c1f39.wav",
+   "duration": 24.799
+  },
+  {
+   "id": "run_parallel",
+   "kind": "run",
+   "showLines": 20,
+   "audio": "30-09-code/audio/run_parallel-d72f4198231e.wav",
+   "duration": 30.093,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=testingbot MW_WORKERS=2 npx mobilewright test ./tests --project=ios --grep @smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the menu (12.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › menu/menu.spec.ts › shows the whole menu (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › cart/order.spec.ts › a customer orders a drink from the menu (13.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › navigation/deep-links.spec.ts › a link fills the cart (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › settings/settings.spec.ts › shows who is signed in (3.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [ios] › stores/nearest-store.spec.ts › a customer in tokyo is sent to Brew St… (34.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    WebDriverError: unknown method: Method is not implemented",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  5 passed (1.6m)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dashboard",
+   "kind": "explain",
+   "showLines": 20,
+   "phones": [
+    {
+     "label": "TESTINGBOT",
+     "src": "30-09/testingbot-parallel.png"
+    }
+   ],
+   "audio": "30-09-code/audio/dashboard-ca261a3d3f52.wav",
+   "duration": 12.91
+  },
+  {
+   "id": "t_users",
+   "kind": "type",
+   "showLines": 29,
+   "typeFrom": 20,
+   "phones": [],
+   "audio": "30-09-code/audio/t_users-d89e28bfe9a9.wav",
+   "duration": 13.618
+  },
+  {
+   "id": "why_users",
+   "kind": "explain",
+   "showLines": 29,
+   "focus": [
+    22,
+    28
+   ],
+   "marks": [
+    {
+     "line": 25,
+     "text": "process.env.TEST_USER_EMAIL",
+     "note": "from the environment"
+    }
+   ],
+   "audio": "30-09-code/audio/why_users-4c5fe39129c9.wav",
+   "duration": 18.994
+  },
+  {
+   "id": "one_account",
+   "kind": "explain",
+   "showLines": 29,
+   "audio": "30-09-code/audio/one_account-0ea37090fbdc.wav",
+   "duration": 15.418
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Timeouts, parallel runs and test data",
+   "points": [
+    "Cloud timeouts are 30 s, in targets.ts, never in tests.",
+    "MW_WORKERS: up to your plan's limit.",
+    "Both platforms in one run need more workers than one.",
+    "One account per parallel test when data lives on a server."
+   ],
+   "audio": "30-09-code/audio/remember-17a3cde133f0.wav",
+   "duration": 20.341
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.10  Testing an app that talks to your laptop: tunnels",
+   "audio": "30-09-code/audio/outro-cd2f30cfe823.wav",
+   "duration": 7.709
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

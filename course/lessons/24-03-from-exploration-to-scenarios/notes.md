@@ -17,3 +17,10 @@
 - The placeholder's facts are the app's real behaviour (checked in `demo-app/src/screens/MenuScreen.tsx`,
   `demo-app/App.tsx`, `demo-app/src/data.ts`): search ignores case and surrounding spaces; latte + Tea = Matcha Latte
   and Turmeric Latte; leaving a drink remounts the menu, so search and filter reset.
+
+## Recorded 2026-12-10
+
+- menu.md.txt regenerated with softwrap.py from 24.2's real menu.md (34 scenarios, 632 lines). Steps re-mapped:
+  functional = MENU-018 (latte + Tea), negative = MENU-013 (the only negative one; narrated), edge = MENU-009 and
+  MENU-012, platform = MENU-006 (2 platform scenarios), choice = MENU-026 (Blocked: product decision), priorities =
+  2 P1s. The writer's placeholder is no longer used.

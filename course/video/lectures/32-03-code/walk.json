@@ -1,0 +1,265 @@
+{
+ "title": "32-03",
+ "file": "SKILL.md",
+ "code": "---\nname: triage-failure\ndescription: Diagnose failed Mobilewright test runs from their\n  reports - JUnit XML, screenshots, view trees, logs - and say\n  whether each failure is an app bug, a test bug, a flaky test\n  or an environment problem. Use when a test run failed locally\n  or in CI.\n---\n\n# Triage a failed run\n\nYou read and explain. You do not change code unless the user\nasks afterwards.\n\n## 1. Collect the evidence\n\n- `test-results/junit.xml` (or the path you were given): which\n  tests failed, on which project (ios or android), with what\n  error.\n- Next to it, per failed test: the screenshot and the view tree\n  (`viewTree: 'on-failure'` saves the screen's elements as\n  JSON). Read the view tree as text first; open the screenshot\n  only if the tree does not explain it.\n- The test's source, and the screen objects and flows it calls.\n- In CI: the pull request's diff (`gh pr diff`), to see what\n  changed.\n\n## 2. Classify each failure\n\n- **App bug:** the element exists and shows the wrong value;\n  the same step fails on every run; the diff touched that\n  feature.\n- **Test bug:** a test ID in the code is not in the view tree;\n  the assertion expects old wording; the test depends on\n  another test's leftovers.\n- **Flaky:** passed on retry; fails on one platform only now\n  and then; a spinner or animation is in the view tree at the\n  failure.\n- **Environment:** no device, app failed to install or launch,\n  timeout before the first step, cloud allocation errors.\n\nIf several tests fail the same way at the same step, they are\none problem. Say so once.\n\n## 3. Write the diagnosis\n\nFor each distinct problem:\n\n- **What failed:** test name, platform, the step.\n- **Expected and actual:** quoting the report.\n- **Class and confidence:** high, medium or low, with the\n  evidence that decided it.\n- **Next step:** who should act (app developer or test owner)\n  and the smallest fix. For a suspected flaky test, give the\n  command that would prove it:\n\n      npx mobilewright test <file> -g \"<name>\" \\\n        --repeat-each=20 --retries=0\n\nStart with one line: how many failed, how many distinct\nproblems, the most likely cause. Keep it short enough to read\nin a pull-request comment. Say what you could not determine.\nNever suggest raising a timeout or adding a retry as the fix\nunless the evidence is an environment problem.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "32-03-code/audio/open-c9da35d154ee.wav",
+   "duration": 12.771
+  },
+  {
+   "id": "t_front",
+   "kind": "type",
+   "showLines": 8,
+   "typeFrom": 0,
+   "audio": "32-03-code/audio/t_front-c28469cbb813.wav",
+   "duration": 16.782
+  },
+  {
+   "id": "t_rule",
+   "kind": "type",
+   "showLines": 13,
+   "typeFrom": 8,
+   "audio": "32-03-code/audio/t_rule-44b40d42e77a.wav",
+   "duration": 7.012
+  },
+  {
+   "id": "why_rule",
+   "kind": "explain",
+   "showLines": 13,
+   "focus": [
+    12,
+    13
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "You do not change code",
+     "note": "triage, not surgery"
+    }
+   ],
+   "audio": "32-03-code/audio/why_rule-f1537f343ca6.wav",
+   "duration": 8.313
+  },
+  {
+   "id": "t_collect",
+   "kind": "type",
+   "showLines": 26,
+   "typeFrom": 13,
+   "audio": "32-03-code/audio/t_collect-53e2033aec51.wav",
+   "duration": 29.327
+  },
+  {
+   "id": "why_text",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    20,
+    23
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "Read the view tree as text first",
+     "note": "cheaper than a picture"
+    }
+   ],
+   "audio": "32-03-code/audio/why_text-cad3ca333657.wav",
+   "duration": 18.204
+  },
+  {
+   "id": "t_classify",
+   "kind": "type",
+   "showLines": 43,
+   "typeFrom": 26,
+   "audio": "32-03-code/audio/t_classify-75530aceb8a6.wav",
+   "duration": 36.309
+  },
+  {
+   "id": "why_signs",
+   "kind": "explain",
+   "showLines": 43,
+   "focus": [
+    33,
+    43
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "a test ID in the code is not in the view tree",
+     "note": "our failure"
+    },
+    {
+     "line": 43,
+     "text": "one problem",
+     "note": "say it once"
+    }
+   ],
+   "audio": "32-03-code/audio/why_signs-bf9da86aaf3f.wav",
+   "duration": 22.059
+  },
+  {
+   "id": "t_write",
+   "kind": "type",
+   "showLines": 58,
+   "typeFrom": 43,
+   "audio": "32-03-code/audio/t_write-0d37faad4a8f.wav",
+   "duration": 26.927
+  },
+  {
+   "id": "t_end",
+   "kind": "type",
+   "showLines": 64,
+   "typeFrom": 58,
+   "audio": "32-03-code/audio/t_end-2d8e49ac6214.wav",
+   "duration": 16.455
+  },
+  {
+   "id": "why_never",
+   "kind": "explain",
+   "showLines": 64,
+   "focus": [
+    63,
+    64
+   ],
+   "marks": [
+    {
+     "line": 63,
+     "text": "Never suggest raising a timeout",
+     "note": "the lazy fix"
+    }
+   ],
+   "audio": "32-03-code/audio/why_never-1c948b25d8eb.wav",
+   "duration": 15.047
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 64,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "32-03/android-login.png"
+    }
+   ],
+   "audio": "32-03-code/audio/bridge-3458e86b81f0.wav",
+   "duration": 5.712
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 64,
+   "audio": "32-03-code/audio/run_fail-84b6a7d46c29.wav",
+   "duration": 8.081,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test cart.spec.ts --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › cart.spec.ts:3:1 › adds a small Espresso to the cart (10.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "32-03/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 64,
+   "audio": "32-03-code/audio/prompt-32f23ce956f3.wav",
+   "duration": 18.437,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Follow the skill in .claude/skills/triage-failure/"
+     },
+     {
+      "text": "  SKILL.md. A run just failed on the Android emulator."
+     },
+     {
+      "text": "  Reports: test-results/ and mobilewright-report/."
+     },
+     {
+      "text": "  No pull request, no diff. Write diagnosis.md here."
+     },
+     {
+      "text": "  Change nothing else. Run nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 64,
+   "audio": "32-03-code/audio/agent-6aa3c6fe25d6.wav",
+   "duration": 31.347,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read .claude/skills/triage-failure/SKILL.md"
+     },
+     {
+      "text": "● Glob ourse/lessons/32-03-the-triage-failure-skill/**/*}"
+     },
+     {
+      "text": "● Read test-results/junit.xml"
+     },
+     {
+      "text": "● Read mall-Espresso-to-the-cart-android/error-context.md"
+     },
+     {
+      "text": "● Read essons/32-03-the-triage-failure-skill/cart.spec.ts"
+     },
+     {
+      "text": "● Read t/data/28773207e0fa113979d11e2e6bd8db6e022d9213.md"
+     },
+     {
+      "text": "  … 7 more steps"
+     },
+     {
+      "text": "● Write diagnosis.md",
+      "tone": "ok"
+     },
+     {
+      "text": "  15 turns · 40 s · $0.44",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bridge2",
+   "kind": "explain",
+   "showLines": 64,
+   "audio": "32-03-code/audio/bridge2-42246cb9d5d6.wav",
+   "duration": 4.226
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

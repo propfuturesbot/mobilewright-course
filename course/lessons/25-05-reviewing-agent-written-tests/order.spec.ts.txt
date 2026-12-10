@@ -53,11 +53,10 @@ test.describe('Ordering', () => {
       const dialog = await cartScreen.clearAnd('accept');
 
       // Assert the message, not the title: Android reports
-      // this alert's title as empty.
+      // this alert's title as empty (docs/VERIFIED.md, 1).
       expect(dialog.message).toBe('This removes every item.');
-      await expect(cartScreen.emptyMessage).toHaveText(
-        'Your cart is empty',
-      );
+      await expect(cartScreen.emptyMessage)
+        .toHaveText('Your cart is empty');
     },
   );
 
@@ -72,7 +71,8 @@ test.describe('Ordering', () => {
 
       await expect(cartScreen.orderTitle)
         .toHaveText('Order placed');
-      await expect(cartScreen.orderNumber).toContainText('Order #');
+      await expect(cartScreen.orderNumber)
+        .toHaveText(/^Order #\d+ is being prepared$/);
     },
   );
 });

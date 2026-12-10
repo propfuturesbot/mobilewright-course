@@ -11,56 +11,151 @@
  "steps": [
   {
    "id": "head",
-   "kind": "type",
-   "showLines": 6,
-   "typeFrom": 0,
-   "say": "Now, what the agent wrote. It starts by saying what it read, and what it compared against. Only rules with no scenario yet. Good: no duplicates of what we already have."
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    1,
+    12
+   ],
+   "say": "Now, what the agent wrote, re-wrapped for this screen. It starts by saying what it read, and what it compared against. Only rules a customer can't see, with no scenario yet. Good: no duplicates of what we already have. And an honest line: nothing here has been run on a phone yet.",
+   "marks": [
+    {
+     "line": 9,
+     "text": "Nothing here has been run on a phone yet"
+    }
+   ]
   },
   {
-   "id": "o14",
-   "kind": "type",
-   "showLines": 23,
-   "typeFrom": 6,
+   "id": "table",
+   "kind": "explain",
+   "showLines": 46,
+   "focus": [
+    14,
+    46
+   ],
+   "say": "Then the summary. Fourteen new scenarios, ORD-014 to ORD-027. Three flagged as looking like a bug, three as product questions, and one as a risk if it ships. That's a lot more than I expected from two files of source.",
    "marks": [
     {
      "line": 17,
-     "text": "\"Order placed\" is shown",
-     "note": "the unchecked heading"
+     "text": "Looks like a bug"
+    },
+    {
+     "line": 34,
+     "text": "Risk if it ships"
     }
+   ]
+  },
+  {
+   "id": "o14",
+   "kind": "explain",
+   "showLines": 67,
+   "focus": [
+    50,
+    67
    ],
-   "say": "O R D zero fourteen: placing an order shows the confirmation screen. Expected: Order placed, with the order number. And a source line pointing at the order screen and its test IDs."
+   "say": "Its ORD-014: each order gets its own number. Expected: the second order's number is different from the first. And the source line: set order number, one zero four two. Every order is order one zero four two. Notice it's a flag, not a verdict: looks like a bug. Maybe the real app gets numbers from a server one day. But today, a customer with two orders gets the same number twice.",
+   "marks": [
+    {
+     "line": 64,
+     "text": "setOrderNumber(1042)"
+    },
+    {
+     "line": 67,
+     "text": "Looks like a bug"
+    }
+   ]
   },
   {
    "id": "o15",
-   "kind": "type",
-   "showLines": 40,
-   "typeFrom": 23,
+   "kind": "explain",
+   "showLines": 93,
+   "focus": [
+    69,
+    93
+   ],
+   "say": "And this one I would never have found by tapping. Place an order, then open a cart link while Order placed is still showing, and empty the cart. According to the code, the app shows Order placed again, for an order that was never placed. It traced that through two files, and it's honest that nothing here has run on a phone yet. That's the first thing I'd try.",
    "marks": [
     {
-     "line": 37,
-     "text": "Every order is #1042.",
-     "note": "the evidence"
+     "line": 86,
+     "text": "the order number is only reset by"
     },
     {
-     "line": 39,
-     "text": "Looks like a bug.",
-     "note": "a flag, not a verdict"
+     "line": 90,
+     "text": "cart then shows \"Order placed / Order #1042"
     }
-   ],
-   "say": "O R D zero fifteen: each order gets its own number. Expected: the second order's number is different from the first. And the flag: in the source, every order is one zero four two. Looks like a bug. Notice it's a flag, not a verdict. Maybe the real app gets numbers from a server one day. But today, a customer with two orders gets the same number twice."
+   ]
   },
   {
    "id": "links",
-   "kind": "type",
-   "showLines": 86,
-   "typeFrom": 40,
-   "say": "And three about cart links, from the app's main file. A cart link adds every drink as Small. It ignores items that aren't on the menu. And it signs the demo user in first, if nobody is signed in. Each one is a line of code that no amount of tapping around would have shown us."
+   "kind": "explain",
+   "showLines": 133,
+   "focus": [
+    119,
+    133
+   ],
+   "say": "Then the cart links, from the app's main file. A cart link adds every drink as Small: the link has no way to choose a size. It ignores items that aren't on the menu. It adds to what's already in the cart, which is a useful warning for anyone writing tests with start with cart.",
+   "marks": [
+    {
+     "line": 130,
+     "text": "`addToCart(item, 'Small')`"
+    }
+   ]
+  },
+  {
+   "id": "risk",
+   "kind": "explain",
+   "showLines": 210,
+   "focus": [
+    191,
+    210
+   ],
+   "say": "And this one matters beyond testing. Any cart link signs the demo user in, with no password. That's a deliberate test hook in our app. In a store build, it would be a security hole. So it says: check that release builds turn it off.",
+   "marks": [
+    {
+     "line": 205,
+     "text": "`setUser((u) => u ?? demo)`"
+    },
+    {
+     "line": 209,
+     "text": "it would be a security"
+    }
+   ]
+  },
+  {
+   "id": "bugs",
+   "kind": "explain",
+   "showLines": 353,
+   "focus": [
+    337,
+    353
+   ],
+   "say": "At the end, the probable bugs in one table, each with the line of code. Three of them. And the risk again, because it should not reach a store.",
+   "marks": [
+    {
+     "line": 341,
+     "text": "ORD-014"
+    },
+    {
+     "line": 352,
+     "text": "Also worth raising"
+    }
+   ]
   },
   {
    "id": "review",
    "kind": "explain",
-   "showLines": 86,
-   "say": "Same review as last time, and it's quicker, because every finding points at a line of source you can open. After checking them, I added two to the real ordering catalog: zero fourteen, and the suspicious one, zero fifteen. We'll automate both in the next section, and we'll see what happens when a test meets a bug."
+   "showLines": 364,
+   "focus": [
+    355,
+    364
+   ],
+   "say": "Then the rules it checked and found already covered, so we can trust it looked. Same review as last time, and it's quicker, because every finding points at a line of source you can open. After checking them, I took two into the real ordering catalog. One that it didn't list, because nothing tests it yet: the Order placed screen itself, as ORD-014. And its suspicious one, each order gets its own number, as ORD-015. We'll automate both in the next section, and we'll see what happens when a test meets a bug.",
+   "marks": [
+    {
+     "line": 357,
+     "text": "The same drink in two sizes makes two lines"
+    }
+   ]
   },
   {
    "id": "remember",

@@ -102,13 +102,11 @@
    "marks": [
     {
      "line": 6,
-     "text": "exact versions",
-     "note": "pinned, no ^"
+     "text": "exact versions"
     },
     {
      "line": 10,
-     "text": "| mobilewright | 1.0.1",
-     "note": "the runner"
+     "text": "| mobilewright | 1.0.1"
     }
    ],
    "audio": "26-04-code/audio/s_pkgs-87e2448c947b.wav",
@@ -125,13 +123,11 @@
    "marks": [
     {
      "line": 21,
-     "text": "Cloud drivers load only for their MW_TARGET",
-     "note": "cloud only"
+     "text": "Cloud drivers load only for their MW_TARGET"
     },
     {
      "line": 23,
-     "text": "driver-mobilenext is not in package.json",
-     "note": "comes with mobilewright"
+     "text": "driver-mobilenext is not in package.json"
     }
    ],
    "audio": "26-04-code/audio/why_pkgs-4a0a06ce1a5b.wav",
@@ -148,13 +144,11 @@
    "marks": [
     {
      "line": 35,
-     "text": "Mobilewright starts neither",
-     "note": "start them yourself"
+     "text": "Mobilewright starts neither"
     },
     {
      "line": 46,
-     "text": "only when a signed .ipa is set",
-     "note": "real iPhones"
+     "text": "only when a signed .ipa is set"
     }
    ],
    "audio": "26-04-code/audio/s_phones-9ede9ef24a07.wav",
@@ -166,27 +160,37 @@
    "showLines": 96,
    "focus": [
     55,
-    96
+    74
    ],
    "marks": [
     {
      "line": 57,
-     "text": "src/config/env.ts:",
-     "note": "most of them"
-    },
+     "text": "src/config/env.ts:"
+    }
+   ],
+   "audio": "26-04-code/audio/s_env-259d5a082ce7.wav",
+   "duration": 8.777
+  },
+  {
+   "id": "s_env2",
+   "kind": "explain",
+   "showLines": 96,
+   "focus": [
+    78,
+    96
+   ],
+   "marks": [
     {
-     "line": 76,
-     "text": "src/config/targets.ts:",
-     "note": "the cloud keys"
+     "line": 81,
+     "text": "TESTINGBOT_KEY, TESTINGBOT_SECRET"
     },
     {
      "line": 94,
-     "text": "MW_AUTOFILL",
-     "note": "outside src/config"
+     "text": "MW_AUTOFILL"
     }
    ],
-   "audio": "26-04-code/audio/s_env-a4580261cbdf.wav",
-   "duration": 19.458
+   "audio": "26-04-code/audio/s_env2-4bf3356ba7b2.wav",
+   "duration": 9.288
   },
   {
    "id": "s_ci",
@@ -199,13 +203,11 @@
    "marks": [
     {
      "line": 102,
-     "text": "pull request; push to main",
-     "note": "no required secret"
+     "text": "pull request; push to main"
     },
     {
      "line": 105,
-     "text": "ANTHROPIC_API_KEY",
-     "note": "by name only"
+     "text": "ANTHROPIC_API_KEY"
     }
    ],
    "audio": "26-04-code/audio/s_ci-3303c19f459f.wav",
@@ -217,7 +219,7 @@
    "showLines": 139,
    "focus": [
     115,
-    139
+    129
    ],
    "audio": "26-04-code/audio/s_surprises-ece14592d5bb.wav",
    "duration": 6.502
@@ -233,18 +235,15 @@
    "marks": [
     {
      "line": 117,
-     "text": ".env.example leaves out MW_BUILD",
-     "note": "four missing"
+     "text": ".env.example leaves out MW_BUILD"
     },
     {
      "line": 127,
-     "text": "checking one key only",
-     "note": "half a pair fails"
+     "text": "checking one key only"
     },
     {
      "line": 130,
-     "text": "\"one Allure",
-     "note": "never made"
+     "text": "\"one Allure"
     }
    ],
    "audio": "26-04-code/audio/why_surprises-88cf35218f87.wav",

@@ -14,15 +14,17 @@ test.describe('Ordering', () => {
     'each order gets its own number',
     { tag: ['@regression'] },
     async ({ order, cartScreen }) => {
+      const placed = /^Order #\d+ is being prepared$/;
       await order.startWithCart([menu.espresso]);
       await cartScreen.placeOrderAnd('accept');
-      await expect(cartScreen.orderNumber).toBeVisible();
+      await expect(cartScreen.orderNumber).toHaveText(placed);
       const first = await cartScreen.orderNumber.getText();
-      await cartScreen.orderDone.tap();
+      await cartScreen.done();
 
       await order.startWithCart([menu.latte]);
       await cartScreen.placeOrderAnd('accept');
 
+      await expect(cartScreen.orderNumber).toHaveText(placed);
       await expect(cartScreen.orderNumber).not.toHaveText(first);
     },
   );

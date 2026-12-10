@@ -1,0 +1,277 @@
+{
+ "title": "22-07",
+ "file": "first-suite.spec.ts",
+ "code": "import { test, expect } from '@mobilewright/test';\n\nconst email = process.env.BREWSTOP_EMAIL!;\nconst password = process.env.BREWSTOP_PASSWORD!;\n\ntest.describe('Brew Stop smoke', () => {\n  test.beforeEach(async ({ screen }) => {\n    await screen.getByTestId('login-email').fill(email);\n  });\n\n  test('signing in shows the menu', async ({ screen }) => {\n    await screen.getByTestId('login-password')\n      .fill(password, { mask: true });\n    await screen.getByTestId('login-submit').tap();\n\n    await expect(screen.getByTestId('menu-screen')).toBeVisible();\n    await expect(screen.getByTestId('menu-title'))\n      .toHaveText('Hi Demo, what would you like?');\n  });\n\n  test('a wrong password shows an error', async ({ screen }) => {\n    await screen.getByTestId('login-password')\n      .fill('not-the-password', { mask: true });\n    await screen.getByTestId('login-submit').tap();\n\n    await expect(screen.getByTestId('login-error'))\n      .toHaveText('Wrong email or password');\n    await expect(screen.getByTestId('login-submit')).toBeVisible();\n    await expect(screen.getByTestId('menu-screen')).toBeHidden();\n  });\n\n  test('search narrows the menu list', async ({ screen }) => {\n    await screen.getByTestId('login-password')\n      .fill(password, { mask: true });\n    await screen.getByTestId('login-submit').tap();\n    await expect(screen.getByTestId('menu-count'))\n      .toHaveText('40 items');\n\n    await screen.getByTestId('menu-search').fill('latte');\n\n    await expect(screen.getByTestId('menu-count'))\n      .toHaveText('6 items');\n    await expect(screen.getByTestId('menu-item-5')).toBeVisible();\n    await expect(screen.getByTestId('menu-item-1')).toBeHidden();\n  });\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "22-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "22-07/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "22-07-code/audio/open-afc343915a6c.wav",
+   "duration": 10.263
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "22-07-code/audio/prompt-fb786f607737.wav",
+   "duration": 19.319,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Read the mobilewright-write-tests skill and follow"
+     },
+     {
+      "text": "  it. Write a first smoke suite: sign in, a wrong"
+     },
+     {
+      "text": "  password, search narrows the menu. Account in"
+     },
+     {
+      "text": "  BREWSTOP_EMAIL / BREWSTOP_PASSWORD. Three runs in a"
+     },
+     {
+      "text": "  row on Android. Only this lesson's folder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "22-07-code/audio/agent-8aa10578654b.wav",
+   "duration": 31.533,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read ilewright/skills/mobilewright-write-tests/SKILL.md"
+     },
+     {
+      "text": "● Bash Inspect lesson folder, old spec, config"
+     },
+     {
+      "text": "● Bash Look at neighbouring lesson specs and devices"
+     },
+     {
+      "text": "● terminate_app · launch app"
+     },
+     {
+      "text": "● tap · type demo@brewstop.app · tap · type wrongpass1 · tap"
+     },
+     {
+      "text": "● terminate_app · launch app · tap · type demo@brewstop.app · tap · type coffee123"
+     },
+     {
+      "text": "  … 13 more steps"
+     },
+     {
+      "text": "● Bash Run types, framework rules and lesson format checks"
+     },
+     {
+      "text": "  22 turns · 194 s · $0.75",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "22-07/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "l4_type",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "22-07-code/audio/l4_type-d1d7d630d6b4.wav",
+   "duration": 8.916
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "audio": "22-07-code/audio/l9_type-deac6d7bfe74.wav",
+   "duration": 11.842
+  },
+  {
+   "id": "l9_why",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    7,
+    9
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "test.beforeEach",
+     "note": "runs before every test"
+    }
+   ],
+   "method": {
+    "signature": "test.beforeEach(hook: ({ screen }) => Promise<void>)",
+    "text": "Runs before each test in this describe block, with the same fixtures the test gets."
+   },
+   "audio": "22-07-code/audio/l9_why-63c00bb07085.wav",
+   "duration": 17.322
+  },
+  {
+   "id": "l17_type",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 9,
+   "audio": "22-07-code/audio/l17_type-25a5f7d6a2f2.wav",
+   "duration": 21.255
+  },
+  {
+   "id": "l25_type",
+   "kind": "type",
+   "showLines": 30,
+   "typeFrom": 19,
+   "audio": "22-07-code/audio/l25_type-060cd08b39ef.wav",
+   "duration": 25.509
+  },
+  {
+   "id": "l25_why",
+   "kind": "explain",
+   "showLines": 30,
+   "focus": [
+    26,
+    29
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "'Wrong email or password'"
+    },
+    {
+     "line": 29,
+     "text": "toBeHidden()"
+    }
+   ],
+   "audio": "22-07-code/audio/l25_why-3bdfc80e94f6.wav",
+   "duration": 13.607
+  },
+  {
+   "id": "l35_type",
+   "kind": "type",
+   "showLines": 46,
+   "typeFrom": 30,
+   "audio": "22-07-code/audio/l35_type-6eae697fa22e.wav",
+   "duration": 31.782
+  },
+  {
+   "id": "l35_why",
+   "kind": "explain",
+   "showLines": 46,
+   "focus": [
+    39,
+    44
+   ],
+   "marks": [
+    {
+     "line": 42,
+     "text": "'6 items'"
+    }
+   ],
+   "audio": "22-07-code/audio/l35_why-7428c1c1f7b6.wav",
+   "duration": 22.988
+  },
+  {
+   "id": "run_pass",
+   "kind": "run",
+   "showLines": 46,
+   "audio": "22-07-code/audio/run_pass-a4dd683e9532.wav",
+   "duration": 13.096,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✓ [ios] › first-suite.spec.ts:11:3 › Brew Stop smoke › signing in shows the menu (7.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › first-suite.spec.ts:21:3 › Brew Stop smoke › a wrong password shows an error (8.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › first-suite.spec.ts:11:3 › Brew Stop smoke › signing in shows the menu (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › first-suite.spec.ts:21:3 › Brew Stop smoke › a wrong password shows an error (4.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › first-suite.spec.ts:32:3 › Brew Stop smoke › search narrows the menu list (10.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › first-suite.spec.ts:32:3 › Brew Stop smoke › search narrows the menu list (6.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  6 passed (44.4s)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "22-07/pass-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "22-07/pass-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "An agent writes a first suite",
+   "points": [
+    "Give it the scenarios, the skill and the limits.",
+    "It explores each one, writes, then runs it 3 times.",
+    "Check facts like counts against the app yourself.",
+    "Run the suite on the phone it didn't explore."
+   ],
+   "audio": "22-07-code/audio/remember-adea93b7d53c.wav",
+   "duration": 18.158
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "22.8  What the skill refuses to do",
+   "audio": "22-07-code/audio/outro-23a842dfeef9.wav",
+   "duration": 13.56
+  }
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

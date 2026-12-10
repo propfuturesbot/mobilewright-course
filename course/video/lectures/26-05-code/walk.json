@@ -1,0 +1,256 @@
+{
+ "title": "26-05",
+ "file": "COVERAGE.md",
+ "code": "# Coverage map\n\nFrom `npx mobilewright test ./tests --list`: \"Total: 62 tests\nin 8 files\". That is 31 tests, each listed once for ios and\nonce for android. Tags come from the same list (`--reporter\n=json`).\n\n| Feature      | File, under tests/        | Tests | smoke |\n| ------------ | ------------------------- | ----- | ----- |\n| First launch | auth/first-launch.spec.ts | 1     | 0     |\n| Sign in      | auth/login.spec.ts        | 4     | 1     |\n| Ordering     | cart/order.spec.ts        | 6     | 1     |\n| Help page    | help/help-webview.spec.ts | 2     | 0     |\n| Menu         | menu/menu.spec.ts         | 6     | 1     |\n| Deep links   | navigation/deep-links...  | 3     | 1     |\n| Settings     | settings/settings.spec.ts | 5     | 1     |\n| Stores       | stores/nearest-store...   | 4     | 1     |\n| Total        |                           | 31    | 6     |\n\nEvery other test is @regression: 25 in all.\n\n## Skipped or fixme on a platform\n\nThe list shows every test as expected to pass. These\nconditions sit in the spec files and apply at run time:\n\n- Android, test.fixme: the 2 help tests. A second web-view\n  session in one run hangs mobilecli.\n  (tests/help/help-webview.spec.ts:8, docs/VERIFIED.md)\n- Android, test.fixme: the 4 store tests. setGeolocation\n  does not reach the app on the local emulator.\n  (tests/stores/nearest-store.spec.ts:7, docs/VERIFIED.md)\n- Real iPhone, test.skip: the first-launch test. App data\n  cannot be cleared there. Simulators run it.\n  (tests/auth/first-launch.spec.ts:7)\n\n## Gaps\n\nScenarios not automated (docs/scenarios/*.md):\n\n- P1: none.\n- P2: ORD-007, ORD-010, ORD-013, SIGN-006, SIGN-007.\n- P3: ORD-008, ORD-011, ORD-012, SIGN-008, SIGN-009.\n- SIGN-010 is \"Won't automate\", with a reason.\n\nFeatures with no scenario file:\n\n- Only sign-in.md and ordering.md exist. Menu, deep links,\n  settings, stores and the help page have tests but no\n  scenarios. (Deep links share ORD-006 in ordering.md.)\n\nFeatures with no @smoke test:\n\n- First launch and the help page.\n\nAlso seen:\n\n- ORD-009: the table says Automated, but its own\n  \"Automated by\" row still says \"—\". (ordering.md:139)",
+ "phones": [],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-05-code/audio/prompt-66a8cb09972f.wav",
+   "duration": 14.675,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Follow map 2 in .claude/skills/map-framework/SKILL.md,"
+     },
+     {
+      "text": "  the coverage map. Get the test list from \"npx"
+     },
+     {
+      "text": "  mobilewright test ./tests --list\", not by reading files."
+     },
+     {
+      "text": "  Give a table of feature, spec file, number of tests and"
+     },
+     {
+      "text": "  number of @smoke tests, then which tests are skipped or"
+     },
+     {
+      "text": "  fixme on a platform. Then the gaps: scenarios in"
+     },
+     {
+      "text": "  docs/scenarios/ that are not automated, by priority,"
+     },
+     {
+      "text": "  features with no scenario file, and features with no"
+     },
+     {
+      "text": "  @smoke test. Write it to course/lessons/26-05-the-"
+     },
+     {
+      "text": "  coverage-map/maps/COVERAGE.md. Keep lines under 68"
+     },
+     {
+      "text": "  characters. Do not change any other file."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "26-05-code/audio/agent-0f6ad6100754.wav",
+   "duration": 20.108,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read .claude/skills/map-framework/SKILL.md"
+     },
+     {
+      "text": "● Bash List tests, scenarios and lesson folder"
+     },
+     {
+      "text": "● Bash List tests as JSON with tags and annotations"
+     },
+     {
+      "text": "● Bash Save the test list as JSON"
+     },
+     {
+      "text": "● Bash Print tags and annotations per test"
+     },
+     {
+      "text": "● Grep e|tags|expectedStatus|projectName|type|file|line)\""
+     },
+     {
+      "text": "  … 10 more steps"
+     },
+     {
+      "text": "● Grep ^.{68,}$"
+     },
+     {
+      "text": "  18 turns · 54 s · $0.61",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s_table",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    1,
+    20
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "Total: 62 tests"
+    },
+    {
+     "line": 18,
+     "text": "| 31    | 6"
+    }
+   ],
+   "audio": "26-05-code/audio/s_table-421ab54249b8.wav",
+   "duration": 17.09
+  },
+  {
+   "id": "why_table",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    8,
+    18
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "| 1     | 0"
+    },
+    {
+     "line": 13,
+     "text": "| 2     | 0"
+    }
+   ],
+   "audio": "26-05-code/audio/why_table-b007982dbc52.wav",
+   "duration": 15.418
+  },
+  {
+   "id": "s_platforms",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    22,
+    35
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "The list shows every test as expected to pass"
+    },
+    {
+     "line": 27,
+     "text": "the 2 help tests"
+    },
+    {
+     "line": 30,
+     "text": "the 4 store tests"
+    }
+   ],
+   "audio": "26-05-code/audio/s_platforms-9dd3a9cb519f.wav",
+   "duration": 19.644
+  },
+  {
+   "id": "why_platforms",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    30,
+    32
+   ],
+   "marks": [
+    {
+     "line": 31,
+     "text": "does not reach the app on the local emulator"
+    }
+   ],
+   "audio": "26-05-code/audio/why_platforms-d26b819125f9.wav",
+   "duration": 16.347
+  },
+  {
+   "id": "s_gaps",
+   "kind": "explain",
+   "showLines": 59,
+   "focus": [
+    37,
+    59
+   ],
+   "marks": [
+    {
+     "line": 42,
+     "text": "ORD-007"
+    },
+    {
+     "line": 58,
+     "text": "ORD-009"
+    }
+   ],
+   "audio": "26-05-code/audio/s_gaps-5148b80b0105.wav",
+   "duration": 15.279
+  },
+  {
+   "id": "why_gaps",
+   "kind": "explain",
+   "showLines": 59,
+   "focus": [
+    39,
+    44
+   ],
+   "marks": [
+    {
+     "line": 41,
+     "text": "P1: none."
+    },
+    {
+     "line": 42,
+     "text": "P2: ORD-007"
+    }
+   ],
+   "audio": "26-05-code/audio/why_gaps-f18acddc42ad.wav",
+   "duration": 20.201
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "The coverage map",
+   "points": [
+    "Ask the runner for the test list: --list runs nothing.",
+    "A coverage map is really a map of the gaps.",
+    "Check what is skipped on each platform.",
+    "Compare tests with the scenario catalog."
+   ],
+   "audio": "26-05-code/audio/remember-515e4a7bf289.wav",
+   "duration": 16.858
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "26.6  A glossary and the unwritten rules",
+   "audio": "26-05-code/audio/outro-3e3566ef4052.wav",
+   "duration": 11.749
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .claude/skills",
+  "  ▾ course/lessons",
+  "    ▾ 26-05-the-coverage-map",
+  "      ▾ maps",
+  "          COVERAGE.md",
+  "  ▸ docs",
+  "  ▸ src",
+  "  ▸ tests",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

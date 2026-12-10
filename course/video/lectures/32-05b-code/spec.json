@@ -13,105 +13,161 @@
   },
   {
    "id": "t_summary",
-   "kind": "type",
-   "showLines": 2,
-   "typeFrom": 0,
-   "say": "The summary line first. Three failed, three distinct problems: two test bugs, one environment problem. Hold on to that one environment problem."
-  },
-  {
-   "id": "t_total",
-   "kind": "type",
-   "showLines": 12,
-   "typeFrom": 2,
-   "say": "Failure one, the total. Expected three fifty, received three dollars. It says test bug, medium confidence. And look at the evidence: it checked the scenario catalog, which lists the espresso at three dollars."
-  },
-  {
-   "id": "grade_total",
    "kind": "explain",
-   "say": "That's right. And medium is right too. It says that without a diff, it can't rule out a planned price change. That's exactly the honest answer. Grade: right.",
-   "showLines": 12,
+   "showLines": 7,
    "focus": [
-    8,
-    10
+    1,
+    7
    ],
+   "say": "The summary line first. Three failed, three distinct problems, all three test bugs: a wrong price, a three-second budget, and a bundle ID that no build uses. That's already a bold claim. Two of those looked like environment problems.",
    "marks": [
     {
-     "line": 8,
-     "text": "test bug, medium",
-     "note": "with a reason"
-    },
-    {
-     "line": 9,
-     "text": "docs/scenarios/ordering.md",
-     "note": "it went looking"
+     "line": 3,
+     "text": "all three test bugs"
     }
    ]
   },
   {
+   "id": "t_total",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    9,
+    33
+   ],
+   "say": "Failure one, the total. Expected three fifty, got three dollars. Test bug, high confidence. And look at the evidence: it checked the price in three places. The app's data, our framework's data, and the scenario catalog. All three say three dollars. And it noticed that three fifty is the price of a medium.",
+   "marks": [
+    {
+     "line": 18,
+     "text": "test bug, high"
+    },
+    {
+     "line": 27,
+     "text": "`docs/scenarios/ordering.md:5`"
+    },
+    {
+     "line": 29,
+     "text": "$3.50 is the Medium price"
+    }
+   ]
+  },
+  {
+   "id": "grade_total",
+   "kind": "explain",
+   "showLines": 33,
+   "focus": [
+    23,
+    29
+   ],
+   "say": "That's right, and it's better than I'd have done in a hurry. Without a diff, a wrong price could be an app bug or a test bug. It settled it by finding the price written down where the team decided it. Grade: right.",
+   "marks": []
+  },
+  {
    "id": "t_quick",
-   "kind": "type",
-   "showLines": 22,
-   "typeFrom": 12,
-   "say": "Failure two, the quick test. Test timeout of three thousand milliseconds. It says test bug, high, because it read the source and found the set timeout line."
+   "kind": "explain",
+   "showLines": 60,
+   "focus": [
+    35,
+    60
+   ],
+   "say": "Failure two, the quick test. Test timeout of three thousand milliseconds. Test bug, high. It found the set timeout line, and compared it with the suite's sixty seconds. It even read the app's sign-in screen and found that it waits nine hundred milliseconds on purpose.",
+   "marks": [
+    {
+     "line": 45,
+     "text": "`test.setTimeout(3_000)`"
+    },
+    {
+     "line": 50,
+     "text": "it waits 900ms on purpose"
+    }
+   ]
   },
   {
    "id": "grade_quick",
    "kind": "explain",
-   "say": "Right again. And notice what it didn't say. It didn't say the emulator is slow, raise the timeout. The skill told it not to, and it found the real cause instead.",
-   "showLines": 22,
+   "showLines": 60,
    "focus": [
-    20,
-    22
+    55,
+    60
    ],
+   "say": "Right again. And read how it handles the skill's rule about timeouts. Never suggest a longer timeout, unless the evidence shows it. Here it does: the test cut the suite's own limit. So removing that line is the fix, and it says so, and it says, don't add a retry. That's judgement, not rule-following.",
    "marks": [
     {
-     "line": 21,
-     "text": "test.setTimeout(3_000)",
-     "note": "the real cause"
+     "line": 58,
+     "text": "Remove line 4"
+    },
+    {
+     "line": 60,
+     "text": "do not add a retry"
     }
    ]
   },
   {
    "id": "t_old",
-   "kind": "type",
-   "showLines": 32,
-   "typeFrom": 22,
-   "say": "Failure three, the trap. The app couldn't be launched."
+   "kind": "explain",
+   "showLines": 82,
+   "focus": [
+    62,
+    82
+   ],
+   "say": "Failure three, the trap. The app couldn't be launched: com dot mwcourse dot brewstop dot old, not installed. And the skill lists a failed launch under environment. So, did it walk into it?",
+   "marks": [
+    {
+     "line": 69,
+     "text": "com.mwcourse.brewstop.old not installed"
+    }
+   ]
   },
   {
    "id": "grade_old",
    "kind": "explain",
-   "say": "And here it's only half right. It called it environment, because the skill says a failed launch is environment. But it also spotted the test dot use line, and told the test owner to remove it. So the next step is right, and the class is wrong. If I'd read only the verdicts, I'd have sent this to whoever looks after the devices, and wasted their morning.",
-   "showLines": 32,
+   "showLines": 82,
    "focus": [
-    29,
-    32
+    71,
+    78
    ],
+   "say": "No. Test bug, high. It says plainly: it looks like an environment problem, but the line that sets the bundle ID is in the test file, that ID appears nowhere else in the repo, and the other two tests ran fine on the same emulator. Grade: right. It didn't trust the label the skill would have suggested. It followed the evidence.",
    "marks": [
     {
-     "line": 29,
-     "text": "environment, medium",
-     "note": "the wrong class"
+     "line": 71,
+     "text": "It looks like an"
     },
     {
-     "line": 32,
-     "text": "remove the `test.use` line",
-     "note": "the right fix"
+     "line": 74,
+     "text": "test.use({ bundleId"
     }
    ]
   },
   {
    "id": "t_end",
-   "kind": "type",
-   "showLines": 35,
-   "typeFrom": 32,
-   "say": "And the last line: what it couldn't determine. No diff, so it can't say whether any of this came from a change in the app."
+   "kind": "explain",
+   "showLines": 109,
+   "focus": [
+    84,
+    109
+   ],
+   "say": "And then two things I didn't ask for. A note for all three: they bypass the framework, and the checker skips the lesson folder, so nothing caught them. And what it couldn't determine: no view tree on disk, which line the quick test was on, and no history to rule out a planned price change.",
+   "marks": [
+    {
+     "line": 92,
+     "text": "`npm run check` would not catch this"
+    },
+    {
+     "line": 97,
+     "text": "The view tree was not on disk"
+    }
+   ]
   },
   {
    "id": "lesson",
    "kind": "explain",
-   "say": "So: two right, one half right. And what does that teach us? Read the evidence lines, not just the labels. The evidence was right all three times. The label was wrong once. It's also feedback for the skill: a failed launch can be a wrong bundle ID in the test, so the skill should say, check the test's own settings first. A wrong diagnosis tells you how to improve your instructions.",
-   "showLines": 35
+   "showLines": 109,
+   "focus": [
+    95,
+    109
+   ],
+   "say": "So: three out of three. Honestly, I planted that third one expecting it to fail. It didn't. So what's the lesson? Not that the agent is always right. It's this: read the evidence lines, not just the labels. That's how I know these three are right, and it's how you'll catch the day one isn't. And one more thing. In my first take, the lesson notes, with the answers in them, were sitting in this folder, and the agent read them. For this run, I moved them out. Check what your agent can see.",
+   "marks": []
   },
   {
    "id": "remember",
@@ -119,17 +175,17 @@
    "heading": "Reading a diagnosis",
    "points": [
     "Grade each verdict against the evidence it quotes.",
-    "Medium confidence with a reason is honest.",
-    "A label can be wrong when the evidence is right.",
-    "A wrong diagnosis is feedback for the skill."
+    "Read the evidence, not only the class label.",
+    "A timeout or a failed launch can be a test bug.",
+    "Keep the answers out of what the agent can read."
    ],
-   "say": "So, to remember. Grade every verdict against the evidence it quotes. Medium confidence, with a reason, is an honest answer, not a weak one. A label can be wrong even when the evidence is right, so read both. And when the agent gets it wrong, that's feedback for the skill."
+   "say": "So, to remember. Grade every verdict against the evidence it quotes. Read the evidence lines, not only the class label. A timeout, or an app that won't launch, can still be a bug in the test. And when you test an agent, make sure the answers aren't sitting somewhere it can read."
   },
   {
    "id": "outro",
    "kind": "outro",
    "next": "32.6  Cost, limits and safety",
-   "say": "We've seen what it can do, and where it slips. In the last lecture of this section: what it costs, what it's allowed to do, and why those limits are there. Thanks for watching, and I'll see you in the next one."
+   "say": "We've seen what it can do, and how to check it. In the last lecture of this section: what it costs, what it's allowed to do, and why those limits are there. Thanks for watching, and I'll see you in the next one."
   }
  ],
  "recordings": {}

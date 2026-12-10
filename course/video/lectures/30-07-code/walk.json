@@ -1,0 +1,254 @@
+{
+ "title": "30-07",
+ "file": "terminal.sh",
+ "code": "# Which Mobilewright versions does a driver support?\nnpm view @browserstack/mobilewright peerDependencies\nnpm view @testmuai/mobilewright peerDependencies\n\n# Compare with a driver that does install today\nnpm view @testingbot/mobilewright-driver peerDependencies\n\n# What npm says if you try anyway\nnpm i -D @browserstack/mobilewright\n\n# Forcing it: at your own risk, never in this course\n# npm i -D @browserstack/mobilewright --legacy-peer-deps",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-07-code/audio/open-fca63e06e000.wav",
+   "duration": 9.659
+  },
+  {
+   "id": "t_view",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "30-07-code/audio/t_view-4643377d71a6.wav",
+   "duration": 10.263
+  },
+  {
+   "id": "run_bs",
+   "kind": "run",
+   "showLines": 3,
+   "audio": "30-07-code/audio/run_bs-a0b66f652e6e.wav",
+   "duration": 21.502,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm view @browserstack/mobilewright peerDependencies",
+      "tone": "plain"
+     },
+     {
+      "text": "{"
+     },
+     {
+      "text": "  mobilewright: '>=0.0.60 <0.1.0',"
+     },
+     {
+      "text": "  '@mobilewright/core': '>=0.0.60 <0.1.0',"
+     },
+     {
+      "text": "  '@mobilewright/protocol': '>=0.0.60 <0.1.0'"
+     },
+     {
+      "text": "}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_tmu",
+   "kind": "run",
+   "showLines": 3,
+   "audio": "30-07-code/audio/run_tmu-d64e2238418c.wav",
+   "duration": 5.805,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm view @testmuai/mobilewright peerDependencies",
+      "tone": "plain"
+     },
+     {
+      "text": "{ '@mobilewright/protocol': '>=0.0.56 <0.1.0' }"
+     }
+    ]
+   }
+  },
+  {
+   "id": "why_peer",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    1,
+    3
+   ],
+   "marks": [
+    {
+     "line": 2,
+     "text": "peerDependencies",
+     "note": "which versions it supports"
+    }
+   ],
+   "audio": "30-07-code/audio/why_peer-f97360bece08.wav",
+   "duration": 14.025
+  },
+  {
+   "id": "t_compare",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 3,
+   "audio": "30-07-code/audio/t_compare-2cdbb08ede7e.wav",
+   "duration": 6.582
+  },
+  {
+   "id": "run_tb",
+   "kind": "run",
+   "showLines": 6,
+   "audio": "30-07-code/audio/run_tb-76d60549fbb0.wav",
+   "duration": 14.768,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm view @testingbot/mobilewright-driver peerDependencies",
+      "tone": "plain"
+     },
+     {
+      "text": "{"
+     },
+     {
+      "text": "  '@mobilewright/protocol': '>=0.0.53 <0.1.0 || ^1.0.0',"
+     },
+     {
+      "text": "  'testingbot-tunnel-launcher': '>=1.1.0'"
+     },
+     {
+      "text": "}"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t_install",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 6,
+   "audio": "30-07-code/audio/t_install-dec29093e67b.wav",
+   "duration": 4.737
+  },
+  {
+   "id": "run_install",
+   "kind": "run",
+   "showLines": 9,
+   "audio": "30-07-code/audio/run_install-9af4b6c23e67.wav",
+   "duration": 23.917,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npm i -D @browserstack/mobilewright",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "npm error code ERESOLVE",
+      "tone": "bad"
+     },
+     {
+      "text": "npm error ERESOLVE unable to resolve dependency tree",
+      "tone": "bad"
+     },
+     {
+      "text": "npm error"
+     },
+     {
+      "text": "npm error While resolving: mobilewright-framework@1.0.0"
+     },
+     {
+      "text": "npm error Found: mobilewright@1.0.1"
+     },
+     {
+      "text": "npm error node_modules/mobilewright"
+     },
+     {
+      "text": "npm error   dev mobilewright@\"1.0.1\" from the root project"
+     },
+     {
+      "text": "npm error"
+     },
+     {
+      "text": "npm error Could not resolve dependency:",
+      "tone": "bad"
+     },
+     {
+      "text": "npm error peer mobilewright@\">=0.0.60 <0.1.0\" from @browserstack/mobilewright@0.2.0",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "code_path",
+   "kind": "explain",
+   "showLines": 9,
+   "audio": "30-07-code/audio/code_path-75c9023b53e6.wav",
+   "duration": 23.313
+  },
+  {
+   "id": "t_force",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "audio": "30-07-code/audio/t_force-da805b79f77b.wav",
+   "duration": 6.8
+  },
+  {
+   "id": "why_force",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    11,
+    12
+   ],
+   "marks": [
+    {
+     "line": 12,
+     "text": "--legacy-peer-deps",
+     "note": "at your own risk"
+    }
+   ],
+   "audio": "30-07-code/audio/why_force-25b6a957a425.wav",
+   "duration": 14.675
+  },
+  {
+   "id": "recheck",
+   "kind": "explain",
+   "showLines": 12,
+   "audio": "30-07-code/audio/recheck-00f32a7b6e19.wav",
+   "duration": 13.143
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Not installable today",
+   "points": [
+    "A peer dependency says which Mobilewright versions a driver supports.",
+    "BrowserStack and TestMu still require below 0.1.0.",
+    "Check with npm view <package> peerDependencies.",
+    "Don't force it with --legacy-peer-deps."
+   ],
+   "audio": "30-07-code/audio/remember-421e9fca9655.wav",
+   "duration": 16.811
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.8  The cloud workflow",
+   "audio": "30-07-code/audio/outro-e908621fb927.wav",
+   "duration": 9.706
+  }
+ ],
+ "language": "bash",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      targets.ts",
+  "  docs/CLOUD.md",
+  "  package.json"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

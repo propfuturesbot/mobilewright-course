@@ -19,3 +19,8 @@
 - Replace `terminal.agent` with the session's real tool calls (the lane does this from the stream).
 - The `why_reality` narration names the navigator.ts finding. If the agent does not report it, change that sentence
   to "I checked one thing it didn't mention..." and keep the fact (it is true).
+
+
+## Recorded 2026-12-10
+
+- AGENT real (11 turns, 42 s). LAYERS.md rewritten by the agent (85 lines, a 7-row table and a reality check with two doc/code mismatches); steps re-authored as section reveals (explain) instead of typing. The agent also read this folder's notes.md and the previous LAYERS.md.

@@ -150,7 +150,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 66,
-   "say": "And this is the real session. Watch the phone. It checks the devices, reads the existing menu tests and the screen object, and opens the menu with a deep link. Then it reads the screen as text, and starts trying things. A search for latte. Capitals. Only spaces. An emoji. A filter on top of a search. A long press, and another one. It opens a drink and presses Back. Every step is a tool call you can see on the left."
+   "say": "And this is the real session. Watch the phone. It checks the phones, reads the scenario format, the existing menu tests, the screen object and the app's menu data. Then it launches the app and signs in through the form, because it wants to try Remember me too. Then it reads the screen as text, and starts trying things. Searches: in capitals, with spaces, a hundred and forty characters, a word that matches nothing. Every filter, filters with search, favourites on and off, leaving and coming back, Back, rotating the phone. Sixty turns, about six and a half minutes, two dollars eighty-three. And its report says it signed out at the end, so the phone isn't left signed in."
   }
  ],
  "terminal": {
@@ -183,36 +183,31 @@
   ],
   "agent": [
    {
-    "text": "● Skill explore-app"
+    "text": "● Bash List connected phones and relevant folders"
    },
    {
-    "text": "● Bash npx mobilewright devices"
+    "text": "● Bash Read scenario format, menu tests, screens, deep links"
    },
    {
-    "text": "● Read tests/menu/menu.spec.ts"
+    "text": "● Bash Read menu data and locate app menu source"
    },
    {
-    "text": "● Read src/screens/menu.screen.ts"
+    "text": "● Bash Find app package name and adb devices"
    },
    {
-    "text": "● mobile_open_url brewstop://login?as=demo"
+    "text": "● Bash Find the app's package name"
    },
    {
-    "text": "● mobile_list_elements_on_screen"
+    "text": "● launch app"
    },
    {
-    "text": "● mobile_type_keys latte · LATTE · '   ' · ☕"
+    "text": "  … 50 more steps"
    },
    {
-    "text": "● Write menu.md",
-    "tone": "ok"
+    "text": "● Bash Run types, framework rules and lesson format checks"
    },
    {
-    "text": "● Write report.md",
-    "tone": "ok"
-   },
-   {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "  60 turns · 388 s · $2.83",
     "tone": "ok"
    }
   ]

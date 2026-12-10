@@ -28,86 +28,130 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "This one's quick. Three reads and one write. It doesn't need the whole repo for this. Three files are enough to see a pattern, and few enough that I can check every line of what it says."
+   "say": "This one's quick. It reads the three files, and checks them for the patterns it's about to call forbidden. Then one write, and a check of its own line lengths. Eight turns, thirty-five seconds. It doesn't need the whole repo for this. Three files are enough to see a pattern, and few enough that I can check every line of what it says."
   },
   {
-   "id": "t_head",
-   "kind": "type",
+   "id": "s_head",
+   "kind": "explain",
    "showLines": 4,
-   "typeFrom": 0,
-   "say": "It starts by saying which three files it read. So if it's wrong about something, I know exactly where to look."
+   "focus": [
+    1,
+    4
+   ],
+   "say": "It starts by saying which three files it read. So if it's wrong about something, I know exactly where to look.",
+   "marks": []
   },
   {
-   "id": "t_1_4",
-   "kind": "type",
-   "showLines": 14,
-   "typeFrom": 4,
-   "say": "The first four are the shape of a test file. One import line, from source slash fixtures. One describe per file, named after the feature. Test names that read like a sentence about the app. And a tag on every test."
+   "id": "s_1_4",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    6,
+    19
+   ],
+   "say": "The first four are the shape of a test file. One import line, from source slash fixtures. One describe per file, named after the feature in a word. Test names that read like a sentence about the app. And a tag on every test, with exactly one smoke test per file, and it comes first. I hadn't noticed that one.",
+   "marks": [
+    {
+     "line": 6,
+     "text": "from '../../src/fixtures' only"
+    },
+    {
+     "line": 18,
+     "text": "one @smoke test, and it comes first"
+    }
+   ]
   },
   {
    "id": "why_names",
    "kind": "explain",
-   "showLines": 14,
+   "showLines": 19,
    "focus": [
-    10,
-    12
+    12,
+    15
    ],
+   "say": "Number three is the one I'd have got wrong on my own. Names here aren't test clear cart, or verify empty. They're sentences, in lower case, about what the app does. Taking the last one out removes the line. When a test fails, its name is the first thing anyone reads, so it should tell them what broke.",
    "marks": [
     {
-     "line": 11,
-     "text": "'taking the last one out removes the line'",
-     "note": "a sentence, not an ID"
+     "line": 14,
+     "text": "'taking the last one out removes the line'"
     }
-   ],
-   "say": "Number three is the one I'd have got wrong on my own. Names here aren't test clear cart, or verify empty. They're sentences, in lower case, about what the app does. Taking the last one out removes the line. When a test fails, its name is the first thing anyone reads, so it should tell them what broke."
+   ]
   },
   {
-   "id": "t_5_7",
-   "kind": "type",
-   "showLines": 22,
-   "typeFrom": 14,
-   "say": "Then how a test runs. It starts in the right state with a deep link, not by tapping through sign-in. Arrange, act, assert, with a blank line between. And data comes by name, but the words on the screen are written out."
+   "id": "s_5_7",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    20,
+    32
+   ],
+   "say": "Then how a test runs. It starts in the right state with a deep link, never the sign-in form. Arrange, act, assert, with a blank line between each part. And data comes by name, menu dot espresso, but the words on the screen are written out.",
+   "marks": [
+    {
+     "line": 20,
+     "text": "With a deep link, never the sign-in"
+    },
+    {
+     "line": 25,
+     "text": "Arrange, act, assert"
+    }
+   ]
   },
   {
    "id": "why_deeplink",
    "kind": "explain",
-   "showLines": 22,
+   "showLines": 32,
    "focus": [
-    15,
-    17
+    20,
+    24
    ],
+   "say": "Number five is the big time-saver. None of these tests sign in through the form. They jump straight to where they need to be with a deep link. Start with cart puts the drinks in the cart before the test even begins. And when every test in a file starts the same way, that goes in before each.",
    "marks": [
     {
-     "line": 16,
-     "text": "order.startWithCart",
-     "note": "no taps to get there"
+     "line": 21,
+     "text": "order.startWithCart([...])"
+    },
+    {
+     "line": 23,
+     "text": "test.beforeEach"
     }
-   ],
-   "say": "Number five is the big time-saver. None of these tests sign in through the form, unless the test is about signing in. They jump straight to where they need to be with a deep link. Start with cart puts the drinks in the cart before the test even begins."
+   ]
   },
   {
-   "id": "t_8_9",
-   "kind": "type",
-   "showLines": 26,
-   "typeFrom": 22,
-   "say": "And the last two. The dialog habit we met in the glossary: check the message, not the title. And a short list of things none of the three ever does."
+   "id": "s_8_9",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    33,
+    42
+   ],
+   "say": "And the last two. The dialog habit we met in the glossary: check the message, not the title, with a comment saying why. And a list of things none of the three ever does: no get by calls, no sleeps, no passwords, no ifs or loops. The screen does the finding, and the assertion does the waiting.",
+   "marks": [
+    {
+     "line": 35,
+     "text": "Check dialog.message, not the title"
+    },
+    {
+     "line": 40,
+     "text": "The screen does the finding"
+    }
+   ]
   },
   {
    "id": "check_one",
    "kind": "explain",
-   "showLines": 26,
+   "showLines": 42,
    "focus": [
-    18,
-    19
+    25,
+    28
    ],
+   "say": "Now, I don't just trust the list. I open one claim and look. Order spec, lines thirty-three to thirty-eight: start with cart, a blank line, decrease, a blank line, expect. Arrange, act, assert, exactly as it says. One check, and the list has earned a bit of trust.",
    "marks": [
     {
-     "line": 19,
-     "text": "(order.spec.ts:34-38)",
-     "note": "open it and look"
+     "line": 28,
+     "text": "order.spec.ts:33-38"
     }
-   ],
-   "say": "Now, I don't just trust the list. I open one claim and look. Order spec, lines thirty-four to thirty-eight: start with cart, a blank line, decrease, a blank line, expect. Arrange, act, assert, exactly as it says. One check, and the list has earned a bit of trust."
+   ]
   },
   {
    "id": "remember",
@@ -167,18 +211,57 @@
   ],
   "agent": [
    {
-    "text": "● Read tests/cart/order.spec.ts",
-    "tone": "ok"
+    "text": "● Bash Show the three test files and lesson folder"
    },
    {
-    "text": "● Read tests/settings/settings.spec.ts"
+    "text": "● Bash Inspect existing CONVENTIONS.md and its history"
    },
    {
-    "text": "● Read tests/menu/menu.spec.ts"
+    "text": "● Bash Check the three tests for forbidden patterns"
    },
    {
     "text": "● Write CONVENTIONS.md",
     "tone": "ok"
+   },
+   {
+    "text": "● Bash Check line lengths and changed files"
+   },
+   {
+    "text": "● Grep ^.{68,}$"
+   },
+   {
+    "text": "● Bash Run project checks and show changed files"
+   },
+   {
+    "text": "  8 turns · 35 s · $0.39",
+    "tone": "ok"
+   }
+  ],
+  "agent-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Read three existing tests: tests/cart/order.spec.ts,"
+   },
+   {
+    "text": "  tests/settings/settings.spec.ts and"
+   },
+   {
+    "text": "  tests/menu/menu.spec.ts. Summarise the house style they"
+   },
+   {
+    "text": "  share as a numbered list: imports, describe blocks, test"
+   },
+   {
+    "text": "  names, tags, how a test starts, layout, test data,"
+   },
+   {
+    "text": "  dialogs, and what none of them ever does. Give a file"
+   },
+   {
+    "text": "  and line for each item. Write it to"
    }
   ]
  },

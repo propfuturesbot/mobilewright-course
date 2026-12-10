@@ -104,7 +104,7 @@
    "kind": "run",
    "run": "smoke",
    "showLines": 35,
-   "say": "M W underscore target equals mobile next, npm run test colon smoke. This time it's only the Android project, on a real phone, because I haven't set a signed iPhone app. Same tests, same result in the terminal."
+   "say": "M W underscore target equals mobile next, npm run test colon smoke. This time it's only the Android project, on a real phone, because I haven't set a signed iPhone app. Right at the start, the driver prints a link to this run on Mobile Next. Then the same tests, the same result in the terminal: five passed, and one skipped. The skipped one is the Tokyo store test, which we mark fix me on Android."
   },
   {
    "id": "uploaded",
@@ -116,7 +116,7 @@
      "src": "30-05/mobilenext-run.png"
     }
    ],
-   "say": "And here's the bit that's special to Mobile Next. When the run ends, the driver uploads the results to mobilenext dot A I by itself, and there's our run, on their site. If you'd rather it didn't, the driver takes a test result option: upload report on, off, or only on failure. We use the default, which is on."
+   "say": "And here's the bit that's special to Mobile Next. When the run ends, the driver uploads the results to mobilenext dot A I by itself. That link opens this page: every test, by file, with its time. One thing to notice: the Tokyo test is listed with a green dot, but it never ran. It was skipped, so read the counts, not just the colours. If you'd rather it didn't upload, the driver takes a test result option: upload report on, off, or only on failure. We use the default, which is on."
   },
   {
    "id": "remember",
@@ -147,29 +147,44 @@
     "text": ""
    },
    {
-    "text": "> mobilewright test tests --grep @smoke"
-   },
-   {
-    "text": ""
+    "text": "> mobilewright test ./tests --grep @smoke"
    },
    {
     "text": "Running 6 tests using 2 workers"
    },
    {
-    "text": ""
+    "text": "  Test run: https://app.mobilenext.ai/dashboard/test-results/228e10c0-…"
    },
    {
-    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "text": "  ✓ [android] › cart/order.spec.ts › a customer orders a drink from the menu (23.3s)",
     "tone": "ok"
    },
    {
-    "text": "  …"
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees the menu (13.3s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [android] › menu/menu.spec.ts › shows the whole menu (3.8s)",
+    "tone": "ok"
    },
    {
-    "text": "  6 passed (2.1m)",
+    "text": "  ✓ [android] › navigation/deep-links.spec.ts › a link fills the cart (1.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › settings/settings.spec.ts › shows who is signed in (2.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo is sent to Brew St…",
+    "tone": "plain"
+   },
+   {
+    "text": "  1 skipped",
+    "tone": "plain"
+   },
+   {
+    "text": "  5 passed (1.8m)",
     "tone": "ok"
    }
   ]
@@ -179,7 +194,7 @@
    "cmd": "MANUAL",
    "platforms": [],
    "expect": "pass",
-   "what": "Needs a Mobile Next Cloud account and API key. .env: MW_TARGET=mobilenext, MOBILENEXT_API_KEY (no IOS_IPA). Run `MW_TARGET=mobilenext npm run test:smoke`; capture the full terminal output for terminal.smoke (replace the placeholder: whether the tokyo geolocation test passes, fails or is skipped on a real Android phone is unknown). Then screenshot the uploaded run on mobilenext.ai -> public/30-05/mobilenext-run.png (blur account details)."
+   "what": "Recorded 2026-12-10 with MOBILENEXT_API_KEY from .env (Hobby plan): `MW_TARGET=mobilenext npm run test:smoke`, Android project only (no IOS_IPA): 5 passed, 1 skipped (tokyo is test.fixme on every Android run), 1.8 min, on real Android phones. Still = the uploaded run on app.mobilenext.ai (header with commit author and the sidebar cropped off)."
   }
  }
 }

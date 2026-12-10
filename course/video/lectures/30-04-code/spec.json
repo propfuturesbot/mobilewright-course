@@ -142,14 +142,21 @@
    "id": "bridge",
    "kind": "explain",
    "showLines": 38,
-   "say": "That's the code. Now the fun part. I've put my keys in dot env, so let's run the smoke tests, exactly the same command as on my laptop, with one setting in front of it."
+   "say": "That's the code. Now the fun part. I've put my keys in dot env, so let's run the smoke tests, exactly the same command as on my laptop, with one setting in front of it. I'm on TestingBot's free plan, which gives me two phones at a time. So I'll run one platform at a time, and I'll tell you why in a minute."
   },
   {
    "id": "run_smoke",
    "kind": "run",
    "run": "smoke",
    "showLines": 38,
-   "say": "M W underscore target equals testing bot, npm run test colon smoke. It takes longer to start than locally, because TestingBot has to upload the two apps and start two phones for us. Then the same smoke tests run, on a cloud Android emulator and a cloud iPhone simulator, and the result comes back here, in our own terminal, just like on the desk."
+   "say": "M W underscore target equals testing bot, npm run test colon smoke, and the iOS project. It takes longer to start than locally, because TestingBot has to upload the app and start the simulators for us. Then the same smoke tests run, and the result comes back here, in our own terminal, just like on the desk. Five passed. One failed: the Tokyo store test. It sets the phone's location, and TestingBot's driver says that method isn't implemented on its simulators."
+  },
+  {
+   "id": "run_android",
+   "kind": "run",
+   "run": "android",
+   "say": "Now Android, same command, project android. And this is why you run your suite on a new cloud before you trust it. Sign-in passed. The other five failed within a second. Look at the error: URI and package arguments are required. Every one of those tests starts with a deep link, and this version of TestingBot's driver sends the link without the app's package name, which Android needs. That's a bug in the driver, not in our tests. They pass on my own emulator, and on TestingBot's iPhones. So I'd report it to TestingBot, and keep Android local until it's fixed.",
+   "showLines": 38
   },
   {
    "id": "dashboard",
@@ -161,7 +168,7 @@
      "src": "30-04/testingbot-dashboard.png"
     }
    ],
-   "say": "And here's TestingBot's dashboard. Our run is grouped under its build name, and each session has the device it ran on, whether it passed, and a video of the whole thing. So when a cloud test fails, this is where you go to watch what the phone actually did."
+   "say": "And here's TestingBot's dashboard, for the iOS run. It's grouped under its build name, brew stop iOS. Two sessions, one per worker, on an iPhone 17 simulator, and one of them failed. Open a session and you get a video of the whole thing. So when a cloud test fails, this is where you go to watch what the phone actually did."
   },
   {
    "id": "report_link",
@@ -173,13 +180,14 @@
      "src": "30-04/report-testingbot-link.png"
     }
    ],
-   "say": "And you don't even have to go looking. In our own H T M L report, each test gets a TestingBot link that opens the session it ran on, video and all."
+   "say": "And you don't even have to go looking. In our own H T M L report, each test gets annotations from the driver: the device it ran on, and a TestingBot link that opens that session, video and all."
   },
   {
    "id": "caution",
    "kind": "explain",
    "showLines": 38,
-   "say": "Now, one honest warning from TestingBot's own docs. When one run asks for both an Android and an iPhone, and there are no more workers than projects, the iPhone tests can end up waiting for a phone that never comes. We have two projects and two workers, which is right on that line. So if your iOS half sits waiting, set M W underscore workers to three, or run dash dash project equals android, and then dash dash project equals ios, as two separate runs."
+   "say": "Now, one honest warning, and I hit it for real. When one run asks for both an Android and an iPhone, and there are no more phones than workers, the iPhone can end up waiting for a phone that never comes. My first run did exactly that: both of my two free slots went to Android, and the iPhone tests sat waiting for twenty minutes until I stopped it. With three workers, the driver warned me that my plan allows two, and the third one just queued. So on a small plan, run dash dash project equals android, and then dash dash project equals ios, as two separate runs.",
+   "phones": []
   },
   {
    "id": "remember",
@@ -189,9 +197,9 @@
     "Put TESTINGBOT_KEY and TESTINGBOT_SECRET in .env.",
     "MW_TARGET=testingbot: same tests, cloud phones.",
     "Simulators mean the iOS half needs no signed app.",
-    "Watch failures in the dashboard video."
+    "Run your suite there once: every cloud has gaps."
    ],
-   "say": "So, TestingBot. The key and secret go in dot env, never in the code. M W underscore target equals testing bot runs the same tests on cloud phones. Because it has simulators, the iOS half runs with the build that's already in the repo. And when something fails, the dashboard video shows you what the phone did."
+   "say": "So, TestingBot. The key and secret go in dot env, never in the code. M W underscore target equals testing bot runs the same tests on cloud phones. Because it has simulators, the iOS half runs with the build that's already in the repo. And run your whole suite on a new cloud once before you trust it. Every cloud has its gaps, and the dashboard video shows you what the phone did."
   },
   {
    "id": "outro",
@@ -203,62 +211,119 @@
  "terminal": {
   "smoke": [
    {
-    "text": "$ MW_TARGET=testingbot npm run test:smoke",
+    "text": "$ MW_TARGET=testingbot npm run test:smoke -- --project=ios",
     "tone": "plain"
    },
    {
     "text": ""
    },
    {
-    "text": "> mobilewright test tests --grep @smoke"
+    "text": "> mobilewright test ./tests --grep @smoke --project=ios"
    },
    {
-    "text": ""
+    "text": "Running 6 tests using 2 workers"
    },
    {
-    "text": "Running 12 tests using 2 workers"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees …",
+    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the menu (12.2s)",
     "tone": "ok"
    },
    {
-    "text": "  …"
-   },
-   {
-    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees …",
+    "text": "  ✓ [ios] › menu/menu.spec.ts › shows the whole menu (3.9s)",
     "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › cart/order.spec.ts › a customer orders a drink from the menu (13.7s)",
+    "tone": "ok"
    },
    {
-    "text": "  1 skipped",
+    "text": "  ✓ [ios] › navigation/deep-links.spec.ts › a link fills the cart (2.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › settings/settings.spec.ts › shows who is signed in (3.2s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [ios] › stores/nearest-store.spec.ts › a customer in tokyo is sent to Brew St… (34.9s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    WebDriverError: unknown method: Method is not implemented",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  5 passed (1.6m)",
+    "tone": "ok"
+   }
+  ],
+  "android": [
+   {
+    "text": "$ MW_TARGET=testingbot npm run test:smoke -- --project=android",
     "tone": "plain"
    },
    {
-    "text": "  11 passed (3.4m)",
+    "text": ""
+   },
+   {
+    "text": "> mobilewright test ./tests --grep @smoke --project=android"
+   },
+   {
+    "text": "Running 6 tests using 2 workers"
+   },
+   {
+    "text": "  ✘ [android] › cart/order.spec.ts › a customer orders a drink from the menu (1.2s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › menu/menu.spec.ts › shows the whole menu (1.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › navigation/deep-links.spec.ts › a link fills the cart (1.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees the menu (6.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✘ [android] › settings/settings.spec.ts › shows who is signed in (1.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "  ✘ [android] › stores/nearest-store.spec.ts › a customer in tokyo is sent to Brew St… (1.1s)",
+    "tone": "bad"
+   },
+   {
+    "text": "    Original error: URI and package arguments are required",
+    "tone": "bad"
+   },
+   {
+    "text": "  5 failed",
+    "tone": "bad"
+   },
+   {
+    "text": "  1 passed (49.8s)",
     "tone": "ok"
    }
   ]
  },
  "recordings": {
   "smoke": {
-   "cmd": "MW_TARGET=testingbot MW_BUILD=brew-stop-smoke npx mobilewright test ./tests --grep @smoke",
-   "platforms": [],
-   "expect": "pass",
-   "what": "Needs a TestingBot account (trial is fine). Put MW_TARGET=testingbot, TESTINGBOT_KEY and TESTINGBOT_SECRET in .env (do not show the file). Run `MW_TARGET=testingbot npm run test:smoke` from the repo root and capture the full terminal output for terminal.smoke (replace the placeholder). If the iOS tests wait for a device, re-run with MW_WORKERS=3 and tell the writer (narration step `caution` covers it). Then capture: public/30-04/testingbot-dashboard.png = TestingBot dashboard, the build named after this run, sessions listed with device, pass/fail and a video thumbnail; public/30-04/report-testingbot-link.png = `npm run report`, one test open, showing its TestingBot annotation link. Blur account name and email.",
-   "show": "MW_TARGET=testingbot npm run test:smoke",
-   "timeout": 1800
-  },
-  "stills": {
    "cmd": "MANUAL",
    "platforms": [],
-   "expect": "pass",
-   "what": "Covered by `smoke`: testingbot-dashboard.png and report-testingbot-link.png."
+   "expect": "fail",
+   "what": "Recorded 2026-12-10 on a TestingBot free plan (2 parallel sessions): `MW_TARGET=testingbot MW_BUILD=brew-stop-ios npx mobilewright test ./tests --project=ios --grep @smoke` (= npm run test:smoke -- --project=ios): 5 passed, 1 failed (setGeolocation not implemented). The mixed run with 2 workers never got an iPhone (stopped after 20 min); see docs/VERIFIED.md 24-26."
+  },
+  "android": {
+   "cmd": "MANUAL",
+   "platforms": [],
+   "expect": "fail",
+   "what": "Recorded 2026-12-10: same with --project=android (build brew-stop-android): 1 passed, 5 failed (4 x deep link 'URI and package arguments are required', 1 x resetGeolocation unknown)."
   }
  }
 }

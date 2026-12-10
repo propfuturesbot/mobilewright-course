@@ -34,7 +34,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "Here's the real session, in the same scratch copy as before. It reads the scenario and the cart screen object, and looks for a getter for the Order placed heading. There isn't one. So it checks the test ID, order title, in the app's source, adds one line to the cart screen object, and then writes the test."
+   "say": "Here's the real session, in the same scratch copy as before. It reads the scenario, the git diff, the ordering tests and the cart screen object, and looks for a getter for the Order placed heading. There isn't one. So it searches the app's source for the test IDs on the order screen, finds order title, adds one line to the cart screen object, and then writes the test. It updates the scenario, runs npm run check, and stops. Fifteen turns, thirty-five seconds, thirty-five cents."
   },
   {
    "id": "getter",
@@ -91,30 +91,31 @@
   ],
   "agent": [
    {
-    "text": "● Skill write-test"
+    "text": "● Bash Read scenario and list relevant files"
    },
    {
-    "text": "● Read docs/scenarios/ordering.md"
+    "text": "● Bash Show existing uncommitted changes and relevant code"
    },
    {
-    "text": "● Read src/screens/cart.screen.ts"
+    "text": "● Bash Find order confirmation UI and test IDs in app"
    },
    {
-    "text": "● Grep order-title demo-app/src"
+    "text": "● Bash Check order number generation and regex assertion usage"
    },
    {
-    "text": "● Edit cart.screen.ts",
-    "tone": "ok"
+    "text": "● Bash Check toHaveText signature and order number code"
    },
    {
-    "text": "● Edit order.spec.ts",
-    "tone": "ok"
+    "text": "● Grep toHaveText\\("
    },
    {
-    "text": "● Bash npm run check"
+    "text": "  … 7 more steps"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "● Grep ^.{69,}$"
+   },
+   {
+    "text": "  15 turns · 35 s · $0.35",
     "tone": "ok"
    }
   ]

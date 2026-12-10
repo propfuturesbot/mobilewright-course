@@ -3,8 +3,14 @@
  "file": "first-suite.spec.ts",
  "code_from": "course/lessons/22-07-an-agent-writes-a-first-suite/first-suite.spec.ts",
  "phones": [
-  {"label": "iPHONE", "src": "22-07/ios-login.png"},
-  {"label": "ANDROID", "src": "22-07/android-login.png"}
+  {
+   "label": "iPHONE",
+   "src": "22-07/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "22-07/android-login.png"
+  }
  ],
  "steps": [
   {
@@ -25,7 +31,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "Off it goes. It reads the skill, then the project: it finds our config and some existing tests, so it adapts instead of setting anything up. Then it explores, scenario by scenario. It signs in and reads the menu's element list. It tries a wrong password and reads the error. It types into the search box and reads the count. Then it writes the file, and starts running it. Three runs, on the emulator, and you can watch the phone sign in again and again, by itself. At the end of the terminal, the last line tells us how long the whole session took, and what it cost."
+   "say": "Off it goes. It reads the skill, then the project: it finds our config and the neighbouring lesson tests, so it adapts instead of setting anything up. Then it explores on the emulator, scenario by scenario. It tries a wrong password and reads the error. It signs in, types latte into the search box, and reads the count. Then it writes the file and runs it. The first run passed, but one line was too long, so it fixed that and ran it three more times. You can watch the phone sign in again and again, by itself. Twenty-two turns, a bit over three minutes, and seventy-five cents."
   },
   {
    "id": "l4_type",
@@ -45,9 +51,16 @@
    "id": "l9_why",
    "kind": "method",
    "showLines": 9,
-   "focus": [7, 9],
+   "focus": [
+    7,
+    9
+   ],
    "marks": [
-    {"line": 7, "text": "test.beforeEach", "note": "runs before every test"}
+    {
+     "line": 7,
+     "text": "test.beforeEach",
+     "note": "runs before every test"
+    }
    ],
    "method": {
     "signature": "test.beforeEach(hook: ({ screen }) => Promise<void>)",
@@ -58,41 +71,57 @@
   {
    "id": "l17_type",
    "kind": "type",
-   "showLines": 17,
+   "showLines": 19,
    "typeFrom": 9,
-   "say": "Test one. The real password, masked, tap Sign in, and expect the menu title to be the greeting."
+   "say": "Test one. The real password, masked, tap Sign in. Then two checks: the menu screen is visible, and its title is the greeting."
   },
   {
    "id": "l25_type",
    "kind": "type",
-   "showLines": 25,
-   "typeFrom": 17,
+   "showLines": 30,
+   "typeFrom": 19,
    "say": "Test two, the wrong password. And look, even a wrong password is filled with mask true. Then it expects the login error to say: Wrong email or password. That's the exact text it read on the screen while exploring."
   },
   {
    "id": "l25_why",
    "kind": "explain",
-   "showLines": 25,
-   "focus": [23, 24],
-   "marks": [
-    {"line": 24, "text": "'Wrong email or password'", "note": "read on the real screen"}
+   "showLines": 30,
+   "focus": [
+    26,
+    29
    ],
-   "say": "This is the kind of test people forget to write, and agents are good at. It checks that the app says no clearly. And it's checking the message itself, not just that some error appeared."
+   "marks": [
+    {
+     "line": 27,
+     "text": "'Wrong email or password'"
+    },
+    {
+     "line": 29,
+     "text": "toBeHidden()"
+    }
+   ],
+   "say": "This is the kind of test people forget to write, and agents are good at. It checks that the app says no clearly, with the message itself, not just that some error appeared. And then it checks that we're still on the form: the button's there, and the menu is hidden."
   },
   {
    "id": "l35_type",
    "kind": "type",
-   "showLines": 35,
-   "typeFrom": 25,
-   "say": "Test three. Sign in, type latte into the search box, and expect the count to say six items."
+   "showLines": 46,
+   "typeFrom": 30,
+   "say": "Test three. Sign in, and first check the count: forty items. Then type latte into the search box, and expect six items. Latte itself is visible, and the espresso is gone."
   },
   {
    "id": "l35_why",
    "kind": "explain",
-   "showLines": 35,
-   "focus": [31, 33],
+   "showLines": 46,
+   "focus": [
+    39,
+    44
+   ],
    "marks": [
-    {"line": 33, "text": "'6 items'", "note": "is six right?"}
+    {
+     "line": 42,
+     "text": "'6 items'"
+    }
    ],
    "say": "And here's where I do my real job. Six items: is that right, or is it just what the app happened to show? An agent can only tell you what it saw. So I check it against the menu: Latte, Iced Latte, Vanilla Latte, Caramel Latte, Matcha Latte and Turmeric Latte. Six. Good. If the app had shown seven, the right answer would be a bug report, not a test that expects seven."
   },
@@ -100,7 +129,7 @@
    "id": "run_pass",
    "kind": "run",
    "run": "pass",
-   "showLines": 35,
+   "showLines": 46,
    "say": "The agent proved it on Android. Now let's run the whole suite on both phones. Three tests, two phones, six results. And all six pass. From a folder with no tests to a passing suite, and I didn't type a single line of it."
   },
   {
@@ -124,42 +153,110 @@
  ],
  "terminal": {
   "agent-prompt": [
-   {"text": "$ claude", "tone": "plain"},
-   {"text": "> Read the mobilewright-write-tests skill and follow"},
-   {"text": "  it. Write a first smoke suite: sign in, a wrong"},
-   {"text": "  password, search narrows the menu. Account in"},
-   {"text": "  BREWSTOP_EMAIL / BREWSTOP_PASSWORD. Three runs in a"},
-   {"text": "  row on Android. Only this lesson's folder."}
+   {
+    "text": "$ claude",
+    "tone": "plain"
+   },
+   {
+    "text": "> Read the mobilewright-write-tests skill and follow"
+   },
+   {
+    "text": "  it. Write a first smoke suite: sign in, a wrong"
+   },
+   {
+    "text": "  password, search narrows the menu. Account in"
+   },
+   {
+    "text": "  BREWSTOP_EMAIL / BREWSTOP_PASSWORD. Three runs in a"
+   },
+   {
+    "text": "  row on Android. Only this lesson's folder."
+   }
   ],
   "agent": [
-   {"text": "● Read SKILL.md", "tone": "ok"},
-   {"text": "● Read mobilewright.config.ts · Read tests/auth/login.spec.ts"},
-   {"text": "● mobile_list_elements_on_screen · sign in · menu"},
-   {"text": "● wrong password · read login-error"},
-   {"text": "● type latte in menu-search · read menu-count"},
-   {"text": "● Write first-suite.spec.ts", "tone": "ok"},
-   {"text": "● Bash npx mobilewright test first-suite.spec.ts --project=android"},
-   {"text": "  3 passed · 3 passed · 3 passed", "tone": "ok"}
+   {
+    "text": "● Read ilewright/skills/mobilewright-write-tests/SKILL.md"
+   },
+   {
+    "text": "● Bash Inspect lesson folder, old spec, config"
+   },
+   {
+    "text": "● Bash Look at neighbouring lesson specs and devices"
+   },
+   {
+    "text": "● terminate_app · launch app"
+   },
+   {
+    "text": "● tap · type demo@brewstop.app · tap · type wrongpass1 · tap"
+   },
+   {
+    "text": "● terminate_app · launch app · tap · type demo@brewstop.app · tap · type coffee123"
+   },
+   {
+    "text": "  … 13 more steps"
+   },
+   {
+    "text": "● Bash Run types, framework rules and lesson format checks"
+   },
+   {
+    "text": "  22 turns · 194 s · $0.75",
+    "tone": "ok"
+   }
   ],
   "pass": [
-   {"text": "$ npx mobilewright test", "tone": "plain"},
-   {"text": ""},
-   {"text": "  ✓ [android] › first-suite.spec.ts › signs in and sees the menu", "tone": "ok"},
-   {"text": "  ✓ [android] › first-suite.spec.ts › a wrong password shows an error", "tone": "ok"},
-   {"text": "  ✓ [android] › first-suite.spec.ts › search narrows the menu", "tone": "ok"},
-   {"text": "  ✓ [ios] › first-suite.spec.ts › signs in and sees the menu", "tone": "ok"},
-   {"text": "  ✓ [ios] › first-suite.spec.ts › a wrong password shows an error", "tone": "ok"},
-   {"text": "  ✓ [ios] › first-suite.spec.ts › search narrows the menu", "tone": "ok"},
-   {"text": "  6 passed", "tone": "ok"}
+   {
+    "text": "$ npx mobilewright test",
+    "tone": "plain"
+   },
+   {
+    "text": ""
+   },
+   {
+    "text": "  ✓ [ios] › first-suite.spec.ts:11:3 › Brew Stop smoke › signing in shows the menu (7.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › first-suite.spec.ts:21:3 › Brew Stop smoke › a wrong password shows an error (8.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › first-suite.spec.ts:11:3 › Brew Stop smoke › signing in shows the menu (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › first-suite.spec.ts:21:3 › Brew Stop smoke › a wrong password shows an error (4.5s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › first-suite.spec.ts:32:3 › Brew Stop smoke › search narrows the menu list (10.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › first-suite.spec.ts:32:3 › Brew Stop smoke › search narrows the menu list (6.0s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  6 passed (44.4s)",
+    "tone": "ok"
+   }
   ]
  },
  "videos": {
   "agent": [
-   {"label": "ANDROID", "video": "22-07/agent-android-t.mp4"}
+   {
+    "label": "ANDROID",
+    "video": "22-07/agent-android-t.mp4"
+   }
   ],
   "pass": [
-   {"label": "iPHONE", "video": "22-07/pass-ios-t.mp4"},
-   {"label": "ANDROID", "video": "22-07/pass-android-t.mp4"}
+   {
+    "label": "iPHONE",
+    "video": "22-07/pass-ios-t.mp4"
+   },
+   {
+    "label": "ANDROID",
+    "video": "22-07/pass-android-t.mp4"
+   }
   ]
  },
  "recordings": {
@@ -170,7 +267,9 @@
   "agent": {
    "cmd": "AGENT",
    "prompt": "Read node_modules/mobilewright/skills/mobilewright-write-tests/SKILL.md and follow it. Write a first smoke suite for Brew Stop (com.mwcourse.brewstop) with three tests: signing in shows the menu; a wrong password shows an error and stays on the sign-in form; searching the menu narrows the list. Explore each scenario on the Android emulator with Mobile MCP first, using the demo account shown on the sign-in screen. In the tests, read the account from the environment variables BREWSTOP_EMAIL and BREWSTOP_PASSWORD, which are already set; never print their values. Put all three tests in course/lessons/22-07-an-agent-writes-a-first-suite/first-suite.spec.ts, importing from @mobilewright/test like the other files in course/lessons, every line 68 characters or fewer. Verify with npx mobilewright test course/lessons/22-07-an-agent-writes-a-first-suite/first-suite.spec.ts --project=android: three runs in a row, all passing. Skip the CI section. Do not change anything outside that folder, and do not commit.",
-   "platforms": ["android"],
+   "platforms": [
+    "android"
+   ],
    "allowedTools": [
     "mcp__mobile-mcp__*",
     "Read",
@@ -185,7 +284,10 @@
   },
   "pass": {
    "cmd": "npx mobilewright test {spec}",
-   "platforms": ["ios", "android"],
+   "platforms": [
+    "ios",
+    "android"
+   ],
    "expect": "pass"
   }
  }

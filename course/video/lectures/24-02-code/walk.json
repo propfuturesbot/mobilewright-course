@@ -1,0 +1,230 @@
+{
+ "title": "24-02",
+ "file": "SKILL.md",
+ "code": "---\nname: explore-app\ndescription: Explore a feature of the mobile app on a running phone\n  and write its test scenarios into the scenario catalog. Use before\n  automating a feature, or when asked \"what should we test here?\".\n---\n\n# Explore a feature and list its scenarios\n\nThe outcome is a scenario file in `docs/scenarios/`, not test code.\nAutomating comes later, with `/write-test`, after a person has read\nthe scenarios.\n\n## 1. Check you can see a phone\n\nRun `npx mobilewright devices`. If none is listed, stop and ask the\nuser to start a simulator or emulator. Do not try to start one\nyourself.\n\n## 2. Read what already exists\n\n- `docs/scenarios/` for scenarios already written for this feature.\n- `tests/<feature>/` for what is already automated.\n- `src/screens/` for the screen objects and their test IDs.\n- `src/utils/deeplinks.ts` for shortcuts into the app.\n\n## 3. Walk the feature\n\nUse Mobile MCP (`mobile_list_elements_on_screen`, `mobile_open_url`,\ntap and type tools) or `mobilewright-cli snapshot`. Read screens as\ntext. Take a screenshot only when the layout itself is the question.\n\nFor each screen write down: what the user can do, what changes when\nthey do it, and which elements have no test ID.\n\nThen go past the obvious path. Try each of these and note what the\napp does:\n\n- empty input, very long input, spaces only, emoji\n- the wrong thing (wrong password, an item that does not exist)\n- cancelling every dialog, and accepting it\n- leaving and coming back (background the app, rotate the phone)\n- doing it twice, quickly\n- no permission (deny the location prompt)\n- Android only: the hardware Back button on every screen\n\n## 4. Write the scenarios\n\nCreate or update `docs/scenarios/<feature>.md` in the format\ndescribed in `docs/scenarios/README.md`. For each scenario give: id,\ntitle, priority (P1 a customer cannot use the app without it; P2\nimportant; P3 nice to have), type (happy path, negative, edge),\npreconditions, steps, expected result, and `automated-by` (the test\nfile and name, or \"not automated\").\n\n## 5. Report\n\nTell the user:\n\n- how many scenarios you wrote, and how many are P1 and not\n  automated\n- anything that looks like a bug (step, expected, actual)\n- every element that needs a test ID before it can be automated\n- which scenarios you would automate first, and why\n\nDo not write test code in this skill.",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "24-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    1,
+    12
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "\"what should we test here?\"",
+     "note": "the trigger"
+    },
+    {
+     "line": 10,
+     "text": "not test code",
+     "note": "the outcome"
+    }
+   ],
+   "audio": "24-02-code/audio/open-75f865b6b1a2.wav",
+   "duration": 18.019
+  },
+  {
+   "id": "step12",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    14,
+    25
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "Do not try to start one",
+     "note": "a phone is your job"
+    },
+    {
+     "line": 23,
+     "text": "for what is already automated",
+     "note": "no duplicates"
+    }
+   ],
+   "audio": "24-02-code/audio/step12-2200d693333d.wav",
+   "duration": 18.437
+  },
+  {
+   "id": "step3",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    27,
+    34
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "Read screens as",
+     "note": "text, not pictures"
+    },
+    {
+     "line": 34,
+     "text": "which elements have no test ID",
+     "note": "for the app team"
+    }
+   ],
+   "audio": "24-02-code/audio/step3-333c4c811828.wav",
+   "duration": 14.861
+  },
+  {
+   "id": "step3_past",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    36,
+    45
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "go past the obvious path",
+     "note": "where bugs live"
+    },
+    {
+     "line": 39,
+     "text": "spaces only, emoji"
+    },
+    {
+     "line": 45,
+     "text": "the hardware Back button"
+    }
+   ],
+   "audio": "24-02-code/audio/step3_past-e7a9f575eb0a.wav",
+   "duration": 19.505
+  },
+  {
+   "id": "step45",
+   "kind": "explain",
+   "showLines": 66,
+   "focus": [
+    47,
+    66
+   ],
+   "marks": [
+    {
+     "line": 62,
+     "text": "anything that looks like a bug",
+     "note": "step, expected, actual"
+    },
+    {
+     "line": 66,
+     "text": "Do not write test code in this skill."
+    }
+   ],
+   "audio": "24-02-code/audio/step45-7abefb437543.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 66,
+   "audio": "24-02-code/audio/prompt-d919c3cd70b8.wav",
+   "duration": 22.756,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /explore-app Explore the Menu feature of Brew Stop on"
+     },
+     {
+      "text": "  the Android emulator: the list, search, the category"
+     },
+     {
+      "text": "  filters and favourites. Write the scenarios to"
+     },
+     {
+      "text": "  course/lessons/24-02-the-explore-app-skill/menu.md"
+     },
+     {
+      "text": "  instead of docs/scenarios/, in the format of"
+     },
+     {
+      "text": "  docs/scenarios/README.md, with ids MENU-001 and up."
+     },
+     {
+      "text": "  …"
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 66,
+   "audio": "24-02-code/audio/agent-03e0d42b47a7.wav",
+   "duration": 39.613,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash List connected phones and relevant folders"
+     },
+     {
+      "text": "● Bash Read scenario format, menu tests, screens, deep links"
+     },
+     {
+      "text": "● Bash Read menu data and locate app menu source"
+     },
+     {
+      "text": "● Bash Find app package name and adb devices"
+     },
+     {
+      "text": "● Bash Find the app's package name"
+     },
+     {
+      "text": "● launch app"
+     },
+     {
+      "text": "  … 50 more steps"
+     },
+     {
+      "text": "● Bash Run types, framework rules and lesson format checks"
+     },
+     {
+      "text": "  60 turns · 388 s · $2.83",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "24-02/agent-android-t.mp4"
+    }
+   ]
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ .claude",
+  "    ▾ skills",
+  "      ▸ add-screen",
+  "      ▾ explore-app",
+  "          SKILL.md",
+  "      ▸ write-test",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "        README.md",
+  "        sign-in.md",
+  "  ▸ src",
+  "  ▸ tests"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

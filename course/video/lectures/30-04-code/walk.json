@@ -1,0 +1,334 @@
+{
+ "title": "30-04",
+ "file": "targets.ts",
+ "code": "// .env (git-ignored): your keys from testingbot.com\n// MW_TARGET=testingbot\n// TESTINGBOT_KEY=...\n// TESTINGBOT_SECRET=...\n\n// src/config/targets.ts\ncase 'testingbot': {\n  need('TESTINGBOT_KEY');\n  need('TESTINGBOT_SECRET');\n  const { TestingBotDriver } = load<\n    typeof import('@testingbot/mobilewright-driver')\n  >('@testingbot/mobilewright-driver');\n  return {\n    ...cloud,\n    driver: new TestingBotDriver({\n      apps: {\n        android: env.apps.android,\n        'ios-simulator': env.apps.iosSimulator,\n        ...(env.apps.iosReal\n          ? { 'ios-real': env.apps.iosReal }\n          : {}),\n      },\n      build: env.buildName,\n    }),\n    // TestingBot has simulators, so the iOS half\n    // needs no signed .ipa.\n    projects: [\n      {\n        name: 'android',\n        use: { platform: 'android', deviceType: 'emulator' },\n      },\n      {\n        name: 'ios',\n        use: { platform: 'ios', deviceType: 'simulator' },\n      },\n    ],\n  };\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-04-code/audio/open-7b36ff643c0a.wav",
+   "duration": 15.882
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "30-04-code/audio/t_env-f2de6cf0f0d4.wav",
+   "duration": 10.449
+  },
+  {
+   "id": "why_env",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    1,
+    4
+   ],
+   "marks": [
+    {
+     "line": 1,
+     "text": ".env (git-ignored)",
+     "note": "never committed"
+    },
+    {
+     "line": 3,
+     "text": "TESTINGBOT_KEY",
+     "note": "from your account page"
+    }
+   ],
+   "audio": "30-04-code/audio/why_env-279807d4a85b.wav",
+   "duration": 12.957
+  },
+  {
+   "id": "t_case",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 5,
+   "audio": "30-04-code/audio/t_case-ac6c22e703b1.wav",
+   "duration": 13.345
+  },
+  {
+   "id": "m_load",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "load<"
+    }
+   ],
+   "method": {
+    "signature": "load<T>(pkg: string): T",
+    "text": "Requires the provider's package only when that target is chosen. If it's missing, the error says how to install it."
+   },
+   "audio": "30-04-code/audio/m_load-092f6a260db4.wav",
+   "duration": 17.508
+  },
+  {
+   "id": "t_driver",
+   "kind": "type",
+   "showLines": 24,
+   "typeFrom": 12,
+   "audio": "30-04-code/audio/t_driver-a6957fcce343.wav",
+   "duration": 16.727
+  },
+  {
+   "id": "why_apps",
+   "kind": "explain",
+   "showLines": 24,
+   "focus": [
+    16,
+    23
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "android: env.apps.android",
+     "note": "apps/BrewStop.apk"
+    },
+    {
+     "line": 18,
+     "text": "'ios-simulator': env.apps.iosSimulator",
+     "note": "apps/BrewStop-sim.zip"
+    },
+    {
+     "line": 23,
+     "text": "build: env.buildName",
+     "note": "groups the dashboard"
+    }
+   ],
+   "audio": "30-04-code/audio/why_apps-87fba2b0ebdf.wav",
+   "duration": 21.13
+  },
+  {
+   "id": "t_projects",
+   "kind": "type",
+   "showLines": 38,
+   "typeFrom": 24,
+   "audio": "30-04-code/audio/t_projects-5cbf4ee0d038.wav",
+   "duration": 17.655
+  },
+  {
+   "id": "why_projects",
+   "kind": "explain",
+   "showLines": 38,
+   "focus": [
+    27,
+    36
+   ],
+   "marks": [
+    {
+     "line": 30,
+     "text": "deviceType: 'emulator'",
+     "note": "a cloud emulator"
+    },
+    {
+     "line": 34,
+     "text": "deviceType: 'simulator'",
+     "note": "no signed app needed"
+    }
+   ],
+   "audio": "30-04-code/audio/why_projects-02a2d55ac592.wav",
+   "duration": 17.787
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 38,
+   "audio": "30-04-code/audio/bridge-530312da07b5.wav",
+   "duration": 17.787
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 38,
+   "audio": "30-04-code/audio/run_smoke-41f6fff8658b.wav",
+   "duration": 27.353,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=testingbot npm run test:smoke -- --project=ios",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "> mobilewright test ./tests --grep @smoke --project=ios"
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the menu (12.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › menu/menu.spec.ts › shows the whole menu (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › cart/order.spec.ts › a customer orders a drink from the menu (13.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › navigation/deep-links.spec.ts › a link fills the cart (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › settings/settings.spec.ts › shows who is signed in (3.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [ios] › stores/nearest-store.spec.ts › a customer in tokyo is sent to Brew St… (34.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    WebDriverError: unknown method: Method is not implemented",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  5 passed (1.6m)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "run_android",
+   "kind": "run",
+   "showLines": 38,
+   "audio": "30-04-code/audio/run_android-497ced7f081a.wav",
+   "duration": 29.35,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=testingbot npm run test:smoke -- --project=android",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "> mobilewright test ./tests --grep @smoke --project=android"
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": "  ✘ [android] › cart/order.spec.ts › a customer orders a drink from the menu (1.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › menu/menu.spec.ts › shows the whole menu (1.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › navigation/deep-links.spec.ts › a link fills the cart (1.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees the menu (6.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › settings/settings.spec.ts › shows who is signed in (1.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › stores/nearest-store.spec.ts › a customer in tokyo is sent to Brew St… (1.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Original error: URI and package arguments are required",
+      "tone": "bad"
+     },
+     {
+      "text": "  5 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (49.8s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dashboard",
+   "kind": "explain",
+   "showLines": 38,
+   "phones": [
+    {
+     "label": "TESTINGBOT",
+     "src": "30-04/testingbot-dashboard.png"
+    }
+   ],
+   "audio": "30-04-code/audio/dashboard-ce05ab87b655.wav",
+   "duration": 19.087
+  },
+  {
+   "id": "report_link",
+   "kind": "explain",
+   "showLines": 38,
+   "phones": [
+    {
+     "label": "REPORT",
+     "src": "30-04/report-testingbot-link.png"
+    }
+   ],
+   "audio": "30-04-code/audio/report_link-dd57bd6cb826.wav",
+   "duration": 10.774
+  },
+  {
+   "id": "caution",
+   "kind": "explain",
+   "showLines": 38,
+   "phones": [],
+   "audio": "30-04-code/audio/caution-ed2e078396e8.wav",
+   "duration": 32.183
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "TestingBot",
+   "points": [
+    "Put TESTINGBOT_KEY and TESTINGBOT_SECRET in .env.",
+    "MW_TARGET=testingbot: same tests, cloud phones.",
+    "Simulators mean the iOS half needs no signed app.",
+    "Run your suite there once: every cloud has gaps."
+   ],
+   "audio": "30-04-code/audio/remember-25a9430bb561.wav",
+   "duration": 24.009
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.5  Mobile Next Cloud",
+   "audio": "30-04-code/audio/outro-4daac2289677.wav",
+   "duration": 8.034
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

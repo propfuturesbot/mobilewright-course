@@ -18,3 +18,8 @@
 - After recording, replace the draft with the agent's real file and re-time all `type` steps, marks and narration
   (`t_import` ... `review`). If the agent used other names, assertions or no describe, describe what it really did.
 - On iOS the keyboard may stay open after `fill`; the test only asserts, so it should not matter. Check the run.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (17 turns, 197 s): passed 3/3 on Android, then tried iOS on its own: failed with toHaveText (an iOS text field reports its label), switched to toHaveValue, then 3/3 on both. Steps re-timed to the real 34-line file (adds users import, toHaveValue, clear/spaces/current-with-spaces/new-name states). Pass: 6 passed (48 s).

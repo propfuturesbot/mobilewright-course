@@ -213,3 +213,73 @@ iOS: 44 passed, 1 failed (8.8: fixed, see below). After the fixes, every lesson 
 22. **This Mac's Xcode 27.2 has no `Simulator.app`** (nothing under `Contents/Developer/Applications`), so
     `open -a Simulator` fails with "Unable to find application named 'Simulator'". Simulators run headless; recordings
     use `xcrun simctl io <udid> recordVideo`. Lecture 3.3's `open -a Simulator` line is unverified here.
+23. **`merge-reports --reporter html` writes to `playwright-report/`, not `mobilewright-report/`** (Mobilewright 1.0.1,
+    2026-12-10). `npx mobilewright show-report` (no argument) then fails with "No report found at
+    mobilewright-report", and nightly.yml's upload of `mobilewright-report/` found nothing. Setting
+    `PLAYWRIGHT_HTML_OUTPUT_DIR=mobilewright-report` on the merge step writes it where show-report and the upload look
+    (checked: two Android blob zips merged into one report with 6 tests). Lesson 29.10 and nightly.yml use it.
+24. **TestingBot driver 0.8.0: `device.openUrl` fails on Android** with "WebDriverError: unknown error: ... Original
+    error: URI and package arguments are required". The driver sends Appium's `mobile: deepLink` with only `url`
+    (`dist/driver.js`, `openUrl`); UiAutomator2 also needs `package`. Every Android test that starts with a deep link
+    (the Navigator) fails at once on TestingBot. On TestingBot's iOS simulator deep links work (2026-12-10).
+25. **TestingBot driver 0.8.0: `device.setGeolocation` is "Method is not implemented"** on its iOS simulator, so the
+    nearest-store tests fail there (the app reports no location). Local iPhone simulator: passes.
+26. **TestingBot trial plan: 2 parallel sessions.** `MW_TARGET=testingbot npm run test:smoke` with the default 2 workers
+    gave both sessions to Android workers; the iOS project never got a device and the run sat for 20+ minutes until it
+    was stopped. With `MW_WORKERS=3` the driver prints "this run wants 3+ parallel VM sessions but the plan allows 2
+    ... set workers: 2 (or fewer) ... or raise the test timeout" and the extra worker queues. A single project
+    (`--project=ios`) with 2 workers ran fine: 6 tests, 5 passed, 1.6 min (2026-12-10).
+27. **No `Simulator.app` on this Mac's Xcode 27.2** (issue 22): lecture 3.3 now teaches
+    `xcrun simctl boot "<name>"` then `xcrun simctl bootstatus "<name>"`, which waits until the boot finishes (it
+    printed "Finished" after 1 s on a warm boot, while the screen still showed the Apple logo for ~4 s more).
+    Recorded with `xcrun simctl io <name> recordVideo`; tests need no window.
+28. **`npx @mobilewright/cli@1.0.1` works without a global install** (checked 2026-12-10): the same output as
+    `mobilewright-cli`, and it shares the device remembered in `.mobilewright-cli/`.
+29. **Mobile Next Cloud (Hobby plan), 2026-12-10:** `MW_TARGET=mobilenext npm run test:smoke` ran the Android project
+    only (no `IOS_IPA`) on real phones: 5 passed, 1 skipped (the tokyo `fixme` applies to every Android run), 1.8 min.
+    The driver prints "Test run: https://app.mobilenext.ai/dashboard/test-results/<id>" at the start and uploads the
+    results; that page lists the skipped test with a green dot under "5 passed".
+30. **Sauce Labs without Enterprise:** every test fails in ~1 ms with `HTTP 503: POST /sessions failed: 403 Access
+    API Not Available For Your Plan: The RDC Access API is available to enterprise plans only.` (2026-12-10).
+31. **Datadog:** `npx @datadog/datadog-ci junit upload --service brew-stop-mobile-tests --tags platform:<os>
+    test-results/junit.xml` (datadog-ci 5.30.0) uploads in under a second and syncs git metadata; the runs appear in
+    CI/CD Optimization > Explorer within a few minutes (2026-12-10, five local uploads, 31 test runs).
+32. **iOS text field: assert its content with `toHaveValue`, not `toHaveText`.** On the iPhone simulator a React
+    Native TextInput reports its accessibility label as its text, so `toHaveText(name)` on the display-name field
+    failed on iOS and passed on Android; `toHaveValue(name)` passed on both, 3 of 3 each (lesson 33.3, 2026-12-10).
+33. **Allure:** `brew install allure` (2.46.2) with openjdk 17 works; allure-playwright 3.16.0 runs under
+    @mobilewright/test 1.0.1, and `allure.feature/story/severity` plus `test.step` titles show in Behaviors and on
+    the test page. Copying `allure-report/history` into `allure-results/history` before `allure generate` gives a
+    2-run Trend (2026-12-10).
+34. **Checkly:** @checkly/playwright-reporter 1.15.0 installs next to Mobilewright 1.0.1 (peer @playwright/test
+    >=1.40) and uploads a run with CHECKLY_API_KEY / CHECKLY_ACCOUNT_ID set; it prints a summary table and a
+    "Test Session" link (scratch copy, 2026-12-10).
+35. **Recording an emulator's boot:** `adb shell screenrecord` fails until /sdcard is ready; `adb emu screenrecord
+    start <file>` (host side) works as soon as the console answers, and captures the boot logo (2026-12-10).
+36. **Recorded agent sessions picked up the recording Mac's own setup.** `claude -p` sessions in record.py loaded
+    the user-level CLAUDE.md, permission rules and personal MCP servers (a memory server was called in three
+    sessions, and Bash commands outside `--allowedTools` were allowed). record.py now adds `--setting-sources
+    project --strict-mcp-config`; with them the personal MCP tools and hooks are gone (the user CLAUDE.md text is
+    still read). Also: agents read lesson `notes.md`/`opener.md` and `git show HEAD:` drafts when they sit next to
+    the task; for diagnosis lectures (32.3, 32.5) those files are moved out during the session.
+37. **TestingBot driver 0.8.0, full iOS suite with 2 workers:** 11 passed, 20 failed. After the first real failure
+    in a worker, most later tests failed within ~7 s with `unknown error: Missing parameter: appIdKey` (13x as
+    ExpectError, 8x as WebDriverError). The 6-test smoke subset passed 5/6 the same day. Cause not confirmed
+    (likely the session restart after a failure); report to TestingBot with this run (2026-12-10).
+38. **CI, Android emulator (GitHub ubuntu-latest, API 35):** a slow CI emulator can show an "isn't responding"
+    dialog and the Pixel launcher can freeze over the app. `npm run setup:android-emulator` (hide_error_dialogs=1,
+    disable com.google.android.apps.nexuslauncher) before the tests fixed it (`anr_show_background` alone did not).
+    Verified green on main and PR #3, run 48575944930 (2026-12-10): 5 passed, 1 skipped (nearest-store fixme).
+39. **CI, iOS simulator (GitHub macos-latest):** a fresh simulator shows the save-password sheet after sign-in;
+    `npm run setup:ios-simulator:ci` turns AutoFill off, retrying up to 3 times because the first connection to a
+    cold simulator can drop (WebSocket 1006). Verified green on main and PR #3, run 48575944930: 6 passed.
+40. **Android Studio Rabbit 3 (2026.2.3) on Windows, setup wizard (Standard):** installs Platform 37.0 (Android 17),
+    not 36, and creates an AVD "Medium_Phone_API_37.0". Emulator 37.3.10 and Platform-Tools 37.0.3 come with it;
+    Command-line Tools do not. API 36 (the course's phone) must be ticked in SDK Manager, and the Pixel 8 image
+    picked as "API 36.0 Baklava" (the dropdown defaults to 37.2). Recorded 2026-12-10 on a Windows desktop.
+41. **Docker (image built from mobile-next's Dockerfile, MOBILEWRIGHT_VERSION=1.0.1, arm64):**
+    `ghcr.io/mobile-next/mobilewright` is not publicly pullable ("unauthorized", 2026-12-10). With the image's own
+    entrypoint, every spec fails at load: "Playwright Test did not expect test.describe() to be called here" (the
+    image's CLI and the repo's @playwright/test are two copies). `--entrypoint npx ... mobilewright test` (the repo's
+    own CLI; node_modules installed on macOS) works: TestingBot Android @smoke, 2 workers, 52 s, 1 passed, 5 failed,
+    the same failures as without Docker (openUrl, issue 24; resetGeolocation unsupported).

@@ -1,0 +1,61 @@
+# Scenarios: settings
+
+Feature folder: `tests/settings/`.
+Format: see docs/scenarios/README.md.
+
+Explored on the Android emulator (Pixel 8, API 36), signed in
+as the standard user, on 2026-12-10.
+
+| ID      | Title                                 | Pri | Status  |
+| ------- | ------------------------------------- | --- | ------- |
+| SET-001 | Settings shows who is signed in       | P1  | Auto    |
+| SET-002 | A new display name shows on the menu  | P2  | Auto    |
+| SET-003 | Save waits for a new name             | P2  | Not yet |
+| SET-004 | The switches turn on and off          | P3  | Auto    |
+| SET-005 | Signing out returns to sign-in        | P2  | Auto    |
+| SET-006 | Cancelling sign-out stays signed in   | P2  | Auto    |
+| SET-007 | Help and feedback opens the help page | P2  | Not yet |
+| SET-008 | The version line shows the version    | P3  | Not yet |
+| SET-009 | Spaces around a new name are removed  | P3  | Not yet |
+| SET-010 | The switches keep their choice        | P2  | Blocked |
+| SET-011 | "Back to settings" returns            | P3  | Not yet |
+| SET-012 | Android Back on help returns          | P3  | Not yet |
+| SET-013 | Android Back keeps sign-out dialog    | P3  | Not yet |
+| SET-014 | An unsaved name survives rotating     | P3  | Not yet |
+| SET-015 | A very long name is shown in full     | P3  | Not yet |
+| SET-016 | A saved name is kept after sign-in    | P3  | Not yet |
+
+---
+
+### SET-003 Save waits for a new name
+
+- Priority: P2. Type: Negative.
+- Preconditions: signed in as the standard user. On Settings.
+  The display name field shows the current name.
+- Steps: 1. Look at "Save name" without changing anything.
+  2. Clear the field. 3. Type spaces only. 4. Type the
+  current name with spaces around it.
+- Expected: "Save name" stays disabled at every step. It is
+  enabled only when the field holds a name, other than
+  spaces, that differs from the current one.
+- Automated by: —
+- Status: Not automated
+
+### SET-010 The switches keep their choice after leaving
+
+- Priority: P2. Type: Functional.
+- Steps: 1. Turn "Marketing emails" on. 2. Turn "Order
+  updates" off. 3. Open the Menu tab. 4. Open Settings again.
+- Expected: "Marketing emails" is still on and "Order
+  updates" is still off.
+- Status: Blocked (probable app bug: both switches go back
+  to their defaults after step 4)
+
+### SET-016 A saved name is kept after signing in again
+
+- Expected: to be decided by the product owner. Today the
+  field shows the account's original name ("Demo"), not the
+  saved one, although the app said "Name saved".
+
+(Shortened to fit the screen. The agent's full catalog, with
+every scenario in full, is settings.md in this folder.)

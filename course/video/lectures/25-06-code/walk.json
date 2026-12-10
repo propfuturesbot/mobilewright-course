@@ -1,0 +1,245 @@
+{
+ "title": "25-06",
+ "file": "order.spec.ts",
+ "code": "import {\n  test,\n  expect,\n  menu,\n  money,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  // ... the tests from before, and ORD-007 and ORD-014 ...\n\n  // ORD-015\n  test(\n    'each order gets its own number',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      const placed = /^Order #\\d+ is being prepared$/;\n      await order.startWithCart([menu.espresso]);\n      await cartScreen.placeOrderAnd('accept');\n      await expect(cartScreen.orderNumber).toHaveText(placed);\n      const first = await cartScreen.orderNumber.getText();\n      await cartScreen.done();\n\n      await order.startWithCart([menu.latte]);\n      await cartScreen.placeOrderAnd('accept');\n\n      await expect(cartScreen.orderNumber).toHaveText(placed);\n      await expect(cartScreen.orderNumber).not.toHaveText(first);\n    },\n  );\n});",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "25-06/ios-login.png"
+  },
+  {
+   "label": "ANDROID",
+   "src": "25-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-06-code/audio/prompt-06ccf26cdad4.wav",
+   "duration": 15.279,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /write-test Automate ORD-015 from"
+     },
+     {
+      "text": "  docs/scenarios/ordering.md. Keep every line 68"
+     },
+     {
+      "text": "  characters or fewer. Put your final report in"
+     },
+     {
+      "text": "  course/lessons/25-06-when-the-test-fails-because-the-"
+     },
+     {
+      "text": "  app-is-wrong/report.md."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "25-06-code/audio/agent-4c214d6aec0d.wav",
+   "duration": 20.573,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash Show working tree changes and the ORD-015 scenario"
+     },
+     {
+      "text": "● Bash Read spec, cart screen, order flow, and app order-number source"
+     },
+     {
+      "text": "● Bash Read app cart screen, order logic, and list devices"
+     },
+     {
+      "text": "● Bash Find how text is read and whether tests tap locators directly"
+     },
+     {
+      "text": "● Grep textContent|innerText|getText\\(|\\.tap\\(\\)"
+     },
+     {
+      "text": "● Grep textContent|getText\\(|innerText"
+     },
+     {
+      "text": "  … 13 more steps"
+     },
+     {
+      "text": "● Edit report.md",
+      "tone": "ok"
+     },
+     {
+      "text": "  21 turns · 168 s · $0.56",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "25-06/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "head_type",
+   "kind": "type",
+   "showLines": 17,
+   "typeFrom": 11,
+   "audio": "25-06-code/audio/head_type-c3a3e565d72d.wav",
+   "duration": 11.842
+  },
+  {
+   "id": "first_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 17,
+   "audio": "25-06-code/audio/first_type-bde2c3da34a3.wav",
+   "duration": 16.904
+  },
+  {
+   "id": "gettext",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    20,
+    22
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "toHaveText(placed)"
+    },
+    {
+     "line": 21,
+     "text": ".getText()"
+    },
+    {
+     "line": 22,
+     "text": "cartScreen.done()"
+    }
+   ],
+   "audio": "25-06-code/audio/gettext-f86459871b4c.wav",
+   "duration": 17.461
+  },
+  {
+   "id": "second_type",
+   "kind": "type",
+   "showLines": 31,
+   "typeFrom": 22,
+   "audio": "25-06-code/audio/second_type-a8f3d3840baa.wav",
+   "duration": 13.945
+  },
+  {
+   "id": "run_fail",
+   "kind": "run",
+   "showLines": 31,
+   "audio": "25-06-code/audio/run_fail-0f36f989f8fd.wav",
+   "duration": 15.0,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test tests/cart/order.spec.ts -g \"its own number\"",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › tests/cart/order.spec.ts:108:3 › Ordering › each order gets its own number @regression (11.0s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [ios] › tests/cart/order.spec.ts:108:3 › Ordering › each order gets its own number @regression (15.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element NOT to have text \"Order #1042 is being prepared\", but got \"Order #1042 is being prepared\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  Expected element NOT to have text \"Order #1042 is being prepared\", but got \"Order #1042 is being prepared\"",
+      "tone": "bad"
+     },
+     {
+      "text": "  2 failed",
+      "tone": "bad"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "25-06/fail-ios-t.mp4"
+    },
+    {
+     "label": "ANDROID",
+     "video": "25-06/fail-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "bend",
+   "kind": "edit",
+   "focus": [
+    28,
+    29
+   ],
+   "marks": [
+    {
+     "line": 29,
+     "text": "toContainText('Order #')",
+     "note": "pulling the battery"
+    }
+   ],
+   "audio": "25-06-code/audio/bend-0951524b3699.wav",
+   "duration": 17.972,
+   "code": "import {\n  test,\n  expect,\n  menu,\n  money,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  // ... the tests from before, and ORD-007 and ORD-014 ...\n\n  // ORD-015\n  test(\n    'each order gets its own number',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      const placed = /^Order #\\d+ is being prepared$/;\n      await order.startWithCart([menu.espresso]);\n      await cartScreen.placeOrderAnd('accept');\n      await expect(cartScreen.orderNumber).toHaveText(placed);\n      const first = await cartScreen.orderNumber.getText();\n      await cartScreen.done();\n\n      await order.startWithCart([menu.latte]);\n      await cartScreen.placeOrderAnd('accept');\n\n      await expect(cartScreen.orderNumber).toHaveText(placed);\n      await expect(cartScreen.orderNumber)\n        .toContainText('Order #');\n    },\n  );\n});"
+  },
+  {
+   "id": "why",
+   "kind": "explain",
+   "showLines": 32,
+   "focus": [
+    28,
+    29
+   ],
+   "audio": "25-06-code/audio/why-e3e9eb6704f6.wav",
+   "duration": 10.867
+  },
+  {
+   "id": "unbend",
+   "kind": "edit",
+   "focus": [
+    28,
+    28
+   ],
+   "audio": "25-06-code/audio/unbend-b7abafa9c2ad.wav",
+   "duration": 3.855,
+   "code": "import {\n  test,\n  expect,\n  menu,\n  money,\n  priceOf,\n} from '../../src/fixtures';\n\ntest.describe('Ordering', () => {\n  // ... the tests from before, and ORD-007 and ORD-014 ...\n\n  // ORD-015\n  test(\n    'each order gets its own number',\n    { tag: ['@regression'] },\n    async ({ order, cartScreen }) => {\n      const placed = /^Order #\\d+ is being prepared$/;\n      await order.startWithCart([menu.espresso]);\n      await cartScreen.placeOrderAnd('accept');\n      await expect(cartScreen.orderNumber).toHaveText(placed);\n      const first = await cartScreen.orderNumber.getText();\n      await cartScreen.done();\n\n      await order.startWithCart([menu.latte]);\n      await cartScreen.placeOrderAnd('accept');\n\n      await expect(cartScreen.orderNumber).toHaveText(placed);\n      await expect(cartScreen.orderNumber).not.toHaveText(first);\n    },\n  );\n});"
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ docs",
+  "    ▾ scenarios",
+  "        ordering.md",
+  "  ▾ src",
+  "    ▾ screens",
+  "        cart.screen.ts",
+  "  ▾ tests",
+  "    ▾ cart",
+  "        order.spec.ts",
+  "  CLAUDE.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -25,3 +25,10 @@
   scenarios we chose, whatever numbers the agent gave them, and say so if they differ).
 - If the agent does not flag the 1042 order number, say that plainly in step `o15` and point at the line yourself
   (step `order` already shows it).
+
+## Recorded 2026-12-10
+
+- Clean session. AGENT 13 turns, 112 s: 14 scenarios ORD-014..ORD-027 (its ORD-014 = own order number, its ORD-015 =
+  "Order placed" ghost after a cart link), 3 probable bugs, the any-link-signs-in risk. Its numbering differs from
+  the section-25 hand-off; the 24-07b `review` narration says so honestly: I took the confirmation-screen rule (which
+  it did not list) as ORD-014 and its own-number rule as ORD-015, matching 25-03/ORD-014.md and 25-06/ORD-015.md.

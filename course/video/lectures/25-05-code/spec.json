@@ -2,7 +2,7 @@
  "lecture": "25-05",
  "file": "review.md",
  "language": "markdown",
- "code_from": "course/lessons/25-05-reviewing-agent-written-tests/review.md",
+ "code_from": "course/lessons/25-05-reviewing-agent-written-tests/review.md.txt",
  "tree": [
   "▾ 25-05-reviewing-agent-written-tests",
   "    review.md"
@@ -21,42 +21,123 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "Text only, no phone. It runs npm run check first, exactly as the skill says. Then it reads the diff, and the files around it, like the existing tests in the same spec. And it doesn't edit anything. The skill says don't, unless you're asked."
+   "say": "Text only, no phone. It runs npm run check first, exactly as the skill says. Then it reads the diff, the spec, the cart screen, the catalog, the app's own source and the verified doc. It even looks at the last test results on disk. And it doesn't edit anything except its own review file. Ten turns, about a minute."
   },
   {
-   "id": "head_type",
-   "kind": "type",
-   "showLines": 9,
-   "typeFrom": 0,
-   "say": "Here's its review. Machine checks: passed, so it doesn't spend any words on them. Must fix: nothing. Then a section called consider."
-  },
-  {
-   "id": "c1_type",
-   "kind": "type",
-   "showLines": 16,
-   "typeFrom": 9,
+   "id": "head",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    1,
+    12
+   ],
+   "say": "Here's its review, re-wrapped for this screen. Machine checks: passed, so it doesn't spend words on what the checker already covers. And then a section I didn't expect: must fix.",
    "marks": [
     {
-     "line": 12,
-     "text": "\"a customer orders a drink from the menu\"",
-     "note": "already does this"
+     "line": 9,
+     "text": "`npm run check` passes"
     }
-   ],
-   "say": "Point one is a good catch: duplication. The existing smoke test, a customer orders a drink from the menu, already places an order and checks the order number. So the new O R D zero fourteen test only adds one check: the heading. And if ordering breaks, both tests fail together."
+   ]
   },
   {
-   "id": "c2_type",
-   "kind": "type",
-   "showLines": 21,
-   "typeFrom": 16,
+   "id": "must1",
+   "kind": "explain",
+   "showLines": 36,
+   "focus": [
+    16,
+    36
+   ],
+   "say": "Must fix, number one. The catalog now says both tests passed three runs in a row. But the only report on disk shows one run. Here's the thing: we watched those runs in the last lecture. Twenty-four of them. My own check afterwards overwrote the report. So the claim is true, but the evidence is gone, and a reviewer can only judge what it can see. That's a fair hit. Keep the evidence.",
    "marks": [
     {
-     "line": 18,
-     "text": "\"Clear cart?\"",
-     "note": "the scenario says title"
+     "line": 16,
+     "text": "is not backed by evidence"
+    },
+    {
+     "line": 22,
+     "text": "holds **one** run"
     }
+   ]
+  },
+  {
+   "id": "must2",
+   "kind": "explain",
+   "showLines": 49,
+   "focus": [
+    38,
+    49
    ],
-   "say": "Point two is the thought we held back in lecture twenty-five point two. The scenario says the dialog is titled Clear cart. The test checks the message instead. That's right on Android, where the title comes back empty. But now the scenario and the test disagree. And look at the fix it suggests: change the scenario. Not the test."
+   "say": "Must fix, number two, and this one's on me. When I set up the scratch copy, I staged the two new scenarios, so the catalog is half staged: the index and the working copy disagree. The reviewer can't know why, and it's right that someone committing now would get a mismatch. Nobody else would have spotted that.",
+   "marks": [
+    {
+     "line": 38,
+     "text": "half staged"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "kind": "explain",
+   "showLines": 68,
+   "focus": [
+    53,
+    68
+   ],
+   "say": "Then the consider section. Number three is the one that matters for the next lecture. O R D zero fifteen, each order gets its own number, can't pass, because the app hard-codes one zero four two. And it adds: our new test's pattern passes with a constant number, so it tells us nothing about zero fifteen.",
+   "marks": [
+    {
+     "line": 56,
+     "text": "`setOrderNumber(1042)`"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "explain",
+   "showLines": 80,
+   "focus": [
+    70,
+    80
+   ],
+   "say": "Number four is a good catch: duplication. The existing smoke test already places an order and checks the order number. So zero fourteen mostly adds the heading check. Keep it, or fold the check into the smoke test, but decide on purpose.",
+   "marks": [
+    {
+     "line": 70,
+     "text": "ORD-014 largely repeats ORD-001"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "kind": "explain",
+   "showLines": 112,
+   "focus": [
+    96,
+    112
+   ],
+   "say": "And number six is the thought we held back in lecture twenty-five point two. The scenario says the dialog is titled Clear cart. The test checks the message, because Android reports the title as empty. The workaround is sound, it says, but the scenario and the test should say the same thing.",
+   "marks": [
+    {
+     "line": 96,
+     "text": "asserts the message instead of the title"
+    }
+   ]
+  },
+  {
+   "id": "right",
+   "kind": "explain",
+   "showLines": 142,
+   "focus": [
+    134,
+    142
+   ],
+   "say": "And it ends with what's right: deep links, the right tag, data from the menu, a real test ID. A review that only lists problems teaches you nothing about what to keep doing.",
+   "marks": [
+    {
+     "line": 134,
+     "text": "## What is right"
+    }
+   ]
   }
  ],
  "terminal": {
@@ -83,26 +164,31 @@
   ],
   "agent": [
    {
-    "text": "● Skill review-test"
+    "text": "● Bash Show diff of the three files and lesson folder"
    },
    {
-    "text": "● Bash npm run check"
+    "text": "● Bash Run framework checks"
    },
    {
-    "text": "● Bash git diff"
+    "text": "● Bash Read spec, screen, scenarios, app sources"
    },
    {
-    "text": "● Read tests/cart/order.spec.ts"
+    "text": "● Bash Check app sources, staged diff, verified doc, flows, dialogs"
    },
    {
-    "text": "● Read docs/VERIFIED.md"
+    "text": "● Bash Read known issues, app cart screen, deeplinks"
    },
    {
-    "text": "● Write review.md",
-    "tone": "ok"
+    "text": "● Bash Check last run results for the new tests"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "  … 2 more steps"
+   },
+   {
+    "text": "● Bash Re-run checks after adding the review file"
+   },
+   {
+    "text": "  10 turns · 58 s · $0.46",
     "tone": "ok"
    }
   ]

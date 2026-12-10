@@ -19,3 +19,8 @@
 - Replace `terminal.agent` with the session's real tool calls (the lane does this from the stream).
 - If the agent misses the `.env.example` mismatch, `why_surprises` must change: say "it missed one; here's what I
   found when I compared them myself" and keep the fact.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (24 turns, 65 s). DEPENDENCIES.md is 139 lines with 9 code/doc mismatches (3 checked and narrated). It mentions PLAYWRIGHT_HTML_OUTPUT_DIR in nightly.yml (the 29.10 fix). Notes on marks removed where the file fills the screen.

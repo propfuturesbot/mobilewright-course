@@ -30,7 +30,7 @@
    "kind": "run",
    "run": "bs",
    "showLines": 3,
-   "say": "BrowserStack first. Three entries, and every one says the same thing: greater than or equal to 0.0.53, and less than 0.1.0. That's Mobilewright's early versions. We're on 1.0.1."
+   "say": "BrowserStack first. Three entries, and every one says the same thing: greater than or equal to 0.0.60, and less than 0.1.0. That's Mobilewright's early versions. We're on 1.0.1. And here's the twist: while I was writing this course, BrowserStack shipped a new version of its driver. It moved the lower bound up, and still kept it below 0.1.0."
   },
   {
    "id": "run_tmu",
@@ -82,7 +82,7 @@
    "kind": "run",
    "run": "install",
    "showLines": 9,
-   "say": "npm refuses. The error's long, but you only need two lines of it: found mobilewright 1.0.1, and could not resolve, peer mobilewright, below 0.1.0. That's the same mismatch we just read, now as an error. And notice nothing was installed: npm stops before it changes anything."
+   "say": "npm refuses. The error's long, but you only need two lines of it: found mobilewright 1.0.1, and could not resolve, peer mobilewright, below 0.1.0, from BrowserStack's driver, version 0.2.0. That's the same mismatch we just read, now as an error. And notice nothing was installed: npm stops before it changes anything."
   },
   {
    "id": "code_path",
@@ -146,19 +146,16 @@
     "tone": "plain"
    },
    {
-    "text": ""
-   },
-   {
     "text": "{"
    },
    {
-    "text": "  '@mobilewright/core': '>=0.0.53 <0.1.0',"
+    "text": "  mobilewright: '>=0.0.60 <0.1.0',"
    },
    {
-    "text": "  '@mobilewright/protocol': '>=0.0.53 <0.1.0',"
+    "text": "  '@mobilewright/core': '>=0.0.60 <0.1.0',"
    },
    {
-    "text": "  mobilewright: '>=0.0.53 <0.1.0'"
+    "text": "  '@mobilewright/protocol': '>=0.0.60 <0.1.0'"
    },
    {
     "text": "}"
@@ -170,9 +167,6 @@
     "tone": "plain"
    },
    {
-    "text": ""
-   },
-   {
     "text": "{ '@mobilewright/protocol': '>=0.0.56 <0.1.0' }"
    }
   ],
@@ -180,9 +174,6 @@
    {
     "text": "$ npm view @testingbot/mobilewright-driver peerDependencies",
     "tone": "plain"
-   },
-   {
-    "text": ""
    },
    {
     "text": "{"
@@ -236,11 +227,7 @@
     "tone": "bad"
    },
    {
-    "text": "npm error peer mobilewright@\">=0.0.53 <0.1.0\" from",
-    "tone": "bad"
-   },
-   {
-    "text": "npm error   @browserstack/mobilewright@0.1.1",
+    "text": "npm error peer mobilewright@\">=0.0.60 <0.1.0\" from @browserstack/mobilewright@0.2.0",
     "tone": "bad"
    }
   ]
@@ -265,7 +252,7 @@
    "cmd": "MANUAL",
    "platforms": [],
    "expect": "fail",
-   "what": "NEVER in the real repo (it could change package.json / package-lock.json). In a scratch copy of the repo (cp -R without node_modules, then npm ci), run `npm i -D @browserstack/mobilewright` and capture the real terminal text for terminal.install (replace the placeholder; keep the lines that show 'Found: mobilewright@1.0.1' and 'Could not resolve dependency ... peer mobilewright@...'). Then delete the scratch copy. If the install SUCCEEDS on recording day, BrowserStack has caught up: stop and tell the writer (30.7 becomes a full walkthrough)."
+   "what": "Recorded 2026-12-10 in a scratch copy (package.json + lock, npm ci): exit 1, ERESOLVE against @browserstack/mobilewright@0.2.0 (peer mobilewright >=0.0.60 <0.1.0). Scratch copy deleted."
   }
  }
 }

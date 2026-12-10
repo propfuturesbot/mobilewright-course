@@ -1,0 +1,187 @@
+{
+ "title": "24-03",
+ "file": "menu.md",
+ "code": "# Scenarios: menu\n\nFeature folder: `tests/menu/`. Format: see\n[docs/scenarios/README.md](../../../docs/scenarios/README.md).\n\nExplored on the Android emulator (Pixel 8, API 36), signed in as the\ndemo user, on 10 December 2026.\n\nWhat the menu holds: 40 items. Coffee 16, Tea 12, Bakery 12. Prices\nused below: Espresso $3.00, Flat White $3.50, Cappuccino $3.75,\nLatte $4.00, Masala Chai $2.50, Scone $2.25. The list scrolls under\na fixed header (greeting, search box, four category buttons, item\ncount). The last item is Scone.\n\n| ID | Title | Priority | Status |\n| --- | --- | --- | --- |\n| MENU-001 | The menu shows all 40 items | P1 | Automated |\n| MENU-002 | Tapping an item opens its page | P1 | Automated |\n| MENU-003 | Each row shows the name, price and category | P3\n  | Blocked |\n| MENU-004 | The last item can be reached by scrolling | P2\n  | Automated |\n| MENU-005 | \"Back to menu\" on an item returns to the menu | P2\n  | Not automated |\n| MENU-006 | The Back button on an item returns to the menu | P2\n  | Not automated |\n| MENU-007 | The Back button on the menu leaves the app | P3\n  | Not automated |\n| MENU-008 | Search narrows the list | P2 | Automated |\n| MENU-009 | Search ignores letter case | P3 | Not automated |\n| MENU-010 | Search finds a word inside a name | P3 | Not automated\n| MENU-011 | Search ignores spaces around the text | P3\n  | Not automated |\n| MENU-012 | A search of only spaces shows the whole menu | P3\n  | Not automated |\n| MENU-013 | A search with no match says so | P2 | Automated |\n| MENU-014 | An emoji search shows no match | P3 | Not automated |\n| MENU-015 | A very long search shows no match | P3 | Not automated\n| MENU-016 | Search matches item names, not category names | P3\n  | Not automated |\n| MENU-017 | One match is counted as \"1 item\" | P3 | Not automated |\n| MENU-018 | Search and a category filter work together | P2\n  | Not automated |\n| MENU-019\n  | A category filter and a search with nothing in common show the\n    empty message | P3 | Not automated |\n| MENU-020 | The search is kept when the app goes to the background\n  | P3 | Not automated |\n| MENU-021 | A category filter shows only that category | P2\n  | Automated |\n| MENU-022 | Each category shows its own count | P3 | Not automated\n| MENU-023 | \"All\" brings back the whole menu | P2 | Not automated |\n| MENU-024 | Tapping the selected filter again keeps it selected\n  | P3 | Not automated |\n| MENU-025 | Quick taps across filters end on the last one tapped\n  | P3 | Not automated |\n| MENU-026\n  | Search, filter and scroll position are kept after opening an\n    item | P2 | Blocked |\n| MENU-027 | The filter is kept after visiting another tab | P3\n  | Blocked |\n| MENU-028 | A long press marks a favourite | P2 | Automated |\n| MENU-029 | A second long press removes the favourite | P2\n  | Not automated |\n| MENU-030 | A short press opens the item and does not mark it | P3\n  | Not automated |\n| MENU-031 | Two quick long presses leave the item unmarked | P3\n  | Not automated |\n| MENU-032\n  | A favourite stays marked through search, filters, item pages and\n    tabs | P2 | Not automated |\n| MENU-033\n  | Favourites are kept after the app is closed and reopened | P2\n  | Blocked |\n| MENU-034 | Rotating the phone keeps the filter and favourites\n  | P3 | Not automated |\n\n---\n\n## The list\n\n### MENU-001 The menu shows all 40 items\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P1 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Wait for the list to load. |\n| Expected\n  | The greeting \"Hi Demo, what would you like?\" is shown. \"All\" is\n    selected. The count shows \"40 items\". Espresso is the first row.\n| Automated by | `tests/menu/menu.spec.ts` › shows the whole menu |\n| Status | Automated |\n\n### MENU-002 Tapping an item opens its page\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P1 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Tap Latte. |\n| Expected\n  | The Latte page opens with Small selected and the price $4.00. |\n| Automated by\n  | `tests/cart/order.spec.ts` › a customer orders a drink from the\n    menu |\n| Status\n  | Automated, as the first step of the order test. No menu test\n    checks it alone. |\n\n### MENU-003 Each row shows the name, price and category\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps\n  | 1. Look at the Espresso row. 2. Tap \"Tea\". 3. Look at the Masala\n    Chai row. |\n| Expected\n  | Espresso shows \"$3.00\" and \"Coffee\". Masala Chai shows \"$2.50\"\n    and \"Tea\". |\n| Automated by | — |\n| Status\n  | Blocked: the name, price and category texts inside a row have no\n    test IDs. The row's spoken label holds the name and price, but\n    not the category. |\n\n### MENU-004 The last item can be reached by scrolling\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Scroll to the end of the list. 2. Tap Scone. |\n| Expected\n  | Scone is the last row and shows whole above the tab bar. Its\n    page shows \"Scone\" and $2.25. |\n| Automated by\n  | `tests/menu/menu.spec.ts` › the last item can be reached by\n    scrolling |\n| Status | Automated |\n\n### MENU-005 \"Back to menu\" on an item returns to the menu\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, on the Cold Brew page (link `item/9`).\n| Steps | 1. Tap \"Back to menu\". |\n| Expected | The menu is shown with \"40 items\". |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-006 The Back button on an item returns to the menu\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Platform |\n| Preconditions | Android. Signed in, on the menu. |\n| Steps | 1. Open Masala Chai. 2. Press the phone's Back button. |\n| Expected | The menu is shown. The app does not close. |\n| Automated by | — |\n| Status\n  | Not automated. Android only; iPhones have no Back button\n    (MENU-005 covers them). |\n\n### MENU-007 The Back button on the menu leaves the app\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Platform |\n| Preconditions\n  | Android. Signed in with \"Remember me\" on, on the menu. |\n| Steps\n  | 1. Press the phone's Back button. 2. Open Brew Stop again. |\n| Expected\n  | Step 1 shows the phone's home screen. Step 2 shows the menu,\n    still signed in. |\n| Automated by | — |\n| Status\n  | Not automated. The test must sign out afterwards, or later tests\n    on that phone start signed in. |\n\n## Search\n\n### MENU-008 Search narrows the list\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"latte\" in the search box. |\n| Expected\n  | \"6 items\": Latte, Iced Latte, Vanilla Latte, Caramel Latte,\n    Matcha Latte, Turmeric Latte. Espresso is not shown. |\n| Automated by\n  | `tests/menu/menu.spec.ts` › search narrows the list |\n| Status | Automated |\n\n### MENU-009 Search ignores letter case\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"LATTE\". |\n| Expected | The same 6 items as for \"latte\". |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-010 Search finds a word inside a name\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"ccino\". |\n| Expected | Cappuccino is the only row. |\n| Automated by | — |\n| Status\n  | Not automated. The count reads \"1 items\" today; see MENU-017. |\n\n### MENU-011 Search ignores spaces around the text\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type three spaces, \"latte\", then two spaces. |\n| Expected | The same 6 items as for \"latte\". |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-012 A search of only spaces shows the whole menu\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type three spaces. |\n| Expected | \"40 items\". No empty message. |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-013 A search with no match says so\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Negative |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"pizza\". |\n| Expected | \"0 items\" and \"Nothing matches your search\". |\n| Automated by\n  | `tests/menu/menu.spec.ts` › a search with no match says so |\n| Status | Automated |\n\n### MENU-014 An emoji search shows no match\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"☕\". |\n| Expected\n  | \"0 items\" and \"Nothing matches your search\". The app does not\n    crash. |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-015 A very long search shows no match\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps\n  | 1. Type \"caramel\" 20 times without spaces (140 characters). |\n| Expected\n  | All 140 characters are accepted. \"0 items\" and \"Nothing matches\n    your search\". The header layout does not change. |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-016 Search matches item names, not category names\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"tea\". |\n| Expected\n  | \"4 items\": Green Tea, Peppermint Tea, Iced Lemon Tea, Jasmine\n    Tea. Masala Chai is not shown, although its category is Tea. |\n| Automated by | — |\n| Status\n  | Not automated. Confirm with the product owner that names only is\n    intended before automating. |\n\n### MENU-017 One match is counted as \"1 item\"\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"esp\". |\n| Expected | Espresso is the only row. The count shows \"1 item\". |\n| Automated by | — |\n| Status\n  | Not automated. Fails today: the count shows \"1 items\". Reported\n    as a probable bug. |\n\n### MENU-018 Search and a category filter work together\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"latte\". 2. Tap \"Tea\". |\n| Expected\n  | \"2 items\": Matcha Latte and Turmeric Latte. The search box still\n    shows \"latte\". |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-019 A category filter and a search with nothing in common\n  show the empty message\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Type \"latte\". 2. Tap \"Bakery\". |\n| Expected | \"0 items\" and \"Nothing matches your search\". |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-020 The search is kept when the app goes to the background\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps\n  | 1. Type \"caramel\". 2. Go to the home screen. 3. Open Brew Stop\n    again. |\n| Expected\n  | The search box still shows \"caramel\" and the list is still\n    filtered. |\n| Automated by | — |\n| Status | Not automated |\n\n## Category filters\n\n### MENU-021 A category filter shows only that category\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Tap \"Tea\". |\n| Expected\n  | \"Tea\" is selected. \"12 items\". Masala Chai is the first row.\n    Every row says \"Tea\". |\n| Automated by\n  | `tests/menu/menu.spec.ts` › a category filter shows only that\n    category |\n| Status | Automated (count and Masala Chai only) |\n\n### MENU-022 Each category shows its own count\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Tap \"Coffee\". 2. Tap \"Bakery\". |\n| Expected\n  | Coffee: \"16 items\", first row Espresso. Bakery: \"12 items\",\n    first row Butter Croissant, last row Scone. |\n| Automated by | — |\n| Status\n  | Not automated. A good fit for one test that loops over `counts`.\n  |\n\n### MENU-023 \"All\" brings back the whole menu\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu, \"Bakery\" selected. |\n| Steps | 1. Tap \"All\". |\n| Expected\n  | \"All\" is selected and \"Bakery\" is not. \"40 items\". Espresso is\n    the first row. |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-024 Tapping the selected filter again keeps it selected\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu, \"Coffee\" selected. |\n| Steps | 1. Tap \"Coffee\" again. |\n| Expected\n  | \"Coffee\" stays selected and \"16 items\" stays. It does not switch\n    back to \"All\". |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-025 Quick taps across filters end on the last one tapped\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu. |\n| Steps\n  | 1. Tap Tea, Bakery, Coffee, Tea, Bakery as fast as possible. |\n| Expected\n  | Only \"Bakery\" is selected. \"12 items\", all bakery rows. |\n| Automated by | — |\n| Status | Not automated |\n\n## Leaving the menu and coming back\n\n### MENU-026 Search, filter and scroll position are kept after\n  opening an item\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps\n  | 1. Tap \"Tea\". 2. Type \"chai\". 3. Open Masala Chai. 4. Go back\n    (Back button or \"Back to menu\"). |\n| Expected\n  | The menu still shows \"Tea\" selected, \"chai\" in the search box\n    and Masala Chai only. |\n| Automated by | — |\n| Status\n  | Blocked: product decision. Today the menu comes back with an\n    empty search, \"All\" and the list scrolled to the top, with\n    either way of going back. Reported as a probable bug. |\n\n### MENU-027 The filter is kept after visiting another tab\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu. |\n| Steps | 1. Tap \"Tea\". 2. Tap the Cart tab. 3. Tap the Menu tab. |\n| Expected | \"Tea\" is still selected. |\n| Automated by | — |\n| Status\n  | Blocked: product decision. Today the menu comes back with \"All\"\n    selected. Same cause as MENU-026. |\n\n## Favourites\n\n### MENU-028 A long press marks a favourite\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in, on the menu, no favourites. |\n| Steps | 1. Press and hold Espresso for one second. |\n| Expected\n  | A star appears before the name: \"★ Espresso\". The item page does\n    not open. The row is announced as \"Espresso, $3.00, favorite\". |\n| Automated by\n  | `tests/menu/menu.spec.ts` › a long press marks a favourite |\n| Status | Automated |\n\n### MENU-029 A second long press removes the favourite\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions\n  | Signed in, on the menu, Espresso marked as a favourite. |\n| Steps | 1. Press and hold Espresso for one second. |\n| Expected\n  | The star disappears. The row is announced as \"Espresso, $3.00\".\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-030 A short press opens the item and does not mark it\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu, no favourites. |\n| Steps | 1. Press Scone for about a third of a second. 2. Go back.\n| Expected\n  | Step 1 opens the Scone page. After step 2, Scone has no star. |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-031 Two quick long presses leave the item unmarked\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions | Signed in, on the menu, no favourites. |\n| Steps\n  | 1. Press and hold Bagel for one second. 2. At once, press and\n    hold it again. |\n| Expected | Bagel has no star. |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-032 A favourite stays marked through search, filters, item\n  pages and tabs\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions\n  | Signed in, on the menu, Espresso marked as a favourite. |\n| Steps\n  | 1. Tap \"Coffee\". 2. Open Americano and go back. 3. Tap the Cart\n    tab, then the Menu tab. 4. Type \"esp\". |\n| Expected | After every step, Espresso shows \"★ Espresso\". |\n| Automated by | — |\n| Status | Not automated |\n\n### MENU-033 Favourites are kept after the app is closed and\n  reopened\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P2 |\n| Type | Functional |\n| Preconditions | Signed in with \"Remember me\" on, on the menu. |\n| Steps\n  | 1. Mark Flat White as a favourite. 2. Close the app completely.\n    3. Open it again. |\n| Expected\n  | The menu opens without signing in, and Flat White shows \"★ Flat\n    White\". |\n| Automated by | — |\n| Status\n  | Blocked: product decision. Today the sign-in is kept but the\n    star is gone. Leaving the app with the Back button (MENU-007)\n    loses it too. Reported as a probable bug. |\n\n### MENU-034 Rotating the phone keeps the filter and favourites\n\n| Field | Value |\n| --- | --- |\n| Feature | Menu |\n| Priority | P3 |\n| Type | Edge |\n| Preconditions\n  | Signed in, on the menu, Espresso marked as a favourite, \"Coffee\"\n    selected. |\n| Steps\n  | 1. Turn the phone to landscape. 2. Turn it back to portrait. |\n| Expected\n  | In both orientations \"Coffee\" is selected, \"16 items\", and \"★\n    Espresso\" is shown. |\n| Automated by | — |\n| Status\n  | Not automated. In landscape the list shows only about one and a\n    half rows, because the header does not scroll away. Worth a look\n    by design; not a test failure. |",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    1,
+    32
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "| ID | Title | Priority | Status |"
+    }
+   ],
+   "audio": "24-03-code/audio/open-cca1ccffd05d.wav",
+   "duration": 20.991
+  },
+  {
+   "id": "reuse",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    82,
+    95
+   ],
+   "marks": [
+    {
+     "line": 94,
+     "text": "`tests/menu/menu.spec.ts` › shows the whole menu"
+    }
+   ],
+   "audio": "24-03-code/audio/reuse-1b2b1615c9ca.wav",
+   "duration": 12.074
+  },
+  {
+   "id": "functional",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    347,
+    360
+   ],
+   "marks": [
+    {
+     "line": 357,
+     "text": "\"2 items\": Matcha Latte and Turmeric Latte"
+    }
+   ],
+   "audio": "24-03-code/audio/functional-6b202aefa57e.wav",
+   "duration": 22.802
+  },
+  {
+   "id": "negative",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    270,
+    283
+   ],
+   "marks": [
+    {
+     "line": 279,
+     "text": "\"Nothing matches your search\""
+    }
+   ],
+   "audio": "24-03-code/audio/negative-1edec02598db.wav",
+   "duration": 18.669
+  },
+  {
+   "id": "edge",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    217,
+    265
+   ],
+   "marks": [
+    {
+     "line": 225,
+     "text": "\"LATTE\""
+    },
+    {
+     "line": 252,
+     "text": "three spaces"
+    }
+   ],
+   "audio": "24-03-code/audio/edge-8621f8552904.wav",
+   "duration": 18.669
+  },
+  {
+   "id": "platform",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    165,
+    178
+   ],
+   "marks": [
+    {
+     "line": 171,
+     "text": "| Type | Platform |"
+    },
+    {
+     "line": 177,
+     "text": "Android only; iPhones"
+    }
+   ],
+   "audio": "24-03-code/audio/platform-d0b23c9e8e6e.wav",
+   "duration": 10.82
+  },
+  {
+   "id": "choice",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    476,
+    495
+   ],
+   "marks": [
+    {
+     "line": 493,
+     "text": "Blocked: product decision. Today the menu"
+    }
+   ],
+   "audio": "24-03-code/audio/choice-586e74320f2f.wav",
+   "duration": 15.975
+  },
+  {
+   "id": "priority",
+   "kind": "explain",
+   "showLines": 631,
+   "focus": [
+    15,
+    24
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "| P1 |"
+    },
+    {
+     "line": 18,
+     "text": "| P1 |"
+    }
+   ],
+   "audio": "24-03-code/audio/priority-06bc59a2cf8e.wav",
+   "duration": 25.728
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "From exploration to scenarios",
+   "points": [
+    "Sort scenarios into functional, negative, edge and platform.",
+    "An empty box is a gap in your thinking.",
+    "Expected results are exact: what the user sees.",
+    "Priorities decide what runs on every pull request."
+   ],
+   "audio": "24-03-code/audio/remember-2c9a0cca1d0d.wav",
+   "duration": 16.068
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.4  The scenario catalog",
+   "audio": "24-03-code/audio/outro-2f058298db44.wav",
+   "duration": 11.703
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      menu.md",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

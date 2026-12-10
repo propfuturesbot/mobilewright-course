@@ -24,3 +24,11 @@
 - `report_test`: that flow steps (`Start signed in (deep link)`) appear as Allure steps.
 - Whether `allure-playwright` cleans `allure-results` itself at start (then the hidden `rm -rf` is harmless).
 - Windows install path for Allure (scoop / npx) if the Windows students need a line; not narrated.
+
+## Recorded 2026-12-10
+
+- Installed `brew install allure` (2.46.2); Java = openjdk 17 from tools/env.sh. allure-playwright 3.16.0 works with
+  @mobilewright/test 1.0.1. 6 menu tests passed; allure-results = 6 *-result.json + environment.properties (no
+  attachments for passing tests). Overview: Suites groups by project ("android"); Environment shows target/build.
+  Test page: hooks fold into "Before Hooks"; the narration no longer claims a deep-link step at top level.
+- Path filter now `./tests/menu` (issue 13), in allure.sh too.

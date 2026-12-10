@@ -1,0 +1,180 @@
+{
+ "title": "04-06",
+ "file": ".env",
+ "code": "# .env in the project folder. Git ignores this file.\n# Where the phones are: local, testingbot, mobilenext...\nMW_TARGET=local\n\n# Your TestingBot key and secret, from your account\nTESTINGBOT_KEY=your-key\nTESTINGBOT_SECRET=your-secret",
+ "phones": [
+  {
+   "label": "iPHONE",
+   "src": "04-06/ios-cloud-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "04-06-code/audio/open-2772dda98057.wav",
+   "duration": 16.115
+  },
+  {
+   "id": "target_type",
+   "kind": "type",
+   "showLines": 3,
+   "typeFrom": 0,
+   "audio": "04-06-code/audio/target_type-0159c12aabe4.wav",
+   "duration": 13.235
+  },
+  {
+   "id": "target_why",
+   "kind": "explain",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "MW_TARGET",
+     "note": "where the phones are"
+    }
+   ],
+   "audio": "04-06-code/audio/target_why-ceb80d6fe743.wav",
+   "duration": 15.464
+  },
+  {
+   "id": "keys_type",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 3,
+   "audio": "04-06-code/audio/keys_type-2672f5e10e2a.wav",
+   "duration": 10.403
+  },
+  {
+   "id": "switch",
+   "kind": "edit",
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "testingbot",
+     "note": "the only change"
+    }
+   ],
+   "audio": "04-06-code/audio/switch-c455fc4fb04b.wav",
+   "duration": 8.127,
+   "code": "# .env in the project folder. Git ignores this file.\n# Where the phones are: local, testingbot, mobilenext...\nMW_TARGET=testingbot\n\n# Your TestingBot key and secret, from your account\nTESTINGBOT_KEY=your-key\nTESTINGBOT_SECRET=your-secret"
+  },
+  {
+   "id": "why_tb",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    3,
+    3
+   ],
+   "audio": "04-06-code/audio/why_tb-2dbef11beb41.wav",
+   "duration": 21.037
+  },
+  {
+   "id": "run_cloud",
+   "kind": "run",
+   "showLines": 7,
+   "audio": "04-06-code/audio/run_cloud-f49d4a1638c6.wav",
+   "duration": 23.452,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ npx mobilewright test ./tests --project=ios --grep \"@smoke\"",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the menu (12.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › menu/menu.spec.ts › shows the whole menu (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › cart/order.spec.ts › a customer orders a drink from the menu (13.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › navigation/deep-links.spec.ts › a link fills the cart (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [ios] › settings/settings.spec.ts › shows who is signed in (3.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [ios] › stores/nearest-store.spec.ts › a customer in tokyo is sent to … (34.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    WebDriverError: unknown method: Method is not implemented",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  5 passed (1.6m)",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "iPHONE",
+     "video": "04-06/cloud-ios-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "why_smoke",
+   "kind": "explain",
+   "showLines": 7,
+   "audio": "04-06-code/audio/why_smoke-b1dcf62fa06c.wav",
+   "duration": 30.093
+  },
+  {
+   "id": "ps_alt",
+   "kind": "explain",
+   "showLines": 7,
+   "audio": "04-06-code/audio/ps_alt-3a9b8e97faa9.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "A cloud iPhone",
+   "points": [
+    "MW_TARGET picks where the phones are; local is the default.",
+    "TestingBot has iPhone simulators: no signed app needed.",
+    "Keys go in .env, which Git ignores. Never commit them.",
+    "Check the provider's pricing before you start."
+   ],
+   "audio": "04-06-code/audio/remember-24c99139d76a.wav",
+   "duration": 18.762
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "4.7  PowerShell and Mac commands side by side",
+   "audio": "04-06-code/audio/outro-34bfccbb986f.wav",
+   "duration": 15.232
+  }
+ ],
+ "language": "bash",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -16,3 +16,13 @@ File: `setup.sh` (bash). Commands that change the machine (`xcode-select -s`, `-
   uses "iPhone 18 Pro" and says so. Suggest updating the doc (not my file).
 - TODO(verify): "the first boot takes a little while" and the Settings path narrated in run_autofill
   (General > AutoFill & Passwords > switch), from autofill-off.setup.ts; check against the recording.
+
+## Recorded 2026-12-10
+
+- This Mac's Xcode 27.2 has no Simulator.app, so `open -a Simulator` fails ("Unable to find application named
+  'Simulator'"). setup.sh step 4 now uses `xcrun simctl bootstatus "iPhone 18 Pro"` (waits for the boot; real output
+  in terminal.boot); `run_boot` says `open -a Simulator` works only when Xcode has the Simulator app and that tests
+  need no window. docs/SETUP-MAC.md still says `open -a Simulator` (not changed).
+- `boot`: real boot recorded with `xcrun simctl io recordVideo` after a shutdown (Apple logo ~4 s, then home).
+- `autofill`: AutoFill was already off; the setup test opened Settings > General > AutoFill & Passwords and left it
+  off (narration says so). `version`/`iphones` kept from 2026-12-09 (shut-down state).

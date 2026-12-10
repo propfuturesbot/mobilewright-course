@@ -38,7 +38,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 47,
-   "say": "This one takes a while, so I've sped it up. It runs the clear-cart test with repeat each three on Android, and you can watch the cart fill and empty, three times over. Then the same on the iPhone. Then the order test, the same way. [TODO(verify): if a run failed, say which test, on which phone, why, and what it changed. If nothing failed, say so plainly.]"
+   "say": "This one takes a while, so I've sped it up. It loads the write test skill, looks at the diff and the app's test IDs, and checks both phones are online. Then it runs both tests with repeat each three on Android, and you can watch the cart fill and empty. Six passed. Then the same on the iPhone. Six passed. And then it did something I didn't ask for. It noticed the config gives two workers, one per phone, so with one phone selected, two workers had shared it. To be sure the runs were really back to back, it ran everything again with one worker. Twelve more passes."
   },
   {
    "id": "after",
@@ -48,13 +48,13 @@
     12,
     46
    ],
-   "say": "Here are the two tests as they stand after the runs. [TODO(verify): what changed, if anything.] And notice what a fix is allowed to look like. A wrong test ID gets corrected. A missing wait for a screen becomes an expect loaded, or an assertion that waits. What never appears is a sleep, or a timeout raised until the red goes away."
+   "say": "Here are the two tests as they stand after the runs. Nothing changed, because nothing failed. And that's a fine answer. If something had failed, notice what a fix would be allowed to look like. A wrong test ID gets corrected. A missing wait becomes an expect loaded, or an assertion that waits. What never appears is a sleep, or a timeout raised until the red goes away."
   },
   {
    "id": "report",
    "kind": "explain",
    "showLines": 47,
-   "say": "And its report, in numbers. Three runs of each test on each phone: twelve runs, twelve passed. npm run check: green. And both scenarios now say automated, in all three places in the catalog, because we told it so. [TODO(verify): the real numbers from the session.]"
+   "say": "And its report, in numbers. Each test three runs in a row, on each phone, twice over: six out of six for each test on each phone. Nothing needed fixing. npm run check: green. And both scenarios now say automated, in the table at the top and in their own entries, with the date and the phones they passed on. Twenty turns, three and a half minutes, forty-three cents."
   },
   {
    "id": "run_pass",
@@ -85,7 +85,7 @@
    "id": "outro",
    "kind": "outro",
    "next": "25.5  Reviewing agent-written tests",
-   "say": "Twelve green runs tell us the tests pass. They don't tell us the tests are any good. In the next lecture, we review them properly. Thanks for watching, and I'll see you in the next one."
+   "say": "Twenty-four green runs tell us the tests pass. They don't tell us the tests are any good. In the next lecture, we review them properly. Thanks for watching, and I'll see you in the next one."
   }
  ],
  "terminal": {
@@ -115,29 +115,31 @@
   ],
   "agent": [
    {
-    "text": "● Skill write-test"
+    "text": "● Skill write-test Finish ORD-007 and ORD-014 in tests/cart/order.spec.ts"
    },
    {
-    "text": "● Bash git diff tests/cart/order.spec.ts"
+    "text": "● Bash Show working tree changes"
    },
    {
-    "text": "● Bash npx mobilewright test ... -g \"empties it\" --repeat-each=3 --project=android"
+    "text": "● Bash Inspect staged changes, cart screen, app IDs, devices"
    },
    {
-    "text": "● Bash npx mobilewright test ... -g \"empties it\" --repeat-each=3 --project=ios"
+    "text": "● Bash Run both tests 3 times on Android"
    },
    {
-    "text": "● Bash npx mobilewright test ... -g \"confirmation screen\" --repeat-each=3 ..."
+    "text": "● Bash Run both tests 3 times on iOS"
    },
    {
-    "text": "● Bash npm run check"
+    "text": "● Bash Show test runner config"
    },
    {
-    "text": "● Edit ordering.md",
-    "tone": "ok"
+    "text": "  … 11 more steps"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "● Bash Re-run checks after doc edits"
+   },
+   {
+    "text": "  20 turns · 203 s · $0.43",
     "tone": "ok"
    }
   ],
@@ -150,26 +152,23 @@
     "text": ""
    },
    {
-    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › clearing the cart empties it after confirmation",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:92:3 › Ordering › placing an order shows the confirmation screen @regression (4.6s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › clearing the cart empties it after confirmation",
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:72:3 › Ordering › clearing the cart empties it after confirmation @regression (2.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [android] › cart/order.spec.ts › Ordering › placing an order shows the confirmation screen",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:72:3 › Ordering › clearing the cart empties it after confirmation @regression (4.8s)",
     "tone": "ok"
    },
    {
-    "text": "  ✓ [ios] › cart/order.spec.ts › Ordering › placing an order shows the confirmation screen",
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:92:3 › Ordering › placing an order shows the confirmation screen @regression (2.9s)",
     "tone": "ok"
    },
    {
-    "text": ""
-   },
-   {
-    "text": "  4 passed",
+    "text": "  4 passed (17.4s)",
     "tone": "ok"
    }
   ]

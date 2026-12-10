@@ -1,0 +1,292 @@
+{
+ "title": "29-08",
+ "file": "docker.sh",
+ "code": "# Build the image once, in a clone of mobile-next/mobilewright\n# (ghcr.io/mobile-next/mobilewright is not public yet):\n#   docker build --build-arg MOBILEWRIGHT_VERSION=1.0.1 \\\n#     -t mobilewright:1.0.1 .\n# It is Linux: no Android SDK inside, no iPhone simulator.\ndocker run --rm \\\n  -v \"$(pwd):/home/mwuser\" \\\n  -e MW_TARGET=testingbot \\\n  -e TESTINGBOT_KEY -e TESTINGBOT_SECRET \\\n  --entrypoint npx \\\n  mobilewright:1.0.1 \\\n  mobilewright test ./tests --project=android --grep @smoke",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "29-08-code/audio/open-fc578dbeab71.wav",
+   "duration": 13.978
+  },
+  {
+   "id": "t_build",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "marks": [
+    {
+     "line": 2,
+     "text": "is not public yet",
+     "note": "not published yet"
+    }
+   ],
+   "audio": "29-08-code/audio/t_build-613d63e64f6b.wav",
+   "duration": 24.288
+  },
+  {
+   "id": "why_build",
+   "kind": "explain",
+   "showLines": 5,
+   "focus": [
+    3,
+    4
+   ],
+   "marks": [
+    {
+     "line": 4,
+     "text": "-t mobilewright:1.0.1",
+     "note": "tag it with the version"
+    }
+   ],
+   "audio": "29-08-code/audio/why_build-888ab658bf8f.wav",
+   "duration": 17.09
+  },
+  {
+   "id": "t_run",
+   "kind": "type",
+   "showLines": 6,
+   "typeFrom": 5,
+   "audio": "29-08-code/audio/t_run-3b31deb17034.wav",
+   "duration": 2.601
+  },
+  {
+   "id": "why_rm",
+   "kind": "explain",
+   "showLines": 6,
+   "focus": [
+    6,
+    6
+   ],
+   "marks": [
+    {
+     "line": 6,
+     "text": "--rm",
+     "note": "delete it afterwards"
+    }
+   ],
+   "audio": "29-08-code/audio/why_rm-89cce11a4a64.wav",
+   "duration": 13.7
+  },
+  {
+   "id": "t_mount",
+   "kind": "type",
+   "showLines": 7,
+   "typeFrom": 6,
+   "audio": "29-08-code/audio/t_mount-9eaa0b6137b0.wav",
+   "duration": 3.622
+  },
+  {
+   "id": "why_mount",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    7,
+    7
+   ],
+   "marks": [
+    {
+     "line": 7,
+     "text": "$(pwd):/home/mwuser",
+     "note": "our repo, inside the box"
+    }
+   ],
+   "audio": "29-08-code/audio/why_mount-f23ad507bf54.wav",
+   "duration": 14.629
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 7,
+   "audio": "29-08-code/audio/t_env-e019548b8b20.wav",
+   "duration": 4.618
+  },
+  {
+   "id": "why_env",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "MW_TARGET=testingbot",
+     "note": "phones in a cloud"
+    },
+    {
+     "line": 9,
+     "text": "-e TESTINGBOT_KEY",
+     "note": "copied from your shell"
+    }
+   ],
+   "method": {
+    "signature": "docker run -e NAME[=value]",
+    "text": "Sets NAME inside the container. With no =value, Docker copies NAME's value from your own environment."
+   },
+   "audio": "29-08-code/audio/why_env-501679c697d1.wav",
+   "duration": 20.341
+  },
+  {
+   "id": "t_image",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "marks": [],
+   "audio": "29-08-code/audio/t_image-49a18d0603bf.wav",
+   "duration": 6.418
+  },
+  {
+   "id": "why_image",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    10,
+    12
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "--entrypoint npx",
+     "note": "use the repo's own mobilewright"
+    },
+    {
+     "line": 12,
+     "text": "--project=android",
+     "note": "the Android half"
+    }
+   ],
+   "audio": "29-08-code/audio/why_image-d13aab99502c.wav",
+   "duration": 37.152
+  },
+  {
+   "id": "why_no_ios",
+   "kind": "explain",
+   "showLines": 12,
+   "focus": [
+    5,
+    5
+   ],
+   "marks": [
+    {
+     "line": 5,
+     "text": "no iPhone simulator",
+     "note": "Linux, not macOS"
+    }
+   ],
+   "audio": "29-08-code/audio/why_no_ios-8e38425e0b79.wav",
+   "duration": 21.873
+  },
+  {
+   "id": "why_not_ours",
+   "kind": "explain",
+   "showLines": 12,
+   "audio": "29-08-code/audio/why_not_ours-54c26d498773.wav",
+   "duration": 25.774
+  },
+  {
+   "id": "run_docker",
+   "kind": "run",
+   "showLines": 12,
+   "audio": "29-08-code/audio/run_docker-b499fb54d29f.wav",
+   "duration": 29.675,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ ./docker.sh",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  ✘ [android] › cart/order.spec.ts › a customer orders a drink … (1.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › menu/menu.spec.ts › shows the whole menu (1.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › navigation/deep-links.spec.ts › a link fills … (1.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in … (7.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✘ [android] › stores/nearest-store.spec.ts › … tokyo … (1.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › settings/settings.spec.ts › shows who is … (1.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "  WebDriverError: … Original error: URI and package arguments",
+      "tone": "bad"
+     },
+     {
+      "text": "  are required   (device.openUrl, TestingBot driver)",
+      "tone": "bad"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "  5 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (52.0s)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Docker for Android",
+   "points": [
+    "Build the official image from its Dockerfile, for now.",
+    "Use --entrypoint npx: one copy of the test runner.",
+    "Mount the repo with -v; pass secrets with -e NAME.",
+    "It's Linux: no iPhone simulator, ever."
+   ],
+   "audio": "29-08-code/audio/remember-1a4a8c7316e7.wav",
+   "duration": 19.551
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "29.9  Sharding",
+   "audio": "29-08-code/audio/outro-45548ca7b375.wav",
+   "duration": 12.864
+  }
+ ],
+ "language": "bash",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .github",
+  "  ▸ apps",
+  "  ▾ docs",
+  "      CI.md",
+  "  ▸ src",
+  "  ▸ tests",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

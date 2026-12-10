@@ -1,0 +1,175 @@
+{
+ "title": "22-06",
+ "file": "skill-map.md",
+ "code": "# mobilewright-write-tests, on one page\n\nIt ships inside the mobilewright package:\nnode_modules/mobilewright/skills/\n  mobilewright-write-tests/SKILL.md\n\nOr install it in Claude Code as a plugin:\nclaude plugin marketplace add mobile-next/mobilewright\nclaude plugin install mobilewright@mobilewright\n\nThe steps it gives the agent, in order:\n 1. When to use it\n 2. Detect the project state\n 3. Greenfield setup (only if there is no suite)\n 4. Adapt to the existing suite\n 5. Explore with Mobile MCP, then write\n 6. App state: never clear app data\n 7. Secrets and logins: process.env, mask: true\n 8. Verify locally: three runs in a row\n 9. CI: only if the repo uses GitHub Actions\n10. Final message: a checklist for you\n11. Common mistakes",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "22-06/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "22-06-code/audio/open-943482ac61be.wav",
+   "duration": 11.285
+  },
+  {
+   "id": "l5_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "22-06-code/audio/l5_type-8aab8ba51dd2.wav",
+   "duration": 13.746
+  },
+  {
+   "id": "l9_type",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 5,
+   "audio": "22-06-code/audio/l9_type-f0b35401f5ec.wav",
+   "duration": 18.669
+  },
+  {
+   "id": "l16_type",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 9,
+   "audio": "22-06-code/audio/l16_type-49ec417c0cb4.wav",
+   "duration": 21.502
+  },
+  {
+   "id": "l16_why",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    13,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "Adapt to the existing suite",
+     "note": "match, don't restructure"
+    }
+   ],
+   "audio": "22-06-code/audio/l16_why-2b3cde7e7e26.wav",
+   "duration": 16.811
+  },
+  {
+   "id": "l22_type",
+   "kind": "type",
+   "showLines": 22,
+   "typeFrom": 16,
+   "audio": "22-06-code/audio/l22_type-c07e42e32766.wav",
+   "duration": 26.192
+  },
+  {
+   "id": "l22_why",
+   "kind": "explain",
+   "showLines": 22,
+   "focus": [
+    17,
+    19
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "process.env, mask: true",
+     "note": "no secrets in code"
+    },
+    {
+     "line": 19,
+     "text": "three runs in a row",
+     "note": "or it isn't done"
+    }
+   ],
+   "audio": "22-06-code/audio/l22_why-13419f679a4e.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 22,
+   "audio": "22-06-code/audio/prompt-c0dcee71486b.wav",
+   "duration": 21.316,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Read node_modules/mobilewright/skills/"
+     },
+     {
+      "text": "  mobilewright-write-tests/SKILL.md and follow it."
+     },
+     {
+      "text": "  Flow: sign in to Brew Stop, check the menu greeting."
+     },
+     {
+      "text": "  Account in BREWSTOP_EMAIL / BREWSTOP_PASSWORD."
+     },
+     {
+      "text": "  One test, greeting.spec.ts. Verify on Android."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 22,
+   "audio": "22-06-code/audio/agent-a47651bddad3.wav",
+   "duration": 36.78,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Read ilewright/skills/mobilewright-write-tests/SKILL.md"
+     },
+     {
+      "text": "● Bash Inspect lesson folder and previous spec"
+     },
+     {
+      "text": "● Bash Read lesson notes and config"
+     },
+     {
+      "text": "● mobile_list_available_devices "
+     },
+     {
+      "text": "● terminate_app · launch app"
+     },
+     {
+      "text": "  … 7 more steps"
+     },
+     {
+      "text": "● Bash Run type, framework-rule and lesson-format checks"
+     },
+     {
+      "text": "  16 turns · 74 s · $0.62",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "22-06/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 22,
+   "audio": "22-06-code/audio/bridge-db0ada064581.wav",
+   "duration": 9.009
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

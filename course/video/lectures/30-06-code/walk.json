@@ -1,0 +1,182 @@
+{
+ "title": "30-06",
+ "file": "targets.ts",
+ "code": "// .env: MW_TARGET=saucelabs, SAUCE_USERNAME, SAUCE_ACCESS_KEY\n\n// src/config/targets.ts\ncase 'saucelabs': {\n  need('SAUCE_USERNAME');\n  need('SAUCE_ACCESS_KEY');\n  const { sauceLabsDriver } = load<\n    typeof import('@saucelabs/mobilewright-driver')\n  >('@saucelabs/mobilewright-driver');\n  return {\n    ...cloud,\n    driver: sauceLabsDriver({ build: env.buildName }),\n    projects: realDeviceProjects(\n      {\n        platform: 'android',\n        deviceType: 'real',\n        deviceName: /Google_Pixel(?!.*Fold)/,\n        osVersion: '>=13',\n      },\n      {\n        platform: 'ios',\n        deviceType: 'real',\n        deviceName: /iPhone/,\n        osVersion: '>=17',\n      },\n    ),\n  };\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-06-code/audio/open-07cda102753e.wav",
+   "duration": 10.217
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "audio": "30-06-code/audio/t_env-3431b58d41ee.wav",
+   "duration": 6.269
+  },
+  {
+   "id": "t_case",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 1,
+   "audio": "30-06-code/audio/t_case-bb5ab2467b3f.wav",
+   "duration": 13.127
+  },
+  {
+   "id": "t_driver",
+   "kind": "type",
+   "showLines": 12,
+   "typeFrom": 9,
+   "audio": "30-06-code/audio/t_driver-cc01878a50a7.wav",
+   "duration": 8.591
+  },
+  {
+   "id": "t_projects",
+   "kind": "type",
+   "showLines": 28,
+   "typeFrom": 12,
+   "audio": "30-06-code/audio/t_projects-bd07eda26731.wav",
+   "duration": 18.309
+  },
+  {
+   "id": "why_android",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    14,
+    19
+   ],
+   "marks": [
+    {
+     "line": 17,
+     "text": "(?!.*Fold)",
+     "note": "no foldables"
+    },
+    {
+     "line": 18,
+     "text": "osVersion: '>=13'",
+     "note": "the driver needs 13+"
+    }
+   ],
+   "audio": "30-06-code/audio/why_android-2948e70c5e8a.wav",
+   "duration": 15.139
+  },
+  {
+   "id": "why_ios",
+   "kind": "explain",
+   "showLines": 28,
+   "focus": [
+    20,
+    25
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "deviceName: /iPhone/",
+     "note": "only with IOS_IPA"
+    }
+   ],
+   "audio": "30-06-code/audio/why_ios-3b289113b533.wav",
+   "duration": 11.378
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 28,
+   "audio": "30-06-code/audio/bridge-75ce948525bf.wav",
+   "duration": 7.663
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 28,
+   "audio": "30-06-code/audio/run_smoke-0779c95cdd08.wav",
+   "duration": 22.291,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=saucelabs npm run test:smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "> mobilewright test ./tests --grep @smoke"
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": "  ✘ [android] › auth/login.spec.ts › a customer signs in and sees the menu (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "  ✘ [android] › menu/menu.spec.ts › shows the whole menu (1ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "  …",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: HTTP 503: POST /sessions failed: 403 Access API Not Available",
+      "tone": "bad"
+     },
+     {
+      "text": "    For Your Plan: The RDC Access API is available to enterprise plans only.",
+      "tone": "bad"
+     },
+     {
+      "text": "  6 failed",
+      "tone": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "results",
+   "kind": "explain",
+   "showLines": 28,
+   "phones": [],
+   "audio": "30-06-code/audio/results-0a7b7762572e.wav",
+   "duration": 21.223
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Sauce Labs",
+   "points": [
+    "The driver installs with Mobilewright 1.0.1.",
+    "This needs Sauce's Enterprise plan: watch only for most.",
+    "Real Pixels on Android 13+, no foldables.",
+    "iPhones need IOS_IPA, like every real-device cloud."
+   ],
+   "audio": "30-06-code/audio/remember-60f15e44eb4e.wav",
+   "duration": 21.177
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.7  BrowserStack and TestMu AI: not installable today",
+   "audio": "30-06-code/audio/outro-f12878f03814.wav",
+   "duration": 9.613
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

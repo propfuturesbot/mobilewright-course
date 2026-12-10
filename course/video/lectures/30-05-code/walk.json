@@ -1,0 +1,204 @@
+{
+ "title": "30-05",
+ "file": "targets.ts",
+ "code": "// .env: MW_TARGET=mobilenext and MOBILENEXT_API_KEY=...\n\n// src/config/targets.ts\n/** Real iPhones need a signed .ipa.\n *  Without one, real-device clouds run Android only. */\nfunction realDeviceProjects(android: Use, ios: Use): Project[] {\n  const projects: Project[] = [\n    {\n      name: 'android',\n      use: { ...android, installApps: env.apps.android },\n    },\n  ];\n  if (env.apps.iosReal) {\n    projects.push({\n      name: 'ios',\n      use: { ...ios, installApps: env.apps.iosReal },\n    });\n  }\n  return projects;\n}\n\ncase 'mobilenext': {\n  need('MOBILENEXT_API_KEY');\n  const { MobileNextDriver } = load<\n    typeof import('@mobilewright/driver-mobilenext')\n  >('@mobilewright/driver-mobilenext');\n  return {\n    ...cloud,\n    driver: new MobileNextDriver(),\n    projects: realDeviceProjects(\n      { platform: 'android', deviceType: 'real' },\n      { platform: 'ios', deviceType: 'real', osVersion: '>=17' },\n    ),\n  };\n}",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "30-05-code/audio/open-a63e2b81c0b6.wav",
+   "duration": 10.403
+  },
+  {
+   "id": "t_env",
+   "kind": "type",
+   "showLines": 1,
+   "typeFrom": 0,
+   "audio": "30-05-code/audio/t_env-255eac9fdc2a.wav",
+   "duration": 7.941
+  },
+  {
+   "id": "t_rdp",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 1,
+   "audio": "30-05-code/audio/t_rdp-9c63b8ca5299.wav",
+   "duration": 26.273
+  },
+  {
+   "id": "m_rdp",
+   "kind": "method",
+   "showLines": 20,
+   "focus": [
+    6,
+    20
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "if (env.apps.iosReal)",
+     "note": "only with a signed .ipa"
+    },
+    {
+     "line": 10,
+     "text": "installApps: env.apps.android",
+     "note": "our .apk"
+    }
+   ],
+   "method": {
+    "signature": "realDeviceProjects(android: Use, ios: Use): Project[]",
+    "text": "Always returns the android project; adds the ios project only when IOS_IPA points at a signed .ipa."
+   },
+   "audio": "30-05-code/audio/m_rdp-d7be02a37058.wav",
+   "duration": 18.808
+  },
+  {
+   "id": "t_case",
+   "kind": "type",
+   "showLines": 35,
+   "typeFrom": 20,
+   "audio": "30-05-code/audio/t_case-5adb8fa8548f.wav",
+   "duration": 23.0
+  },
+  {
+   "id": "why_driver",
+   "kind": "explain",
+   "showLines": 35,
+   "focus": [
+    22,
+    33
+   ],
+   "marks": [
+    {
+     "line": 29,
+     "text": "new MobileNextDriver()",
+     "note": "reads the key itself"
+    },
+    {
+     "line": 26,
+     "text": "@mobilewright/driver-mobilenext",
+     "note": "ships with Mobilewright"
+    },
+    {
+     "line": 32,
+     "text": "osVersion: '>=17'",
+     "note": "iOS 17 or newer"
+    }
+   ],
+   "audio": "30-05-code/audio/why_driver-b2ea2eb76ef3.wav",
+   "duration": 20.294
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 35,
+   "audio": "30-05-code/audio/bridge-192de4b26c26.wav",
+   "duration": 3.994
+  },
+  {
+   "id": "run_smoke",
+   "kind": "run",
+   "showLines": 35,
+   "audio": "30-05-code/audio/run_smoke-4d43004e45cb.wav",
+   "duration": 22.848,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ MW_TARGET=mobilenext npm run test:smoke",
+      "tone": "plain"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "> mobilewright test ./tests --grep @smoke"
+     },
+     {
+      "text": "Running 6 tests using 2 workers"
+     },
+     {
+      "text": "  Test run: https://app.mobilenext.ai/dashboard/test-results/228e10c0-…"
+     },
+     {
+      "text": "  ✓ [android] › cart/order.spec.ts › a customer orders a drink from the menu (23.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › auth/login.spec.ts › a customer signs in and sees the menu (13.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › menu/menu.spec.ts › shows the whole menu (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › navigation/deep-links.spec.ts › a link fills the cart (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓ [android] › settings/settings.spec.ts › shows who is signed in (2.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo is sent to Brew St…",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 skipped",
+      "tone": "plain"
+     },
+     {
+      "text": "  5 passed (1.8m)",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "uploaded",
+   "kind": "explain",
+   "showLines": 35,
+   "phones": [
+    {
+     "label": "MOBILE NEXT",
+     "src": "30-05/mobilenext-run.png"
+    }
+   ],
+   "audio": "30-05-code/audio/uploaded-7f88c1be2396.wav",
+   "duration": 31.997
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Mobile Next Cloud",
+   "points": [
+    "The driver ships with Mobilewright: nothing to install.",
+    "One key: MOBILENEXT_API_KEY.",
+    "Real devices: Android always, iPhone with IOS_IPA.",
+    "Results upload to mobilenext.ai after each run."
+   ],
+   "audio": "30-05-code/audio/remember-696a965cb76c.wav",
+   "duration": 15.836
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "30.6  Sauce Labs (watch only)",
+   "audio": "30-05-code/audio/outro-543f2a3f5649.wav",
+   "duration": 6.734
+  }
+ ],
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▾ src/config",
+  "      env.ts",
+  "      targets.ts",
+  "  .env",
+  "  .env.example",
+  "  mobilewright.config.ts"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

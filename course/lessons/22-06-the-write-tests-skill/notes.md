@@ -36,3 +36,8 @@ Two IDE segments, played in order: `22-06-code` (the skill map, then the real ag
 - `terminal["agent-prompt"]` in the spec is a shortened paraphrase of the prompt. `record.py` only writes that key
   when it is missing (`setdefault`), so delete it before recording to show the real prompt (first 7 wrapped lines),
   or keep the paraphrase if it still matches what the narration reads out.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (16 turns, 74 s): it also read `git show HEAD:` of the committed draft greeting.spec.ts (narrated). Test adds `menu-screen` visible; 22-06b re-timed. Pass on both phones: 2 passed.

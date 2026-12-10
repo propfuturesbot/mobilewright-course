@@ -42,3 +42,13 @@ Record on Windows (all MANUAL; terminal output recorded on real Windows 2026-12-
   boot): speed it up in the edit if the step needs it.
 - `android-home.png`: the settled home screen of the same emulator, captured with `adb exec-out screencap` after the
   first cold boot on machine 2 (no dialog on screen).
+
+## Desktop lane (2026-12-10): Device Manager, VERIFIED
+
+- Same desktop box as 4.2. Without nested virtualization Device Manager shows a red banner "Your CPU does not
+  support required features (VT-x or SVM)." After enabling EC2 nested virtualization + HypervisorPlatform and a
+  restart, the banner is gone (the still is from then).
+- Virtual Device Manager already lists "Medium Phone API 37.0" (made by the setup wizard). Create device: Pixel 8 ->
+  API dropdown defaults to API 37.2; set "API 36.0 Baklava; Android 16.0", Services Google Play Store, the starred
+  "Google Play Intel x86_64 Atom System Image" (36.0); Finish asks "Download ... (1.8 GB)?" -> Yes. Result "Pixel 8,
+  Android 16.0 (Baklava) | x86_64, 36.0". Still `device-manager.png`. Narration of `avd` rewritten.

@@ -1,0 +1,223 @@
+{
+ "title": "33-02",
+ "file": "settings.md",
+ "code": "# Scenarios: settings\n\nFeature folder: `tests/settings/`.\nFormat: see docs/scenarios/README.md.\n\nExplored on the Android emulator (Pixel 8, API 36), signed in\nas the standard user, on 2026-12-10.\n\n| ID      | Title                                 | Pri | Status  |\n| ------- | ------------------------------------- | --- | ------- |\n| SET-001 | Settings shows who is signed in       | P1  | Auto    |\n| SET-002 | A new display name shows on the menu  | P2  | Auto    |\n| SET-003 | Save waits for a new name             | P2  | Not yet |\n| SET-004 | The switches turn on and off          | P3  | Auto    |\n| SET-005 | Signing out returns to sign-in        | P2  | Auto    |\n| SET-006 | Cancelling sign-out stays signed in   | P2  | Auto    |\n| SET-007 | Help and feedback opens the help page | P2  | Not yet |\n| SET-008 | The version line shows the version    | P3  | Not yet |\n| SET-009 | Spaces around a new name are removed  | P3  | Not yet |\n| SET-010 | The switches keep their choice        | P2  | Blocked |\n| SET-011 | \"Back to settings\" returns            | P3  | Not yet |\n| SET-012 | Android Back on help returns          | P3  | Not yet |\n| SET-013 | Android Back keeps sign-out dialog    | P3  | Not yet |\n| SET-014 | An unsaved name survives rotating     | P3  | Not yet |\n| SET-015 | A very long name is shown in full     | P3  | Not yet |\n| SET-016 | A saved name is kept after sign-in    | P3  | Not yet |\n\n---\n\n### SET-003 Save waits for a new name\n\n- Priority: P2. Type: Negative.\n- Preconditions: signed in as the standard user. On Settings.\n  The display name field shows the current name.\n- Steps: 1. Look at \"Save name\" without changing anything.\n  2. Clear the field. 3. Type spaces only. 4. Type the\n  current name with spaces around it.\n- Expected: \"Save name\" stays disabled at every step. It is\n  enabled only when the field holds a name, other than\n  spaces, that differs from the current one.\n- Automated by: —\n- Status: Not automated\n\n### SET-010 The switches keep their choice after leaving\n\n- Priority: P2. Type: Functional.\n- Steps: 1. Turn \"Marketing emails\" on. 2. Turn \"Order\n  updates\" off. 3. Open the Menu tab. 4. Open Settings again.\n- Expected: \"Marketing emails\" is still on and \"Order\n  updates\" is still off.\n- Status: Blocked (probable app bug: both switches go back\n  to their defaults after step 4)\n\n### SET-016 A saved name is kept after signing in again\n\n- Expected: to be decided by the product owner. Today the\n  field shows the account's original name (\"Demo\"), not the\n  saved one, although the app said \"Name saved\".\n\n(Shortened to fit the screen. The agent's full catalog, with\nevery scenario in full, is settings.md in this folder.)",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "33-02/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "33-02-code/audio/open-d965b50b1bd9.wav",
+   "duration": 15.929
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "33-02-code/audio/prompt-3a2b8ecaf5b1.wav",
+   "duration": 18.901,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> /explore-app Explore the Settings feature of Brew"
+     },
+     {
+      "text": "  Stop on the Android emulator: the name and Save,"
+     },
+     {
+      "text": "  the switches, help, sign-out, the version. Write"
+     },
+     {
+      "text": "  settings.md here, ids SET-001 and up. Mark what"
+     },
+     {
+      "text": "  tests/settings already covers. No test code."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "33-02-code/audio/agent-4308527c970c.wav",
+   "duration": 36.362,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash List devices and read existing scenario files"
+     },
+     {
+      "text": "● Read docs/scenarios/README.md"
+     },
+     {
+      "text": "● Read tests/settings/settings.spec.ts"
+     },
+     {
+      "text": "● Bash Read settings screen object, deep links, lesson notes, app sources"
+     },
+     {
+      "text": "● Bash Open the app signed in, then the settings deep link"
+     },
+     {
+      "text": "● Bash List adb devices"
+     },
+     {
+      "text": "  … 28 more steps"
+     },
+     {
+      "text": "● Bash Show check failures outside lesson 33-02"
+     },
+     {
+      "text": "  38 turns · 226 s · $1.65",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "33-02/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "t_head",
+   "kind": "explain",
+   "showLines": 7,
+   "focus": [
+    1,
+    7
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "tests/settings/"
+    }
+   ],
+   "audio": "33-02-code/audio/t_head-799be8f1bbba.wav",
+   "duration": 18.994
+  },
+  {
+   "id": "t_table",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    9,
+    26
+   ],
+   "marks": [
+    {
+     "line": 13,
+     "text": "SET-003"
+    },
+    {
+     "line": 24,
+     "text": "SET-014"
+    }
+   ],
+   "audio": "33-02-code/audio/t_table-86591191af6f.wav",
+   "duration": 13.143
+  },
+  {
+   "id": "review_table",
+   "kind": "explain",
+   "showLines": 26,
+   "focus": [
+    11,
+    16
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "Auto"
+    },
+    {
+     "line": 13,
+     "text": "Not yet"
+    }
+   ],
+   "audio": "33-02-code/audio/review_table-024bf5fb1cac.wav",
+   "duration": 18.297
+  },
+  {
+   "id": "t_detail",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    30,
+    42
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "4. Type the"
+    },
+    {
+     "line": 38,
+     "text": "stays disabled at every step"
+    }
+   ],
+   "audio": "33-02-code/audio/t_detail-8f7ebab8bf42.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "why_003",
+   "kind": "explain",
+   "showLines": 42,
+   "focus": [
+    38,
+    40
+   ],
+   "marks": [],
+   "audio": "33-02-code/audio/why_003-72aafeb42f81.wav",
+   "duration": 19.412
+  },
+  {
+   "id": "s_bugs",
+   "kind": "explain",
+   "showLines": 58,
+   "focus": [
+    44,
+    58
+   ],
+   "marks": [
+    {
+     "line": 51,
+     "text": "Blocked (probable app bug"
+    },
+    {
+     "line": 56,
+     "text": "to be decided by the product owner"
+    }
+   ],
+   "audio": "33-02-code/audio/s_bugs-76648dfd48cf.wav",
+   "duration": 22.941
+  },
+  {
+   "id": "bridge",
+   "kind": "explain",
+   "showLines": 61,
+   "focus": [
+    60,
+    61
+   ],
+   "marks": [],
+   "audio": "33-02-code/audio/bridge-b2dffd609893.wav",
+   "duration": 11.192
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

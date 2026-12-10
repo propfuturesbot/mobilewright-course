@@ -201,36 +201,76 @@
  "terminal": {
   "bad": [
    {
-    "text": "$ MW_TARGET=nope npx mobilewright test tests --list",
+    "text": "$ MW_TARGET=nope npx mobilewright test ./tests --list",
     "tone": "plain"
    },
    {
-    "text": ""
+    "text": "src/config/env.ts:21"
    },
    {
-    "text": "Error: MW_TARGET=\"nope\" is not valid. Use one of: local,",
+    "text": "  throw new Error(`MW_TARGET=\"${target}\" is not valid. Use one of: ${TARGETS.join(',",
     "tone": "bad"
    },
    {
-    "text": "  testingbot, saucelabs, mobilenext, browserstack, testmu",
+    "text": "  ')}`);",
     "tone": "bad"
+   },
+   {
+    "text": "        ^"
+   },
+   {
+    "text": "Error: MW_TARGET=\"nope\" is not valid. Use one of: local, testingbot, saucelabs,",
+    "tone": "bad"
+   },
+   {
+    "text": "  mobilenext, browserstack, testmu",
+    "tone": "bad"
+   },
+   {
+    "text": "    at Object.<anonymous> (src/config/env.ts:17:9)"
+   },
+   {
+    "text": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+   },
+   {
+    "text": "    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1913:10)"
    }
   ],
   "nokeys": [
    {
-    "text": "$ MW_TARGET=testingbot npx mobilewright test tests --list",
+    "text": "$ MW_TARGET=testingbot npx mobilewright test ./tests --list",
     "tone": "plain"
    },
    {
-    "text": ""
+    "text": "src/config/targets.ts:31"
    },
    {
-    "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY",
+    "text": "  if (!value) throw new Error(`MW_TARGET=${_env.env.target} needs the ${name}",
     "tone": "bad"
    },
    {
-    "text": "  environment variable. See .env.example.",
+    "text": "  environment variable. See .env.example.`);",
     "tone": "bad"
+   },
+   {
+    "text": "                    ^"
+   },
+   {
+    "text": "Error: MW_TARGET=testingbot needs the TESTINGBOT_KEY environment variable. See",
+    "tone": "bad"
+   },
+   {
+    "text": "  .env.example.",
+    "tone": "bad"
+   },
+   {
+    "text": "    at need (src/config/targets.ts:50:21)"
+   },
+   {
+    "text": "    at resolveTarget (src/config/targets.ts:79:7)"
+   },
+   {
+    "text": "    at Object.<anonymous> (mobilewright.config.ts:9:16)"
    }
   ]
  },
@@ -241,7 +281,7 @@
    "expect": "fail"
   },
   "nokeys": {
-   "cmd": "env -u TESTINGBOT_KEY -u TESTINGBOT_SECRET MW_TARGET=testingbot npx mobilewright test ./tests --list",
+   "cmd": "TESTINGBOT_KEY= TESTINGBOT_SECRET= MW_TARGET=testingbot npx mobilewright test ./tests --list",
    "show": "MW_TARGET=testingbot npx mobilewright test ./tests --list",
    "platforms": [],
    "expect": "fail"

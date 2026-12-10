@@ -1,0 +1,256 @@
+{
+ "title": "24-06",
+ "file": "gaps.md",
+ "code": "# Gaps: P1 and P2 scenarios with no test\n\nChecked on 2026-12-10 against `docs/scenarios/*.md`, `npx\nmobilewright test --list ./tests` (62 tests in 8 files, the same 31\non `ios` and `android`) and `docs/VERIFIED.md`.\n\n## No test yet\n\n| ID | Title | Priority | Notes for whoever writes it |\n| --- | --- | --- | --- |\n| SIGN-006\n  | An unknown email shows the same error as a wrong password | P2\n  | `users.unknown` already exists. |\n| SIGN-007\n  | \"Remember me\" keeps the customer signed in after a restart | P2\n  | `LoginScreen.rememberMe` exists. Must sign out afterwards (see\n    Status). |\n| ORD-007 | Clearing the cart empties it after confirmation | P2\n  | `CartScreen.clearAnd` exists. Lesson 27.3's `clear-cart.spec.ts`\n    is outside `./tests`, so it does not count. Expected checks the\n    dialog title, which Android reports as empty (VERIFIED issue 1).\n| ORD-010\n  | Adding the same drink and size twice raises the quantity | P2\n  |  |\n| ORD-013 | Signing out empties the cart | P2\n  | `settings › signing out returns to the sign-in form` signs out\n    but never looks at the cart, so it does not cover this. |\n\nNo P1 scenario is without a test: SIGN-001, ORD-001 and ORD-006 each\nhave one, tagged `@smoke`.\n\nEvery \"Automated by\" that names a test points at a test that exists\non both phones. Every P1 test is `@smoke` and every P2 test is\n`@regression`.\n\n## Where the catalog disagrees with itself\n\n- **ORD-009:** \"Automated by\" is \"—\", but \"Status\" names the test\n  `tests/cart/order.spec.ts` › the same drink in two sizes makes two\n  lines. That test exists. A grep for \"Automated by\" would call\n  ORD-009 a gap; it is not one.\n- **ORD-006:** `ordering.md` says its feature folder is\n  `tests/cart/`, but ORD-006's test is\n  `tests/navigation/deep-links.spec.ts`.\n- **Feature field:** the README says \"Feature\" is \"the feature\n  folder under `tests/`\", but every scenario writes a name instead\n  (\"Ordering\", \"Sign in\", \"First launch\"), not `cart` or `auth`.\n\n## Where the catalog is out of date\n\n- **ORD-001, ORD-004:** \"Status\" says the confirmation dialog is not\n  yet verified on a device. `docs/VERIFIED.md`: both pass on Android\n  and iOS.\n- **ORD-005:** \"Status\" says reading the tab's text on Android is\n  not yet verified. `docs/VERIFIED.md`: pass on Android and iOS.\n- **ORD-009:** \"Status\" says not yet verified on a device.\n  `docs/VERIFIED.md`: pass on Android; iOS \"fail (once)\", and that\n  failure was explained and fixed in `MenuScreen` (VERIFIED issue\n  12).\n\n## Where a test checks less than the scenario expects\n\n- **ORD-001:** Expected says the confirmation \"is titled 'Place\n  order?'\". The test checks the message (\"Your total is $5.00.\")\n  instead, because Android reports the title as empty. The Expected\n  line should say what the test can check.\n- **ORD-009:** Expected gives line prices ($4.00 and $5.00). The\n  test checks the two line names and the $9.00 total, not the line\n  prices.\n\n## Also found (outside this question)\n\n- `docs/VERIFIED.md` disagrees with itself on ORD-009's test: the\n  table still says iOS \"fail (once, see Known issues)\", while issue\n  12 says the cause was found and fixed. Someone should rerun it on\n  iOS and update the table.\n- 12 of the 31 tests have no scenario in the catalog: `menu`,\n  `settings`, `help`, `stores`, and two of the three deep-link\n  tests. There is no catalog file for those features yet.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "24-06-code/audio/open-a5407ef51245.wav",
+   "duration": 9.567
+  },
+  {
+   "id": "run_grep",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "24-06-code/audio/run_grep-1514f6e56411.wav",
+   "duration": 17.369,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ grep -h \"| P[12] | Not automated\" docs/scenarios/*.md",
+      "tone": "plain"
+     },
+     {
+      "text": "| ORD-007 | Clearing the cart empties it after confirmation | P2 | Not automated |"
+     },
+     {
+      "text": "| ORD-010 | Adding the same drink and size twice raises the quantity | P2 | Not"
+     },
+     {
+      "text": "  automated |"
+     },
+     {
+      "text": "| ORD-013 | Signing out empties the cart | P2 | Not automated |"
+     },
+     {
+      "text": "| SIGN-006 | An unknown email shows the same error as a wrong password | P2 | Not",
+      "tone": "bad"
+     },
+     {
+      "text": "  automated |",
+      "tone": "bad"
+     },
+     {
+      "text": "| SIGN-007 | \"Remember me\" keeps the customer signed in after a restart | P2 | Not"
+     },
+     {
+      "text": "  automated |"
+     }
+    ]
+   }
+  },
+  {
+   "id": "catch",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "24-06-code/audio/catch-df5b3538ddae.wav",
+   "duration": 14.396
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "24-06-code/audio/prompt-f0b183d3e580.wav",
+   "duration": 20.016,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> List every P1 and P2 scenario in docs/scenarios/ that"
+     },
+     {
+      "text": "  has no test. Don't trust the Status column alone: check"
+     },
+     {
+      "text": "  each Automated by against `npx mobilewright test --list`"
+     },
+     {
+      "text": "  and docs/VERIFIED.md, and list where the catalog"
+     },
+     {
+      "text": "  disagrees with itself or is out of date. Write the"
+     },
+     {
+      "text": "  result to course/lessons/24-06-finding-gaps-scenarios-"
+     },
+     {
+      "text": "  with-no-test/gaps.md. Don't change docs/scenarios/."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "24-06-code/audio/agent-372fc7c4fa84.wav",
+   "duration": 14.768,
+   "run": {
+    "terminal": [
+     {
+      "text": "● Bash List scenario catalog and lesson folder"
+     },
+     {
+      "text": "● Bash Read scenario catalog"
+     },
+     {
+      "text": "● Bash Read VERIFIED.md and list tests"
+     },
+     {
+      "text": "● Bash Read rest of VERIFIED tables and relevant notes"
+     },
+     {
+      "text": "● Bash Read known issues and the test list"
+     },
+     {
+      "text": "● Read docs/VERIFIED.md"
+     },
+     {
+      "text": "  … 11 more steps"
+     },
+     {
+      "text": "● Bash Run types, framework rules and lesson format check"
+     },
+     {
+      "text": "  19 turns · 74 s · $0.66",
+      "tone": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gaps_type",
+   "kind": "explain",
+   "showLines": 34,
+   "focus": [
+    7,
+    34
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "is outside `./tests`, so it does not count"
+    },
+    {
+     "line": 29,
+     "text": "No P1 scenario is without a test"
+    }
+   ],
+   "audio": "24-06-code/audio/gaps_type-71774f630e5e.wav",
+   "duration": 22.523
+  },
+  {
+   "id": "self_type",
+   "kind": "explain",
+   "showLines": 47,
+   "focus": [
+    36,
+    47
+   ],
+   "marks": [
+    {
+     "line": 38,
+     "text": "\"Automated by\" is \"—\""
+    }
+   ],
+   "audio": "24-06-code/audio/self_type-083285d3d2a5.wav",
+   "duration": 21.084
+  },
+  {
+   "id": "stale_type",
+   "kind": "explain",
+   "showLines": 69,
+   "focus": [
+    49,
+    69
+   ],
+   "marks": [
+    {
+     "line": 51,
+     "text": "ORD-001, ORD-004"
+    },
+    {
+     "line": 63,
+     "text": "ORD-001:"
+    }
+   ],
+   "audio": "24-06-code/audio/stale_type-17b6d4d3bc7f.wav",
+   "duration": 19.412
+  },
+  {
+   "id": "also",
+   "kind": "explain",
+   "showLines": 79,
+   "focus": [
+    71,
+    79
+   ],
+   "marks": [
+    {
+     "line": 73,
+     "text": "`docs/VERIFIED.md` disagrees with itself"
+    },
+    {
+     "line": 77,
+     "text": "12 of the 31 tests have no scenario"
+    }
+   ],
+   "audio": "24-06-code/audio/also-6448dad46570.wav",
+   "duration": 10.495
+  },
+  {
+   "id": "fix",
+   "kind": "explain",
+   "showLines": 79,
+   "audio": "24-06-code/audio/fix-d342f622b76a.wav",
+   "duration": 18.622
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Finding gaps",
+   "points": [
+    "First pass: a grep. No tokens.",
+    "A status is text someone typed: check it against the tests.",
+    "A catalog that disagrees with itself loses trust.",
+    "P1 and P2 gaps are your automation backlog."
+   ],
+   "audio": "24-06-code/audio/remember-751a4a54a3a1.wav",
+   "duration": 16.254
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "24.7  Reading the app's source for scenarios",
+   "audio": "24-06-code/audio/outro-934796080270.wav",
+   "duration": 12.585
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ docs",
+  "  ▾ scenarios",
+  "      ordering.md",
+  "      README.md",
+  "      sign-in.md",
+  "    VERIFIED.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

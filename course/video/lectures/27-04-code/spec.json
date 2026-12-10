@@ -42,7 +42,7 @@
    "kind": "run",
    "run": "check",
    "showLines": 3,
-   "say": "Green. Twenty-nine framework files follow the rules, and the lessons follow the format. The typecheck printed nothing, which means it passed. And notice: my new test is in there. The typecheck reads the lesson folder too."
+   "say": "Green. Twenty-nine framework files follow the rules, and two hundred and fifty-four lessons follow the format. The typecheck printed nothing, which means it passed, and it reads the lesson folder too, so my new test was type-checked. Hold on to that word, typecheck. It's about to matter."
   },
   {
    "id": "t_smoke",
@@ -73,7 +73,7 @@
    "kind": "run",
    "run": "smoke",
    "showLines": 6,
-   "say": "Both phones, one after the other. Sign in, menu, ordering, deep links, settings, the store finder. Eleven passed, one skipped. The skipped one is the store finder on Android, which is marked fix me, as the coverage map told us. Nothing I did broke the smoke set."
+   "say": "Both phones at once. Sign in, menu, ordering, deep links, settings, the store finder. Eleven passed, one skipped. The skipped one is the store finder on Android, which is marked fix me, as the coverage map told us. Nothing I did broke the smoke set. And it took about a minute."
   },
   {
    "id": "t_review",
@@ -87,20 +87,20 @@
    "kind": "run",
    "run": "prompt",
    "showLines": 10,
-   "say": "This repo has no git history yet, so I point it at the test file instead of a diff. Review it against the framework's rules, with the scenario next to it."
+   "say": "In this course repo, the test is already on main, so there's no diff to read. I point it at the test file instead. Review it against the framework's rules, with the scenario next to it."
   },
   {
    "id": "run_review",
    "kind": "run",
    "run": "review",
    "showLines": 10,
-   "say": "It runs N P M run check itself first, and reports what that says. Then it reads the test and the scenario, and checks what a machine can't: does the test check what its name says? Could it pass if clearing were broken? It wouldn't: the empty message only shows up once the cart is really empty."
+   "say": "It reads the skill, then my test, then everything it touches: the scenario, the cart screen, the dialog helper, even the app's own cart code. It runs N P M run check itself. And then it does something I didn't ask for: it lists the phones and runs my test three times on both of them. Six passed. Eighteen turns, under two minutes."
   },
   {
    "id": "review_result",
    "kind": "explain",
    "showLines": 10,
-   "say": "And it does flag one thing, which is exactly the kind of thing a reviewer cares about: the scenario still says the dialog is titled Clear cart, and the test checks the message instead. The test's right. The scenario's wording is out of date. That goes in my pull request description, as a question for the reviewer."
+   "say": "And it comes back with two things worth reading. First, the one I expected: the scenario says the dialog is titled Clear cart, and the test checks the message instead. The test's right, because Android reports the title as empty. So the fix goes in the scenario, not the test. Second, a real find: the framework checker only scans source and tests. It never ran its rules on my lesson file at all. Only the typecheck did. So green didn't mean what I thought it meant. Both go in my pull request description, as questions for the reviewer."
   },
   {
    "id": "remember",
@@ -118,7 +118,7 @@
    "id": "outro",
    "kind": "outro",
    "next": "27.5  A pull request reviewers approve",
-   "say": "Everything's green, and we've got one question for the reviewer. In the next lecture, we write the pull request that a reviewer can approve in five minutes. Thanks for watching, and I'll see you in the next one."
+   "say": "Everything's green, and we've got two questions for the reviewer. In the next lecture, we write the pull request that a reviewer can approve in five minutes. Thanks for watching, and I'll see you in the next one."
   }
  ],
  "terminal": {
@@ -128,22 +128,22 @@
     "tone": "plain"
    },
    {
-    "text": "> /review-test Follow .claude/skills/review-"
+    "text": "> /review-test Follow .claude/skills/review-test/SKILL.md"
    },
    {
-    "text": "  test/SKILL.md and review course/lessons/27-03-write-"
+    "text": "  and review course/lessons/27-03-write-the-test-in-the-"
    },
    {
-    "text": "  the-test-in-the-house-style/clear-cart.spec.ts, a new"
+    "text": "  house-style/clear-cart.spec.ts, a new test for ORD-007"
    },
    {
-    "text": "  test for ORD-007 in docs/scenarios/ordering.md. There"
+    "text": "  in docs/scenarios/ordering.md. In this course repo that"
    },
    {
-    "text": "  is no git history yet, so review that file instead of"
+    "text": "  test is already on main, so there is no diff: review"
    },
    {
-    "text": "  a diff. Write your findings to"
+    "text": "  that file instead. Write your findings to"
    },
    {
     "text": "  course/lessons/27-04-run-what-ci-runs-before-you-"
@@ -158,12 +158,10 @@
     "tone": "plain"
    },
    {
-    "text": "✓ 29 files follow the framework rules",
-    "tone": "ok"
+    "text": "✓ 29 files follow the framework rules"
    },
    {
-    "text": "✓ 179 lesson(s) follow the format",
-    "tone": "ok"
+    "text": "✓ 254 lesson(s) follow the format"
    }
   ],
   "smoke": [
@@ -175,60 +173,110 @@
     "text": ""
    },
    {
-    "text": "Running 12 tests using 1 worker"
-   },
-   {
-    "text": ""
-   },
-   {
-    "text": "  ✓ [ios] › auth/login.spec.ts › a customer signs in and sees the menu",
+    "text": "  ✓ [ios] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (9.8s)",
     "tone": "ok"
    },
    {
-    "text": "  …"
+    "text": "  ✓ [ios] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (10.3s)",
+    "tone": "ok"
    },
    {
-    "text": "  - [android] › stores/nearest-store.spec.ts › a customer in tokyo …",
-    "tone": "plain"
+    "text": "  ✓ [ios] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (2.9s)",
+    "tone": "ok"
    },
    {
-    "text": ""
+    "text": "  ✓ [ios] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (2.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (2.6s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/auth/login.spec.ts:4:3 › Sign in › a customer signs in and sees the menu @smoke (4.9s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [ios] › tests/stores/nearest-store.spec.ts:15:5 › Nearest store › a customer in tokyo is sent to Brew Stop Shibuya @smoke (3.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/cart/order.spec.ts:4:3 › Ordering › a customer orders a drink from the menu @smoke (7.4s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/menu/menu.spec.ts:8:3 › Menu › shows the whole menu @smoke (1.8s)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/navigation/deep-links.spec.ts:10:3 › Deep links › a link fills the cart @smoke (663ms)",
+    "tone": "ok"
+   },
+   {
+    "text": "  ✓ [android] › tests/settings/settings.spec.ts:9:3 › Settings › shows who is signed in @smoke (763ms)",
+    "tone": "ok"
    },
    {
     "text": "  1 skipped",
-    "tone": "plain"
+    "tone": "ok"
    },
    {
-    "text": "  11 passed (1.6m)",
+    "text": "  11 passed (1.0m)",
     "tone": "ok"
    }
   ],
   "review": [
    {
-    "text": "● Read .claude/skills/review-test/SKILL.md",
+    "text": "● Read .claude/skills/review-test/SKILL.md"
+   },
+   {
+    "text": "● Read ite-the-test-in-the-house-style/clear-cart.spec.ts"
+   },
+   {
+    "text": "● Bash List lesson folders and find the ORD-007 scenario"
+   },
+   {
+    "text": "● Bash Read cart screen, fixtures, flow and lesson notes"
+   },
+   {
+    "text": "● Bash Read cart screen object and app cart source"
+   },
+   {
+    "text": "● Bash Run the framework checks"
+   },
+   {
+    "text": "  … 9 more steps"
+   },
+   {
+    "text": "  18 turns · 107 s · $0.73",
     "tone": "ok"
+   }
+  ],
+  "review-prompt": [
+   {
+    "text": "$ claude",
+    "tone": "plain"
    },
    {
-    "text": "● Bash npm run check  → passes"
+    "text": "> Follow .claude/skills/review-test/SKILL.md and review"
    },
    {
-    "text": "● Read clear-cart.spec.ts"
+    "text": "  course/lessons/27-03-write-the-test-in-the-house-"
    },
    {
-    "text": "● Read docs/scenarios/ordering.md"
+    "text": "  style/clear-cart.spec.ts, a new test for ORD-007 in"
    },
    {
-    "text": "● Read src/screens/cart.screen.ts"
+    "text": "  docs/scenarios/ordering.md. In this course repo that"
    },
    {
-    "text": "● Write REVIEW.md",
-    "tone": "ok"
+    "text": "  test is already on main, so there is no diff: review"
    },
    {
-    "text": "  Must fix: none."
+    "text": "  that file instead. Write your findings to"
    },
    {
-    "text": "  Consider: ORD-007 still names the dialog title."
+    "text": "  course/lessons/27-04-run-what-ci-runs-before-you-"
    }
   ]
  },
@@ -251,7 +299,8 @@
    "expect": "pass"
   },
   "smoke": {
-   "cmd": "npm run test:smoke",
+   "cmd": "npx mobilewright test ./tests --grep @smoke",
+   "show": "npm run test:smoke",
    "platforms": [
     "ios",
     "android"
@@ -264,7 +313,7 @@
   },
   "review": {
    "cmd": "AGENT",
-   "prompt": "Follow .claude/skills/review-test/SKILL.md and review course/lessons/27-03-write-the-test-in-the-house-style/clear-cart.spec.ts, a new test for ORD-007 in docs/scenarios/ordering.md. There is no git history yet, so review that file instead of a diff. Write your findings to course/lessons/27-04-run-what-ci-runs-before-you-push/REVIEW.md. Do not change any other file.",
+   "prompt": "Follow .claude/skills/review-test/SKILL.md and review course/lessons/27-03-write-the-test-in-the-house-style/clear-cart.spec.ts, a new test for ORD-007 in docs/scenarios/ordering.md. In this course repo that test is already on main, so there is no diff: review that file instead. Write your findings to course/lessons/27-04-run-what-ci-runs-before-you-push/REVIEW.md. Do not change any other file.",
    "platforms": [],
    "allowedTools": [
     "Read",

@@ -15,3 +15,8 @@
   `marks[].text` must still be an exact substring of its line, and `focus` / `showLines` must still fit the file.
   If the agent's file differs, adjust the steps (or the narration) to what it wrote. Never promise output it did not give.
 - Replace `terminal.agent` with the session's real tool calls (the lane does this from the stream).
+
+
+## Recorded 2026-12-10
+
+- AGENT real (8 turns, 35 s). CONVENTIONS.md: 9 numbered rules with file:line; steps re-authored as reveals; check_one uses order.spec.ts:33-38.

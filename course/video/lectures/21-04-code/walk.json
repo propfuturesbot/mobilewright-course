@@ -1,0 +1,196 @@
+{
+ "title": "21-04",
+ "file": "menu-notes.md",
+ "code": "# Menu screen notes\n\nExplored on the Android emulator (Pixel 8, API 36) with Mobile MCP.\nSigned in as demo@brewstop.app. Read with\n`mobile_list_elements_on_screen` only.\n\n## What is on the screen\n\n- Screen: `menu-screen`\n- Title: \"Hi Demo, what would you like?\" (`menu-title`)\n- Search box: \"Search the menu\" (`menu-search`)\n- Filters (All is selected by default):\n  - All (`menu-filter-all`)\n  - Coffee (`menu-filter-coffee`)\n  - Tea (`menu-filter-tea`)\n  - Bakery (`menu-filter-bakery`)\n- Item count: \"40 items\" (`menu-count`)\n- List: `menu-list` (a ScrollView)\n- Tab bar: `tab-bar` with `tab-menu`, `tab-cart`, `tab-stores`,\n  `tab-settings`\n\n## First five items\n\n| # | Item       | Price | Category | Test ID       |\n|---|------------|-------|----------|---------------|\n| 1 | Espresso   | $3.00 | Coffee   | `menu-item-1` |\n| 2 | Americano  | $3.25 | Coffee   | `menu-item-2` |\n| 3 | Flat White | $3.50 | Coffee   | `menu-item-3` |\n| 4 | Cappuccino | $3.75 | Coffee   | `menu-item-4` |\n| 5 | Latte      | $4.00 | Coffee   | `menu-item-5` |\n\nEach item is one button. Its label joins name and price,\nfor example \"Espresso, $3.00\".\n\n## Elements with no test ID\n\nOnly text views inside elements that do have one:\n\n- Filter captions: \"All\", \"Coffee\", \"Tea\", \"Bakery\"\n- In each item row: the name, the price and the category\n- Tab captions: \"Menu\", \"Cart\", \"Stores\", \"Settings\"\n\nNo control lacks a test ID. To read a price, use the item's\nlabel or a child of `menu-item-<n>`. No new test IDs are needed.",
+ "phones": [
+  {
+   "label": "ANDROID",
+   "src": "21-04/android-login.png"
+  }
+ ],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "21-04-code/audio/open-9bfdb8af068e.wav",
+   "duration": 15.743
+  },
+  {
+   "id": "prompt",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "21-04-code/audio/prompt-1e0a832ef0f7.wav",
+   "duration": 23.22,
+   "run": {
+    "terminal": [
+     {
+      "text": "$ claude",
+      "tone": "plain"
+     },
+     {
+      "text": "> Sign in to Brew Stop and tell me what is on the menu"
+     },
+     {
+      "text": "  screen: title, search, filters, item count, and the"
+     },
+     {
+      "text": "  first five items with prices and test IDs. Use the"
+     },
+     {
+      "text": "  element list, not screenshots. Write it to"
+     },
+     {
+      "text": "  menu-notes.md. No test code."
+     }
+    ]
+   }
+  },
+  {
+   "id": "agent",
+   "kind": "run",
+   "showLines": 0,
+   "audio": "21-04-code/audio/agent-d0d14dd98946.wav",
+   "duration": 33.297,
+   "run": {
+    "terminal": [
+     {
+      "text": "● mobile_list_available_devices "
+     },
+     {
+      "text": "● mobile_list_elements_on_screen "
+     },
+     {
+      "text": "● tap · read elements"
+     },
+     {
+      "text": "● tap · type demo@brewstop.app · tap · type coffee123 · read elements"
+     },
+     {
+      "text": "● tap · read elements"
+     },
+     {
+      "text": "● Write menu-notes.md",
+      "tone": "ok"
+     },
+     {
+      "text": "● Bash Check line lengths and file status"
+     },
+     {
+      "text": "  9 turns · 38 s · $0.41",
+      "tone": "ok"
+     }
+    ]
+   },
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "21-04/agent-android-t.mp4"
+    }
+   ]
+  },
+  {
+   "id": "l6_type",
+   "kind": "type",
+   "showLines": 5,
+   "typeFrom": 0,
+   "audio": "21-04-code/audio/l6_type-bb199994d9dd.wav",
+   "duration": 12.539
+  },
+  {
+   "id": "l15_type",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 5,
+   "audio": "21-04-code/audio/l15_type-89c7c3303d29.wav",
+   "duration": 26.655
+  },
+  {
+   "id": "l15_why",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    9,
+    18
+   ],
+   "marks": [
+    {
+     "line": 10,
+     "text": "(`menu-title`)"
+    },
+    {
+     "line": 17,
+     "text": "\"40 items\""
+    }
+   ],
+   "audio": "21-04-code/audio/l15_why-06673602154b.wav",
+   "duration": 14.443
+  },
+  {
+   "id": "l24_type",
+   "kind": "type",
+   "showLines": 33,
+   "typeFrom": 20,
+   "audio": "21-04-code/audio/l24_type-3daaa8ef8c24.wav",
+   "duration": 27.418
+  },
+  {
+   "id": "l27_type",
+   "kind": "type",
+   "showLines": 44,
+   "typeFrom": 33,
+   "audio": "21-04-code/audio/l27_type-124d6ee3f208.wav",
+   "duration": 20.873
+  },
+  {
+   "id": "review",
+   "kind": "explain",
+   "showLines": 44,
+   "focus": [
+    11,
+    30
+   ],
+   "marks": [
+    {
+     "line": 11,
+     "text": "\"Search the menu\""
+    },
+    {
+     "line": 30,
+     "text": "$4.00"
+    }
+   ],
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "21-04/android-end.png"
+    }
+   ],
+   "audio": "21-04-code/audio/review-e6e3bc44287f.wav",
+   "duration": 29.582
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "First exploration",
+   "points": [
+    "One plain sentence is enough to start.",
+    "Watch the tool calls, not only the answer.",
+    "A new screen means a new element list.",
+    "Notes are a draft: check one fact yourself."
+   ],
+   "audio": "21-04-code/audio/remember-fac4f761c68d.wav",
+   "duration": 14.489
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "21.5  Elements, not screenshots",
+   "audio": "21-04-code/audio/outro-edf7ecf9a8e3.wav",
+   "duration": 13.375
+  }
+ ],
+ "language": "markdown",
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

@@ -176,13 +176,19 @@
      "src": "04-04/device-manager.png"
     }
    ],
-   "audio": "04-04-code/audio/avd-1a8ec3daac7f.wav",
-   "duration": 13.932
+   "audio": "04-04-code/audio/avd-2d7da3bb3417.wav",
+   "duration": 27.446
   },
   {
    "id": "run_start",
    "kind": "run",
    "showLines": 16,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "video": "04-04/start-android-t.mp4"
+    }
+   ],
    "audio": "04-04-code/audio/run_start-9dc9997b9149.wav",
    "duration": 6.316,
    "run": {
@@ -200,18 +206,18 @@
       "tone": "ok"
      }
     ]
-   },
-   "phones": [
-    {
-     "label": "ANDROID",
-     "video": "04-04/start-android-t.mp4"
-    }
-   ]
+   }
   },
   {
    "id": "run_devices",
    "kind": "run",
    "showLines": 16,
+   "phones": [
+    {
+     "label": "ANDROID",
+     "src": "04-04/android-home.png"
+    }
+   ],
    "audio": "04-04-code/audio/run_devices-fcf9fcaf5f53.wav",
    "duration": 5.155,
    "run": {

@@ -17,3 +17,8 @@
 - Replace `terminal.agent` with the session's real tool calls (the lane does this from the stream).
 - The `why_unwritten` narration names the two dialog customs. If the agent finds different unwritten rules, narrate the
   ones it found; check each against its file first.
+
+
+## Recorded 2026-12-10
+
+- AGENT real (23 turns, 133 s, $1.41). GLOSSARY.md is 338 lines (glossary + 16 unwritten rules); the video walks selected sections only. It found docs/BEST-PRACTICES.md still shows `expect(dialog.title)` as the good example.

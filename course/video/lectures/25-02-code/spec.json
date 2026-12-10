@@ -34,7 +34,7 @@
    "kind": "run",
    "run": "agent",
    "showLines": 0,
-   "say": "This is the real session, in a scratch copy of the repo, so nothing it does can touch the real one. It loads the write test skill, reads the scenario, then the handbook's rules, the existing ordering tests, and the cart screen object. Then it adds one test to the ordering spec, and runs npm run check."
+   "say": "This is the real session, in a scratch copy of the repo, so nothing it does can touch the real one. It loads the write test skill and reads the scenario. Then the existing ordering tests, the cart screen object, the order flow and the dialog helper. It checks the app's own cart code for the clear button, and the verified doc for the alert title. Then it adds one test to the ordering spec, updates the scenario, and runs npm run check. Sixteen turns, thirty-three seconds, thirty-four cents."
   },
   {
    "id": "head_type",
@@ -106,14 +106,14 @@
   {
    "id": "assert_type",
    "kind": "type",
-   "showLines": 32,
+   "showLines": 31,
    "typeFrom": 22,
    "say": "And the assertions. The dialog's message is: this removes every item. And afterwards, the cart says: your cart is empty."
   },
   {
    "id": "title",
    "kind": "explain",
-   "showLines": 32,
+   "showLines": 31,
    "focus": [
     24,
     26
@@ -125,20 +125,20 @@
      "note": "a known platform limit"
     }
    ],
-   "say": "Now, here's a detail worth slowing down for. The scenario says the confirmation is titled Clear cart. But the test checks the message, not the title, with a comment explaining why: Android reports this alert's title as empty. That's a fact in docs slash verified, and our other ordering tests already use the same comment. So the agent reused a lesson the framework had already learned. Hold that thought: we'll question it in the review."
+   "say": "Now, here's a detail worth slowing down for. The scenario says the confirmation is titled Clear cart. But the test checks the message, not the title, with a comment explaining why: Android reports this alert's title as empty, and it even names the known issue in docs slash verified. That's a fact in docs slash verified, and our other ordering tests already use the same comment. So the agent reused a lesson the framework had already learned. Hold that thought: we'll question it in the review."
   },
   {
    "id": "run_check",
    "kind": "run",
    "run": "check",
-   "showLines": 32,
+   "showLines": 31,
    "say": "And the last thing it did: npm run check. Types, framework rules, lesson format. All green. And then it stopped, like I asked. It hasn't touched a phone."
   },
   {
    "id": "reuse",
    "kind": "explain",
-   "showLines": 32,
-   "say": "So look at what it didn't write. No new flow, no new screen method, no locator, no sleep. Twelve lines of test, built entirely from pieces that already existed. That's what reuse before adding looks like. [TODO(verify): the real session's time and cost, from its result line.]"
+   "showLines": 31,
+   "say": "So look at what it didn't write. No new flow, no new screen method, no locator, no sleep. Fifteen lines of test, built entirely from pieces that already existed. And one more thing it did, as the skill asks: it updated the scenario. Automated by now names this test, and the status says honestly: written, not yet run on a phone. That's what reuse before adding looks like."
   },
   {
    "id": "remember",
@@ -180,10 +180,10 @@
   ],
   "agent": [
    {
-    "text": "● Skill write-test"
+    "text": "● Grep ORD-007"
    },
    {
-    "text": "● Read docs/scenarios/ordering.md"
+    "text": "● Bash Show staged scenario change and list folders"
    },
    {
     "text": "● Read tests/cart/order.spec.ts"
@@ -195,14 +195,16 @@
     "text": "● Read src/flows/order.flow.ts"
    },
    {
-    "text": "● Edit order.spec.ts",
-    "tone": "ok"
+    "text": "● Read src/utils/dialogs.ts"
    },
    {
-    "text": "● Bash npm run check"
+    "text": "  … 8 more steps"
    },
    {
-    "text": "  [TODO(verify)] turns · s · $",
+    "text": "● Bash Run types, framework rules and lesson format checks"
+   },
+   {
+    "text": "  16 turns · 33 s · $0.34",
     "tone": "ok"
    }
   ],
@@ -212,15 +214,31 @@
     "tone": "plain"
    },
    {
+    "text": "> mobilewright-framework@1.0.0 check"
+   },
+   {
+    "text": "> npm run typecheck && npm run lint:framework && npm run lint:lessons"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 typecheck"
+   },
+   {
     "text": "> tsc --noEmit -p ."
    },
    {
-    "text": "✓ 29 files follow the framework rules",
-    "tone": "ok"
+    "text": "> mobilewright-framework@1.0.0 lint:framework"
    },
    {
-    "text": "✓ [TODO(verify)] lesson(s) follow the format",
-    "tone": "ok"
+    "text": "> node tools/check-framework.mjs"
+   },
+   {
+    "text": "✓ 29 files follow the framework rules"
+   },
+   {
+    "text": "> mobilewright-framework@1.0.0 lint:lessons"
+   },
+   {
+    "text": "> node course/tools/check-lessons.mjs"
    }
   ]
  },
