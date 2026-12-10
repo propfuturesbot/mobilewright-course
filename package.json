@@ -19,7 +19,8 @@
     "lint:lessons": "node course/tools/check-lessons.mjs",
     "check": "npm run typecheck && npm run lint:framework && npm run lint:lessons",
     "build:apps": "tools/build-apps.sh",
-    "setup:ios-simulator": "mobilewright test --config tools/simulator-setup/mobilewright.config.ts"
+    "setup:ios-simulator": "mobilewright test --config tools/simulator-setup/mobilewright.config.ts",
+    "setup:android-emulator": "adb shell settings put global hide_error_dialogs 1 && adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher"
   },
   "engines": {
     "node": ">=22.12"

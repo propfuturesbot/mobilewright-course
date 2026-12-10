@@ -22,8 +22,9 @@ jobs:
           arch: x86_64
           profile: pixel_8
           disable-animations: true
-          # The launcher can freeze on CI; hide its dialog.
+          # The launcher can freeze on CI and cover the app.
+          # Our tests open the app directly: switch it off.
           script: |
-            adb shell settings put global hide_error_dialogs 1
+            npm run setup:android-emulator
             npm run test:android -- --grep @smoke
       # (then the report upload: see 29.6)
