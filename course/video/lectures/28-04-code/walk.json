@@ -1,0 +1,176 @@
+{
+ "title": "28-04",
+ "file": "BRANCH-PROTECTION.md",
+ "code": "# Protecting main\n\nSet in GitHub, not in the repo: Settings > Branches >\nAdd branch protection rule. Pattern: main\n\n## Before you start\n\n- Run pr.yml once on a pull request. GitHub only offers\n  checks it has seen run recently.\n\n## The rule\n\n- [x] Require a pull request before merging\n  - [x] Require approvals: 1\n  - [x] Dismiss stale pull request approvals when new\n        commits are pushed\n- [x] Require status checks to pass before merging\n  - [x] Require branches to be up to date before merging\n  - Required: rules, android-smoke, ios-smoke\n- [x] Do not allow bypassing the above settings\n\n## Not required, on purpose\n\n- datadog: optional. Its steps skip without DD_API_KEY.\n- ai-triage: it runs only after pr.yml fails.",
+ "phones": [],
+ "steps": [
+  {
+   "id": "open",
+   "kind": "explain",
+   "showLines": 0,
+   "audio": "28-04-code/audio/open-30e6633bb03d.wav",
+   "duration": 14.118
+  },
+  {
+   "id": "t_where",
+   "kind": "type",
+   "showLines": 4,
+   "typeFrom": 0,
+   "audio": "28-04-code/audio/t_where-a629c7ad473e.wav",
+   "duration": 10.449
+  },
+  {
+   "id": "t_before",
+   "kind": "type",
+   "showLines": 9,
+   "typeFrom": 4,
+   "audio": "28-04-code/audio/t_before-82d16edc2b3e.wav",
+   "duration": 14.164
+  },
+  {
+   "id": "t_pr",
+   "kind": "type",
+   "showLines": 16,
+   "typeFrom": 9,
+   "audio": "28-04-code/audio/t_pr-a5de53a32cf6.wav",
+   "duration": 11.192
+  },
+  {
+   "id": "why_stale",
+   "kind": "explain",
+   "showLines": 16,
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "Dismiss stale pull request approvals",
+     "note": "a new commit, a new review"
+    }
+   ],
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-04/github-branch-rule.png"
+    }
+   ],
+   "audio": "28-04-code/audio/why_stale-32fc1cb89b49.wav",
+   "duration": 12.632
+  },
+  {
+   "id": "t_checks",
+   "kind": "type",
+   "showLines": 19,
+   "typeFrom": 16,
+   "phones": [],
+   "audio": "28-04-code/audio/t_checks-fa4d9e6255fe.wav",
+   "duration": 12.214
+  },
+  {
+   "id": "why_checks",
+   "kind": "explain",
+   "showLines": 19,
+   "focus": [
+    17,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "rules, android-smoke, ios-smoke",
+     "note": "job names from pr.yml"
+    }
+   ],
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-04/github-required-checks.png"
+    }
+   ],
+   "audio": "28-04-code/audio/why_checks-bba58967f193.wav",
+   "duration": 20.48
+  },
+  {
+   "id": "t_bypass",
+   "kind": "type",
+   "showLines": 20,
+   "typeFrom": 19,
+   "phones": [],
+   "audio": "28-04-code/audio/t_bypass-09b2078f0f69.wav",
+   "duration": 4.737
+  },
+  {
+   "id": "why_bypass",
+   "kind": "explain",
+   "showLines": 20,
+   "focus": [
+    20,
+    20
+   ],
+   "marks": [
+    {
+     "line": 20,
+     "text": "Do not allow bypassing",
+     "note": "admins too"
+    }
+   ],
+   "audio": "28-04-code/audio/why_bypass-a7b8e066249c.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "t_not",
+   "kind": "type",
+   "showLines": 25,
+   "typeFrom": 20,
+   "audio": "28-04-code/audio/t_not-0a7d1a2ce6ed.wav",
+   "duration": 13.003
+  },
+  {
+   "id": "blocked",
+   "kind": "explain",
+   "showLines": 25,
+   "phones": [
+    {
+     "label": "GITHUB",
+     "src": "28-04/github-merge-blocked.png"
+    }
+   ],
+   "audio": "28-04-code/audio/blocked-b53fb8ba8fb7.wav",
+   "duration": 29.071
+  },
+  {
+   "id": "remember",
+   "kind": "remember",
+   "heading": "Required checks and branch protection",
+   "points": [
+    "Checks only report until GitHub requires them.",
+    "Require rules, android-smoke and ios-smoke.",
+    "Require an approval, and dismiss stale ones.",
+    "No bypassing, admins included."
+   ],
+   "audio": "28-04-code/audio/remember-65ce08d11c69.wav",
+   "duration": 17.183
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "next": "28.5  Rules for agent-written pull requests",
+   "audio": "28-04-code/audio/outro-0451c466abc1.wav",
+   "duration": 11.285
+  }
+ ],
+ "language": "markdown",
+ "tree": [
+  "▾ MOBILEWRIGHT-COURSE",
+  "  ▸ .github/workflows",
+  "  ▾ course/lessons",
+  "    ▾ 28-04-required-checks-and-branch-protection",
+  "        BRANCH-PROTECTION.md",
+  "  ▸ docs",
+  "  CONTRIBUTING.md"
+ ],
+ "music": "music/code-bed.mp3",
+ "musicVolume": 0.05
+}

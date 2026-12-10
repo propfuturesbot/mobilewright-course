@@ -15,3 +15,11 @@
 - Check the labels against GitHub's UI on the day (GitHub renames settings now and then; rulesets are the newer form).
   If the labels differ, update BRANCH-PROTECTION.md and the narration to match the screenshots exactly.
 - Check how the required-check names appear in the search box (job id alone, or with the workflow name).
+
+## Recorded 2026-12-10
+
+- The owner turned on classic branch protection for main exactly per BRANCH-PROTECTION.md (no rulesets). Stills
+  from the rule page (labels match the checklist; required checks show as job ids: rules, android-smoke,
+  ios-smoke) and PR #3: "Review required", "All checks have passed", "out-of-date with the base branch",
+  "Merging is blocked", merge button disabled. Account name blurred. The `blocked` narration now uses PR #3
+  (green checks, blocked for lack of an approval) and explains that the author cannot approve their own PR.

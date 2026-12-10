@@ -69,7 +69,8 @@
    "kind": "type",
    "showLines": 19,
    "typeFrom": 16,
-   "say": "Then: require status checks to pass, and the branch to be up to date with main. And the three checks themselves: rules, android smoke and iOS smoke. Those are the job names from pr dot yml."
+   "say": "Then: require status checks to pass, and the branch to be up to date with main. And the three checks themselves: rules, android smoke and iOS smoke. Those are the job names from pr dot yml.",
+   "phones": []
   },
   {
    "id": "why_checks",
@@ -92,14 +93,15 @@
      "src": "28-04/github-required-checks.png"
     }
    ],
-   "say": "This is the line that puts the arms back on our turnstile. Each name is a job in pr dot yml. When any of the three is red, or hasn't run, the merge button is greyed out. And up to date with main means your checks ran against the latest main, not last week's."
+   "say": "This is the line that puts the arms back on our turnstile. On GitHub, the three required checks are listed by their job names: rules, android smoke and iOS smoke, straight from pr dot yml. When any of the three is red, or hasn't run, the merge button is greyed out. And up to date with main means your checks ran against the latest main, not last week's."
   },
   {
    "id": "t_bypass",
    "kind": "type",
    "showLines": 20,
    "typeFrom": 19,
-   "say": "And the last box: do not allow bypassing the above settings. That includes admins."
+   "say": "And the last box: do not allow bypassing the above settings. That includes admins.",
+   "phones": []
   },
   {
    "id": "why_bypass",
@@ -135,7 +137,7 @@
      "src": "28-04/github-merge-blocked.png"
     }
    ],
-   "say": "And here's the result. A pull request with a red rules check. The merge box says the required checks haven't passed, and the merge button can't be clicked. Not by you, not by an admin, and not by an agent with a token."
+   "say": "And here's the result, on a real pull request in the course repository. All five checks passed. And still: review required, the branch is out of date with main, and merging is blocked. The merge button can't be clicked. Not by me, not by an admin, and not by an agent with a token. And notice why the review is missing. This repository has one account, and GitHub won't let the author approve their own pull request. That's not a bug, that's the point: it takes a second person. On a team, that's your reviewer."
   },
   {
    "id": "remember",
@@ -159,15 +161,15 @@
  "recordings": {
   "github_rule": {
    "cmd": "MANUAL",
-   "what": "Screenshot: GitHub > Settings > Branches > the branch protection rule for main, with the boxes in BRANCH-PROTECTION.md ticked. Saved as public/28-04/github-branch-rule.png."
+   "what": "Captured 2026-12-10 from the real classic branch protection rule on main (turned on by the owner per BRANCH-PROTECTION.md) / PR #3: github-branch-rule.png. Labels match BRANCH-PROTECTION.md; required checks appear as job ids. Account name blurred."
   },
   "github_checks": {
    "cmd": "MANUAL",
-   "what": "Screenshot: the same rule page, the required status checks search box with rules, android-smoke and ios-smoke added. Saved as public/28-04/github-required-checks.png."
+   "what": "Captured 2026-12-10 from the real classic branch protection rule on main (turned on by the owner per BRANCH-PROTECTION.md) / PR #3: github-required-checks.png. Labels match BRANCH-PROTECTION.md; required checks appear as job ids. Account name blurred."
   },
   "github_blocked": {
    "cmd": "MANUAL",
-   "what": "Screenshot: a pull request whose rules check failed: the merge box says required checks have not passed and the merge button is disabled. Saved as public/28-04/github-merge-blocked.png."
+   "what": "Captured 2026-12-10 from the real classic branch protection rule on main (turned on by the owner per BRANCH-PROTECTION.md) / PR #3: github-merge-blocked.png. Labels match BRANCH-PROTECTION.md; required checks appear as job ids. Account name blurred."
   }
  }
 }

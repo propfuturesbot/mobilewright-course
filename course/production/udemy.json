@@ -269,10 +269,12 @@
    "uploaded": "video/out/upload/09-09.mp4"
   },
   "10.1": {
-   "id": 60016945
+   "id": 60016945,
+   "hidden": "unpublished until recorded"
   },
   "10.2": {
-   "id": 60016947
+   "id": 60016947,
+   "hidden": "unpublished until recorded"
   },
   "10.3": {
    "id": 60016949,
@@ -611,7 +613,8 @@
    "uploaded": "video/out/21-01.mp4"
   },
   "21.2": {
-   "id": 60017117
+   "id": 60017117,
+   "hidden": "unpublished until recorded"
   },
   "21.3": {
    "id": 60017119,
@@ -662,7 +665,8 @@
    "uploaded": "video/out/22-06.mp4"
   },
   "22.7": {
-   "id": 60017145
+   "id": 60017145,
+   "uploaded": "video/out/22-07.mp4"
   },
   "22.8": {
    "id": 60017147,
@@ -821,14 +825,16 @@
    "uploaded": "video/out/28-01.mp4"
   },
   "28.2": {
-   "id": 60017229
+   "id": 60017229,
+   "uploaded": "video/out/28-02.mp4"
   },
   "28.3": {
    "id": 60017231,
    "uploaded": "video/out/28-03.mp4"
   },
   "28.4": {
-   "id": 60017233
+   "id": 60017233,
+   "uploaded": "video/out/28-04.mp4"
   },
   "28.5": {
    "id": 60017235,
@@ -863,7 +869,8 @@
    "uploaded": "video/out/29-06.mp4"
   },
   "29.7": {
-   "id": 60017251
+   "id": 60017251,
+   "uploaded": "video/out/29-07.mp4"
   },
   "29.8": {
    "id": 60017253,
@@ -910,7 +917,8 @@
    "uploaded": "video/out/30-07.mp4"
   },
   "30.8": {
-   "id": 60017275
+   "id": 60017275,
+   "uploaded": "video/out/30-08.mp4"
   },
   "30.9": {
    "id": 60017277,
@@ -965,7 +973,8 @@
    "uploaded": "video/out/32-03.mp4"
   },
   "32.4": {
-   "id": 60017305
+   "id": 60017305,
+   "uploaded": "video/out/32-04.mp4"
   },
   "32.5": {
    "id": 60017307,
@@ -988,7 +997,8 @@
    "uploaded": "video/out/33-03.mp4"
   },
   "33.4": {
-   "id": 60017317
+   "id": 60017317,
+   "uploaded": "video/out/33-04.mp4"
   },
   "33.5": {
    "id": 60017319,
