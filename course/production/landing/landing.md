@@ -10,6 +10,7 @@ Category / subcategory: Development / Software Testing
 
 ## Description (HTML)
 
+<p>This course contains the use of artificial intelligence.</p>
 <p>Mobile teams test the same app twice: once on iPhone, once on Android, usually by hand, usually on a Friday afternoon. This course shows you how to write <strong>one TypeScript test that runs on both phones</strong>, with <strong>Mobilewright 1.0.1</strong>, a Playwright-style framework for real iOS and Android apps.</p>
 <p>You start from zero. In the first ten minutes you watch one test sign in to a coffee-ordering app on an iPhone simulator and an Android emulator, side by side. Then you set up your own machine (Mac or Windows) and build from there.</p>
 <p><strong>What you will build</strong></p>
